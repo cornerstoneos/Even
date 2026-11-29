@@ -61168,6 +61168,171 @@
         "source": "Pima County Development Services Department Fees, Table 3 Building and Zoning Permits, effective July 1, 2026 (content.civicplus.com/api/assets/632ac0c6-6769-401e-8af0-295683a80341, linked from pima.gov/development-services-fees)",
         "date": "2026-07-01",
         "last_verified": "2026-11-28"
+      },
+      {
+        "municipality": "City of Tucson AZ",
+        "work_type": "Building permit fee for new construction (Construction Valuation Table)",
+        "min_fee": 89.45,
+        "rate": "$1-$2,000: $89.45 | $2,000.01-$25,000: $89.45 + $22.95 per addl $1,000 | $25,000.01-$50,000: $617.30 + $16.83 per addl $1,000 | $50,000.01-$100,000: $1,038.05 + $9.64 per addl $1,000 | $100,000.01-$500,000: $1,520.05 + $8.25 per addl $1,000 | $500,000.01-$1,000,000: $4,800.05 + $7.45 per addl $1,000 | $1,000,000.01 and above: $8,525.05 + $5.45 per addl $1,000",
+        "method": "tiered",
+        "notes": "Values round up to the nearest fee threshold. Plus the 1% digital filing fee (minimum $18.54). Adopted May 19, 2026, effective July 1, 2026 per the city fee page and council minutes (reported by Gemini; the PDF prints no date).",
+        "source": "City of Tucson Planning and Permitting Fee Schedule FY27, Ordinance No. 12253 (tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/fee-schedule/fy27_fee_schedule.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Tucson AZ",
+        "work_type": "Residential / commercial alteration (valuation basis)",
+        "min_fee": null,
+        "rate": "Signed contract value run through the valuation table; without a contract, a % of the standard ICC building valuation: residential Level 1 5%, Level 2 15%, Level 3 30% | commercial Level 1 5%, Level 2 20%, Level 3 35%",
+        "method": "percent_of_value",
+        "notes": "Levels per the International Existing Building Code: 1 = replace materials/equipment/fixtures; 2 = reconfigure space, add or remove doors/windows, extend systems; 3 = work area over 50% of the building. Adopted May 19, 2026, effective July 1, 2026 per the city fee page and council minutes (reported by Gemini; the PDF prints no date).",
+        "source": "City of Tucson Planning and Permitting Fee Schedule FY27, Ordinance No. 12253 (tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/fee-schedule/fy27_fee_schedule.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Tucson AZ",
+        "work_type": "Building staff review (plan review)",
+        "min_fee": null,
+        "rate": "Residential 50% of the building permit fee | Commercial 65% | deferred submittals 25% of the building staff review fee",
+        "method": "percent_of_permit_fee",
+        "notes": "Adopted May 19, 2026, effective July 1, 2026 per the city fee page and council minutes (reported by Gemini; the PDF prints no date).",
+        "source": "City of Tucson Planning and Permitting Fee Schedule FY27, Ordinance No. 12253 (tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/fee-schedule/fy27_fee_schedule.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Tucson AZ",
+        "work_type": "Electrical / gas / A/C or heater / plumbing / sewer / water heater item permit (the schedule's trade item list)",
+        "min_fee": 150.0,
+        "rate": "First item $150 + $50 per addl item",
+        "method": "first_plus_addl",
+        "notes": "Items: electric or gas clearance, replace or upgrade electric service panel up to 400A, new circuit (max two 20A branches), A/C or heater repair/replace (max 2), fixed appliance, plumbing fixture repair/replace, sewer line or building drain, water heater (like for like or fuel change), water service line. Includes up to 1/2 hour of review and 2 inspections; a general contractor must be identified for multiple trades. Adopted May 19, 2026, effective July 1, 2026 per the city fee page and council minutes (reported by Gemini; the PDF prints no date).",
+        "source": "City of Tucson Planning and Permitting Fee Schedule FY27, Ordinance No. 12253 (tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/fee-schedule/fy27_fee_schedule.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Tucson AZ",
+        "work_type": "Solar PV permit",
+        "min_fee": 122.46,
+        "rate": "1-30 panels $122.46 | 31-100 panels $199.98 | 101+ panels $199.98 + $1.12 per panel over 100 | supplementary equipment (service upgrade, panel relocation, EV charger) $28.09 each",
+        "method": "tiered",
+        "notes": "Adopted May 19, 2026, effective July 1, 2026 per the city fee page and council minutes (reported by Gemini; the PDF prints no date).",
+        "source": "City of Tucson Planning and Permitting Fee Schedule FY27, Ordinance No. 12253 (tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/fee-schedule/fy27_fee_schedule.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Tucson AZ",
+        "work_type": "Private swimming pool",
+        "min_fee": 730.28,
+        "rate": "$730.28 + plan review at the standard hourly rate ($100), minimum 1 hour | spa $337.05 + plan review, minimum 1/2 hour | pool valued over $100,000: $3,909.78 + plan review",
+        "method": "flat_by_class",
+        "notes": "Pool heaters and other equipment need separate trade permits. Adopted May 19, 2026, effective July 1, 2026 per the city fee page and council minutes (reported by Gemini; the PDF prints no date).",
+        "source": "City of Tucson Planning and Permitting Fee Schedule FY27, Ordinance No. 12253 (tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/fee-schedule/fy27_fee_schedule.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Tucson AZ",
+        "work_type": "Masonry walls",
+        "min_fee": 16.85,
+        "rate": "$16.85 + $33.70 per 500 sq ft of surface area + plan review at the hourly rate, minimum 1/2 hour",
+        "method": "base_plus_per_sqft",
+        "notes": "Adopted May 19, 2026, effective July 1, 2026 per the city fee page and council minutes (reported by Gemini; the PDF prints no date).",
+        "source": "City of Tucson Planning and Permitting Fee Schedule FY27, Ordinance No. 12253 (tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/fee-schedule/fy27_fee_schedule.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Tucson AZ",
+        "work_type": "Wood and metal fences",
+        "min_fee": 28.08,
+        "rate": "$28.08 + $5.62 per 100 linear ft + plan review at the hourly rate, minimum 1/2 hour",
+        "method": "base_plus_per_sqft",
+        "notes": "Adopted May 19, 2026, effective July 1, 2026 per the city fee page and council minutes (reported by Gemini; the PDF prints no date).",
+        "source": "City of Tucson Planning and Permitting Fee Schedule FY27, Ordinance No. 12253 (tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/fee-schedule/fy27_fee_schedule.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Tucson AZ",
+        "work_type": "Interior and/or exterior demolition",
+        "min_fee": 84.26,
+        "rate": "$84.26 per 5,000 sq ft of area demolished, per floor",
+        "method": "per_unit",
+        "notes": "Adopted May 19, 2026, effective July 1, 2026 per the city fee page and council minutes (reported by Gemini; the PDF prints no date).",
+        "source": "City of Tucson Planning and Permitting Fee Schedule FY27, Ordinance No. 12253 (tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/fee-schedule/fy27_fee_schedule.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Tucson AZ",
+        "work_type": "Phased construction",
+        "min_fee": null,
+        "rate": "Residential: foundation 25%, completion 75% | Commercial: 25% each for foundation, superstructure, shell & core, interior fit-out (of the building fee)",
+        "method": "percent_of_permit_fee",
+        "notes": "Adopted May 19, 2026, effective July 1, 2026 per the city fee page and council minutes (reported by Gemini; the PDF prints no date).",
+        "source": "City of Tucson Planning and Permitting Fee Schedule FY27, Ordinance No. 12253 (tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/fee-schedule/fy27_fee_schedule.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Tucson AZ",
+        "work_type": "Re-inspection (single item beyond the first two inspections)",
+        "min_fee": 100.0,
+        "rate": "Standard hourly rate $100, minimum 1 hour",
+        "method": "hourly",
+        "notes": "Adopted May 19, 2026, effective July 1, 2026 per the city fee page and council minutes (reported by Gemini; the PDF prints no date).",
+        "source": "City of Tucson Planning and Permitting Fee Schedule FY27, Ordinance No. 12253 (tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/fee-schedule/fy27_fee_schedule.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Tucson AZ",
+        "work_type": "Inspections after hours / same day / weekends / holidays",
+        "min_fee": 400.0,
+        "rate": "Overtime hourly rate $200, minimum 2 hours",
+        "method": "hourly",
+        "notes": "Adopted May 19, 2026, effective July 1, 2026 per the city fee page and council minutes (reported by Gemini; the PDF prints no date).",
+        "source": "City of Tucson Planning and Permitting Fee Schedule FY27, Ordinance No. 12253 (tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/fee-schedule/fy27_fee_schedule.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Tucson AZ",
+        "work_type": "Temporary certificate of occupancy",
+        "min_fee": 730.28,
+        "rate": "TCO $730.28 (30 days) | renewal $280.88 | CofO for an address with no permit in the prior 360 days $150",
+        "method": "flat_by_class",
+        "notes": "Adopted May 19, 2026, effective July 1, 2026 per the city fee page and council minutes (reported by Gemini; the PDF prints no date).",
+        "source": "City of Tucson Planning and Permitting Fee Schedule FY27, Ordinance No. 12253 (tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/fee-schedule/fy27_fee_schedule.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Tucson AZ",
+        "work_type": "Digital filing fee",
+        "min_fee": 18.54,
+        "rate": "1% of the total fee, minimum $18.54",
+        "method": "percent_of_permit_fee",
+        "notes": "Adopted May 19, 2026, effective July 1, 2026 per the city fee page and council minutes (reported by Gemini; the PDF prints no date).",
+        "source": "City of Tucson Planning and Permitting Fee Schedule FY27, Ordinance No. 12253 (tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/fee-schedule/fy27_fee_schedule.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Tucson AZ",
+        "work_type": "Work started without the required permit",
+        "min_fee": null,
+        "rate": "Penalty of 100% of the permit fee",
+        "method": "percent_of_permit_fee",
+        "notes": "Adopted May 19, 2026, effective July 1, 2026 per the city fee page and council minutes (reported by Gemini; the PDF prints no date).",
+        "source": "City of Tucson Planning and Permitting Fee Schedule FY27, Ordinance No. 12253 (tucsonaz.gov/files/sharedassets/public/v/1/pdsd/documents/fee-schedule/fy27_fee_schedule.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
       }
     ],
     "materials": [
