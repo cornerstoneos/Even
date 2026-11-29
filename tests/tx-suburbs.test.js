@@ -57,7 +57,11 @@ const hasHills=r=>(r.permits||[]).some(x=>/Hillsborough/.test(x.municipality||''
   }
   { const r=await P.marketPayload('Tucson, AZ');
     check(`'Tucson, AZ' -> City of Tucson FY27 rows, partial: only roofing missing (${r.permitScope}, ${JSON.stringify(r.permitMissing)})`, munis(r).join()==='City of Tucson AZ'&&JSON.stringify(r.permitMissing)==='["roofing"]'); }
-  for(const [t,mk] of [['Franklin, TN','Nashville'],['Murfreesboro, TN','Nashville'],['Oro Valley, AZ','Tucson'],['Germantown, TN','Memphis']]){
+  for(const t of ['Memphis, TN','Germantown, TN']){ const r=await P.marketPayload(t);
+    check(`'${t}' -> county-issued Memphis/Shelby rows (${r.permitScope})`, r.permitScope==='county-issued'&&munis(r).every(x=>/Shelby County TN/.test(x))&&munis(r).length===1); }
+  { const r=await P.marketPayload('Murfreesboro, TN');
+    check(`'Murfreesboro, TN' -> Res. 26-R-10 rows, only roofing missing (${r.permitScope})`, munis(r).join()==='City of Murfreesboro TN'&&JSON.stringify(r.permitMissing)==='["roofing"]'); }
+  for(const [t,mk] of [['Franklin, TN','Nashville'],['Murfreesboro, TN','Nashville'],['Oro Valley, AZ','Tucson']]){
     const r=await P.marketPayload(t);
     check(`'${t}' -> ${mk}, no big-city rows borrowed (${r.market}, ${munis(r)})`, r.market===mk&&!munis(r).some(x=>/^(City of Phoenix AZ|Metro Nashville TN)$/.test(x)));
   }

@@ -5333,7 +5333,9 @@
     "state": "TN",
     "county": "Shelby",
     "lat": 35.082,
-    "lng": -89.7826
+    "lng": -89.7826,
+    "permitsBy": "county",
+    "note": "Permits issued by the Memphis and Shelby County Office of Construction Code Enforcement (per Germantown Homebuilders Guidelines, reported by Gemini)"
   },
   {
     "name": "Gilt Edge",
@@ -5423,7 +5425,9 @@
     "state": "TN",
     "county": "Shelby",
     "lat": 35.1092,
-    "lng": -89.9685
+    "lng": -89.9685,
+    "permitsBy": "county",
+    "note": "Permits issued by the Memphis and Shelby County Office of Construction Code Enforcement"
   },
   {
     "name": "Millersville",
