@@ -83650,7 +83650,7 @@
         "rate": "Minimum $75 | $0-$25,000: $5.00 per $1,000 | $25,001-$1,000,000: $100 + $3.50 per $1,000 | $1,000,001-$25,000,000: $3,025 + $2.25 per $1,000 | $25,000,001 and up: $51,025 + $1.75 per $1,000",
         "method": "tiered",
         "notes": "As printed (the per-$1,000 rate is printed without saying whether it applies to the full value or the amount over each tier start). Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
-        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; image sent by the founder 2026-11-29)",
+        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; PDF and image sent by the founder 2026-11-29)",
         "date": "2019-01-01",
         "last_verified": "2026-11-29"
       },
@@ -83661,7 +83661,7 @@
         "rate": "$0-$25,000 $80 | $25,001-$50,000 $160 | $50,001-$100,000 $325 | $100,001-$200,000 $650 | $200,001-$500,000 $875 | $500,001-$1,000,000 $1,200 | $1,000,001-$2,000,000 $1,600 | $2,000,001-$5,000,000 $2,000 | $5,000,001 and up $3,000",
         "method": "tiered",
         "notes": "Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
-        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; image sent by the founder 2026-11-29)",
+        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; PDF and image sent by the founder 2026-11-29)",
         "date": "2019-01-01",
         "last_verified": "2026-11-29"
       },
@@ -83672,7 +83672,7 @@
         "rate": "$0.07 per sq ft | minimum: new SFR or duplex $125, additions 400 sq ft or less $50, 401-800 sq ft $75, over 800 sq ft $125",
         "method": "per_sqft_with_min",
         "notes": "Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
-        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; image sent by the founder 2026-11-29)",
+        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; PDF and image sent by the founder 2026-11-29)",
         "date": "2019-01-01",
         "last_verified": "2026-11-29"
       },
@@ -83683,7 +83683,7 @@
         "rate": "Up to 2,500 sq ft $125 | over 2,500 sq ft $150",
         "method": "flat_by_class",
         "notes": "Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
-        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; image sent by the founder 2026-11-29)",
+        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; PDF and image sent by the founder 2026-11-29)",
         "date": "2019-01-01",
         "last_verified": "2026-11-29"
       },
@@ -83694,7 +83694,7 @@
         "rate": "$5.00 per $1,000 valuation, minimum $50, maximum $325",
         "method": "per_$1000_valuation",
         "notes": "Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
-        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; image sent by the founder 2026-11-29)",
+        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; PDF and image sent by the founder 2026-11-29)",
         "date": "2019-01-01",
         "last_verified": "2026-11-29"
       },
@@ -83705,7 +83705,7 @@
         "rate": null,
         "method": "flat",
         "notes": "Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
-        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; image sent by the founder 2026-11-29)",
+        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; PDF and image sent by the founder 2026-11-29)",
         "date": "2019-01-01",
         "last_verified": "2026-11-29"
       },
@@ -83716,7 +83716,7 @@
         "rate": "400 sq ft or less $25 | over 400 sq ft $0.07 per sq ft, minimum $50",
         "method": "flat_by_class",
         "notes": "Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
-        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; image sent by the founder 2026-11-29)",
+        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; PDF and image sent by the founder 2026-11-29)",
         "date": "2019-01-01",
         "last_verified": "2026-11-29"
       },
@@ -83727,7 +83727,7 @@
         "rate": "$5.00 per $1,000, minimum $70, no maximum",
         "method": "per_$1000_valuation",
         "notes": "Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
-        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; image sent by the founder 2026-11-29)",
+        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; PDF and image sent by the founder 2026-11-29)",
         "date": "2019-01-01",
         "last_verified": "2026-11-29"
       },
@@ -83738,7 +83738,7 @@
         "rate": "Residential $25 | other than 1 & 2 family: $5.00 per $1,000 up to $25,000 ($70 minimum), over $25,000 $4.00 per $1,000 ($200 maximum)",
         "method": "flat_by_class",
         "notes": "Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
-        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; image sent by the founder 2026-11-29)",
+        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; PDF and image sent by the founder 2026-11-29)",
         "date": "2019-01-01",
         "last_verified": "2026-11-29"
       },
@@ -83749,7 +83749,7 @@
         "rate": "$9.00 per 25,000 cu ft, minimum $70, maximum $560",
         "method": "per_unit",
         "notes": "Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
-        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; image sent by the founder 2026-11-29)",
+        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; PDF and image sent by the founder 2026-11-29)",
         "date": "2019-01-01",
         "last_verified": "2026-11-29"
       },
@@ -83760,7 +83760,7 @@
         "rate": "$20 issuance per permit + $15 for the first $1,000 of valuation + $8 per addl $1,000 up to $1,000,000 + $3 per addl $1,000 over $1,000,000 | minimum permit fee $15",
         "method": "tiered",
         "notes": "Single family: valuation = contract price, at least $1,000 per ton; all others: total contract price. Re-inspection $50 each. Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
-        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; image sent by the founder 2026-11-29)",
+        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; PDF and image sent by the founder 2026-11-29)",
         "date": "2019-01-01",
         "last_verified": "2026-11-29"
       },
@@ -83768,10 +83768,10 @@
         "municipality": "Shelby County TN (Memphis and Shelby County Office of Construction Code Enforcement)",
         "work_type": "Electrical permit",
         "min_fee": 15.0,
-        "rate": "$20 issuance per permit | minimum $15 | new multifamily per tenant main device: $1 + 0-150A $70, 151-400A $125, over 400A $250 (3 inspections) | existing 1 & 2 family or multifamily: 1-5 circuits $30, over 5 $45 (2 inspections) | service, feeder or panel replacement $50 | in-ground residential pool $100 | low voltage $30 | manufactured homes $50 | temporary meter center $25 | meter put back $50 | re-inspection $50 | new and increased services per ampere: 120/240V single phase $1.00, 277V single phase over 400A $1.50, 277V up to 400A $2.00, over 480V: first 10,000 KVA $1.50, 10,001-50,000 $0.50, over 50,000 $0.25",
+        "rate": "$20 issuance per permit | minimum $15 | new multifamily per tenant main device: $1 + 0-150A $70, 151-400A $125, over 400A $250 (3 inspections) | existing 1 & 2 family or multifamily: 1-5 circuits $30, over 5 $45 (2 inspections) | service, feeder or panel replacement $50 | in-ground residential pool $100 | low voltage $30 | manufactured homes $50 | temporary meter center $25 | meter put back $50 | re-inspection $50 | installations other than residential new services or feeders, and service size increases (unit not printed): 120/240V single phase $1.00, 277V single phase over 400A $1.50, 277V up to 400A $2.00, over 480V: first 10,000 KVA $1.50, 10,001-50,000 $0.50, over 50,000 $0.25",
         "method": "tiered",
-        "notes": "Service rates read from a low-resolution image of the 2019 sheet; check against the city sheet before relying on a single line. Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
-        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; image sent by the founder 2026-11-29)",
+        "notes": "Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
+        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; PDF and image sent by the founder 2026-11-29)",
         "date": "2019-01-01",
         "last_verified": "2026-11-29"
       },
@@ -83782,7 +83782,7 @@
         "rate": "$20 issuance + each fixture or trap $7.50 | residential sewer connection or repair $30 | commercial sewer $8.00 per $1,000, minimum $100 | roof drains $7.50 per opening | private sewage system $30 | electric water heater $7.50 | water service 1 in. $20, 1-1/4 to 2 in. $30, commercial 2-1/2 in. and larger $8.00 per $1,000 (minimum $200) | backflow preventer $7.50 | fire protection / medical gas $8.00 per $1,000, minimum $100 | re-inspection: 2nd trip and each after $50",
         "method": "tiered",
         "notes": "Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
-        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; image sent by the founder 2026-11-29)",
+        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; PDF and image sent by the founder 2026-11-29)",
         "date": "2019-01-01",
         "last_verified": "2026-11-29"
       },
@@ -83793,7 +83793,7 @@
         "rate": "$1.25 per sq ft, minimum $25 | annual re-inspection up to 150 sq ft $25, over $50 | installed before permit: triple fee",
         "method": "per_sqft_with_min",
         "notes": "Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
-        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; image sent by the founder 2026-11-29)",
+        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; PDF and image sent by the founder 2026-11-29)",
         "date": "2019-01-01",
         "last_verified": "2026-11-29"
       },
@@ -83804,7 +83804,7 @@
         "rate": null,
         "method": "flat",
         "notes": "Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
-        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; image sent by the founder 2026-11-29)",
+        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; PDF and image sent by the founder 2026-11-29)",
         "date": "2019-01-01",
         "last_verified": "2026-11-29"
       },
@@ -83815,7 +83815,7 @@
         "rate": "CO $70 | permit amendment $25 | administrative site plan review $650 | tents/special events $70 + $12 per tent after the first",
         "method": "flat_by_class",
         "notes": "Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
-        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; image sent by the founder 2026-11-29)",
+        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; PDF and image sent by the founder 2026-11-29)",
         "date": "2019-01-01",
         "last_verified": "2026-11-29"
       },
@@ -83826,7 +83826,7 @@
         "rate": "House move $224 | portable building move $224",
         "method": "flat",
         "notes": "Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
-        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; image sent by the founder 2026-11-29)",
+        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; PDF and image sent by the founder 2026-11-29)",
         "date": "2019-01-01",
         "last_verified": "2026-11-29"
       },
@@ -83837,7 +83837,7 @@
         "rate": "Trailer space $45 | annual inspection per space $12 | manufactured home as residence $0.06 per sq ft, minimum $140",
         "method": "flat_by_class",
         "notes": "Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
-        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; image sent by the founder 2026-11-29)",
+        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; PDF and image sent by the founder 2026-11-29)",
         "date": "2019-01-01",
         "last_verified": "2026-11-29"
       },
@@ -83848,7 +83848,7 @@
         "rate": "Double fee (mechanical, electrical); signs triple",
         "method": "percent_of_permit_fee",
         "notes": "Older than 2024: Gemini checked develop901.com, shelbycountytn.gov and memphistn.gov for a 2024-2026 schedule and found none. Every fee adds a $4 administrative charge + $1 residential / $5 commercial surcharge.",
-        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; image sent by the founder 2026-11-29)",
+        "source": "Memphis and Shelby County Office of Construction Code Enforcement, 2019 New Fee Schedule (building section; mechanical, electrical and plumbing sections dated 2018) (shelbycountytn.gov/DocumentCenter/View/33930; PDF and image sent by the founder 2026-11-29)",
         "date": "2019-01-01",
         "last_verified": "2026-11-29"
       }
@@ -267807,6 +267807,215 @@
         "source": "City of Plano Building Inspections Department Fee Schedule, Exhibit A to Ordinance No. 2025-11-4 (repeals Ord. 2020-3-6) (content.civicplus.com asset 465fd3b7, PDF created Nov 11, 2025; linked from plano.gov/building-inspections)",
         "date": "2025-11-11",
         "last_verified": "2026-11-28"
+      },
+      {
+        "municipality": "City of McKinney TX",
+        "work_type": "Commercial building permit (by valuation)",
+        "min_fee": 23.5,
+        "rate": "$1-$500: $23.50 | $501-$2,000: $23.50 for the first $500 + $3.05 per addl $100 | $2,001-$25,000: $69.25 + $14 per addl $1,000 | $25,001-$50,000: $391.25 + $10.10 per addl $1,000 | $50,001-$100,000: $643.75 + $7 per addl $1,000 | $100,001-$500,000: $993.75 + $5.60 per addl $1,000 | $500,001-$1,000,000: $3,233.75 + $4.75 per addl $1,000 | $1,000,001 and up: $5,608.75 + $3.15 per addl $1,000",
+        "method": "tiered",
+        "notes": "Date unknown: the sheet prints no date and cites the 2000 International Mechanical Code; Gemini checked mckinneytexas.org and Municode (Appendix A, Sec. 122-29) for 2024-2026 updates and found none. It is the sheet linked from the Building Inspections page.",
+        "source": "City of McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs (mckinneytexas.org/DocumentCenter/View/358; PDF sent by the founder 2026-11-29)",
+        "date": "",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of McKinney TX",
+        "work_type": "Single-family dwelling permit, new construction (detached, attached, duplex, townhome)",
+        "min_fee": null,
+        "rate": "$0.68 per gross sq ft",
+        "method": "per_sqft",
+        "notes": "Date unknown: the sheet prints no date and cites the 2000 International Mechanical Code; Gemini checked mckinneytexas.org and Municode (Appendix A, Sec. 122-29) for 2024-2026 updates and found none. It is the sheet linked from the Building Inspections page.",
+        "source": "City of McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs (mckinneytexas.org/DocumentCenter/View/358; PDF sent by the founder 2026-11-29)",
+        "date": "",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of McKinney TX",
+        "work_type": "Single-family additions / alterations",
+        "min_fee": null,
+        "rate": "$0.68 per gross sq ft of the addition or affected area of alteration",
+        "method": "per_sqft",
+        "notes": "Date unknown: the sheet prints no date and cites the 2000 International Mechanical Code; Gemini checked mckinneytexas.org and Municode (Appendix A, Sec. 122-29) for 2024-2026 updates and found none. It is the sheet linked from the Building Inspections page.",
+        "source": "City of McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs (mckinneytexas.org/DocumentCenter/View/358; PDF sent by the founder 2026-11-29)",
+        "date": "",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of McKinney TX",
+        "work_type": "Multi-family permit",
+        "min_fee": 520.0,
+        "rate": "$520 per unit + mechanical, electrical and plumbing fees",
+        "method": "per_unit",
+        "notes": "Date unknown: the sheet prints no date and cites the 2000 International Mechanical Code; Gemini checked mckinneytexas.org and Municode (Appendix A, Sec. 122-29) for 2024-2026 updates and found none. It is the sheet linked from the Building Inspections page.",
+        "source": "City of McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs (mckinneytexas.org/DocumentCenter/View/358; PDF sent by the founder 2026-11-29)",
+        "date": "",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of McKinney TX",
+        "work_type": "Mechanical permit fee",
+        "min_fee": 40.0,
+        "rate": null,
+        "method": "flat",
+        "notes": "Several minimums on the sheet print two amounts side by side ($25 / $40; $40 / $15), likely an old amount next to a new one; $40 matches the single $40 mechanical, electrical and plumbing permit lines. The per-item unit tables (2000 IMC era) are not filed. Date unknown: the sheet prints no date and cites the 2000 International Mechanical Code; Gemini checked mckinneytexas.org and Municode (Appendix A, Sec. 122-29) for 2024-2026 updates and found none. It is the sheet linked from the Building Inspections page.",
+        "source": "City of McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs (mckinneytexas.org/DocumentCenter/View/358; PDF sent by the founder 2026-11-29)",
+        "date": "",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of McKinney TX",
+        "work_type": "Electrical permit fee",
+        "min_fee": 40.0,
+        "rate": "$40 | electrical wiring $0.03 per sq ft",
+        "method": "flat",
+        "notes": "Minimum printed as \"$25.00 $40.00\"; $40 filed (see the mechanical row note). Date unknown: the sheet prints no date and cites the 2000 International Mechanical Code; Gemini checked mckinneytexas.org and Municode (Appendix A, Sec. 122-29) for 2024-2026 updates and found none. It is the sheet linked from the Building Inspections page.",
+        "source": "City of McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs (mckinneytexas.org/DocumentCenter/View/358; PDF sent by the founder 2026-11-29)",
+        "date": "",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of McKinney TX",
+        "work_type": "Plumbing permit fee",
+        "min_fee": 40.0,
+        "rate": "$40 | each fixture (water closet, heater, sinks, tub, shower, floor drain, washer, disposal, dishwasher, water service, etc.) $2.50 | gas service $2.50 up to 4 outlets, $0.50 each addl | septic tank $10",
+        "method": "flat",
+        "notes": "Minimum printed as \"$25.00 $40.00\"; $40 filed (see the mechanical row note). Date unknown: the sheet prints no date and cites the 2000 International Mechanical Code; Gemini checked mckinneytexas.org and Municode (Appendix A, Sec. 122-29) for 2024-2026 updates and found none. It is the sheet linked from the Building Inspections page.",
+        "source": "City of McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs (mckinneytexas.org/DocumentCenter/View/358; PDF sent by the founder 2026-11-29)",
+        "date": "",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of McKinney TX",
+        "work_type": "Residential re-roof permit",
+        "min_fee": 200.0,
+        "rate": null,
+        "method": "flat",
+        "notes": "Date unknown: the sheet prints no date and cites the 2000 International Mechanical Code; Gemini checked mckinneytexas.org and Municode (Appendix A, Sec. 122-29) for 2024-2026 updates and found none. It is the sheet linked from the Building Inspections page.",
+        "source": "City of McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs (mckinneytexas.org/DocumentCenter/View/358; PDF sent by the founder 2026-11-29)",
+        "date": "",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of McKinney TX",
+        "work_type": "Residential water heater permit",
+        "min_fee": 40.0,
+        "rate": null,
+        "method": "flat",
+        "notes": "Date unknown: the sheet prints no date and cites the 2000 International Mechanical Code; Gemini checked mckinneytexas.org and Municode (Appendix A, Sec. 122-29) for 2024-2026 updates and found none. It is the sheet linked from the Building Inspections page.",
+        "source": "City of McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs (mckinneytexas.org/DocumentCenter/View/358; PDF sent by the founder 2026-11-29)",
+        "date": "",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of McKinney TX",
+        "work_type": "Residential fence permit",
+        "min_fee": 30.0,
+        "rate": null,
+        "method": "flat",
+        "notes": "Date unknown: the sheet prints no date and cites the 2000 International Mechanical Code; Gemini checked mckinneytexas.org and Municode (Appendix A, Sec. 122-29) for 2024-2026 updates and found none. It is the sheet linked from the Building Inspections page.",
+        "source": "City of McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs (mckinneytexas.org/DocumentCenter/View/358; PDF sent by the founder 2026-11-29)",
+        "date": "",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of McKinney TX",
+        "work_type": "Residential foundation repair permit",
+        "min_fee": 75.0,
+        "rate": null,
+        "method": "flat",
+        "notes": "Date unknown: the sheet prints no date and cites the 2000 International Mechanical Code; Gemini checked mckinneytexas.org and Municode (Appendix A, Sec. 122-29) for 2024-2026 updates and found none. It is the sheet linked from the Building Inspections page.",
+        "source": "City of McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs (mckinneytexas.org/DocumentCenter/View/358; PDF sent by the founder 2026-11-29)",
+        "date": "",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of McKinney TX",
+        "work_type": "Residential solar panel system permit",
+        "min_fee": 150.0,
+        "rate": null,
+        "method": "flat",
+        "notes": "Date unknown: the sheet prints no date and cites the 2000 International Mechanical Code; Gemini checked mckinneytexas.org and Municode (Appendix A, Sec. 122-29) for 2024-2026 updates and found none. It is the sheet linked from the Building Inspections page.",
+        "source": "City of McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs (mckinneytexas.org/DocumentCenter/View/358; PDF sent by the founder 2026-11-29)",
+        "date": "",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of McKinney TX",
+        "work_type": "Residential generator permit",
+        "min_fee": 80.0,
+        "rate": null,
+        "method": "flat",
+        "notes": "Date unknown: the sheet prints no date and cites the 2000 International Mechanical Code; Gemini checked mckinneytexas.org and Municode (Appendix A, Sec. 122-29) for 2024-2026 updates and found none. It is the sheet linked from the Building Inspections page.",
+        "source": "City of McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs (mckinneytexas.org/DocumentCenter/View/358; PDF sent by the founder 2026-11-29)",
+        "date": "",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of McKinney TX",
+        "work_type": "Demolition permit",
+        "min_fee": 40.0,
+        "rate": null,
+        "method": "flat",
+        "notes": "Date unknown: the sheet prints no date and cites the 2000 International Mechanical Code; Gemini checked mckinneytexas.org and Municode (Appendix A, Sec. 122-29) for 2024-2026 updates and found none. It is the sheet linked from the Building Inspections page.",
+        "source": "City of McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs (mckinneytexas.org/DocumentCenter/View/358; PDF sent by the founder 2026-11-29)",
+        "date": "",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of McKinney TX",
+        "work_type": "Plan review fee",
+        "min_fee": 100.0,
+        "rate": "Residential $100 | Commercial $200 | Health $200 | Fire $0.06 per sq ft + $150",
+        "method": "flat_by_class",
+        "notes": "Date unknown: the sheet prints no date and cites the 2000 International Mechanical Code; Gemini checked mckinneytexas.org and Municode (Appendix A, Sec. 122-29) for 2024-2026 updates and found none. It is the sheet linked from the Building Inspections page.",
+        "source": "City of McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs (mckinneytexas.org/DocumentCenter/View/358; PDF sent by the founder 2026-11-29)",
+        "date": "",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of McKinney TX",
+        "work_type": "Re-inspection fee",
+        "min_fee": 50.0,
+        "rate": "1st $50 | 2nd $75 | 3rd or more $100 (or the total hourly cost to the city, whichever is greater)",
+        "method": "tiered",
+        "notes": "Date unknown: the sheet prints no date and cites the 2000 International Mechanical Code; Gemini checked mckinneytexas.org and Municode (Appendix A, Sec. 122-29) for 2024-2026 updates and found none. It is the sheet linked from the Building Inspections page.",
+        "source": "City of McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs (mckinneytexas.org/DocumentCenter/View/358; PDF sent by the founder 2026-11-29)",
+        "date": "",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of McKinney TX",
+        "work_type": "Inspections outside normal business hours",
+        "min_fee": 100.0,
+        "rate": "$50 per hour, 2-hour minimum",
+        "method": "hourly",
+        "notes": "Date unknown: the sheet prints no date and cites the 2000 International Mechanical Code; Gemini checked mckinneytexas.org and Municode (Appendix A, Sec. 122-29) for 2024-2026 updates and found none. It is the sheet linked from the Building Inspections page.",
+        "source": "City of McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs (mckinneytexas.org/DocumentCenter/View/358; PDF sent by the founder 2026-11-29)",
+        "date": "",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of McKinney TX",
+        "work_type": "Additional plan review / inspections with no specific fee",
+        "min_fee": 25.0,
+        "rate": "$50 per hour, 1/2-hour minimum",
+        "method": "hourly",
+        "notes": "Date unknown: the sheet prints no date and cites the 2000 International Mechanical Code; Gemini checked mckinneytexas.org and Municode (Appendix A, Sec. 122-29) for 2024-2026 updates and found none. It is the sheet linked from the Building Inspections page.",
+        "source": "City of McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs (mckinneytexas.org/DocumentCenter/View/358; PDF sent by the founder 2026-11-29)",
+        "date": "",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of McKinney TX",
+        "work_type": "Certificate of occupancy",
+        "min_fee": 100.0,
+        "rate": "CO $100 | Temporary CO $50",
+        "method": "flat_by_class",
+        "notes": "Date unknown: the sheet prints no date and cites the 2000 International Mechanical Code; Gemini checked mckinneytexas.org and Municode (Appendix A, Sec. 122-29) for 2024-2026 updates and found none. It is the sheet linked from the Building Inspections page.",
+        "source": "City of McKinney Permit Fee Schedule for New Construction, Remodels, and Repairs (mckinneytexas.org/DocumentCenter/View/358; PDF sent by the founder 2026-11-29)",
+        "date": "",
+        "last_verified": "2026-11-29"
       }
     ],
     "source": "City of Dallas Development Services \u2014 Permit Fee Schedule, effective 5/1/2024 (DSD_Fees.pdf, user-provided, full 10-page document + valuation tables A-I/A-II/A-III/B-I/B-II)",
@@ -309768,6 +309977,215 @@
         "method": "flat",
         "notes": null,
         "date": "2024-10-01"
+      },
+      {
+        "municipality": "City of Arlington TX",
+        "work_type": "Commercial building permit incl. multi-family: new construction, additions, alterations, remodels, repairs, reroof (Table 1 by valuation)",
+        "min_fee": 325.0,
+        "rate": "$0-$2,000: $325 | $2,001-$25,000: $325 for the first $2,000 + $9 per addl $1,000 | $25,001-$50,000: $532 + $8.50 per addl $1,000 | $50,001-$100,000: $744.50 + $7.50 per addl $1,000 | $100,001-$500,000: $1,119.50 + $6.50 per addl $1,000 | $500,001-$1,000,000: $3,719.50 + $5 per addl $1,000 | $1,000,001-$2,500,000: $6,219.50 + $4.25 per addl $1,000 | $2,500,001-$5,000,000: $12,594.50 + $4 per addl $1,000 | over $5,000,000: $22,594.50 + $3 per addl $1,000",
+        "method": "tiered",
+        "notes": "Declared valuation = fair market value incl. architectural, structural, electrical, plumbing, mechanical, paving and contractor profit. Residential boat docks, detached garages, accessory buildings over 320 sq ft and retaining walls also use Table 1 at $75 per sq ft of area.",
+        "source": "City of Arlington Planning and Development Services Fee Schedule, effective October 1, 2026, Resolution No. 26-288 (arlingtontx.gov ...planning-development-services-fee-schedule_10.1.2026_1.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-10-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Arlington TX",
+        "work_type": "Residential building permit, one- and two-family new construction / additions / alterations / garage conversions / remodels (Table 2 by sq ft)",
+        "min_fee": 300.0,
+        "rate": "0-500 sq ft: $1.00 per sq ft or $300, whichever is greater | 501-1,000 sq ft: $500 + $0.75 per sq ft | 1,001-2,000 sq ft: $875 + $0.50 per sq ft | 2,001 sq ft and up: $1,375 + $0.40 per sq ft",
+        "method": "tiered",
+        "notes": "Additions, alterations, remodels, repairs and garage conversions: minimum $325. The second tier's range is printed over by \"Effective June 1, 2026\" in the PDF; read as 501-1,000 sq ft from the tiers around it.",
+        "source": "City of Arlington Planning and Development Services Fee Schedule, effective October 1, 2026, Resolution No. 26-288 (arlingtontx.gov ...planning-development-services-fee-schedule_10.1.2026_1.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-10-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Arlington TX",
+        "work_type": "Plan review fee (commercial, multi-family, one- and two-family)",
+        "min_fee": null,
+        "rate": "35% of the building permit fee, non-refundable, paid at submittal | AI plan pre-check $15",
+        "method": "percent_of_permit_fee",
+        "notes": null,
+        "source": "City of Arlington Planning and Development Services Fee Schedule, effective October 1, 2026, Resolution No. 26-288 (arlingtontx.gov ...planning-development-services-fee-schedule_10.1.2026_1.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-10-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Arlington TX",
+        "work_type": "Re-roof, residential",
+        "min_fee": 325.0,
+        "rate": "Residential $325 | commercial by valuation (Table 1)",
+        "method": "flat_by_class",
+        "notes": null,
+        "source": "City of Arlington Planning and Development Services Fee Schedule, effective October 1, 2026, Resolution No. 26-288 (arlingtontx.gov ...planning-development-services-fee-schedule_10.1.2026_1.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-10-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Arlington TX",
+        "work_type": "Electrical permit",
+        "min_fee": 100.0,
+        "rate": "With a new-construction building permit: $100 per trade | Not tied to a building permit: base $100 + EV charger $30 each | motors: up to 3 HP $3, 3-10 HP $5, over 10 HP $7.50 | KW equipment: up to 15 KW $5, 15-50 KW $7.50, over 50 KW $15 | tonnage equipment: up to 5 tons $5, 5-7.5 tons $7.50, over 7.5 tons $15 | lights, outlets, fixtures, switches: $0.50 each up to 100, $0.45 each over 100 | services and sub panels: up to 200A $35, 200-400A $60, over 400A $75 | sign branch circuit $25 | temporary pole $25 | pools, spas, hot tubs no charge",
+        "method": "tiered",
+        "notes": "After-hours $200 for 2 hours + $42.50 per addl 30 min | emergency, re-inspection and same-day inspection $200 each.",
+        "source": "City of Arlington Planning and Development Services Fee Schedule, effective October 1, 2026, Resolution No. 26-288 (arlingtontx.gov ...planning-development-services-fee-schedule_10.1.2026_1.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-10-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Arlington TX",
+        "work_type": "Mechanical permit",
+        "min_fee": 100.0,
+        "rate": "With a new-construction building permit: $100 per trade | Not tied to a building permit: base $100 + forced air furnace $25 (+$4 per unit) | HVAC split/package/DX system up to 10 tons $40 first (+$12.50 each addl), over 10 tons $50 (+$20) | DX component $25 (+$7.50) | ductwork only up to 10 outlets $25 (+$3 per outlet) | compressor/condensing unit/chiller $60 (+$3 per ton over 75) | boiler $40 | cooling tower $60 | coils $50 (+$6) | misc appliance $20 (+$7.50) | non-ducted heater $20 (+$4) | Type I or II hood system $85 (+$30), component $45 (+$7.50) | dust/hazard collection $35 (+$12.50)",
+        "method": "tiered",
+        "notes": "1 ton = 12,000 Btuh = 1 HP for fee purposes. After-hours $200 for 2 hours + $42.50 per addl 30 min | emergency, re-inspection and same-day inspection $200 each.",
+        "source": "City of Arlington Planning and Development Services Fee Schedule, effective October 1, 2026, Resolution No. 26-288 (arlingtontx.gov ...planning-development-services-fee-schedule_10.1.2026_1.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-10-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Arlington TX",
+        "work_type": "Plumbing permit",
+        "min_fee": 100.0,
+        "rate": "With a new-construction building permit: $100 per trade | Not tied to a building permit: base $100 + new fixtures $40 for the first three (+$15 each addl) | replace fixtures $30 for the first five (+$7.50 each, max $600 per address) | water heater $20 (+$7.50 each addl) | gas line install or repair $30 + $4 per outlet | sewer line $15 | water line $15 | water softener $30 | roof drains $30 for five (+$4) | interceptor $60 | backflow $30 first (+$7.50, max $200) | test well or manhole $30 | med gas $7.50 per outlet | mobile home hookup $30",
+        "method": "tiered",
+        "notes": "After-hours $200 for 2 hours + $42.50 per addl 30 min | emergency, re-inspection and same-day inspection $200 each.",
+        "source": "City of Arlington Planning and Development Services Fee Schedule, effective October 1, 2026, Resolution No. 26-288 (arlingtontx.gov ...planning-development-services-fee-schedule_10.1.2026_1.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-10-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Arlington TX",
+        "work_type": "Irrigation permit, new system",
+        "min_fee": 125.0,
+        "rate": "Potable water: residential $125, commercial $175 | reclaimed water: residential $225, commercial $325 | expand existing: $100 base + $25 per zone valve over 2 (potable; max $200 residential, $250 commercial) or $50 per zone valve (reclaimed; max $300 / $400)",
+        "method": "flat_by_class",
+        "notes": null,
+        "source": "City of Arlington Planning and Development Services Fee Schedule, effective October 1, 2026, Resolution No. 26-288 (arlingtontx.gov ...planning-development-services-fee-schedule_10.1.2026_1.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-10-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Arlington TX",
+        "work_type": "Residential construction items",
+        "min_fee": 50.0,
+        "rate": "Foundation repair $200 | patio cover, screened porch, gazebo, deck $300 | carport / porte cochere $250 (free with a new house) | solar panel $325 | home backup power (third-party review) $300 | windows/doors: 2 for $100, 3 or more $150 | portable storage building 320 sq ft and under $50 | residential fence $50 | pool barrier fence $50 | perimeter or subdivision screening fence $150 + $10 per lot | sidewalk / curb / drive approach $100 | temporary sales office $100",
+        "method": "flat_by_class",
+        "notes": null,
+        "source": "City of Arlington Planning and Development Services Fee Schedule, effective October 1, 2026, Resolution No. 26-288 (arlingtontx.gov ...planning-development-services-fee-schedule_10.1.2026_1.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-10-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Arlington TX",
+        "work_type": "Residential swimming pool / spa",
+        "min_fee": 50.0,
+        "rate": "In-ground pool (spa included) $325 | above-ground pool $200 | gunite in-ground spa $65 | storable spa $50",
+        "method": "flat_by_class",
+        "notes": null,
+        "source": "City of Arlington Planning and Development Services Fee Schedule, effective October 1, 2026, Resolution No. 26-288 (arlingtontx.gov ...planning-development-services-fee-schedule_10.1.2026_1.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-10-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Arlington TX",
+        "work_type": "Commercial fences",
+        "min_fee": 100.0,
+        "rate": "Commercial lot privacy / security / storage screening $100 | perimeter screening $125 + $10 per lot | pool barrier $50",
+        "method": "flat_by_class",
+        "notes": null,
+        "source": "City of Arlington Planning and Development Services Fee Schedule, effective October 1, 2026, Resolution No. 26-288 (arlingtontx.gov ...planning-development-services-fee-schedule_10.1.2026_1.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-10-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Arlington TX",
+        "work_type": "Commercial fire plan review (when not reviewed by an approved third party)",
+        "min_fee": 250.0,
+        "rate": "$0-$10,000: $250 | to $50,000: $400 | to $250,000: $600 | to $500,000: $950 | to $1,000,000: $1,200 | to $3,000,000: $1,700 | to $6,000,000: $2,500 | over $6,000,000: $2,500 + $0.50 per addl $1,000",
+        "method": "tiered",
+        "notes": null,
+        "source": "City of Arlington Planning and Development Services Fee Schedule, effective October 1, 2026, Resolution No. 26-288 (arlingtontx.gov ...planning-development-services-fee-schedule_10.1.2026_1.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-10-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Arlington TX",
+        "work_type": "Demolition permit",
+        "min_fee": 200.0,
+        "rate": "$200 per building",
+        "method": "flat_each",
+        "notes": null,
+        "source": "City of Arlington Planning and Development Services Fee Schedule, effective October 1, 2026, Resolution No. 26-288 (arlingtontx.gov ...planning-development-services-fee-schedule_10.1.2026_1.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-10-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Arlington TX",
+        "work_type": "Re-inspection / after-hours / same-day inspection",
+        "min_fee": 200.0,
+        "rate": "Re-inspection $200 | same-day $200 | emergency $200 | after-hours $200 for the first 2 hours + $42.50 per addl 30 min",
+        "method": "flat_by_class",
+        "notes": null,
+        "source": "City of Arlington Planning and Development Services Fee Schedule, effective October 1, 2026, Resolution No. 26-288 (arlingtontx.gov ...planning-development-services-fee-schedule_10.1.2026_1.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-10-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Arlington TX",
+        "work_type": "Revisions to issued permits",
+        "min_fee": 75.0,
+        "rate": "$75 per hour",
+        "method": "hourly",
+        "notes": null,
+        "source": "City of Arlington Planning and Development Services Fee Schedule, effective October 1, 2026, Resolution No. 26-288 (arlingtontx.gov ...planning-development-services-fee-schedule_10.1.2026_1.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-10-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Arlington TX",
+        "work_type": "Permit extension / reinstatement",
+        "min_fee": 150.0,
+        "rate": null,
+        "method": "flat",
+        "notes": null,
+        "source": "City of Arlington Planning and Development Services Fee Schedule, effective October 1, 2026, Resolution No. 26-288 (arlingtontx.gov ...planning-development-services-fee-schedule_10.1.2026_1.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-10-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Arlington TX",
+        "work_type": "Manufactured home permit",
+        "min_fee": 250.0,
+        "rate": null,
+        "method": "flat",
+        "notes": null,
+        "source": "City of Arlington Planning and Development Services Fee Schedule, effective October 1, 2026, Resolution No. 26-288 (arlingtontx.gov ...planning-development-services-fee-schedule_10.1.2026_1.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-10-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Arlington TX",
+        "work_type": "Any construction permit not otherwise listed",
+        "min_fee": 100.0,
+        "rate": "$100 minimum; the Building Official may set a fee to recover review and inspection cost",
+        "method": "flat_minimum",
+        "notes": null,
+        "source": "City of Arlington Planning and Development Services Fee Schedule, effective October 1, 2026, Resolution No. 26-288 (arlingtontx.gov ...planning-development-services-fee-schedule_10.1.2026_1.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-10-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "City of Arlington TX",
+        "work_type": "Work without a permit",
+        "min_fee": null,
+        "rate": "Penalty equal to the permit fee, in addition to the permit fee",
+        "method": "percent_of_permit_fee",
+        "notes": null,
+        "source": "City of Arlington Planning and Development Services Fee Schedule, effective October 1, 2026, Resolution No. 26-288 (arlingtontx.gov ...planning-development-services-fee-schedule_10.1.2026_1.pdf; PDF sent by the founder 2026-11-29)",
+        "date": "2026-10-01",
+        "last_verified": "2026-11-29"
       }
     ],
     "source": "City of Fort Worth Ordinance No. 27191-09-2024, Development Application Fees / Building Permit Fee Schedules (Tables 1-A through 1-K, Appendices H/I/J/K Fire fees), effective October 1, 2024 (fortworthtexas.gov, official ordinance PDF)",
