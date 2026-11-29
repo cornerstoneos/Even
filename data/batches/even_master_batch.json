@@ -50189,6 +50189,171 @@
         "source": "City of Peoria City Code Chapter 27, Fee Table 27-6, Development and Engineering Department, Building Safety (codelibrary.amlegal.com/codes/peoriaaz/latest/peoria_az/0-0-0-46886; screenshots sent by the founder 2026-11-28)",
         "date": "2025-08-05",
         "last_verified": "2026-11-28"
+      },
+      {
+        "municipality": "Town of Gilbert AZ",
+        "work_type": "Building permit fee (by total valuation)",
+        "min_fee": 50.0,
+        "rate": "$1-$1,100: $50 | $1,100.01-$2,000: $50 for the first $1,100 + $3 per addl $100 | $2,000.01-$25,000: $75 for the first $2,000 + $12.50 per addl $1,000 | $25,000.01-$50,000: $355 + $9 per addl $1,000 | $50,000.01-$100,000: $580 + $6.25 per addl $1,000 | $100,000.01-$250,000: $895 + $5 per addl $1,000 | $250,000.01-$500,000: $2,900 + $4.25 per addl $1,000 | $500,000.01-$1,000,000: $5,000 + $2.75 per addl $1,000 | over $1,000,000: $3,500 for the first $1,000,000 + $1.25 per addl $1,000",
+        "method": "tiered",
+        "notes": "Valuation from the ICC Building Valuation Data, updated every July 1 (shell-only buildings deduct 20%). Amounts as printed: the $250,000.01 tier starts at $2,900 although $895 + 150 x $5 = $1,645, and the over-$1,000,000 tier starts at $3,500, below where the $500,000.01 tier ends ($6,375).",
+        "source": "Town of Gilbert Development Services Fee Schedules, Building Safety pp. 7-10, revised 7/1/2026 (cover revised 9/15/2026); tables amended by Council May 20, 2025, Resolution 4563, effective July 1, 2025 (gilbertaz.gov/home/showdocument?id=5883; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "Town of Gilbert AZ",
+        "work_type": "Building plan review",
+        "min_fee": null,
+        "rate": "65% of the calculated building permit fee | express permitting: plan review fee + 60% | permit by appointment: plan review fee + 20% + $93 per staff hour | expedited: 2x the plan review fee",
+        "method": "percent_of_permit_fee",
+        "notes": null,
+        "source": "Town of Gilbert Development Services Fee Schedules, Building Safety pp. 7-10, revised 7/1/2026 (cover revised 9/15/2026); tables amended by Council May 20, 2025, Resolution 4563, effective July 1, 2025 (gilbertaz.gov/home/showdocument?id=5883; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "Town of Gilbert AZ",
+        "work_type": "Individual electrical permit",
+        "min_fee": 150.0,
+        "rate": "Residential $150 | Commercial $300",
+        "method": "flat_by_class",
+        "notes": null,
+        "source": "Town of Gilbert Development Services Fee Schedules, Building Safety pp. 7-10, revised 7/1/2026 (cover revised 9/15/2026); tables amended by Council May 20, 2025, Resolution 4563, effective July 1, 2025 (gilbertaz.gov/home/showdocument?id=5883; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "Town of Gilbert AZ",
+        "work_type": "Individual mechanical permit",
+        "min_fee": 150.0,
+        "rate": "Residential $150 | Commercial $300",
+        "method": "flat_by_class",
+        "notes": null,
+        "source": "Town of Gilbert Development Services Fee Schedules, Building Safety pp. 7-10, revised 7/1/2026 (cover revised 9/15/2026); tables amended by Council May 20, 2025, Resolution 4563, effective July 1, 2025 (gilbertaz.gov/home/showdocument?id=5883; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "Town of Gilbert AZ",
+        "work_type": "Individual plumbing permit",
+        "min_fee": 150.0,
+        "rate": "Residential $150 | Commercial $300",
+        "method": "flat_by_class",
+        "notes": null,
+        "source": "Town of Gilbert Development Services Fee Schedules, Building Safety pp. 7-10, revised 7/1/2026 (cover revised 9/15/2026); tables amended by Council May 20, 2025, Resolution 4563, effective July 1, 2025 (gilbertaz.gov/home/showdocument?id=5883; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "Town of Gilbert AZ",
+        "work_type": "Standard home review",
+        "min_fee": 80.0,
+        "rate": null,
+        "method": "flat",
+        "notes": null,
+        "source": "Town of Gilbert Development Services Fee Schedules, Building Safety pp. 7-10, revised 7/1/2026 (cover revised 9/15/2026); tables amended by Council May 20, 2025, Resolution 4563, effective July 1, 2025 (gilbertaz.gov/home/showdocument?id=5883; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "Town of Gilbert AZ",
+        "work_type": "Demolition permit",
+        "min_fee": 150.0,
+        "rate": null,
+        "method": "flat",
+        "notes": null,
+        "source": "Town of Gilbert Development Services Fee Schedules, Building Safety pp. 7-10, revised 7/1/2026 (cover revised 9/15/2026); tables amended by Council May 20, 2025, Resolution 4563, effective July 1, 2025 (gilbertaz.gov/home/showdocument?id=5883; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "Town of Gilbert AZ",
+        "work_type": "Swimming pool / spa",
+        "min_fee": 140.0,
+        "rate": "Permanent / in-ground $300 | portable above-ground $140",
+        "method": "flat_by_class",
+        "notes": null,
+        "source": "Town of Gilbert Development Services Fee Schedules, Building Safety pp. 7-10, revised 7/1/2026 (cover revised 9/15/2026); tables amended by Council May 20, 2025, Resolution 4563, effective July 1, 2025 (gilbertaz.gov/home/showdocument?id=5883; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "Town of Gilbert AZ",
+        "work_type": "Walls / fences",
+        "min_fee": 120.0,
+        "rate": "With a single family permit $120 | separate single family $180 | separate non-single family $260 | subdivision perimeter $700",
+        "method": "flat_by_class",
+        "notes": null,
+        "source": "Town of Gilbert Development Services Fee Schedules, Building Safety pp. 7-10, revised 7/1/2026 (cover revised 9/15/2026); tables amended by Council May 20, 2025, Resolution 4563, effective July 1, 2025 (gilbertaz.gov/home/showdocument?id=5883; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "Town of Gilbert AZ",
+        "work_type": "Re-inspection fee",
+        "min_fee": 150.0,
+        "rate": null,
+        "method": "flat",
+        "notes": null,
+        "source": "Town of Gilbert Development Services Fee Schedules, Building Safety pp. 7-10, revised 7/1/2026 (cover revised 9/15/2026); tables amended by Council May 20, 2025, Resolution 4563, effective July 1, 2025 (gilbertaz.gov/home/showdocument?id=5883; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "Town of Gilbert AZ",
+        "work_type": "Inspection outside normal business hours",
+        "min_fee": 300.0,
+        "rate": "$150 per hour, 2-hour minimum",
+        "method": "hourly",
+        "notes": null,
+        "source": "Town of Gilbert Development Services Fee Schedules, Building Safety pp. 7-10, revised 7/1/2026 (cover revised 9/15/2026); tables amended by Council May 20, 2025, Resolution 4563, effective July 1, 2025 (gilbertaz.gov/home/showdocument?id=5883; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "Town of Gilbert AZ",
+        "work_type": "Plan review / inspections with no specific fee, 3rd and later reviews",
+        "min_fee": 150.0,
+        "rate": "$150 per hour, 1-hour minimum",
+        "method": "hourly",
+        "notes": null,
+        "source": "Town of Gilbert Development Services Fee Schedules, Building Safety pp. 7-10, revised 7/1/2026 (cover revised 9/15/2026); tables amended by Council May 20, 2025, Resolution 4563, effective July 1, 2025 (gilbertaz.gov/home/showdocument?id=5883; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "Town of Gilbert AZ",
+        "work_type": "Temporary certificate of occupancy / partial certificate of completion",
+        "min_fee": 650.0,
+        "rate": "$650 (TI under 2,000 sq ft needing only building, fire and backflow sign-off: $340) | renewals: 1st $125, 2nd $250, 3rd $500 | courtesy CofO: option A $110, option B $250",
+        "method": "flat_by_class",
+        "notes": null,
+        "source": "Town of Gilbert Development Services Fee Schedules, Building Safety pp. 7-10, revised 7/1/2026 (cover revised 9/15/2026); tables amended by Council May 20, 2025, Resolution 4563, effective July 1, 2025 (gilbertaz.gov/home/showdocument?id=5883; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "Town of Gilbert AZ",
+        "work_type": "Temporary construction or sales trailer",
+        "min_fee": 220.0,
+        "rate": null,
+        "method": "flat",
+        "notes": null,
+        "source": "Town of Gilbert Development Services Fee Schedules, Building Safety pp. 7-10, revised 7/1/2026 (cover revised 9/15/2026); tables amended by Council May 20, 2025, Resolution 4563, effective July 1, 2025 (gilbertaz.gov/home/showdocument?id=5883; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
+      },
+      {
+        "municipality": "Town of Gilbert AZ",
+        "work_type": "Annual facilities permit",
+        "min_fee": 820.0,
+        "rate": null,
+        "method": "flat",
+        "notes": null,
+        "source": "Town of Gilbert Development Services Fee Schedules, Building Safety pp. 7-10, revised 7/1/2026 (cover revised 9/15/2026); tables amended by Council May 20, 2025, Resolution 4563, effective July 1, 2025 (gilbertaz.gov/home/showdocument?id=5883; PDF sent by the founder 2026-11-29)",
+        "date": "2026-07-01",
+        "last_verified": "2026-11-29"
       }
     ],
     "materials": [
