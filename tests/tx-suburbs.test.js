@@ -34,7 +34,7 @@ const hasHills=r=>(r.permits||[]).some(x=>/Hillsborough/.test(x.municipality||''
     check(`'${t}' -> ${mk}, materials + labor present, no big-city rows borrowed (${r.market}, ${(r.materials||[]).length}/${(r.labor||[]).length}, ${munis(r)})`,
       r.market===mk&&(r.materials||[]).length>0&&(r.labor||[]).length>0&&!munis(r).some(x=>/^City of (Dallas|Houston|Fort Worth|Austin|San Antonio) TX$/.test(x)));
   }
-  for(const [t,mk,muni] of [['Frisco, TX','Dallas','City of Frisco TX'],['Allen, TX 75002','Dallas','City of Allen TX'],['Round Rock, TX','Austin','City of Round Rock TX'],['Plano, TX','Dallas','City of Plano TX'],['Georgetown, TX','Austin','City of Georgetown TX'],['Arlington, TX','Fort Worth','City of Arlington TX'],['McKinney, TX 75069','Dallas','City of McKinney TX'],['League City, TX','Houston','City of League City TX']]){
+  for(const [t,mk,muni] of [['Frisco, TX','Dallas','City of Frisco TX'],['Allen, TX 75002','Dallas','City of Allen TX'],['Round Rock, TX','Austin','City of Round Rock TX'],['Plano, TX','Dallas','City of Plano TX'],['Georgetown, TX','Austin','City of Georgetown TX'],['Arlington, TX','Fort Worth','City of Arlington TX'],['McKinney, TX 75069','Dallas','City of McKinney TX'],['League City, TX','Houston','City of League City TX'],['Prosper, TX','Dallas','Town of Prosper TX'],['Baytown, TX','Houston','City of Baytown TX'],['Pasadena, TX','Houston','City of Pasadena TX'],['Schertz, TX','San Antonio','City of Schertz TX'],['Pflugerville, TX','Austin','City of Pflugerville TX']]){
     const r=await P.marketPayload(t);
     check(`'${t}' -> its own rows only, core fees complete (${r.permitScope}, ${munis(r)})`, r.market===mk&&munis(r).join()===muni&&r.permitScope==='municipality'&&!(r.permitMissing||[]).length, JSON.stringify(r.permitMissing));
   }
@@ -84,6 +84,7 @@ const hasHills=r=>(r.permits||[]).some(x=>/Hillsborough/.test(x.municipality||''
     check(`'${t}' -> its own FY27 rows, core fees complete (${r.permitScope}, ${munis(r)})`, r.market==='Raleigh'&&r.permitScope==='municipality'&&munis(r).join()===muni&&!(r.permitMissing||[]).length, JSON.stringify(r.permitMissing)); }
   for(const [t,muni,miss] of [['Apex, NC','Town of Apex NC','[]'],['Wake Forest, NC','Town of Wake Forest NC','[]'],['Holly Springs, NC','Town of Holly Springs NC','["roofing"]'],['Fuquay-Varina, NC','Town of Fuquay-Varina NC','["roofing"]']]){ const r=await P.marketPayload(t);
     check(`'${t}' -> Raleigh, its own rows, missing ${miss} (${r.permitScope}, ${munis(r)[0]})`, r.market==='Raleigh'&&munis(r)[0]===muni&&JSON.stringify(r.permitMissing||[])===miss, JSON.stringify(r.permitMissing)); }
+  { const r=await P.marketPayload('Conroe, TX'); check(`'Conroe, TX' -> own rows, roofing missing (${r.permitScope})`, r.market==='Houston'&&munis(r)[0]==='City of Conroe TX'&&JSON.stringify(r.permitMissing)==='["roofing"]', JSON.stringify(r.permitMissing)); }
   { const r=await P.marketPayload('Holly Springs, GA'); check(`'Holly Springs, GA' stays Atlanta (got ${r.market})`, r.market==='Atlanta'); }
   for(const t of []){ const r=await P.marketPayload(t);
     check(`'${t}' -> Raleigh, Wake County stand-in, no City of Raleigh rows borrowed (${r.permitScope}, ${munis(r)})`, r.market==='Raleigh'&&r.permitScope==='county-fallback'&&munis(r).join()==='Wake County NC'); }
