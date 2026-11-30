@@ -1,0 +1,354 @@
+{
+ "scenes": [
+  {
+   "els": [
+    {
+     "type": "text",
+     "text": "What does ONE estimate",
+     "y": 260,
+     "size": 96,
+     "x": "center"
+    },
+    {
+     "type": "text",
+     "text": "really cost you?",
+     "y": 370,
+     "size": 96,
+     "x": "center"
+    },
+    {
+     "type": "clock",
+     "cx": 540,
+     "cy": 720,
+     "r": 150,
+     "dur": 1.0
+    },
+    {
+     "type": "text",
+     "text": "2 hrs",
+     "y": 900,
+     "size": 110,
+     "x": "center",
+     "color": "red"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      540,
+      1040
+     ],
+     "to": [
+      540,
+      1180
+     ]
+    },
+    {
+     "type": "text",
+     "text": "x 5 bids a week",
+     "y": 1200,
+     "size": 84,
+     "x": "center"
+    },
+    {
+     "type": "text",
+     "text": "= 10 hours",
+     "y": 1340,
+     "size": 130,
+     "x": "center"
+    },
+    {
+     "type": "circle",
+     "cx": 540,
+     "cy": 1420,
+     "rx": 360,
+     "ry": 110,
+     "color": "red"
+    },
+    {
+     "type": "text",
+     "text": "every week",
+     "y": 1560,
+     "size": 80,
+     "x": "center",
+     "color": "muted"
+    }
+   ],
+   "hold": 1.8
+  },
+  {
+   "els": [
+    {
+     "type": "bar",
+     "x": 150,
+     "base": 1250,
+     "bw": 180,
+     "h": 120
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 10,
+     "fmt": "{} hrs",
+     "x": 150,
+     "y": 1270,
+     "size": 80
+    },
+    {
+     "type": "text",
+     "text": "every week",
+     "x": 150,
+     "y": 1390,
+     "size": 52,
+     "color": "muted"
+    },
+    {
+     "type": "bar",
+     "x": 450,
+     "base": 1250,
+     "bw": 180,
+     "h": 330
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 43,
+     "fmt": "{} hrs",
+     "x": 450,
+     "y": 1270,
+     "size": 80
+    },
+    {
+     "type": "text",
+     "text": "a month",
+     "x": 450,
+     "y": 1390,
+     "size": 52,
+     "color": "muted"
+    },
+    {
+     "type": "bar",
+     "x": 750,
+     "base": 1250,
+     "bw": 180,
+     "h": 760,
+     "dur": 1.2
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 520,
+     "fmt": "{} hrs",
+     "x": 735,
+     "y": 1270,
+     "size": 80,
+     "color": "red",
+     "dur": 1.2
+    },
+    {
+     "type": "text",
+     "text": "a year",
+     "x": 750,
+     "y": 1390,
+     "size": 52,
+     "color": "muted"
+    },
+    {
+     "type": "circle",
+     "cx": 840,
+     "cy": 1315,
+     "rx": 180,
+     "ry": 72,
+     "color": "red"
+    },
+    {
+     "type": "text",
+     "text": "= 13 work weeks",
+     "y": 1520,
+     "size": 96,
+     "x": "center",
+     "color": "red"
+    }
+   ],
+   "hold": 2.0
+  },
+  {
+   "els": [
+    {
+     "type": "text",
+     "text": "Now say each one",
+     "y": 300,
+     "size": 86,
+     "x": "center"
+    },
+    {
+     "type": "text",
+     "text": "takes 30 minutes.",
+     "y": 400,
+     "size": 86,
+     "x": "center",
+     "color": "gold"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      540,
+      540
+     ],
+     "to": [
+      540,
+      700
+     ]
+    },
+    {
+     "type": "counter",
+     "from": 520,
+     "to": 390,
+     "fmt": "{}",
+     "y": 740,
+     "size": 230,
+     "color": "gold",
+     "dur": 1.4
+    },
+    {
+     "type": "text",
+     "text": "hours back a year",
+     "y": 1000,
+     "size": 80,
+     "x": "center"
+    },
+    {
+     "type": "underline",
+     "x1": 200,
+     "x2": 880,
+     "y": 1100,
+     "color": "gold"
+    },
+    {
+     "type": "text",
+     "text": "almost 10 work weeks",
+     "y": 1180,
+     "size": 90,
+     "x": "center",
+     "color": "red"
+    },
+    {
+     "type": "circle",
+     "cx": 540,
+     "cy": 1240,
+     "rx": 450,
+     "ry": 100,
+     "color": "red"
+    }
+   ],
+   "hold": 2.0
+  },
+  {
+   "els": [
+    {
+     "type": "text",
+     "text": "What would you do with 10 weeks?",
+     "y": 330,
+     "size": 84,
+     "x": "center"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      540,
+      480
+     ],
+     "to": [
+      220,
+      760
+     ]
+    },
+    {
+     "type": "arrow",
+     "from": [
+      540,
+      480
+     ],
+     "to": [
+      540,
+      800
+     ]
+    },
+    {
+     "type": "arrow",
+     "from": [
+      540,
+      480
+     ],
+     "to": [
+      860,
+      760
+     ]
+    },
+    {
+     "type": "text",
+     "text": "More bids out",
+     "y": 880,
+     "size": 76,
+     "x": "center"
+    },
+    {
+     "type": "text",
+     "text": "More jobs won",
+     "y": 1000,
+     "size": 76,
+     "x": "center",
+     "color": "gold"
+    },
+    {
+     "type": "text",
+     "text": "Home for dinner",
+     "y": 1120,
+     "size": 76,
+     "x": "center"
+    }
+   ],
+   "hold": 1.8
+  },
+  {
+   "els": [
+    {
+     "type": "image",
+     "src": "shots/en-phone-4-estimate.png",
+     "crop": [
+      0,
+      280,
+      390,
+      700
+     ],
+     "w": 760,
+     "y": 260,
+     "dur": 0.6
+    },
+    {
+     "type": "text",
+     "text": "Your own estimator.",
+     "y": 1480,
+     "size": 96,
+     "x": "center"
+    },
+    {
+     "type": "text",
+     "text": "$49 a month.",
+     "y": 1590,
+     "size": 110,
+     "x": "center",
+     "color": "gold"
+    },
+    {
+     "type": "text",
+     "text": "How long did your last estimate take?",
+     "y": 1740,
+     "size": 58,
+     "x": "center",
+     "color": "muted"
+    }
+   ],
+   "hold": 2.5
+  }
+ ]
+}
