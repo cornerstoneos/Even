@@ -74,11 +74,15 @@ const hasHills=r=>(r.permits||[]).some(x=>/Hillsborough/.test(x.municipality||''
   console.log('\n=== Raleigh area (2026-11-30) ===');
   { const r=await P.marketPayload('Raleigh, NC');
     check(`'Raleigh, NC' keeps its own city rows (${r.permitScope}, ${munis(r)})`, r.market==='Raleigh'&&munis(r).join()==='City of Raleigh NC'); }
+  for(const t of ['Wendell, NC','Zebulon, NC','Rolesville, NC']){ const r=await P.marketPayload(t);
+    check(`'${t}' -> Wake County rows as its own (county-issued, per Wake County FAQ) (${r.permitScope}, ${munis(r)})`, r.market==='Raleigh'&&r.permitScope==='county-issued'&&munis(r).join()==='Wake County NC'&&!(r.permitMissing||[]).length, JSON.stringify(r.permitMissing)); }
+  { const r=await P.marketPayload('Leander, TX');
+    check(`'Leander, TX' -> its own rows (roofing not on its sheet, so partial) (${r.permitScope}, ${munis(r)})`, r.market==='Austin'&&r.permitScope==='municipality-partial'&&munis(r)[0]==='City of Leander TX'&&JSON.stringify(r.permitMissing)==='["roofing"]', JSON.stringify(r.permitMissing)); }
   { const r=await P.marketPayload('Knightdale, NC');
     check(`'Knightdale, NC' -> Wake County rows as its own (county-issued), complete (${r.permitScope}, ${munis(r)})`, r.market==='Raleigh'&&r.permitScope==='county-issued'&&munis(r).join()==='Wake County NC'&&!(r.permitMissing||[]).length, JSON.stringify(r.permitMissing)); }
   for(const [t,muni] of [['Cary, NC','Town of Cary NC'],['Garner, NC','Town of Garner NC'],['Morrisville, NC','Town of Morrisville NC']]){ const r=await P.marketPayload(t);
     check(`'${t}' -> its own FY27 rows, core fees complete (${r.permitScope}, ${munis(r)})`, r.market==='Raleigh'&&r.permitScope==='municipality'&&munis(r).join()===muni&&!(r.permitMissing||[]).length, JSON.stringify(r.permitMissing)); }
-  for(const t of ['Apex, NC','Wendell, NC']){ const r=await P.marketPayload(t);
+  for(const t of ['Apex, NC']){ const r=await P.marketPayload(t);
     check(`'${t}' -> Raleigh, Wake County stand-in, no City of Raleigh rows borrowed (${r.permitScope}, ${munis(r)})`, r.market==='Raleigh'&&r.permitScope==='county-fallback'&&munis(r).join()==='Wake County NC'); }
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail?1:0);

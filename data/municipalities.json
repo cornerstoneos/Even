@@ -5731,7 +5731,8 @@
     "state": "NC",
     "county": "Wake",
     "lat": 35.7936,
-    "lng": -78.3511
+    "lng": -78.3511,
+    "permitsBy": "county"
   },
   {
     "name": "Zebulon",
@@ -5739,7 +5740,8 @@
     "state": "NC",
     "county": "Wake",
     "lat": 35.8295,
-    "lng": -78.3142
+    "lng": -78.3142,
+    "permitsBy": "county"
   },
   {
     "name": "Rolesville",
@@ -5747,6 +5749,7 @@
     "state": "NC",
     "county": "Wake",
     "lat": 35.9158,
-    "lng": -78.4631
+    "lng": -78.4631,
+    "permitsBy": "county"
   }
 ]
