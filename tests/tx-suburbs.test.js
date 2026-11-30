@@ -82,7 +82,10 @@ const hasHills=r=>(r.permits||[]).some(x=>/Hillsborough/.test(x.municipality||''
     check(`'Knightdale, NC' -> Wake County rows as its own (county-issued), complete (${r.permitScope}, ${munis(r)})`, r.market==='Raleigh'&&r.permitScope==='county-issued'&&munis(r).join()==='Wake County NC'&&!(r.permitMissing||[]).length, JSON.stringify(r.permitMissing)); }
   for(const [t,muni] of [['Cary, NC','Town of Cary NC'],['Garner, NC','Town of Garner NC'],['Morrisville, NC','Town of Morrisville NC']]){ const r=await P.marketPayload(t);
     check(`'${t}' -> its own FY27 rows, core fees complete (${r.permitScope}, ${munis(r)})`, r.market==='Raleigh'&&r.permitScope==='municipality'&&munis(r).join()===muni&&!(r.permitMissing||[]).length, JSON.stringify(r.permitMissing)); }
-  for(const t of ['Apex, NC']){ const r=await P.marketPayload(t);
+  for(const [t,muni,miss] of [['Apex, NC','Town of Apex NC','[]'],['Wake Forest, NC','Town of Wake Forest NC','[]'],['Holly Springs, NC','Town of Holly Springs NC','["roofing"]'],['Fuquay-Varina, NC','Town of Fuquay-Varina NC','["roofing"]']]){ const r=await P.marketPayload(t);
+    check(`'${t}' -> Raleigh, its own rows, missing ${miss} (${r.permitScope}, ${munis(r)[0]})`, r.market==='Raleigh'&&munis(r)[0]===muni&&JSON.stringify(r.permitMissing||[])===miss, JSON.stringify(r.permitMissing)); }
+  { const r=await P.marketPayload('Holly Springs, GA'); check(`'Holly Springs, GA' stays Atlanta (got ${r.market})`, r.market==='Atlanta'); }
+  for(const t of []){ const r=await P.marketPayload(t);
     check(`'${t}' -> Raleigh, Wake County stand-in, no City of Raleigh rows borrowed (${r.permitScope}, ${munis(r)})`, r.market==='Raleigh'&&r.permitScope==='county-fallback'&&munis(r).join()==='Wake County NC'); }
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail?1:0);
