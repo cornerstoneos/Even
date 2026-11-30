@@ -1,0 +1,171 @@
+{
+ "scenes": [
+  {
+   "els": [
+    {
+     "type": "text",
+     "text": "Estimados gratis",
+     "y": 280,
+     "size": 92,
+     "x": "center"
+    },
+    {
+     "type": "text",
+     "text": "que nunca cierran.",
+     "y": 390,
+     "size": 92,
+     "x": "center"
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 10,
+     "fmt": "{} a la semana",
+     "y": 620,
+     "size": 170,
+     "color": "red",
+     "dur": 1.2
+    },
+    {
+     "type": "text",
+     "text": "digamos que das",
+     "y": 830,
+     "size": 72,
+     "x": "center",
+     "color": "muted"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      540,
+      960
+     ],
+     "to": [
+      540,
+      1120
+     ]
+    },
+    {
+     "type": "text",
+     "text": "cada uno toma",
+     "y": 1150,
+     "size": 90,
+     "x": "center"
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 2,
+     "fmt": "{} hrs",
+     "y": 1290,
+     "size": 150,
+     "color": "gold",
+     "dur": 1.0
+    },
+    {
+     "type": "circle",
+     "cx": 540,
+     "cy": 1380,
+     "rx": 330,
+     "ry": 110,
+     "color": "red"
+    }
+   ],
+   "hold": 2.0
+  },
+  {
+   "els": [
+    {
+     "type": "text",
+     "text": "La mayoría no cierra.",
+     "y": 360,
+     "size": 84,
+     "x": "center"
+    },
+    {
+     "type": "underline",
+     "x1": 180,
+     "x2": 900,
+     "y": 470,
+     "color": "gold"
+    },
+    {
+     "type": "text",
+     "text": "Son 20 horas",
+     "y": 620,
+     "size": 84,
+     "x": "center"
+    },
+    {
+     "type": "text",
+     "text": "gratis cada semana.",
+     "y": 760,
+     "size": 84,
+     "x": "center",
+     "color": "gold"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      540,
+      900
+     ],
+     "to": [
+      540,
+      1060
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Hazlos en minutos.",
+     "y": 1100,
+     "size": 96,
+     "x": "center",
+     "color": "red"
+    }
+   ],
+   "hold": 2.0
+  },
+  {
+   "els": [
+    {
+     "type": "image",
+     "src": "shots/es-phone-4-estimate.png",
+     "crop": [
+      0,
+      280,
+      390,
+      700
+     ],
+     "w": 760,
+     "y": 260,
+     "dur": 0.6
+    },
+    {
+     "type": "text",
+     "text": "Tu propio estimador.",
+     "y": 1480,
+     "size": 96,
+     "x": "center"
+    },
+    {
+     "type": "text",
+     "text": "$49 al mes.",
+     "y": 1590,
+     "size": 110,
+     "x": "center",
+     "color": "gold"
+    },
+    {
+     "type": "text",
+     "text": "¿Cuántos estimados gratis das a la semana?",
+     "y": 1740,
+     "size": 58,
+     "x": "center",
+     "color": "muted"
+    }
+   ],
+   "hold": 2.5
+  }
+ ]
+}
