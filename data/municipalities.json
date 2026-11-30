@@ -5647,5 +5647,106 @@
     "county": "Fayette",
     "lat": 35.1585,
     "lng": -89.3754
+  },
+  {
+    "name": "Raleigh",
+    "market": "Raleigh",
+    "state": "NC",
+    "county": "Wake",
+    "lat": 35.8319,
+    "lng": -78.641,
+    "note": "Spans Wake County, Durham County"
+  },
+  {
+    "name": "Cary",
+    "market": "Raleigh",
+    "state": "NC",
+    "county": "Wake",
+    "lat": 35.7813,
+    "lng": -78.8234,
+    "note": "Spans Wake County, Chatham County"
+  },
+  {
+    "name": "Apex",
+    "market": "Raleigh",
+    "state": "NC",
+    "county": "Wake",
+    "lat": 35.7256,
+    "lng": -78.8799
+  },
+  {
+    "name": "Holly Springs",
+    "market": "Raleigh",
+    "state": "NC",
+    "county": "Wake",
+    "lat": 35.652,
+    "lng": -78.8432
+  },
+  {
+    "name": "Fuquay-Varina",
+    "market": "Raleigh",
+    "state": "NC",
+    "county": "Wake",
+    "lat": 35.6089,
+    "lng": -78.773
+  },
+  {
+    "name": "Garner",
+    "market": "Raleigh",
+    "state": "NC",
+    "county": "Wake",
+    "lat": 35.6895,
+    "lng": -78.6146
+  },
+  {
+    "name": "Wake Forest",
+    "market": "Raleigh",
+    "state": "NC",
+    "county": "Wake",
+    "lat": 35.9637,
+    "lng": -78.5117,
+    "note": "Spans Wake County, Franklin County"
+  },
+  {
+    "name": "Morrisville",
+    "market": "Raleigh",
+    "state": "NC",
+    "county": "Wake",
+    "lat": 35.8364,
+    "lng": -78.839,
+    "note": "Spans Wake County, Durham County"
+  },
+  {
+    "name": "Knightdale",
+    "market": "Raleigh",
+    "state": "NC",
+    "county": "Wake",
+    "lat": 35.7917,
+    "lng": -78.4965,
+    "permitsBy": "county"
+  },
+  {
+    "name": "Wendell",
+    "market": "Raleigh",
+    "state": "NC",
+    "county": "Wake",
+    "lat": 35.7936,
+    "lng": -78.3511
+  },
+  {
+    "name": "Zebulon",
+    "market": "Raleigh",
+    "state": "NC",
+    "county": "Wake",
+    "lat": 35.8295,
+    "lng": -78.3142
+  },
+  {
+    "name": "Rolesville",
+    "market": "Raleigh",
+    "state": "NC",
+    "county": "Wake",
+    "lat": 35.9158,
+    "lng": -78.4631
   }
 ]
