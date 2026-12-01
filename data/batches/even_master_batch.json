@@ -187687,8 +187687,10 @@
         "min_fee": 40.0,
         "rate": null,
         "method": "flat_nonrefundable",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187696,8 +187698,10 @@
         "min_fee": null,
         "rate": 50,
         "method": "percent_of_building_permit_fee",
-        "notes": "When valuation >$1,000 and plans required; includes initial + 1 follow-up review",
-        "date": "2019-10-01"
+        "notes": "When valuation >$1,000 and plans required; includes initial + 1 follow-up review Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187705,8 +187709,10 @@
         "min_fee": 100.0,
         "rate": null,
         "method": "per_trade",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187714,8 +187720,10 @@
         "min_fee": 50.0,
         "rate": null,
         "method": "per_trade",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187723,8 +187731,10 @@
         "min_fee": 100.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187732,8 +187742,10 @@
         "min_fee": null,
         "rate": 100,
         "method": "percent_surcharge_doubles_fee",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187741,8 +187753,10 @@
         "min_fee": null,
         "rate": null,
         "method": "application_fee_only",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187750,8 +187764,10 @@
         "min_fee": 15.0,
         "rate": 5.0,
         "method": "base_plus_per_1000",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187759,8 +187775,10 @@
         "min_fee": 260.0,
         "rate": 4.0,
         "method": "base_plus_per_1000",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187768,8 +187786,10 @@
         "min_fee": 460.0,
         "rate": 3.0,
         "method": "base_plus_per_1000",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187777,8 +187797,10 @@
         "min_fee": 1660.0,
         "rate": 2.0,
         "method": "base_plus_per_1000",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187786,8 +187808,10 @@
         "min_fee": null,
         "rate": 116.15,
         "method": "per_sqft",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187795,8 +187819,10 @@
         "min_fee": null,
         "rate": 45.92,
         "method": "per_sqft",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187804,8 +187830,10 @@
         "min_fee": null,
         "rate": 116.15,
         "method": "per_sqft",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187813,8 +187841,10 @@
         "min_fee": null,
         "rate": 45.92,
         "method": "per_sqft",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187822,8 +187852,10 @@
         "min_fee": null,
         "rate": 45.92,
         "method": "per_sqft",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187831,8 +187863,10 @@
         "min_fee": null,
         "rate": 100,
         "method": "percent_waiver",
-        "notes": "100% waiver for certified Affordable Housing per Ch. 54 Zoning Ordinance",
-        "date": "2019-10-01"
+        "notes": "100% waiver for certified Affordable Housing per Ch. 54 Zoning Ordinance Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187840,8 +187874,10 @@
         "min_fee": null,
         "rate": 0.25,
         "method": "per_amp",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187849,8 +187885,10 @@
         "min_fee": 30.0,
         "rate": null,
         "method": "flat_no_application_fee",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187858,8 +187896,10 @@
         "min_fee": 40.0,
         "rate": null,
         "method": "flat_no_application_fee",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187867,8 +187907,10 @@
         "min_fee": 3.5,
         "rate": null,
         "method": "per_fixture",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187876,8 +187918,10 @@
         "min_fee": 10.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187885,8 +187929,10 @@
         "min_fee": 10.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187894,8 +187940,10 @@
         "min_fee": 10.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187903,8 +187951,10 @@
         "min_fee": 2.0,
         "rate": null,
         "method": "per_outlet",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187912,8 +187962,10 @@
         "min_fee": 10.0,
         "rate": 2.0,
         "method": "base_plus_per_1000",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187921,8 +187973,10 @@
         "min_fee": 100.0,
         "rate": null,
         "method": "flat_no_application_fee",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187930,8 +187984,10 @@
         "min_fee": 50.0,
         "rate": null,
         "method": "flat_no_application_fee",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Charleston SC",
@@ -187939,8 +187995,10 @@
         "min_fee": 100.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2019-10-01"
+        "notes": "Schedule effective Oct 1, 2019 is still the one the city posts (opened 2026-12-01 from the city DocumentCenter; a Gemini search found no newer schedule). All amounts rechecked against it 2026-12-01.",
+        "date": "2019-10-01",
+        "source": "City of Charleston SC Building and Trade Permit Fee Schedule, approved by Ordinance Nos. 2017-131, 2019-064 & 2019-072, effective October 1, 2019 (charleston-sc.gov, DocumentCenter/View/17002)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "Town of Mount Pleasant SC",
