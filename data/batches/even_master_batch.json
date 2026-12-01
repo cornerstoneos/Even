@@ -188320,9 +188320,9 @@
         "municipality": "City of North Charleston SC",
         "work_type": "Mechanical permit, heating/ventilating/duct",
         "min_fee": 10.0,
-        "rate": "$10 for the first $1,000 of value + $2 per additional $1,000 or fraction",
+        "rate": 2.0,
         "method": "base_plus_per_1000",
-        "notes": "The page prints no adoption or effective date (date unknown); amounts read from the live city page 2026-12-01. Plus $30 application filing fee.",
+        "notes": "The page prints no adoption or effective date (date unknown); amounts read from the live city page 2026-12-01. $10 for the first $1,000 of value + $2 for each additional $1,000 or fraction. Plus $30 application filing fee.",
         "source": "City of North Charleston Permit Fees web page, Building Inspections (northcharleston.org/business/construction_and_development/permits/permit_fees.php)",
         "date": "",
         "last_verified": "2026-12-01"
