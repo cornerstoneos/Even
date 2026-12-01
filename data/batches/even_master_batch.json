@@ -268295,8 +268295,10 @@
         "min_fee": null,
         "rate": 1.07,
         "method": "per_sqft_multiplier",
-        "notes": "Permit Fee = sqft x 1.07",
-        "date": "2024-05-01"
+        "notes": "Permit Fee = sqft x 1.07 Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268304,8 +268306,10 @@
         "min_fee": 300.0,
         "rate": 0.34569,
         "method": "per_sqft_multiplier_plus_base",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268313,8 +268317,10 @@
         "min_fee": 800.0,
         "rate": 0.077,
         "method": "per_sqft_multiplier_plus_base",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268322,8 +268328,10 @@
         "min_fee": 1000.0,
         "rate": 0.0272,
         "method": "per_sqft_multiplier_plus_base",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268331,8 +268339,10 @@
         "min_fee": 652.0,
         "rate": null,
         "method": "flat_per_dwelling_unit",
-        "notes": "Does not apply to accessory structures \u2014 see Table A-III",
-        "date": "2024-05-01"
+        "notes": "Does not apply to accessory structures \u2014 see Table A-III Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268340,8 +268350,10 @@
         "min_fee": 75.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268349,8 +268361,10 @@
         "min_fee": 100.0,
         "rate": 0.0095,
         "method": "valuation_multiplier_plus_base",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268358,8 +268372,10 @@
         "min_fee": 100.0,
         "rate": 0.0075,
         "method": "valuation_multiplier_plus_base",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268367,8 +268383,10 @@
         "min_fee": 350.0,
         "rate": 0.027665,
         "method": "valuation_multiplier_plus_base",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268376,8 +268394,10 @@
         "min_fee": 400.0,
         "rate": 0.006325,
         "method": "valuation_multiplier_plus_base",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268385,125 +268405,65 @@
         "min_fee": 500.0,
         "rate": 0.003895,
         "method": "valuation_multiplier_plus_base",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
-        "work_type": "Alterations/Repairs Permit \u2014 $0-2,000 valuation",
-        "min_fee": 132.0,
-        "rate": null,
-        "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
-      },
-      {
-        "municipality": "City of Dallas TX",
-        "work_type": "Alterations/Repairs Permit \u2014 $2,000-25,000 valuation",
-        "min_fee": 143.0,
-        "rate": 0.0057394,
+        "work_type": "New Commercial Construction \u2014 $1,500,001-2,500,000 valuation",
+        "min_fee": 700.0,
+        "rate": 0.003862,
         "method": "valuation_multiplier_plus_base",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Table A-III Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
-        "work_type": "Alterations/Repairs Permit \u2014 $25,001-60,000 valuation",
-        "min_fee": 259.0,
-        "rate": 0.004312869,
+        "work_type": "New Commercial Construction \u2014 $2,500,001-5,000,000 valuation",
+        "min_fee": 850.0,
+        "rate": 0.00363,
         "method": "valuation_multiplier_plus_base",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Table A-III Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
-        "work_type": "Alterations/Repairs Permit \u2014 $60,001-100,000 valuation",
-        "min_fee": 400.0,
-        "rate": 0.003997634,
+        "work_type": "New Commercial Construction \u2014 $5,000,001-10,000,000 valuation",
+        "min_fee": 1100.0,
+        "rate": 0.005095,
         "method": "valuation_multiplier_plus_base",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Table A-III (printed as $5,000,000 - 10,000,000) Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
-        "work_type": "Alterations/Repairs Permit \u2014 $100,001-300,000 valuation",
-        "min_fee": 739.0,
-        "rate": 0.002464894,
+        "work_type": "New Commercial Construction \u2014 $10,000,001+ valuation",
+        "min_fee": 1300.0,
+        "rate": 0.002527,
         "method": "valuation_multiplier_plus_base",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Table A-III Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
-        "work_type": "Alterations/Repairs Permit \u2014 $300,001-500,000 valuation",
-        "min_fee": 1382.0,
-        "rate": 0.002764076,
-        "method": "valuation_multiplier_plus_base",
-        "notes": null,
-        "date": "2024-05-01"
-      },
-      {
-        "municipality": "City of Dallas TX",
-        "work_type": "Alterations/Repairs Permit \u2014 $500,001-700,000 valuation",
-        "min_fee": 2336.0,
-        "rate": 0.002456814,
-        "method": "valuation_multiplier_plus_base",
-        "notes": null,
-        "date": "2024-05-01"
-      },
-      {
-        "municipality": "City of Dallas TX",
-        "work_type": "Alterations/Repairs Permit \u2014 $700,001-900,000 valuation",
-        "min_fee": 1720.0,
-        "rate": 0.002596076,
-        "method": "valuation_multiplier_plus_base",
-        "notes": null,
-        "date": "2024-05-01"
-      },
-      {
-        "municipality": "City of Dallas TX",
-        "work_type": "Alterations/Repairs Permit \u2014 $900,001-1,100,000 valuation",
-        "min_fee": 3072.0,
-        "rate": 0.002793145,
-        "method": "valuation_multiplier_plus_base",
-        "notes": null,
-        "date": "2024-05-01"
-      },
-      {
-        "municipality": "City of Dallas TX",
-        "work_type": "Alterations/Repairs Permit \u2014 $1,100,001-2,500,000 valuation",
-        "min_fee": 3794.0,
-        "rate": 0.00151757,
-        "method": "valuation_multiplier_plus_base",
-        "notes": null,
-        "date": "2024-05-01"
-      },
-      {
-        "municipality": "City of Dallas TX",
-        "work_type": "Alterations/Repairs Permit \u2014 $2,500,001-5,000,000 valuation",
-        "min_fee": 6048.0,
-        "rate": 0.001209584,
-        "method": "valuation_multiplier_plus_base",
-        "notes": null,
-        "date": "2024-05-01"
-      },
-      {
-        "municipality": "City of Dallas TX",
-        "work_type": "Alterations/Repairs Permit \u2014 $5,000,001-10,000,000 valuation",
-        "min_fee": 10732.0,
-        "rate": 0.001073154,
-        "method": "valuation_multiplier_plus_base",
-        "notes": "Table lists as $500,000,001-10,000,000 \u2014 likely a typo in source for $5,000,001",
-        "date": "2024-05-01"
-      },
-      {
-        "municipality": "City of Dallas TX",
-        "work_type": "Alterations/Repairs Permit \u2014 $10,000,001+ valuation",
-        "min_fee": 21532.0,
-        "rate": 0.002153246,
-        "method": "valuation_multiplier_plus_base",
-        "notes": null,
-        "date": "2024-05-01"
+        "work_type": "Alterations or Repairs Permit Fee, includes standalone trade permits (Table B-I, value of proposed work)",
+        "min_fee": 175.0,
+        "rate": "$0-$100,000: value x 0.009652 x 1.33 | $100,001-$300,000: (value x 0.009525 + $13) x 1.33 | $300,001-$500,000: (value x 0.009410 + $47) x 1.33 | $500,001-$700,000: (value x 0.009285 + $110) x 1.33 | $700,001-$900,000: (value x 0.009155 + $201) x 1.33 | $900,001-$1,100,000: (value x 0.009045 + $300) x 1.33 | $1,100,001-$2,500,000: (value x 0.008894 + $465) x 1.33 | $2,500,001-$5,000,000: (value x 0.008768 + $780) x 1.33 | $5,000,001-$10,000,000: (value x 0.008641 + $1,416) x 1.33 | $10,000,001 or more: (value x 0.007940 + $8,426) x 1.33",
+        "method": "tiered",
+        "notes": "Minimum permit fee $175. Printed as \"X (0.009525 + $13) X 1.33\"; read as (value x multiplier + base) x 1.33. Replaces the 2024 table (13 bracket rows). Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "date": "2025-07-01",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268511,8 +268471,10 @@
         "min_fee": 181.0,
         "rate": null,
         "method": "flat_per_dwelling_unit",
-        "notes": "Table B-II",
-        "date": "2024-05-01"
+        "notes": "Table B-II Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268520,8 +268482,10 @@
         "min_fee": 100.0,
         "rate": null,
         "method": "flat_per_additional_trade",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268529,8 +268493,10 @@
         "min_fee": 125.0,
         "rate": null,
         "method": "flat",
-        "notes": "Applies across new construction (A-I/A-III) and alterations (B-I) \u2014 whichever is greater vs. the valuation formula",
-        "date": "2024-05-01"
+        "notes": "Applies across new construction (A-I/A-III) and alterations (B-I) \u2014 whichever is greater vs. the valuation formula Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268538,8 +268504,10 @@
         "min_fee": 250.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268547,8 +268515,10 @@
         "min_fee": 375.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268556,8 +268526,10 @@
         "min_fee": 500.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268565,8 +268537,10 @@
         "min_fee": 625.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268574,8 +268548,10 @@
         "min_fee": 750.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268583,8 +268559,10 @@
         "min_fee": 875.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268592,8 +268570,10 @@
         "min_fee": 1000.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268601,8 +268581,10 @@
         "min_fee": 1125.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268610,53 +268592,21 @@
         "min_fee": null,
         "rate": 125.0,
         "method": "per_trade_inspection",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
-        "work_type": "Address Assignment/Reassignment \u2014 Individual Address/Suite",
+        "work_type": "Address Assignment or Reassignment Fee",
         "min_fee": 50.0,
         "rate": null,
-        "method": "flat_per_structure",
-        "notes": null,
-        "date": "2024-05-01"
-      },
-      {
-        "municipality": "City of Dallas TX",
-        "work_type": "Address Assignment/Reassignment \u2014 1-2 Family Dwellings",
-        "min_fee": 50.0,
-        "rate": null,
-        "method": "flat_per_structure",
-        "notes": null,
-        "date": "2024-05-01"
-      },
-      {
-        "municipality": "City of Dallas TX",
-        "work_type": "Address Assignment/Reassignment \u2014 0-5 Buildings on Site",
-        "min_fee": 100.0,
-        "rate": null,
-        "method": "flat_per_structure",
-        "notes": null,
-        "date": "2024-05-01"
-      },
-      {
-        "municipality": "City of Dallas TX",
-        "work_type": "Address Assignment/Reassignment \u2014 6-10 Buildings on Site",
-        "min_fee": 75.0,
-        "rate": null,
-        "method": "flat_per_structure",
-        "notes": null,
-        "date": "2024-05-01"
-      },
-      {
-        "municipality": "City of Dallas TX",
-        "work_type": "Address Assignment/Reassignment \u2014 11+ Buildings on Site",
-        "min_fee": 50.0,
-        "rate": null,
-        "method": "flat_per_structure",
-        "notes": null,
-        "date": "2024-05-01"
+        "method": "flat",
+        "notes": "$50 per assignment Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268664,8 +268614,10 @@
         "min_fee": 375.0,
         "rate": 25.0,
         "method": "base_plus_per_space_over_10",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268673,8 +268625,10 @@
         "min_fee": null,
         "rate": 125.0,
         "method": "per_hour_min_300",
-        "notes": "$300 minimum",
-        "date": "2024-05-01"
+        "notes": "$300 minimum Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268682,8 +268636,10 @@
         "min_fee": null,
         "rate": 250.0,
         "method": "per_hour_2hr_min",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268691,8 +268647,10 @@
         "min_fee": 50.0,
         "rate": null,
         "method": "flat_per_request",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268700,8 +268658,10 @@
         "min_fee": 300.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268709,8 +268669,10 @@
         "min_fee": 81.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268718,8 +268680,10 @@
         "min_fee": 40.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268727,8 +268691,10 @@
         "min_fee": 200.0,
         "rate": null,
         "method": "flat_minimum_per_permit",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268736,8 +268702,10 @@
         "min_fee": null,
         "rate": 0.012,
         "method": "per_sqft_per_day",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268745,8 +268713,10 @@
         "min_fee": null,
         "rate": 0.024,
         "method": "per_sqft_per_day",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268754,8 +268724,10 @@
         "min_fee": null,
         "rate": 0.048,
         "method": "per_sqft_per_day",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268763,8 +268735,10 @@
         "min_fee": null,
         "rate": 0.096,
         "method": "per_sqft_per_day",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268772,8 +268746,10 @@
         "min_fee": null,
         "rate": 0.036,
         "method": "per_sqft_per_day",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268781,8 +268757,10 @@
         "min_fee": null,
         "rate": 0.072,
         "method": "per_sqft_per_day",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268790,8 +268768,10 @@
         "min_fee": null,
         "rate": 0.144,
         "method": "per_sqft_per_day",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268799,8 +268779,10 @@
         "min_fee": null,
         "rate": 0.288,
         "method": "per_sqft_per_day",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268808,8 +268790,10 @@
         "min_fee": 375.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268817,17 +268801,10 @@
         "min_fee": 104.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
-      },
-      {
-        "municipality": "City of Dallas TX",
-        "work_type": "Certificate of Occupancy \u2014 Duplicate",
-        "min_fee": 30.0,
-        "rate": null,
-        "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268835,8 +268812,10 @@
         "min_fee": 500.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268844,8 +268823,10 @@
         "min_fee": 250.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268853,8 +268834,10 @@
         "min_fee": 250.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268862,8 +268845,10 @@
         "min_fee": 125.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268871,8 +268856,10 @@
         "min_fee": 500.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268880,8 +268867,10 @@
         "min_fee": 113.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268889,8 +268878,10 @@
         "min_fee": 150.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268898,8 +268889,10 @@
         "min_fee": 1500.0,
         "rate": 113.0,
         "method": "base_plus_per_hour_additional",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268907,35 +268900,43 @@
         "min_fee": 500.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
         "work_type": "Commercial Plan Review Fee",
         "min_fee": 577.0,
-        "rate": 0.46,
+        "rate": 0.046,
         "method": "per_sqft_or_min_whichever_greater",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
         "work_type": "Multi-family Plan Review Fee",
         "min_fee": 577.0,
-        "rate": 0.46,
+        "rate": 0.046,
         "method": "per_sqft_or_min_whichever_greater",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
         "work_type": "Residential Plan Review Fee",
         "min_fee": 577.0,
-        "rate": 0.46,
+        "rate": 0.046,
         "method": "per_sqft_or_min_whichever_greater",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268943,8 +268944,10 @@
         "min_fee": null,
         "rate": 100.0,
         "method": "per_trade_per_hour_added_or_substituted",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268952,8 +268955,10 @@
         "min_fee": 0.0,
         "rate": null,
         "method": "flat",
-        "notes": "Free",
-        "date": "2024-05-01"
+        "notes": "Free Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268961,8 +268966,10 @@
         "min_fee": null,
         "rate": 100.0,
         "method": "per_hour_1hr_min",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268970,8 +268977,10 @@
         "min_fee": 205.0,
         "rate": 0.21,
         "method": "base_plus_per_sqft_floor_area",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268979,8 +268988,10 @@
         "min_fee": 435.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268988,8 +268999,10 @@
         "min_fee": 50.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -268997,8 +269010,10 @@
         "min_fee": 100.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269006,8 +269021,10 @@
         "min_fee": 25.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269015,8 +269032,10 @@
         "min_fee": 25.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269024,8 +269043,10 @@
         "min_fee": 25.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269033,8 +269054,10 @@
         "min_fee": 25.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269042,8 +269065,10 @@
         "min_fee": 1848.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269051,8 +269076,10 @@
         "min_fee": 2252.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269060,8 +269087,10 @@
         "min_fee": 269.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269069,8 +269098,10 @@
         "min_fee": 2825.0,
         "rate": 25.0,
         "method": "base_plus_per_week_until_backfilled",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269078,8 +269109,10 @@
         "min_fee": 375.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269087,8 +269120,10 @@
         "min_fee": 75.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269096,8 +269131,10 @@
         "min_fee": 75.0,
         "rate": null,
         "method": "flat_per_system_per_building",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269105,8 +269142,10 @@
         "min_fee": 100.0,
         "rate": null,
         "method": "flat_per_system_per_building",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269114,8 +269153,10 @@
         "min_fee": 150.0,
         "rate": null,
         "method": "flat_per_system_per_building",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269123,8 +269164,10 @@
         "min_fee": 300.0,
         "rate": null,
         "method": "flat_per_system_per_building",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269132,8 +269175,10 @@
         "min_fee": null,
         "rate": 50.0,
         "method": "percent_of_original_review_fee_after_first_resubmittal",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269141,17 +269186,21 @@
         "min_fee": 313.0,
         "rate": 0.25,
         "method": "per_sqft_or_min_whichever_greater",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
         "work_type": "Fire Sprinkler Plan Review Fee",
         "min_fee": 278.0,
-        "rate": 0.15,
+        "rate": 0.015,
         "method": "per_sqft_or_min_whichever_greater",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269159,8 +269208,10 @@
         "min_fee": 313.0,
         "rate": 0.025,
         "method": "per_sqft_or_min_whichever_greater",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269168,8 +269219,10 @@
         "min_fee": 75.0,
         "rate": null,
         "method": "flat_per_system_per_building",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269177,8 +269230,10 @@
         "min_fee": 100.0,
         "rate": null,
         "method": "flat_per_system_per_building",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269186,8 +269241,10 @@
         "min_fee": 150.0,
         "rate": null,
         "method": "flat_per_system_per_building",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269195,8 +269252,10 @@
         "min_fee": 300.0,
         "rate": null,
         "method": "flat_per_system_per_building",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269204,8 +269263,10 @@
         "min_fee": 375.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269213,8 +269274,10 @@
         "min_fee": null,
         "rate": 100.0,
         "method": "per_hour_1hr_min",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269222,8 +269285,10 @@
         "min_fee": 100.0,
         "rate": 50.0,
         "method": "base_plus_per_additional_page",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269231,8 +269296,10 @@
         "min_fee": 100.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269240,8 +269307,10 @@
         "min_fee": 200.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269249,26 +269318,21 @@
         "min_fee": null,
         "rate": 125.0,
         "method": "per_hour_1hr_min",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
-        "work_type": "Inspection Scheduling Fee",
-        "min_fee": 5.0,
-        "rate": null,
-        "method": "flat_per_request",
-        "notes": null,
-        "date": "2024-05-01"
-      },
-      {
-        "municipality": "City of Dallas TX",
-        "work_type": "Irrigation Permit Fee",
+        "work_type": "Irrigation Plan Review Fee",
         "min_fee": 120.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269276,8 +269340,10 @@
         "min_fee": 36.0,
         "rate": null,
         "method": "flat_per_structure",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269285,8 +269351,10 @@
         "min_fee": null,
         "rate": 100.0,
         "method": "per_hour_1hr_min",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269294,8 +269362,10 @@
         "min_fee": null,
         "rate": 100.0,
         "method": "per_hour_per_trade",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269303,8 +269373,10 @@
         "min_fee": 150.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269312,8 +269384,10 @@
         "min_fee": 150.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269321,8 +269395,10 @@
         "min_fee": 156.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269330,17 +269406,10 @@
         "min_fee": 260.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
-      },
-      {
-        "municipality": "City of Dallas TX",
-        "work_type": "Mover's License Replacement Fee",
-        "min_fee": 25.0,
-        "rate": null,
-        "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269348,8 +269417,10 @@
         "min_fee": 5.0,
         "rate": null,
         "method": "flat_per_request",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269357,8 +269428,10 @@
         "min_fee": 150.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269366,8 +269439,10 @@
         "min_fee": 200.0,
         "rate": null,
         "method": "flat_per_permit",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269375,8 +269450,10 @@
         "min_fee": 250.0,
         "rate": null,
         "method": "flat_per_application",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269384,8 +269461,10 @@
         "min_fee": null,
         "rate": 100.0,
         "method": "per_hour_per_trade",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269393,8 +269472,10 @@
         "min_fee": null,
         "rate": 10.0,
         "method": "percent_of_total_permit_fee",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269402,8 +269483,10 @@
         "min_fee": null,
         "rate": 100.0,
         "method": "per_hour_1hr_min",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269411,8 +269494,10 @@
         "min_fee": null,
         "rate": 100.0,
         "method": "per_hour_per_trade",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269420,8 +269505,10 @@
         "min_fee": 2.0,
         "rate": null,
         "method": "flat_per_mailed_permit",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269429,8 +269516,10 @@
         "min_fee": null,
         "rate": 100.0,
         "method": "per_hour_1hr_min",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269438,8 +269527,10 @@
         "min_fee": 1316.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269447,8 +269538,10 @@
         "min_fee": 156.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269456,8 +269549,10 @@
         "min_fee": 30.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269465,8 +269560,10 @@
         "min_fee": 75.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269474,8 +269571,10 @@
         "min_fee": 550.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269483,8 +269582,10 @@
         "min_fee": null,
         "rate": 100.0,
         "method": "per_hour",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269492,8 +269593,10 @@
         "min_fee": null,
         "rate": 50.0,
         "method": "per_hour_1hr_min",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269501,8 +269604,10 @@
         "min_fee": 250.0,
         "rate": null,
         "method": "flat_due_before_inspection",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269510,8 +269615,10 @@
         "min_fee": 208.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269519,8 +269626,10 @@
         "min_fee": 6879.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269528,8 +269637,10 @@
         "min_fee": 281.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269537,8 +269648,10 @@
         "min_fee": null,
         "rate": 10.0,
         "method": "percent_of_total_permit_fee",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269546,8 +269659,10 @@
         "min_fee": 2817.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269555,8 +269670,10 @@
         "min_fee": null,
         "rate": 0.12,
         "method": "per_sqft",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269564,8 +269681,10 @@
         "min_fee": 456.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269573,8 +269692,10 @@
         "min_fee": 116.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269582,8 +269703,10 @@
         "min_fee": 5.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269591,8 +269714,10 @@
         "min_fee": 281.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269600,8 +269725,10 @@
         "min_fee": 78.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269609,8 +269736,10 @@
         "min_fee": 40.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269618,8 +269747,10 @@
         "min_fee": 375.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269627,8 +269758,10 @@
         "min_fee": 375.0,
         "rate": 12.5,
         "method": "base_plus_per_additional_space_over_50",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269636,8 +269769,10 @@
         "min_fee": 375.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269645,8 +269780,10 @@
         "min_fee": null,
         "rate": 100.0,
         "method": "per_hour_1hr_min",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269654,8 +269791,10 @@
         "min_fee": 113.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269663,8 +269802,10 @@
         "min_fee": 233.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269672,8 +269813,10 @@
         "min_fee": null,
         "rate": 10.0,
         "method": "percent_of_total_permit_fee",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269681,8 +269824,10 @@
         "min_fee": 15.0,
         "rate": null,
         "method": "flat_per_document",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269690,8 +269835,10 @@
         "min_fee": 1000.0,
         "rate": 100.0,
         "method": "base_initial_plus_per_hour_subsequent",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269699,8 +269846,10 @@
         "min_fee": null,
         "rate": 75.0,
         "method": "per_hour",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269708,8 +269857,10 @@
         "min_fee": null,
         "rate": 0.0095,
         "method": "percent_of_tree_removal_cost_min_60",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269717,8 +269868,10 @@
         "min_fee": 550.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269726,8 +269879,10 @@
         "min_fee": 60.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269735,8 +269890,10 @@
         "min_fee": 90.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269744,8 +269901,10 @@
         "min_fee": 120.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269753,8 +269912,10 @@
         "min_fee": null,
         "rate": 100.0,
         "method": "per_hour_1hr_min",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269762,8 +269923,10 @@
         "min_fee": 200.0,
         "rate": null,
         "method": "flat_per_trade",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269771,8 +269934,10 @@
         "min_fee": 375.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269780,8 +269945,10 @@
         "min_fee": 200.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269789,8 +269956,10 @@
         "min_fee": 2500.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269798,8 +269967,10 @@
         "min_fee": 1848.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269807,8 +269978,10 @@
         "min_fee": 2252.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269816,8 +269989,10 @@
         "min_fee": 500.0,
         "rate": 500.0,
         "method": "base_plus_per_resubmission",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269825,8 +270000,10 @@
         "min_fee": 200.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269834,53 +270011,21 @@
         "min_fee": null,
         "rate": 100.0,
         "method": "per_hour_per_trade",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
         "work_type": "Zoning Verification Letter",
-        "min_fee": 282.0,
+        "min_fee": 302.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
-      },
-      {
-        "municipality": "City of Dallas TX",
-        "work_type": "Zoning Verification Letter \u2014 1 Day Processing Surcharge",
-        "min_fee": 25.0,
-        "rate": null,
-        "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
-      },
-      {
-        "municipality": "City of Dallas TX",
-        "work_type": "Zoning Verification Letter \u2014 2-3 Day Processing Surcharge",
-        "min_fee": 20.0,
-        "rate": null,
-        "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
-      },
-      {
-        "municipality": "City of Dallas TX",
-        "work_type": "Zoning Verification Letter \u2014 4-5 Day Processing Surcharge",
-        "min_fee": 15.0,
-        "rate": null,
-        "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
-      },
-      {
-        "municipality": "City of Dallas TX",
-        "work_type": "Zoning Verification Letter \u2014 6 Day Processing Surcharge",
-        "min_fee": 10.0,
-        "rate": null,
-        "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269888,8 +270033,10 @@
         "min_fee": 3963.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269897,8 +270044,10 @@
         "min_fee": 2871.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269906,8 +270055,10 @@
         "min_fee": 3342.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269915,8 +270066,10 @@
         "min_fee": 4736.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269924,8 +270077,10 @@
         "min_fee": 6238.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269933,8 +270088,10 @@
         "min_fee": 5178.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269942,8 +270099,10 @@
         "min_fee": 4180.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269951,8 +270110,10 @@
         "min_fee": 5623.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269960,8 +270121,10 @@
         "min_fee": 840.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269969,8 +270132,10 @@
         "min_fee": 2895.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269978,8 +270143,10 @@
         "min_fee": 3364.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269987,8 +270154,10 @@
         "min_fee": 850.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -269996,8 +270165,10 @@
         "min_fee": 825.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -270005,8 +270176,10 @@
         "min_fee": 600.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -270014,8 +270187,10 @@
         "min_fee": 600.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -270023,8 +270198,10 @@
         "min_fee": 900.0,
         "rate": 25.0,
         "method": "base_plus_per_acre",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -270032,8 +270209,10 @@
         "min_fee": 900.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Dallas TX",
@@ -270041,8 +270220,10 @@
         "min_fee": 900.0,
         "rate": 100.0,
         "method": "base_plus_per_space",
-        "notes": null,
-        "date": "2024-05-01"
+        "notes": "Newest schedule the city posts as of 2026-12-01 (PDF last modified June 12, 2026).",
+        "date": "2025-07-01",
+        "source": "City of Dallas Planning and Development Permit Fee Schedule, Effective July 1, 2025 (Dallas City Code Ch. 52, Ordinance 33080) (dallascityhall.com, DCH documents/DSDFees (1).pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Frisco TX",

@@ -95,6 +95,7 @@ const hasHills=r=>(r.permits||[]).some(x=>/Hillsborough/.test(x.municipality||''
     check(`'${t}' -> Charleston, its own rows, missing ${miss} (${r.permitScope}, ${munis(r)[0]})`, r.market==='Charleston'&&munis(r)[0]===muni&&!munis(r).includes('City of Charleston SC')&&JSON.stringify(r.permitMissing||[])===miss, JSON.stringify(r.permitMissing)); }
   for(const [t,mk] of [['Mount Pleasant, NC','Charlotte'],['Mount Pleasant, TN','Nashville']]){ const r=await P.marketPayload(t); check(`same-name '${t}' stays ${mk} (got ${r&&r.market})`, r&&r.market===mk); }
   { const r=await P.marketPayload('Fort Worth, TX'); check(`'Fort Worth, TX' -> FY27 rows (Ord. 26-28781), complete (${r.permitScope})`, r.market==='Fort Worth'&&munis(r).join()==='City of Fort Worth TX'&&r.permits.every(x=>x.date==='2026-10-01')&&!(r.permitMissing||[]).length, JSON.stringify(r.permitMissing)); }
+  { const r=await P.marketPayload('Dallas, TX'); check(`'Dallas, TX' -> July 2025 rows, alterations table covers trades, complete (${r.permitScope})`, r.market==='Dallas'&&munis(r).join()==='City of Dallas TX'&&r.permits.every(x=>x.date==='2025-07-01')&&r.permits.some(x=>/includes standalone trade permits/.test(x.work_type))&&!(r.permitMissing||[]).length, JSON.stringify(r.permitMissing)); }
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail?1:0);
 })().catch(e=>{console.error(e);process.exit(1);});
