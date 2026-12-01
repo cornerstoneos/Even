@@ -311950,128 +311950,156 @@
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Non-Residential Remodel/Accessory Building Permit \u2014 $0-$2,000",
-        "min_fee": 96.84,
+        "min_fee": 102.0,
         "rate": null,
         "method": "flat",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Non-Residential Remodel/Accessory \u2014 $2,000-$25,000",
-        "min_fee": 96.84,
-        "rate": 19.36,
+        "min_fee": 102.0,
+        "rate": 20.33,
         "method": "base_plus_per_1000",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Non-Residential Remodel/Accessory \u2014 $25,000-$50,000",
-        "min_fee": 542.44,
-        "rate": 13.98,
+        "min_fee": 570.0,
+        "rate": 14.68,
         "method": "base_plus_per_1000",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Non-Residential Remodel/Accessory \u2014 $50,000-$100,000",
-        "min_fee": 892.25,
-        "rate": 9.68,
+        "min_fee": 937.0,
+        "rate": 10.16,
         "method": "base_plus_per_1000",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Non-Residential Remodel/Accessory \u2014 $100,000-$500,000",
-        "min_fee": 1376.58,
-        "rate": 7.52,
+        "min_fee": 1446.0,
+        "rate": 7.9,
         "method": "base_plus_per_1000",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Non-Residential Remodel/Accessory \u2014 $500,000-$1,000,000",
-        "min_fee": 4390.25,
-        "rate": 6.45,
+        "min_fee": 4610.0,
+        "rate": 6.77,
         "method": "base_plus_per_1000",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Non-Residential Remodel/Accessory \u2014 over $1,000,000",
-        "min_fee": 7619.23,
-        "rate": 4.29,
+        "min_fee": 8001.0,
+        "rate": 4.5,
         "method": "base_plus_per_1000",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Residential Remodel \u2014 1 trade",
-        "min_fee": 112.5,
+        "min_fee": 119.0,
         "rate": null,
         "method": "flat_minimum",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Residential Remodel \u2014 2 trades",
-        "min_fee": 225.0,
+        "min_fee": 238.0,
         "rate": null,
         "method": "flat_minimum",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Residential Remodel \u2014 3 trades",
-        "min_fee": 337.5,
+        "min_fee": 357.0,
         "rate": null,
         "method": "flat_minimum",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Residential Remodel \u2014 4 trades",
-        "min_fee": 450.0,
+        "min_fee": 476.0,
         "rate": null,
         "method": "flat_minimum",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Residential Remodel \u2014 5 trades",
-        "min_fee": 562.5,
+        "min_fee": 595.0,
         "rate": null,
         "method": "flat_minimum",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Permit Application Fee (all types except signs)",
-        "min_fee": 31.5,
+        "min_fee": 33.08,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Paper Filing Fee",
-        "min_fee": 31.5,
+        "min_fee": 33.08,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
@@ -312080,25 +312108,31 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Simultaneous Plat and Early Plan Review Fee",
-        "min_fee": 1260.0,
+        "min_fee": 1323.0,
         "rate": null,
         "method": "per_permit",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Expedited Plan Review \u2014 application fee",
-        "min_fee": 225.0,
+        "min_fee": 500.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
@@ -312107,7 +312141,9 @@
         "rate": 1125.0,
         "method": "hourly_2hr_min",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
@@ -312116,7 +312152,9 @@
         "rate": 1125.0,
         "method": "hourly_1hr_min",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
@@ -312125,718 +312163,878 @@
         "rate": 1125.0,
         "method": "hourly_prorated_15min",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Change of Occupancy Permit Fee",
-        "min_fee": 90.0,
+        "min_fee": 94.5,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Ordinance Inspection Fee (per inspector)",
-        "min_fee": 56.25,
+        "min_fee": 66.15,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Inspection Card Replacement",
-        "min_fee": 31.5,
+        "min_fee": 33.08,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Record Change Fee (per record/permit)",
-        "min_fee": 31.5,
+        "min_fee": 33.08,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plan Review Deposit \u2014 requiring circulation",
-        "min_fee": 276.75,
+        "min_fee": 291.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plan Review Deposit \u2014 without circulation",
-        "min_fee": 106.87,
+        "min_fee": 113.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Annual Contractor Registration \u2014 Building and Sign",
-        "min_fee": 168.75,
+        "min_fee": 178.0,
         "rate": null,
         "method": "flat_annual",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Annual Contractor Registration \u2014 Parkway and Utility",
-        "min_fee": 562.5,
+        "min_fee": 591.0,
         "rate": null,
         "method": "flat_annual",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Vendor Certificate of Occupancy (temporary vendors)",
-        "min_fee": 104.67,
+        "min_fee": 110.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Demolition \u2014 structure 45 years or older",
-        "min_fee": 56.25,
+        "min_fee": 59.06,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Demolition/Moving \u2014 0-1,000sf",
-        "min_fee": 84.37,
+        "min_fee": 88.59,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Demolition/Moving \u2014 1,001-2,000sf",
-        "min_fee": 171.0,
+        "min_fee": 180.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Demolition/Moving \u2014 2,001-3,000sf",
-        "min_fee": 319.5,
+        "min_fee": 336.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Demolition/Moving \u2014 3,001-5,000sf",
-        "min_fee": 479.25,
+        "min_fee": 504.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Demolition/Moving \u2014 5,001-10,000sf",
-        "min_fee": 642.37,
+        "min_fee": 675.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Demolition/Moving \u2014 10,001-20,000sf",
-        "min_fee": 858.37,
+        "min_fee": 902.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Demolition/Moving \u2014 20,001sf and above",
-        "min_fee": 1717.87,
+        "min_fee": 1804.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Sidewalk Cafe, annually",
-        "min_fee": 189.0,
+        "min_fee": 199.0,
         "rate": null,
         "method": "flat_annual",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Temporary or Limited Certificate of Occupancy",
-        "min_fee": 378.0,
+        "min_fee": 397.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
-        "work_type": "Inspections outside normal business hours",
-        "min_fee": 112.5,
-        "rate": null,
-        "method": "flat_minimum",
+        "work_type": "Inspections outside normal business hours, per hour (4 hour minimum)",
+        "min_fee": null,
+        "rate": 140.0,
+        "method": "hourly_4hr_min",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Reinspection Fee",
-        "min_fee": 63.0,
+        "min_fee": 66.15,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Inspections with no specific fee listed",
         "min_fee": null,
-        "rate": 63.0,
+        "rate": 66.15,
         "method": "hourly_half_hr_min",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plan review revision \u2014 first",
-        "min_fee": 63.0,
+        "min_fee": 66.15,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plan review revision \u2014 second",
-        "min_fee": 112.5,
+        "min_fee": 119.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plan review revision \u2014 third/fourth",
-        "min_fee": 225.0,
+        "min_fee": 237.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plan review revision \u2014 fifth and up",
-        "min_fee": 337.5,
+        "min_fee": 375.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Third Party plan revisions (Building/Mech/Elec/Plumb/Energy)",
-        "min_fee": 39.37,
+        "min_fee": 41.34,
         "rate": null,
         "method": "per_revision_half_hr_min",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Inspections outside city limits",
         "min_fee": null,
-        "rate": 94.5,
+        "rate": 99.23,
         "method": "hourly_4hr_min",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction A/B/E/H/I/M Groups \u2014 0-30sf",
-        "min_fee": 96.84,
+        "min_fee": 102.0,
         "rate": null,
         "method": "flat",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction A/B/E/H/I/M Groups \u2014 30-400sf",
-        "min_fee": 96.84,
-        "rate": 1.19,
+        "min_fee": 102.0,
+        "rate": 1.25,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction A/B/E/H/I/M Groups \u2014 400-790sf",
-        "min_fee": 542.44,
-        "rate": 0.89,
+        "min_fee": 570.0,
+        "rate": 0.94,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction A/B/E/H/I/M Groups \u2014 790-1,365sf",
-        "min_fee": 892.25,
-        "rate": 0.84,
+        "min_fee": 937.0,
+        "rate": 0.89,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction A/B/E/H/I/M Groups \u2014 1,365-5,850sf",
-        "min_fee": 1376.58,
-        "rate": 0.67,
+        "min_fee": 1446.0,
+        "rate": 0.71,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction A/B/E/H/I/M Groups \u2014 5,850-18,000sf",
-        "min_fee": 4390.25,
-        "rate": 0.26,
+        "min_fee": 4610.0,
+        "rate": 0.28,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction A/B/E/H/I/M Groups \u2014 over 18,000sf",
-        "min_fee": 7619.23,
-        "rate": 0.24,
+        "min_fee": 8001.0,
+        "rate": 0.26,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction F&S Groups \u2014 0-75sf",
-        "min_fee": 96.84,
+        "min_fee": 102.0,
         "rate": null,
         "method": "flat",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction F&S Groups \u2014 75-1,080sf",
-        "min_fee": 96.84,
-        "rate": 0.43,
+        "min_fee": 102.0,
+        "rate": 0.46,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction F&S Groups \u2014 1,080-1,980sf",
-        "min_fee": 542.44,
-        "rate": 0.39,
+        "min_fee": 570.0,
+        "rate": 0.41,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction F&S Groups \u2014 1,980-3,365sf",
-        "min_fee": 892.25,
-        "rate": 0.34,
+        "min_fee": 937.0,
+        "rate": 0.36,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction F&S Groups \u2014 3,365-24,675sf",
-        "min_fee": 1376.58,
-        "rate": 0.14,
+        "min_fee": 1446.0,
+        "rate": 0.15,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction F&S Groups \u2014 24,675-50,050sf",
-        "min_fee": 4390.25,
-        "rate": 0.12,
+        "min_fee": 4610.0,
+        "rate": 0.13,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction F&S Groups \u2014 over 50,050sf",
-        "min_fee": 7619.23,
-        "rate": 0.12,
+        "min_fee": 8001.0,
+        "rate": 0.13,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
-        "work_type": "New Construction R Group \u2014 0-65sf (or R-3 up to 500sf: $58.10 base)",
-        "min_fee": 96.84,
+        "work_type": "New Construction R Group \u2014 0-65sf (or R-3 up to 500sf: $61.01 base)",
+        "min_fee": 102.0,
         "rate": null,
         "method": "flat",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively; R-3 up to 500sf uses parenthetical rate $58.10 base / $0.42 per sqft",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction R Group \u2014 65-700sf",
-        "min_fee": 96.84,
-        "rate": 0.7,
+        "min_fee": 102.0,
+        "rate": 0.74,
         "method": "base_plus_per_sqft",
-        "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively; Group R-3 up to and including 500 sq ft: $61.01 base + $0.45 per additional sq ft",
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction R Group \u2014 700-1,400sf",
-        "min_fee": 542.44,
-        "rate": 0.5,
+        "min_fee": 570.0,
+        "rate": 0.53,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction R Group \u2014 1,400-2,700sf",
-        "min_fee": 892.25,
-        "rate": 0.37,
+        "min_fee": 937.0,
+        "rate": 0.39,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction R Group \u2014 2,700-11,800sf",
-        "min_fee": 1376.58,
-        "rate": 0.33,
+        "min_fee": 1446.0,
+        "rate": 0.35,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction R Group \u2014 11,800-24,500sf",
-        "min_fee": 4390.25,
-        "rate": 0.25,
+        "min_fee": 4610.0,
+        "rate": 0.27,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction R Group \u2014 over 24,500sf",
-        "min_fee": 7619.23,
-        "rate": 0.19,
+        "min_fee": 8001.0,
+        "rate": 0.2,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
-        "work_type": "New Construction U Group \u2014 0-175sf (accessory to R-3: $58.10 base)",
-        "min_fee": 96.84,
+        "work_type": "New Construction U Group \u2014 0-175sf (accessory to R-3: $61.01 base)",
+        "min_fee": 102.0,
         "rate": null,
         "method": "flat",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction U Group \u2014 175-2,500sf",
-        "min_fee": 96.84,
-        "rate": 0.19,
+        "min_fee": 102.0,
+        "rate": 0.2,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction U Group \u2014 2,500-5,200sf",
-        "min_fee": 542.44,
-        "rate": 0.12,
+        "min_fee": 570.0,
+        "rate": 0.13,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction U Group \u2014 5,200-10,200sf",
-        "min_fee": 892.25,
-        "rate": 0.1,
+        "min_fee": 937.0,
+        "rate": 0.11,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction U Group \u2014 10,200-46,500sf",
-        "min_fee": 1376.58,
-        "rate": 0.08,
+        "min_fee": 1446.0,
+        "rate": 0.09,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction U Group \u2014 46,500-96,500sf",
-        "min_fee": 4390.25,
-        "rate": 0.06,
+        "min_fee": 4610.0,
+        "rate": 0.07,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "New Construction U Group \u2014 over 96,500sf",
-        "min_fee": 7619.23,
-        "rate": 0.05,
+        "min_fee": 8001.0,
+        "rate": 0.06,
         "method": "base_plus_per_sqft",
         "notes": "Fee reduced by multiplier when Third Party performs plan review/inspections: Residential 35% (both TP) / 70% (TP review, City inspect) / 55% (City review, TP inspect); Commercial 25% / 70% / 55% respectively",
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Contractor Registration (incl Plumbing Irrigator) \u2014 first year",
-        "min_fee": 168.75,
+        "min_fee": 178.0,
         "rate": null,
         "method": "flat_annual",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Contractor Registration \u2014 yearly renewal",
-        "min_fee": 168.75,
+        "min_fee": 178.0,
         "rate": null,
         "method": "flat_annual",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Qualified Plumbing Inspection Company Registration",
-        "min_fee": 1125.0,
+        "min_fee": 1182.0,
         "rate": null,
         "method": "flat_annual",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Permit fee refund \u2014 City retains greater of",
-        "min_fee": 56.25,
+        "min_fee": 59.06,
         "rate": 5,
         "method": "greater_of_5pct_or_plan_review_deposit_or_min",
-        "notes": null,
-        "date": "2024-10-01"
+        "notes": "City retains the application fee plus the largest of 5% of the permit fee, the plan review deposit, or $59.06",
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Mechanical \u2014 forced air furnace, up to 100,000 BTU/20KW",
-        "min_fee": 5.81,
+        "min_fee": 6.1,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Mechanical \u2014 forced air furnace, 100,000-400,000 BTU/40KW",
-        "min_fee": 9.85,
+        "min_fee": 10.34,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Mechanical \u2014 gas/electric wall/floor/room heater, each",
-        "min_fee": 5.81,
+        "min_fee": 6.1,
         "rate": null,
         "method": "flat_each",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Mechanical \u2014 compressor/condensing/chiller unit, up to 2 tons",
-        "min_fee": 5.81,
+        "min_fee": 6.1,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Mechanical \u2014 compressor unit, 2-3 tons",
-        "min_fee": 9.85,
+        "min_fee": 10.34,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Mechanical \u2014 compressor unit, 3-5 tons",
-        "min_fee": 15.68,
+        "min_fee": 16.46,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Mechanical \u2014 compressor unit, 5-7.5 tons",
-        "min_fee": 21.51,
+        "min_fee": 22.59,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Mechanical \u2014 compressor unit, 7.5-10 tons",
-        "min_fee": 27.78,
+        "min_fee": 29.17,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Mechanical \u2014 compressor unit, 10-30 tons, per ton",
-        "min_fee": 2.49,
+        "min_fee": 2.61,
         "rate": null,
         "method": "per_ton",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Mechanical \u2014 hydronic piping, first 120ft",
-        "min_fee": 9.85,
-        "rate": 9.38,
+        "min_fee": 10.34,
+        "rate": 9.85,
         "method": "flat_plus_per_addl_100ft",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Mechanical \u2014 roof-top unit, cooling only, up to 3 tons",
-        "min_fee": 9.85,
+        "min_fee": 10.34,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Mechanical \u2014 roof-top unit, heating+cooling, up to 3 tons",
-        "min_fee": 19.72,
+        "min_fee": 20.71,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Mechanical \u2014 through-wall AC unit, all sizes",
-        "min_fee": 8.06,
+        "min_fee": 8.46,
         "rate": null,
         "method": "flat_each",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Mechanical \u2014 commercial food prep hood, Grease Type 1",
-        "min_fee": 15.68,
+        "min_fee": 16.46,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Mechanical \u2014 commercial food prep hood, Type II",
-        "min_fee": 11.65,
+        "min_fee": 12.23,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Mechanical \u2014 commercial hood exhaust fan/duct (grease)",
-        "min_fee": 9.85,
+        "min_fee": 10.34,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Mechanical \u2014 automatic fire-extinguishing equipment system",
-        "min_fee": 31.37,
+        "min_fee": 32.94,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Mechanical \u2014 solar energy system",
-        "min_fee": 59.18,
+        "min_fee": 62.14,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Mechanical \u2014 items not otherwise listed",
-        "min_fee": 9.85,
+        "min_fee": 10.34,
         "rate": null,
         "method": "flat_each",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
@@ -312845,160 +313043,196 @@
         "rate": 35,
         "method": "percent_multiplier",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plumbing \u2014 first fixture or appliance",
-        "min_fee": 9.85,
+        "min_fee": 10.34,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plumbing \u2014 additional fixtures/appliances, each",
-        "min_fee": 4.02,
+        "min_fee": 4.22,
         "rate": null,
         "method": "flat_each",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plumbing \u2014 sewer, first 120ft",
-        "min_fee": 9.85,
-        "rate": 9.38,
+        "min_fee": 10.34,
+        "rate": 9.85,
         "method": "flat_plus_per_addl_100ft",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plumbing \u2014 gas service",
-        "min_fee": 9.85,
+        "min_fee": 10.34,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plumbing \u2014 lawn sprinkler system, each",
-        "min_fee": 113.4,
+        "min_fee": 120.0,
         "rate": null,
         "method": "flat_each",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plumbing \u2014 water service, first 120ft",
-        "min_fee": 9.85,
-        "rate": 9.38,
+        "min_fee": 10.34,
+        "rate": 9.85,
         "method": "flat_plus_per_addl_100ft",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plumbing \u2014 water submeter",
-        "min_fee": 4.02,
+        "min_fee": 4.22,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plumbing \u2014 grease trap/interceptor",
-        "min_fee": 9.85,
+        "min_fee": 10.34,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plumbing \u2014 sand trap",
-        "min_fee": 18.81,
+        "min_fee": 19.75,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plumbing \u2014 roof drain, each",
-        "min_fee": 9.38,
+        "min_fee": 9.85,
         "rate": null,
         "method": "flat_each",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plumbing \u2014 temporary gas service",
-        "min_fee": 9.85,
+        "min_fee": 10.34,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plumbing \u2014 backflow preventer",
-        "min_fee": 9.85,
+        "min_fee": 10.34,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plumbing \u2014 floor drain",
-        "min_fee": 4.02,
+        "min_fee": 4.22,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plumbing \u2014 mobile home/unit space",
-        "min_fee": 35.86,
+        "min_fee": 37.65,
         "rate": null,
         "method": "flat_each",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plumbing \u2014 sewer vent, each",
-        "min_fee": 21.51,
+        "min_fee": 22.59,
         "rate": null,
         "method": "flat_each",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plumbing \u2014 manhole",
-        "min_fee": 31.37,
+        "min_fee": 32.94,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Plumbing \u2014 medical gasses/vacuum system",
-        "min_fee": 41.58,
+        "min_fee": 43.66,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
@@ -313007,232 +313241,284 @@
         "rate": 35,
         "method": "percent_multiplier",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 temporary power letters, per bank of 6 meters",
-        "min_fee": 41.58,
+        "min_fee": 43.66,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 light fixtures/outlets/switches/receptacles, up to 100",
-        "min_fee": 0.51,
+        "min_fee": 0.54,
         "rate": null,
         "method": "flat_each",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 light fixtures etc., over 100",
-        "min_fee": 0.42,
+        "min_fee": 0.45,
         "rate": null,
         "method": "flat_each",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 fixed appliance (ceiling fan/vent/smoke detector/bath heater/disposal/compactor/dishwasher/washer)",
-        "min_fee": 1.42,
+        "min_fee": 1.49,
         "rate": null,
         "method": "flat_each",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 water heater/dryer/range",
-        "min_fee": 2.85,
+        "min_fee": 2.99,
         "rate": null,
         "method": "flat_each",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 AC 3-5 ton",
-        "min_fee": 5.81,
+        "min_fee": 6.1,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 AC over 5-7.5 ton",
-        "min_fee": 9.38,
+        "min_fee": 9.85,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 AC over 7.5 ton",
-        "min_fee": 18.81,
+        "min_fee": 19.75,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 heating unit, gas",
-        "min_fee": 2.85,
+        "min_fee": 2.99,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 heating unit, electric, per KW",
-        "min_fee": 0.96,
+        "min_fee": 1.01,
         "rate": null,
         "method": "per_kw",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 motor, 1-3HP",
-        "min_fee": 2.85,
+        "min_fee": 2.99,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 motor, over 3-5HP",
-        "min_fee": 5.81,
+        "min_fee": 6.1,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 motor, over 5-7.5HP",
-        "min_fee": 9.38,
+        "min_fee": 9.85,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 motor, over 7.5HP",
-        "min_fee": 18.81,
+        "min_fee": 19.75,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 transformer/generator, 0-10KW",
-        "min_fee": 5.81,
+        "min_fee": 6.1,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 transformer/generator, over 10-20KW",
-        "min_fee": 9.38,
+        "min_fee": 9.85,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 transformer/generator, over 20KW",
-        "min_fee": 18.81,
+        "min_fee": 19.75,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 service/subpanel, 60-100 amps",
-        "min_fee": 18.81,
+        "min_fee": 19.75,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 service/subpanel, over 100-150 amps",
-        "min_fee": 27.78,
+        "min_fee": 29.17,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 service/subpanel, over 150 amps",
-        "min_fee": 37.65,
+        "min_fee": 39.53,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 swimming pool",
-        "min_fee": 53.79,
+        "min_fee": 56.48,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 construction pole",
-        "min_fee": 27.78,
+        "min_fee": 29.17,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 sign connections",
-        "min_fee": 8.94,
+        "min_fee": 9.39,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 new mobile home hookup",
-        "min_fee": 41.51,
+        "min_fee": 43.59,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Electrical \u2014 submeter (buildings/leases/apartments)",
-        "min_fee": 19.72,
+        "min_fee": 20.71,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
@@ -313241,205 +313527,251 @@
         "rate": 35,
         "method": "percent_multiplier",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Sign \u2014 application fee",
-        "min_fee": 37.12,
+        "min_fee": 38.98,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Sign \u2014 display area fee",
-        "min_fee": 26.88,
-        "rate": 0.24,
+        "min_fee": 28.22,
+        "rate": 0.26,
         "method": "greater_of_flat_or_per_sqft",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Sign \u2014 height above grade, 1-20ft",
-        "min_fee": 26.88,
+        "min_fee": 28.22,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Sign \u2014 height above grade, 21-30ft",
-        "min_fee": 53.78,
+        "min_fee": 56.47,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Sign \u2014 height above grade, 31-40ft",
-        "min_fee": 80.71,
+        "min_fee": 84.75,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Sign \u2014 height above grade, 41-50ft",
-        "min_fee": 107.6,
+        "min_fee": 113.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Sign \u2014 height above grade, 51-60ft",
-        "min_fee": 134.52,
+        "min_fee": 142.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Sign \u2014 height above grade, over 60ft",
-        "min_fee": 188.32,
+        "min_fee": 198.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Sign \u2014 electrical amps, 1-40",
-        "min_fee": 37.67,
+        "min_fee": 39.55,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Sign \u2014 electrical amps, 41-60",
-        "min_fee": 53.78,
+        "min_fee": 56.47,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Sign \u2014 electrical amps, 61-80",
-        "min_fee": 80.71,
+        "min_fee": 84.75,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Sign \u2014 electrical amps, 81-100",
-        "min_fee": 107.6,
+        "min_fee": 113.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Sign \u2014 electrical amps, over 100",
-        "min_fee": 161.42,
+        "min_fee": 170.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Sign \u2014 banners/temporary signs, display area",
-        "min_fee": 26.88,
+        "min_fee": 28.22,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Sign registration, per 3 years",
-        "min_fee": 337.5,
+        "min_fee": 375.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire Inspection Base Fee \u2014 under 5,000sf",
-        "min_fee": 55.0,
-        "rate": null,
-        "method": "flat",
-        "notes": null,
-        "date": "2024-10-01"
-      },
-      {
-        "municipality": "City of Fort Worth TX",
-        "work_type": "Fire Inspection Base Fee \u2014 5,001-10,000sf",
         "min_fee": 60.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "City of Fort Worth TX",
+        "work_type": "Fire Inspection Base Fee \u2014 5,001-10,000sf",
+        "min_fee": 65.0,
+        "rate": null,
+        "method": "flat",
+        "notes": null,
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire Inspection Base Fee \u2014 10,001-25,000sf",
-        "min_fee": 70.0,
+        "min_fee": 75.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire Inspection Base Fee \u2014 25,001-50,000sf",
-        "min_fee": 95.0,
+        "min_fee": 100.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire Inspection Base Fee \u2014 50,001-75,000sf",
-        "min_fee": 145.0,
+        "min_fee": 150.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire Inspection Base Fee \u2014 75,001-100,000sf",
-        "min_fee": 195.0,
+        "min_fee": 205.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire Inspection Base Fee \u2014 over 100,000sf",
-        "min_fee": 195.0,
+        "min_fee": 205.0,
         "rate": 30.0,
         "method": "base_plus_per_50000sf",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
@@ -313448,286 +313780,449 @@
         "rate": null,
         "method": "per_floor",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire Sprinkler \u2014 new install, 1-20 sprinklers",
-        "min_fee": 335.0,
+        "min_fee": 350.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire Sprinkler \u2014 new install, 21-100 sprinklers",
-        "min_fee": 560.0,
+        "min_fee": 590.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire Sprinkler \u2014 new install, over 100 sprinklers",
-        "min_fee": 560.0,
-        "rate": 110.0,
+        "min_fee": 590.0,
+        "rate": 115.0,
         "method": "base_plus_per_100_sprinklers",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire Sprinkler \u2014 with fire pump, additional",
-        "min_fee": 560.0,
+        "min_fee": 590.0,
         "rate": null,
         "method": "flat_addl",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire Sprinkler \u2014 underground installation",
-        "min_fee": 225.0,
+        "min_fee": 235.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 pre-engineered kitchen hood extinguishing system, per hood",
-        "min_fee": 225.0,
+        "min_fee": 235.0,
         "rate": null,
         "method": "flat_each",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire Alarm \u2014 new install, 1-4 devices",
-        "min_fee": 335.0,
+        "min_fee": 350.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire Alarm \u2014 new install, 5-25 devices",
-        "min_fee": 560.0,
+        "min_fee": 590.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire Alarm \u2014 new install, over 25 devices",
-        "min_fee": 560.0,
-        "rate": 110.0,
+        "min_fee": 590.0,
+        "rate": 115.0,
         "method": "base_plus_per_100_devices",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 standpipe system, 1-3 risers",
-        "min_fee": 785.0,
+        "min_fee": 825.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 standpipe system, 4+ risers",
-        "min_fee": 1125.0,
+        "min_fee": 1180.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 compressed gas tank installation, per tank",
-        "min_fee": 165.0,
+        "min_fee": 175.0,
         "rate": null,
         "method": "per_tank",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 hazardous materials facility installation/construction",
-        "min_fee": 390.0,
+        "min_fee": 410.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 industrial oven installation, per oven",
-        "min_fee": 165.0,
+        "min_fee": 175.0,
         "rate": null,
         "method": "per_oven",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 LP gas tanks/facilities installation, per tank",
-        "min_fee": 165.0,
+        "min_fee": 175.0,
         "rate": null,
         "method": "per_tank",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 temporary membrane structure/tent/canopy, per event",
-        "min_fee": 165.0,
+        "min_fee": 175.0,
         "rate": null,
         "method": "per_event",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 access control systems, 1-4 devices",
-        "min_fee": 225.0,
+        "min_fee": 235.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 access control systems, 5-25 devices",
-        "min_fee": 305.0,
+        "min_fee": 320.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 additional plan review (per resubmittal)",
-        "min_fee": 225.0,
+        "min_fee": 235.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 additional inspection after allowance (hourly)",
         "min_fee": null,
-        "rate": 120.0,
+        "rate": 125.0,
         "method": "hourly",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 operational permit, hazardous materials",
-        "min_fee": 390.0,
+        "min_fee": 410.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 operational permit, high-piled storage",
-        "min_fee": 165.0,
+        "min_fee": 175.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 operational permit, hot work operations",
-        "min_fee": 80.0,
+        "min_fee": 85.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 operational permit, LP-gas",
-        "min_fee": 165.0,
+        "min_fee": 175.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 operational permit, temporary membrane structures/tents/canopies",
-        "min_fee": 280.0,
+        "min_fee": 295.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 special operational permit",
-        "min_fee": 140.0,
-        "rate": 120.0,
+        "min_fee": 145.0,
+        "rate": 125.0,
         "method": "flat_plus_hourly_beyond_1hr",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 false alarm, 3rd in 12mo",
-        "min_fee": 140.0,
+        "min_fee": 145.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 false alarm, 4th in 12mo",
-        "min_fee": 280.0,
+        "min_fee": 295.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 false alarm, 5th in 12mo",
-        "min_fee": 560.0,
+        "min_fee": 590.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 false alarm, 6th in 12mo",
-        "min_fee": 1010.0,
+        "min_fee": 1060.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Fort Worth TX",
         "work_type": "Fire \u2014 false alarm, 7th+ in 12mo",
-        "min_fee": 1685.0,
+        "min_fee": 1770.0,
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2024-10-01"
+        "date": "2026-10-01",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "City of Fort Worth TX",
+        "work_type": "Plan Review Deposit \u2014 Third Party, requiring circulation",
+        "min_fee": 51.98,
+        "rate": null,
+        "method": "flat",
+        "notes": "Deposit not required for additions/remodels to existing Group R-3 or their accessory structures",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "date": "2026-10-01",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "City of Fort Worth TX",
+        "work_type": "Plan Review Deposit \u2014 Third Party, without circulation",
+        "min_fee": 25.99,
+        "rate": null,
+        "method": "flat",
+        "notes": "Deposit not required for additions/remodels to existing Group R-3 or their accessory structures",
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "date": "2026-10-01",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "City of Fort Worth TX",
+        "work_type": "Same Day Inspection (in addition to all other fees)",
+        "min_fee": 140.0,
+        "rate": null,
+        "method": "flat",
+        "notes": null,
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "date": "2026-10-01",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "City of Fort Worth TX",
+        "work_type": "Concealed work (work requiring inspection covered before inspection), each item",
+        "min_fee": 400.0,
+        "rate": null,
+        "method": "flat_each",
+        "notes": null,
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "date": "2026-10-01",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "City of Fort Worth TX",
+        "work_type": "Mechanical \u2014 compressor unit, 30-100 tons, per ton",
+        "min_fee": 2.4,
+        "rate": null,
+        "method": "per_ton",
+        "notes": null,
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "date": "2026-10-01",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "City of Fort Worth TX",
+        "work_type": "Mechanical \u2014 roof-top unit, cooling only, 3-5 tons",
+        "min_fee": 16.46,
+        "rate": null,
+        "method": "flat",
+        "notes": null,
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "date": "2026-10-01",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "City of Fort Worth TX",
+        "work_type": "Mechanical \u2014 roof-top unit, heating+cooling, 3-5 tons",
+        "min_fee": 29.17,
+        "rate": null,
+        "method": "flat",
+        "notes": null,
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "date": "2026-10-01",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "City of Fort Worth TX",
+        "work_type": "Fire Sprinkler \u2014 each additional floor",
+        "min_fee": 95.0,
+        "rate": null,
+        "method": "flat",
+        "notes": null,
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "date": "2026-10-01",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "City of Fort Worth TX",
+        "work_type": "Fire Alarm \u2014 each additional panel or floor",
+        "min_fee": 95.0,
+        "rate": null,
+        "method": "flat_each",
+        "notes": null,
+        "source": "City of Fort Worth Ordinance No. 26-28781 (FY 2026-27 fee ordinance), Chapter 7 Sec. 119 Fee Tables 1-A to 1-K, Sign Table 5.01, Fire Code Appendix H/I tables (fortworthtexas.gov, development-services fee-schedule-oct-2026.pdf)",
+        "date": "2026-10-01",
+        "last_verified": "2026-12-01"
       },
       {
         "municipality": "City of Arlington TX",
