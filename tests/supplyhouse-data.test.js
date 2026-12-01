@@ -92,7 +92,9 @@ check('Broward roofing + city permits → still medium (no local roofing quote)'
 console.log('\n=== invalid_cross_market_copy rows never reach the model ===');
 const chi=batch.find(m=>m.market==='Chicago');
 const invalidCount=chi.materials.filter(r=>r.tier==='invalid_cross_market_copy').length;
-check(`Chicago batch actually contains invalid rows to test against (${invalidCount} found)`, invalidCount>0);
+// The 14 invalid Home Depot copies were removed from Chicago/Detroit 2026-12-01 (baseline list loaded instead);
+// the app-side filter below stays as the guard for any future invalid rows.
+check(`Chicago batch carries no invalid cross-market copies (${invalidCount} found)`, invalidCount===0);
 check('fetchMarketPricing strips invalid_cross_market_copy after fetch',
   /tier!=='invalid_cross_market_copy'/.test(html));
 check('the filter runs on the ingestion path, not buried in an unrelated function',
