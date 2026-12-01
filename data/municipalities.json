@@ -5751,5 +5751,39 @@
     "lat": 35.9158,
     "lng": -78.4631,
     "permitsBy": "county"
+  },
+  {
+    "name": "Charleston",
+    "market": "Charleston",
+    "state": "SC",
+    "county": "Charleston",
+    "lat": 32.828,
+    "lng": -79.9729,
+    "note": "Spans Charleston County, Berkeley County"
+  },
+  {
+    "name": "Mount Pleasant",
+    "market": "Charleston",
+    "state": "SC",
+    "county": "Charleston",
+    "lat": 32.8084,
+    "lng": -79.865
+  },
+  {
+    "name": "North Charleston",
+    "market": "Charleston",
+    "state": "SC",
+    "county": "Charleston",
+    "lat": 32.9179,
+    "lng": -80.065,
+    "note": "Spans Charleston County, Berkeley County, Dorchester County"
+  },
+  {
+    "name": "Goose Creek",
+    "market": "Charleston",
+    "state": "SC",
+    "county": "Berkeley",
+    "lat": 32.9949,
+    "lng": -80.0092
   }
 ]

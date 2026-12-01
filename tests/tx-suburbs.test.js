@@ -89,6 +89,12 @@ const hasHills=r=>(r.permits||[]).some(x=>/Hillsborough/.test(x.municipality||''
   { const r=await P.marketPayload('Holly Springs, GA'); check(`'Holly Springs, GA' stays Atlanta (got ${r.market})`, r.market==='Atlanta'); }
   for(const t of []){ const r=await P.marketPayload(t);
     check(`'${t}' -> Raleigh, Wake County stand-in, no City of Raleigh rows borrowed (${r.permitScope}, ${munis(r)})`, r.market==='Raleigh'&&r.permitScope==='county-fallback'&&munis(r).join()==='Wake County NC'); }
+  console.log('\n=== Charleston SC area + Fort Worth FY27 (2026-12-01) ===');
+  { const r=await P.marketPayload('Charleston, SC'); check(`'Charleston, SC' keeps its own city rows (${r.permitScope}, ${munis(r)})`, r.market==='Charleston'&&munis(r).join()==='City of Charleston SC'); }
+  for(const [t,muni,miss] of [['Mount Pleasant, SC','Town of Mount Pleasant SC','["electrical","plumbing","mechanical","roofing"]'],['North Charleston, SC','City of North Charleston SC','["roofing"]'],['Goose Creek, SC','City of Goose Creek SC','["roofing"]']]){ const r=await P.marketPayload(t);
+    check(`'${t}' -> Charleston, its own rows, missing ${miss} (${r.permitScope}, ${munis(r)[0]})`, r.market==='Charleston'&&munis(r)[0]===muni&&!munis(r).includes('City of Charleston SC')&&JSON.stringify(r.permitMissing||[])===miss, JSON.stringify(r.permitMissing)); }
+  for(const [t,mk] of [['Mount Pleasant, NC','Charlotte'],['Mount Pleasant, TN','Nashville']]){ const r=await P.marketPayload(t); check(`same-name '${t}' stays ${mk} (got ${r&&r.market})`, r&&r.market===mk); }
+  { const r=await P.marketPayload('Fort Worth, TX'); check(`'Fort Worth, TX' -> FY27 rows (Ord. 26-28781), complete (${r.permitScope})`, r.market==='Fort Worth'&&munis(r).join()==='City of Fort Worth TX'&&r.permits.every(x=>x.date==='2026-10-01')&&!(r.permitMissing||[]).length, JSON.stringify(r.permitMissing)); }
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail?1:0);
 })().catch(e=>{console.error(e);process.exit(1);});
