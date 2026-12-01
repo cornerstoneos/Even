@@ -86,6 +86,7 @@ const hasHills=r=>(r.permits||[]).some(x=>/Hillsborough/.test(x.municipality||''
     check(`'${t}' -> Raleigh, its own rows, missing ${miss} (${r.permitScope}, ${munis(r)[0]})`, r.market==='Raleigh'&&munis(r)[0]===muni&&JSON.stringify(r.permitMissing||[])===miss, JSON.stringify(r.permitMissing)); }
   { const r=await P.marketPayload('Conroe, TX'); check(`'Conroe, TX' -> own rows, roofing missing (${r.permitScope})`, r.market==='Houston'&&munis(r)[0]==='City of Conroe TX'&&JSON.stringify(r.permitMissing)==='["roofing"]', JSON.stringify(r.permitMissing)); }
   { const r=await P.marketPayload('Cedar Park, TX'); check(`'Cedar Park, TX' -> own rows, roofing missing (${r.permitScope})`, r.market==='Austin'&&munis(r)[0]==='City of Cedar Park TX'&&JSON.stringify(r.permitMissing)==='["roofing"]', JSON.stringify(r.permitMissing)); }
+  { const r=await P.marketPayload('Kyle, TX'); check(`'Kyle, TX' -> own FY26 rows, trade fees by inspection so partial (${r.permitScope})`, r.market==='Austin'&&munis(r)[0]==='City of Kyle TX'&&r.permitScope==='municipality-partial', JSON.stringify(r.permitMissing)); }
   { const r=await P.marketPayload('Holly Springs, GA'); check(`'Holly Springs, GA' stays Atlanta (got ${r.market})`, r.market==='Atlanta'); }
   for(const t of []){ const r=await P.marketPayload(t);
     check(`'${t}' -> Raleigh, Wake County stand-in, no City of Raleigh rows borrowed (${r.permitScope}, ${munis(r)})`, r.market==='Raleigh'&&r.permitScope==='county-fallback'&&munis(r).join()==='Wake County NC'); }
