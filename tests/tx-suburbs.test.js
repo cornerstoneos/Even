@@ -56,7 +56,7 @@ const hasHills=r=>(r.permits||[]).some(x=>/Hillsborough/.test(x.municipality||''
     check(`'${t}' -> its own rows (${r.permitScope}, ${munis(r)})`, r.market===mk&&munis(r).includes(muni)&&(complete?r.permitScope==='municipality'&&!(r.permitMissing||[]).length:true), JSON.stringify(r.permitMissing));
   }
   { const r=await P.marketPayload('Tucson, AZ');
-    check(`'Tucson, AZ' -> City of Tucson FY27 rows, partial: only roofing missing (${r.permitScope}, ${JSON.stringify(r.permitMissing)})`, munis(r).join()==='City of Tucson AZ'&&JSON.stringify(r.permitMissing)==='["roofing"]'); }
+    check(`'Tucson, AZ' -> City of Tucson FY27 rows, partial: only roofing missing (${r.permitScope}, ${JSON.stringify(r.permitMissing)})`, munis(r)[0]==='City of Tucson AZ'&&JSON.stringify(r.permitMissing)==='["roofing"]'&&munis(r).slice(1).every(x=>x==='Pima County AZ')); }
   for(const t of ['Memphis, TN','Germantown, TN']){ const r=await P.marketPayload(t);
     check(`'${t}' -> county-issued Memphis/Shelby rows (${r.permitScope})`, r.permitScope==='county-issued'&&munis(r).every(x=>/Shelby County TN/.test(x))&&munis(r).length===1); }
   { const r=await P.marketPayload('Murfreesboro, TN');
@@ -87,13 +87,18 @@ const hasHills=r=>(r.permits||[]).some(x=>/Hillsborough/.test(x.municipality||''
   { const r=await P.marketPayload('Conroe, TX'); check(`'Conroe, TX' -> own rows, roofing missing (${r.permitScope})`, r.market==='Houston'&&munis(r)[0]==='City of Conroe TX'&&JSON.stringify(r.permitMissing)==='["roofing"]', JSON.stringify(r.permitMissing)); }
   { const r=await P.marketPayload('Cedar Park, TX'); check(`'Cedar Park, TX' -> own rows, roofing missing (${r.permitScope})`, r.market==='Austin'&&munis(r)[0]==='City of Cedar Park TX'&&JSON.stringify(r.permitMissing)==='["roofing"]', JSON.stringify(r.permitMissing)); }
   { const r=await P.marketPayload('Kyle, TX'); check(`'Kyle, TX' -> own FY26 rows, trade fees by inspection so partial (${r.permitScope})`, r.market==='Austin'&&munis(r)[0]==='City of Kyle TX'&&r.permitScope==='municipality-partial', JSON.stringify(r.permitMissing)); }
-  { const r=await P.marketPayload('Summerville, SC'); check(`'Summerville, SC' -> Charleston, own rows, roofing missing (${r.permitScope}, ${munis(r)[0]})`, r.market==='Charleston'&&munis(r)[0]==='Town of Summerville SC'&&JSON.stringify(r.permitMissing)==='["roofing"]', JSON.stringify(r.permitMissing)); }
+  { const r=await P.marketPayload('Summerville, SC'); check(`'Summerville, SC' -> Charleston, own rows, complete with re-roof under the building permit (${r.permitScope}, ${munis(r)[0]})`, r.market==='Charleston'&&munis(r)[0]==='Town of Summerville SC'&&!(r.permitMissing||[]).length, JSON.stringify(r.permitMissing)); }
+  for(const [t,mk,muni] of [['Hendersonville, TN','Nashville','City of Hendersonville TN'],['Gallatin, TN','Nashville','City of Gallatin TN'],['Lebanon, TN','Nashville','City of Lebanon TN'],['La Vergne, TN','Nashville','City of La Vergne TN'],['Nolensville, TN','Nashville','Town of Nolensville TN'],['Bartlett, TN','Memphis','City of Bartlett TN'],['Lakeland, TN','Memphis','City of Lakeland TN']]){ const r=await P.marketPayload(t);
+    check(`'${t}' -> ${mk}, its own rows (${r.permitScope}, ${munis(r)[0]})`, r.market===mk&&munis(r)[0]===muni, JSON.stringify(r.permitMissing)); }
+  for(const [t,mk] of [['Nashville, TN','Nashville'],['North Charleston, SC','Charleston'],['Goose Creek, SC','Charleston']]){ const r=await P.marketPayload(t);
+    check(`'${t}' complete with the re-roof row (${r.permitScope})`, r.market===mk&&!(r.permitMissing||[]).length, JSON.stringify(r.permitMissing)); }
+  { const r=await P.marketPayload('Millington, TN'); check(`'Millington, TN' -> Shelby County rows (county-issued) (${r.permitScope})`, r.market==='Memphis'&&r.permitScope==='county-issued', r.permitScope); }
   { const r=await P.marketPayload('Holly Springs, GA'); check(`'Holly Springs, GA' stays Atlanta (got ${r.market})`, r.market==='Atlanta'); }
   for(const t of []){ const r=await P.marketPayload(t);
     check(`'${t}' -> Raleigh, Wake County stand-in, no City of Raleigh rows borrowed (${r.permitScope}, ${munis(r)})`, r.market==='Raleigh'&&r.permitScope==='county-fallback'&&munis(r).join()==='Wake County NC'); }
   console.log('\n=== Charleston SC area + Fort Worth FY27 (2026-12-01) ===');
   { const r=await P.marketPayload('Charleston, SC'); check(`'Charleston, SC' keeps its own city rows (${r.permitScope}, ${munis(r)})`, r.market==='Charleston'&&munis(r).join()==='City of Charleston SC'); }
-  for(const [t,muni,miss] of [['Mount Pleasant, SC','Town of Mount Pleasant SC','["electrical","plumbing","mechanical","roofing"]'],['North Charleston, SC','City of North Charleston SC','["roofing"]'],['Goose Creek, SC','City of Goose Creek SC','["roofing"]']]){ const r=await P.marketPayload(t);
+  for(const [t,muni,miss] of [['Mount Pleasant, SC','Town of Mount Pleasant SC','["electrical","plumbing","mechanical"]'],['North Charleston, SC','City of North Charleston SC','[]'],['Goose Creek, SC','City of Goose Creek SC','[]']]){ const r=await P.marketPayload(t);
     check(`'${t}' -> Charleston, its own rows, missing ${miss} (${r.permitScope}, ${munis(r)[0]})`, r.market==='Charleston'&&munis(r)[0]===muni&&!munis(r).includes('City of Charleston SC')&&JSON.stringify(r.permitMissing||[])===miss, JSON.stringify(r.permitMissing)); }
   for(const [t,mk] of [['Mount Pleasant, NC','Charlotte'],['Mount Pleasant, TN','Nashville']]){ const r=await P.marketPayload(t); check(`same-name '${t}' stays ${mk} (got ${r&&r.market})`, r&&r.market===mk); }
   { const r=await P.marketPayload('Fort Worth, TX'); check(`'Fort Worth, TX' -> FY27 rows (Ord. 26-28781), complete (${r.permitScope})`, r.market==='Fort Worth'&&munis(r).join()==='City of Fort Worth TX'&&r.permits.every(x=>x.date==='2026-10-01')&&!(r.permitMissing||[]).length, JSON.stringify(r.permitMissing)); }

@@ -5444,7 +5444,8 @@
     "state": "TN",
     "county": "Shelby",
     "lat": 35.3337,
-    "lng": -89.8995
+    "lng": -89.8995,
+    "permitsBy": "county"
   },
   {
     "name": "Mitchellville",
