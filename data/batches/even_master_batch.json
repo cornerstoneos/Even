@@ -188450,6 +188450,160 @@
         "source": "City of North Charleston Permit Fees web page, Building Inspections (northcharleston.org/business/construction_and_development/permits/permit_fees.php)",
         "date": "",
         "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "Town of Summerville SC",
+        "work_type": "Administrative fee, each permit issued",
+        "min_fee": 30.0,
+        "rate": "$30",
+        "method": "flat",
+        "notes": "Undated document: current posted schedule on the town Building Department page (checked 2026-12-01); its valuation table is the 2024 IBC Square Foot Construction Costs, so it was issued 2024 or later; date unknown. Plus a $30 administrative fee per permit and a plan review fee of half the permit fee.",
+        "source": "Town of Summerville Schedule of Permit Fees (summervillesc.gov, DocumentCenter/View/5601, linked as \"Schedule of Fees\" on the Building Department page)",
+        "date": "",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "Town of Summerville SC",
+        "work_type": "Building permit by total valuation",
+        "min_fee": 50.0,
+        "rate": "$1,000 and less: no fee unless inspection required ($15 per inspection) | $1,000-$50,000: $50 for the first $1,000 + $5 per additional $1,000 | $50,000-$100,000: $310 for the first $50,000 + $4 per additional $1,000 | $100,000-$500,000: $510 for the first $100,000 + $3 per additional $1,000 | $500,000 and up: $1,710 for the first $500,000 + $2 per additional $1,000",
+        "method": "tiered",
+        "notes": "New buildings valued at ICC cost per sq ft by occupancy and construction type; renovations use the contract amount. Permanent signs and fire hood/sprinkler/alarm systems use this same table. Undated document: current posted schedule on the town Building Department page (checked 2026-12-01); its valuation table is the 2024 IBC Square Foot Construction Costs, so it was issued 2024 or later; date unknown. Plus a $30 administrative fee per permit and a plan review fee of half the permit fee.",
+        "source": "Town of Summerville Schedule of Permit Fees (summervillesc.gov, DocumentCenter/View/5601, linked as \"Schedule of Fees\" on the Building Department page)",
+        "date": "",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "Town of Summerville SC",
+        "work_type": "Plan review fee",
+        "min_fee": 0.0,
+        "rate": "1/2 of the permit fee, due at application",
+        "method": "percent_of_permit_fee",
+        "notes": "Undated document: current posted schedule on the town Building Department page (checked 2026-12-01); its valuation table is the 2024 IBC Square Foot Construction Costs, so it was issued 2024 or later; date unknown. Plus a $30 administrative fee per permit and a plan review fee of half the permit fee.",
+        "source": "Town of Summerville Schedule of Permit Fees (summervillesc.gov, DocumentCenter/View/5601, linked as \"Schedule of Fees\" on the Building Department page)",
+        "date": "",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "Town of Summerville SC",
+        "work_type": "Mechanical permit",
+        "min_fee": 50.0,
+        "rate": "$30 issuing + $20 for the first $1,000 of installation valuation + $2 per additional $1,000",
+        "method": "first_plus_addl",
+        "notes": "Undated document: current posted schedule on the town Building Department page (checked 2026-12-01); its valuation table is the 2024 IBC Square Foot Construction Costs, so it was issued 2024 or later; date unknown. Plus a $30 administrative fee per permit and a plan review fee of half the permit fee.",
+        "source": "Town of Summerville Schedule of Permit Fees (summervillesc.gov, DocumentCenter/View/5601, linked as \"Schedule of Fees\" on the Building Department page)",
+        "date": "",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "Town of Summerville SC",
+        "work_type": "Plumbing permit",
+        "min_fee": 30.0,
+        "rate": "$30 issuing + $3.50 per fixture, floor drain or trap | house sewer $10 | septic tank or grease trap $20 | water heater and/or vent $3.50 | water piping or treatment equipment $10 | drain/vent repair $10 | backflow devices 1-5 $3.50, over 5 $1.50 each",
+        "method": "first_plus_addl",
+        "notes": "Undated document: current posted schedule on the town Building Department page (checked 2026-12-01); its valuation table is the 2024 IBC Square Foot Construction Costs, so it was issued 2024 or later; date unknown. Plus a $30 administrative fee per permit and a plan review fee of half the permit fee.",
+        "source": "Town of Summerville Schedule of Permit Fees (summervillesc.gov, DocumentCenter/View/5601, linked as \"Schedule of Fees\" on the Building Department page)",
+        "date": "",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "Town of Summerville SC",
+        "work_type": "Electrical permit",
+        "min_fee": 30.0,
+        "rate": "$30 issuing + $0.25 per amp (new installation: service main disconnect + all distribution panel disconnects; service upgrade: new main disconnect; added sub-panel: $0.25 per amp, minimum $10)",
+        "method": "base_plus_marginal",
+        "notes": "Undated document: current posted schedule on the town Building Department page (checked 2026-12-01); its valuation table is the 2024 IBC Square Foot Construction Costs, so it was issued 2024 or later; date unknown. Plus a $30 administrative fee per permit and a plan review fee of half the permit fee.",
+        "source": "Town of Summerville Schedule of Permit Fees (summervillesc.gov, DocumentCenter/View/5601, linked as \"Schedule of Fees\" on the Building Department page)",
+        "date": "",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "Town of Summerville SC",
+        "work_type": "Gas permit",
+        "min_fee": 20.0,
+        "rate": "$20 issuing + $10 for 1-4 outlets + $2 each additional outlet over 4",
+        "method": "first_plus_addl",
+        "notes": "Undated document: current posted schedule on the town Building Department page (checked 2026-12-01); its valuation table is the 2024 IBC Square Foot Construction Costs, so it was issued 2024 or later; date unknown. Plus a $30 administrative fee per permit and a plan review fee of half the permit fee.",
+        "source": "Town of Summerville Schedule of Permit Fees (summervillesc.gov, DocumentCenter/View/5601, linked as \"Schedule of Fees\" on the Building Department page)",
+        "date": "",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "Town of Summerville SC",
+        "work_type": "Swimming pool permit",
+        "min_fee": 30.0,
+        "rate": "Public pools $50 | private pools $30",
+        "method": "flat_by_class",
+        "notes": "Undated document: current posted schedule on the town Building Department page (checked 2026-12-01); its valuation table is the 2024 IBC Square Foot Construction Costs, so it was issued 2024 or later; date unknown. Plus a $30 administrative fee per permit and a plan review fee of half the permit fee.",
+        "source": "Town of Summerville Schedule of Permit Fees (summervillesc.gov, DocumentCenter/View/5601, linked as \"Schedule of Fees\" on the Building Department page)",
+        "date": "",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "Town of Summerville SC",
+        "work_type": "Demolition permit",
+        "min_fee": 50.0,
+        "rate": "0 up to 100,000 cu ft $50 | 100,000 cu ft and over $0.51 per 1,000 cu ft",
+        "method": "tiered",
+        "notes": "Undated document: current posted schedule on the town Building Department page (checked 2026-12-01); its valuation table is the 2024 IBC Square Foot Construction Costs, so it was issued 2024 or later; date unknown. Plus a $30 administrative fee per permit and a plan review fee of half the permit fee.",
+        "source": "Town of Summerville Schedule of Permit Fees (summervillesc.gov, DocumentCenter/View/5601, linked as \"Schedule of Fees\" on the Building Department page)",
+        "date": "",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "Town of Summerville SC",
+        "work_type": "Moving a building",
+        "min_fee": 100.0,
+        "rate": "$100",
+        "method": "flat",
+        "notes": "Undated document: current posted schedule on the town Building Department page (checked 2026-12-01); its valuation table is the 2024 IBC Square Foot Construction Costs, so it was issued 2024 or later; date unknown. Plus a $30 administrative fee per permit and a plan review fee of half the permit fee.",
+        "source": "Town of Summerville Schedule of Permit Fees (summervillesc.gov, DocumentCenter/View/5601, linked as \"Schedule of Fees\" on the Building Department page)",
+        "date": "",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "Town of Summerville SC",
+        "work_type": "Mobile home or construction trailer set-up permit",
+        "min_fee": 50.0,
+        "rate": "$50",
+        "method": "flat",
+        "notes": "Undated document: current posted schedule on the town Building Department page (checked 2026-12-01); its valuation table is the 2024 IBC Square Foot Construction Costs, so it was issued 2024 or later; date unknown. Plus a $30 administrative fee per permit and a plan review fee of half the permit fee.",
+        "source": "Town of Summerville Schedule of Permit Fees (summervillesc.gov, DocumentCenter/View/5601, linked as \"Schedule of Fees\" on the Building Department page)",
+        "date": "",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "Town of Summerville SC",
+        "work_type": "Re-inspection fee (after two inspections for the same defect)",
+        "min_fee": 150.0,
+        "rate": "$150",
+        "method": "flat",
+        "notes": "Undated document: current posted schedule on the town Building Department page (checked 2026-12-01); its valuation table is the 2024 IBC Square Foot Construction Costs, so it was issued 2024 or later; date unknown. Plus a $30 administrative fee per permit and a plan review fee of half the permit fee.",
+        "source": "Town of Summerville Schedule of Permit Fees (summervillesc.gov, DocumentCenter/View/5601, linked as \"Schedule of Fees\" on the Building Department page)",
+        "date": "",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "Town of Summerville SC",
+        "work_type": "Inspection for re-connection (electricity or gas)",
+        "min_fee": 10.0,
+        "rate": "$10",
+        "method": "flat",
+        "notes": "Undated document: current posted schedule on the town Building Department page (checked 2026-12-01); its valuation table is the 2024 IBC Square Foot Construction Costs, so it was issued 2024 or later; date unknown. Plus a $30 administrative fee per permit and a plan review fee of half the permit fee.",
+        "source": "Town of Summerville Schedule of Permit Fees (summervillesc.gov, DocumentCenter/View/5601, linked as \"Schedule of Fees\" on the Building Department page)",
+        "date": "",
+        "last_verified": "2026-12-01"
+      },
+      {
+        "municipality": "Town of Summerville SC",
+        "work_type": "Temporary sign permit (30 days)",
+        "min_fee": 10.0,
+        "rate": "$10",
+        "method": "flat",
+        "notes": "Undated document: current posted schedule on the town Building Department page (checked 2026-12-01); its valuation table is the 2024 IBC Square Foot Construction Costs, so it was issued 2024 or later; date unknown. Plus a $30 administrative fee per permit and a plan review fee of half the permit fee.",
+        "source": "Town of Summerville Schedule of Permit Fees (summervillesc.gov, DocumentCenter/View/5601, linked as \"Schedule of Fees\" on the Building Department page)",
+        "date": "",
+        "last_verified": "2026-12-01"
       }
     ],
     "source": "City of Charleston SC Building Inspections Division, Building and Trade Permit Fee Schedule (Ordinances 2017-131, 2019-064, 2019-072, effective 10/1/2019 -- still the current linked document per city's 2026 permitting guidance pages)"
