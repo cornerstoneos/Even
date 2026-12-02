@@ -402630,7 +402630,9 @@
         "rate": 2.5,
         "method": "percent_of_permit_value_with_min",
         "notes": "Applies to all permits per FL Statutes 553.721/468.631, not included in fees below",
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402639,7 +402641,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402648,7 +402652,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402657,7 +402663,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402666,7 +402674,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402675,7 +402685,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402684,7 +402696,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402693,7 +402707,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402702,7 +402718,9 @@
         "rate": 60.0,
         "method": "base_plus_per_unit",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402711,7 +402729,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402720,7 +402740,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402729,7 +402751,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402738,7 +402762,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402747,7 +402773,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402756,61 +402784,75 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
-        "work_type": "Blanket Permit, per site \u2014 commercial",
+        "work_type": "Blanket Permit (Public Buildings annual facility), per site \u2014 commercial",
         "min_fee": 1695.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2023-02-16"
+        "notes": "Label clarified 2026-12-02 to match the schedule section; amount unchanged.",
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
-        "work_type": "Annual Facility Permit (Public Buildings) \u2014 Major, >200,000sf",
+        "work_type": "Annual Facility Permit (Private Buildings) \u2014 Major, >200,000sf",
         "min_fee": 1577.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2023-02-16"
+        "notes": "Label corrected 2026-12-02 (public/private columns were swapped); amount unchanged.",
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
-        "work_type": "Annual Facility Permit (Public Buildings) \u2014 Medium, 50,000-200,000sf",
+        "work_type": "Annual Facility Permit (Private Buildings) \u2014 Medium, 50,000-200,000sf",
         "min_fee": 752.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2023-02-16"
+        "notes": "Label corrected 2026-12-02 (public/private columns were swapped); amount unchanged.",
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
-        "work_type": "Annual Facility Permit (Private Buildings) \u2014 Major, >50,000sf",
+        "work_type": "Annual Facility Permit (Public Buildings) \u2014 Major, >50,000sf",
         "min_fee": 980.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2023-02-16"
+        "notes": "Label corrected 2026-12-02 (public/private columns were swapped); amount unchanged.",
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
-        "work_type": "Annual Facility Permit (Private Buildings) \u2014 Medium/Small, <50,000sf",
+        "work_type": "Annual Facility Permit (Public or Private Buildings) \u2014 Medium/Small, <50,000sf",
         "min_fee": 513.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2023-02-16"
+        "notes": "Label corrected 2026-12-02 (public/private columns were swapped); amount unchanged. The schedule lists $513 for Public Medium (<50,000 sq ft) and Private Small (<50,000 sq ft).",
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
-        "work_type": "Petroleum Terminal Facility, <200,000sf",
+        "work_type": "Annual Facility Permit (Private Buildings) \u2014 Petroleum Terminal Facility, <200,000sf",
         "min_fee": 1347.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2023-02-16"
+        "notes": "Label clarified 2026-12-02 to match the schedule section; amount unchanged.",
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402819,7 +402861,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402828,7 +402872,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402837,7 +402883,9 @@
         "rate": 60.0,
         "method": "base_plus_per_unit",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402846,7 +402894,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402855,7 +402905,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402864,7 +402916,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402873,7 +402927,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402882,7 +402938,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402891,7 +402949,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402900,7 +402960,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402909,7 +402971,9 @@
         "rate": 60.0,
         "method": "base_plus_per_unit",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402918,7 +402982,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402927,7 +402993,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402936,7 +403004,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402945,7 +403015,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402954,7 +403026,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402963,7 +403037,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402972,7 +403048,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402981,7 +403059,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402990,7 +403070,9 @@
         "rate": 60.0,
         "method": "base_plus_per_unit",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -402999,7 +403081,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -403008,7 +403092,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -403017,7 +403103,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -403026,7 +403114,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -403035,7 +403125,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -403044,7 +403136,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -403053,7 +403147,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -403062,7 +403158,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -403071,7 +403169,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -403080,7 +403180,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -403089,7 +403191,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -403098,7 +403202,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Tampa FL",
@@ -403107,7 +403213,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-02-16"
+        "date": "2023-02-16",
+        "source": "City of Tampa Development & Growth Management, Construction Services Division, Trade Permit Fee Schedule, effective Oct 1, 2018, updated 2/16/2023 (tampa.gov/sites/default/files/document/2026/trade_permit_fee_schedule_ada.pdf, re-posted Aug 2026)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "Hillsborough County FL",
