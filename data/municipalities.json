@@ -5976,5 +5976,344 @@
     "lat": 36.0743,
     "lng": -79.5631,
     "permitsBy": "county"
+  },
+  {
+    "name": "Minneapolis",
+    "market": "Minneapolis",
+    "state": "MN",
+    "county": "Hennepin",
+    "lat": 44.9778,
+    "lng": -93.265
+  },
+  {
+    "name": "Lakeville",
+    "market": "Minneapolis",
+    "state": "MN",
+    "county": "Dakota",
+    "lat": 44.6497,
+    "lng": -93.2427
+  },
+  {
+    "name": "Maple Grove",
+    "market": "Minneapolis",
+    "state": "MN",
+    "county": "Hennepin",
+    "lat": 45.0725,
+    "lng": -93.4558
+  },
+  {
+    "name": "Bloomington",
+    "market": "Minneapolis",
+    "state": "MN",
+    "county": "Hennepin",
+    "lat": 44.8408,
+    "lng": -93.2983
+  },
+  {
+    "name": "Chicago",
+    "market": "Chicago",
+    "state": "IL",
+    "county": "Cook",
+    "lat": 41.8781,
+    "lng": -87.6298
+  },
+  {
+    "name": "Elgin",
+    "market": "Chicago",
+    "state": "IL",
+    "county": "Kane",
+    "lat": 42.0354,
+    "lng": -88.2826,
+    "note": "Spans Kane County, Cook County"
+  },
+  {
+    "name": "Milwaukee",
+    "market": "Milwaukee",
+    "state": "WI",
+    "county": "Milwaukee",
+    "lat": 43.0389,
+    "lng": -87.9065
+  },
+  {
+    "name": "Waukesha",
+    "market": "Milwaukee",
+    "state": "WI",
+    "county": "Waukesha",
+    "lat": 43.0117,
+    "lng": -88.2315
+  },
+  {
+    "name": "Kansas City",
+    "market": "Kansas City",
+    "state": "MO",
+    "county": "Jackson",
+    "lat": 39.0997,
+    "lng": -94.5786,
+    "note": "Spans Jackson County, Clay County, Platte County, Cass County"
+  },
+  {
+    "name": "Lee's Summit",
+    "market": "Kansas City",
+    "state": "MO",
+    "county": "Jackson",
+    "lat": 38.9108,
+    "lng": -94.3822
+  },
+  {
+    "name": "Detroit",
+    "market": "Detroit",
+    "state": "MI",
+    "county": "Wayne",
+    "lat": 42.3314,
+    "lng": -83.0458
+  },
+  {
+    "name": "Troy",
+    "market": "Detroit",
+    "state": "MI",
+    "county": "Oakland",
+    "lat": 42.6064,
+    "lng": -83.1498
+  },
+  {
+    "name": "Novi",
+    "market": "Detroit",
+    "state": "MI",
+    "county": "Oakland",
+    "lat": 42.4806,
+    "lng": -83.4755
+  },
+  {
+    "name": "Sterling Heights",
+    "market": "Detroit",
+    "state": "MI",
+    "county": "Macomb",
+    "lat": 42.5803,
+    "lng": -83.0302
+  },
+  {
+    "name": "Macomb Township",
+    "market": "Detroit",
+    "state": "MI",
+    "county": "Macomb",
+    "lat": 42.6648,
+    "lng": -82.93
+  },
+  {
+    "name": "Canton Township",
+    "market": "Detroit",
+    "state": "MI",
+    "county": "Wayne",
+    "lat": 42.3087,
+    "lng": -83.4822
+  },
+  {
+    "name": "Columbus",
+    "market": "Columbus",
+    "state": "OH",
+    "county": "Franklin",
+    "lat": 39.9612,
+    "lng": -82.9988
+  },
+  {
+    "name": "Dublin",
+    "market": "Columbus",
+    "state": "OH",
+    "county": "Franklin",
+    "lat": 40.0992,
+    "lng": -83.1141
+  },
+  {
+    "name": "Grove City",
+    "market": "Columbus",
+    "state": "OH",
+    "county": "Franklin",
+    "lat": 39.8815,
+    "lng": -83.093
+  },
+  {
+    "name": "Indianapolis",
+    "market": "Indianapolis",
+    "state": "IN",
+    "county": "Marion",
+    "lat": 39.7684,
+    "lng": -86.1581
+  },
+  {
+    "name": "Carmel",
+    "market": "Indianapolis",
+    "state": "IN",
+    "county": "Hamilton",
+    "lat": 39.9784,
+    "lng": -86.118
+  },
+  {
+    "name": "Greenwood",
+    "market": "Indianapolis",
+    "state": "IN",
+    "county": "Johnson",
+    "lat": 39.6137,
+    "lng": -86.1067
+  },
+  {
+    "name": "Westfield",
+    "market": "Indianapolis",
+    "state": "IN",
+    "county": "Hamilton",
+    "lat": 40.0428,
+    "lng": -86.1275
+  },
+  {
+    "name": "Washington",
+    "market": "Washington DC",
+    "state": "DC",
+    "county": "District of Columbia",
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "aliases": [
+      "Washington DC",
+      "Washington, DC",
+      "Washington D.C.",
+      "District of Columbia"
+    ]
+  },
+  {
+    "name": "Reston",
+    "market": "Washington DC",
+    "state": "VA",
+    "county": "Fairfax",
+    "lat": 38.9586,
+    "lng": -77.357,
+    "unincorporated": true
+  },
+  {
+    "name": "McLean",
+    "market": "Washington DC",
+    "state": "VA",
+    "county": "Fairfax",
+    "lat": 38.9339,
+    "lng": -77.1773,
+    "unincorporated": true
+  },
+  {
+    "name": "Annandale",
+    "market": "Washington DC",
+    "state": "VA",
+    "county": "Fairfax",
+    "lat": 38.8304,
+    "lng": -77.1964,
+    "unincorporated": true
+  },
+  {
+    "name": "Springfield",
+    "market": "Washington DC",
+    "state": "VA",
+    "county": "Fairfax",
+    "lat": 38.7893,
+    "lng": -77.1872,
+    "unincorporated": true
+  },
+  {
+    "name": "Centreville",
+    "market": "Washington DC",
+    "state": "VA",
+    "county": "Fairfax",
+    "lat": 38.8404,
+    "lng": -77.4289,
+    "unincorporated": true
+  },
+  {
+    "name": "Boston",
+    "market": "Boston",
+    "state": "MA",
+    "county": "Suffolk",
+    "lat": 42.3601,
+    "lng": -71.0589
+  },
+  {
+    "name": "Cambridge",
+    "market": "Boston",
+    "state": "MA",
+    "county": "Middlesex",
+    "lat": 42.3736,
+    "lng": -71.1097
+  },
+  {
+    "name": "Worcester",
+    "market": "Boston",
+    "state": "MA",
+    "county": "Worcester",
+    "lat": 42.2626,
+    "lng": -71.8023
+  },
+  {
+    "name": "Baltimore",
+    "market": "Baltimore",
+    "state": "MD",
+    "county": "Baltimore City",
+    "lat": 39.2904,
+    "lng": -76.6122
+  },
+  {
+    "name": "Glen Burnie",
+    "market": "Baltimore",
+    "state": "MD",
+    "county": "Anne Arundel",
+    "lat": 39.1626,
+    "lng": -76.6247,
+    "unincorporated": true
+  },
+  {
+    "name": "Severna Park",
+    "market": "Baltimore",
+    "state": "MD",
+    "county": "Anne Arundel",
+    "lat": 39.0704,
+    "lng": -76.5452,
+    "unincorporated": true
+  },
+  {
+    "name": "Odenton",
+    "market": "Baltimore",
+    "state": "MD",
+    "county": "Anne Arundel",
+    "lat": 39.084,
+    "lng": -76.7,
+    "unincorporated": true
+  },
+  {
+    "name": "Ellicott City",
+    "market": "Baltimore",
+    "state": "MD",
+    "county": "Howard",
+    "lat": 39.2673,
+    "lng": -76.7983,
+    "unincorporated": true
+  },
+  {
+    "name": "Columbia",
+    "market": "Baltimore",
+    "state": "MD",
+    "county": "Howard",
+    "lat": 39.2037,
+    "lng": -76.861,
+    "unincorporated": true,
+    "note": "Columbia, Maryland (Howard County, unincorporated); not the Columbia SC market"
+  },
+  {
+    "name": "Philadelphia",
+    "market": "Philadelphia",
+    "state": "PA",
+    "county": "Philadelphia",
+    "lat": 39.9526,
+    "lng": -75.1652
+  },
+  {
+    "name": "Middletown Township",
+    "market": "Philadelphia",
+    "state": "PA",
+    "county": "Bucks",
+    "lat": 40.1773,
+    "lng": -74.9066
   }
 ]
