@@ -366793,8 +366793,10 @@
         "min_fee": 208.4,
         "rate": null,
         "method": "flat_typical",
-        "notes": "Example for ~$12,000 valuation",
-        "date": "2026-01-01"
+        "notes": "Example for ~$12,000 valuation (source of the example not recorded). The Jan 2026 schedule prices re-roofs under the building permit fee: $66.24 + $4.41 per additional $1,000, plus surcharges.",
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -366803,7 +366805,9 @@
         "rate": null,
         "method": "flat_typical",
         "notes": null,
-        "date": "2026-01-01"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -366812,7 +366816,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2026-01-01"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -366821,7 +366827,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2026-01-01"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -366829,17 +366837,21 @@
         "min_fee": 50.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2026-01-01"
+        "notes": "$50. For new 1-2 family construction it is added to the electrical permit (no separate permit).",
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
         "work_type": "Tent Permit",
-        "min_fee": 60.0,
+        "min_fee": 66.24,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2026-01-01"
+        "notes": "$66.24 per permit (Jan 2026 residential schedule)",
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -366848,7 +366860,9 @@
         "rate": null,
         "method": "flat_minimum",
         "notes": null,
-        "date": "2026-01-01"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -366857,7 +366871,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2026-01-01"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -366866,7 +366882,9 @@
         "rate": 1.5,
         "method": "percent_with_min",
         "notes": "State-mandated, applies to each permit",
-        "date": "2026-01-01"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -366875,7 +366893,9 @@
         "rate": 1.0,
         "method": "percent_with_min",
         "notes": "State-mandated, applies to each permit",
-        "date": "2026-01-01"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -366884,7 +366904,9 @@
         "rate": 100,
         "method": "percent_surcharge_doubles_fee",
         "notes": "Applies to BLD, ELE, ENG, FIR, MEC, PLM, ROW sections",
-        "date": "2026-01-01"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -366893,7 +366915,9 @@
         "rate": null,
         "method": "flat_each",
         "notes": null,
-        "date": "2026-01-01"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -366902,7 +366926,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2026-01-01"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Commercial, Effective January 2026 (orlando.gov permitting-development-fees-commercial-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -366911,61 +366937,75 @@
         "rate": 25,
         "method": "percent_of_fee_or_minimum_whichever_greater",
         "notes": null,
-        "date": "2026-01-01"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
         "work_type": "Building Permit Fee \u2014 Residential 1-2 Units",
-        "min_fee": 64.94,
-        "rate": 4.32,
+        "min_fee": 66.24,
+        "rate": 4.41,
         "method": "base_plus_per_1000",
-        "notes": "$64.94 for first $1,000 of construction cost + $4.32 per additional $1,000. CONFIRMED CORRECT vs. prior conflicting $76+$12/1000 figure \u2014 official orlando.gov PDF verified.",
-        "date": "2023-05-22"
+        "notes": "$66.24 for the first $1,000 of construction cost or fraction thereof + $4.41 per additional $1,000. Construction cost = ICC Building Valuation Data or the contract price, whichever is greater. Jan 2026 schedule (was $64.94 + $4.32, May 2023).",
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
         "work_type": "Electrical Permit Fee",
-        "min_fee": 63.67,
-        "rate": 10.6,
+        "min_fee": 66.24,
+        "rate": 11.03,
         "method": "tiered_per_1000",
-        "notes": "$63.67 first $1,000 + $10.60/$1,000 up to $25,000, then $7.96/$1,000 above $25,000",
-        "date": "2023-05-22"
+        "notes": "Residential 1-2 units: $66.24 first $1,000 + $11.03/$1,000 up to $25,000, then $8.28/$1,000 above $25,000 (Jan 2026; was $63.67 + $10.60 / $7.96). Commercial schedule differs: $64.94 + $10.81 to $25,000, then $8.12.",
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
         "work_type": "Mechanical Permit Fee",
-        "min_fee": 64.94,
-        "rate": 10.81,
+        "min_fee": 66.24,
+        "rate": 11.03,
         "method": "tiered_per_1000",
-        "notes": "$64.94 first $1,000 + $10.81/$1,000 up to $25,000, then $8.12/$1,000 above $25,000",
-        "date": "2023-05-22"
+        "notes": "$66.24 first $1,000 + $11.03/$1,000 up to $25,000, then $8.28/$1,000 above $25,000 (same on the residential and commercial Jan 2026 schedules; was $64.94 + $10.81 / $8.12)",
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
         "work_type": "Plumbing/Gas Permit Fee \u2014 Residential",
-        "min_fee": 60.0,
+        "min_fee": 66.24,
         "rate": 7.0,
         "method": "base_plus_per_fixture",
-        "notes": "$60 base + $7 per fixture",
-        "date": "2023-05-22"
+        "notes": "$66.24 base + $7 per fixture (Jan 2026; was $60 + $7). Commercial: $66.24 first $1,000 + $11.03/$1,000 to $25,000, then $8.28/$1,000.",
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
         "work_type": "Irrigation Permit Fee \u2014 Residential",
-        "min_fee": 64.94,
-        "rate": 3.78,
+        "min_fee": 60.0,
+        "rate": 3.5,
         "method": "base_plus_per_1000",
-        "notes": null,
-        "date": "2023-05-22"
+        "notes": "$60 for the first $1,000 of construction cost + $3.50 per additional $1,000, as printed on the Jan 2026 residential schedule (the May 2023 row said $64.94 + $3.78).",
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
         "work_type": "Fire Alarm / Fire Suppression Permit Fee (incl. underground fire service mains)",
-        "min_fee": 64.94,
-        "rate": 8.66,
+        "min_fee": 66.24,
+        "rate": 8.83,
         "method": "tiered_per_1000",
-        "notes": "$64.94 first $1,000 + $8.66/$1,000 to $25,000, $8.12/$1,000 from $25,001-$100,000, $7.96/$1,000 from $100,001-$1,000,000, $7.04/$1,000 from $1,000,001-$2,000,000, $6.12/$1,000 above $2,000,000",
-        "date": "2023-05-22"
+        "notes": "$66.24 first $1,000 + $8.83/$1,000 to $25,000, $8.28/$1,000 from $25,001-$100,000, $8.12/$1,000 from $100,001-$1,000,000, $7.18/$1,000 from $1,000,001-$2,000,000, $6.24/$1,000 above $2,000,000 (residential Jan 2026 schedule)",
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -366974,25 +367014,31 @@
         "rate": 3.5,
         "method": "base_plus_per_1000sqft",
         "notes": "$60 first 1,000sf + $3.50 per additional 1,000sf",
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
         "work_type": "Change of Service (Electrical)",
-        "min_fee": 60.0,
+        "min_fee": 50.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2023-05-22"
+        "notes": "$50 residential; $61.20 commercial (Jan 2026)",
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
         "work_type": "Low Voltage Permit",
-        "min_fee": 60.0,
+        "min_fee": 50.0,
         "rate": null,
         "method": "flat",
-        "notes": null,
-        "date": "2023-05-22"
+        "notes": "Low Voltage Fee Residential $50 (Jan 2026). Commercial is tiered by construction cost starting at $66.24 for the first $25,000.",
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367001,7 +367047,9 @@
         "rate": null,
         "method": "flat_per_sticker",
         "notes": null,
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367010,7 +367058,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367019,7 +367069,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367027,8 +367079,10 @@
         "min_fee": 50.0,
         "rate": null,
         "method": "flat_per_connection",
-        "notes": null,
-        "date": "2023-05-22"
+        "notes": "$50 per connection (listed on the commercial Jan 2026 schedule)",
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Commercial, Effective January 2026 (orlando.gov permitting-development-fees-commercial-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367037,7 +367091,9 @@
         "rate": null,
         "method": "flat_per_lateral",
         "notes": null,
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367046,7 +367102,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367055,7 +367113,9 @@
         "rate": null,
         "method": "flat_per_address",
         "notes": null,
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367064,7 +367124,9 @@
         "rate": null,
         "method": "flat_per_driveway",
         "notes": null,
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367073,7 +367135,9 @@
         "rate": 0.3,
         "method": "base_plus_per_LF_over_100",
         "notes": "$50 first 100LF + $0.30/LF beyond",
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367082,7 +367146,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367091,7 +367157,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367100,7 +367168,9 @@
         "rate": 3.0,
         "method": "percent_of_permit_fee",
         "notes": null,
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367109,7 +367179,9 @@
         "rate": 5.0,
         "method": "percent_of_building_permit_fee",
         "notes": null,
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367118,7 +367190,9 @@
         "rate": 73.0,
         "method": "flat_4hr_plus_hourly",
         "notes": "$292 for first 4 hours, $73/hr each additional hour",
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367127,7 +367201,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367136,7 +367212,9 @@
         "rate": 25,
         "method": "min_fee_or_percent_of_original_up_to_1000",
         "notes": "Minimum permit fee or 25% of original up to $1,000, whichever greater, within 6 months",
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367145,7 +367223,9 @@
         "rate": 25,
         "method": "percent_of_original_or_minimum_whichever_greater",
         "notes": null,
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367154,7 +367234,9 @@
         "rate": null,
         "method": "flat_per_tank",
         "notes": null,
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367163,7 +367245,9 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "City of Orlando FL",
@@ -367172,7 +367256,20 @@
         "rate": null,
         "method": "flat",
         "notes": null,
-        "date": "2023-05-22"
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
+      },
+      {
+        "municipality": "City of Orlando FL",
+        "work_type": "Inspection Cancelation Fee (cancelled with 24 hours notice or less)",
+        "min_fee": 50.0,
+        "rate": null,
+        "method": "flat_each",
+        "notes": "Applies to building, electrical, engineering, fire, mechanical and plumbing/gas inspections",
+        "date": "2026-01-01",
+        "source": "City of Orlando Economic Development Dept., Permitting Services Division, Permitting Development Fees - Residential (1 or 2 units), Effective January 2026 (orlando.gov permitting-development-fees-residential-2026.pdf)",
+        "last_verified": "2026-12-02"
       },
       {
         "municipality": "Orange County FL",

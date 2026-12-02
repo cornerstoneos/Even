@@ -42,7 +42,7 @@ check(`Orange re-roof job valued $15,000 gets a $97 permit line (got $${pl&&pl.t
 
 console.log('\n=== Rows with no readable bracket keep the old reading (listed, not guessed) ===');
 const unread=[];for(const m of batch)for(const r of m.permits)if(/^base_plus_per_1000$/i.test(String(r.method||'').trim())&&!E.permitBracket(r))unread.push(`${m.market}: ${r.work_type}`);
-check(`unreadable rows: ${unread.length} (${unread.join('; ')})`, unread.length===9&&unread.every(x=>/^(Boston|Orlando: Irrigation|Charleston: Mechanical)/.test(x)), unread.join(' | '));
+check(`unreadable rows: ${unread.length} (${unread.join('; ')})`, unread.length===8&&unread.every(x=>/^(Boston|Charleston: Mechanical)/.test(x)), unread.join(' | '));
 check('Boston Amendment at $5,000 still max(10 x 5, 20) = $50', fee(row('Boston','Amendment'),5000)===50);
 
 console.log('\n=== South Florida untouched ===');
