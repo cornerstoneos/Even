@@ -31,7 +31,7 @@ const hasHills=r=>(r.permits||[]).some(x=>/Hillsborough/.test(x.municipality||''
   r=await P.marketPayload('Lawrenceville, GA');
   check(`'Lawrenceville, GA' -> its own city rows only (${r.permitScope}, ${munis(r)})`, r.market==='Atlanta'&&munis(r).join()==='City of Lawrenceville GA');
   r=await P.marketPayload('Buford, GA');
-  check(`'Buford, GA' (Gwinnett, no rows filed) -> no other county's or city's rows (${r.permitScope}, ${(r.permits||[]).length} rows)`, r.market==='Atlanta'&&!(r.permits||[]).length&&r.permitCountyName==='Gwinnett County');
+  check(`'Buford, GA' -> Gwinnett County rows only (filed 2026-12-02), no other county's or city's (${r.permitScope}, ${(r.permits||[]).length} rows)`, r.market==='Atlanta'&&(r.permits||[]).length>0&&(r.permits||[]).every(p=>/Gwinnett County/.test(p.municipality))&&r.permitCountyName==='Gwinnett County');
   r=await P.marketPayload('Charlotte, NC');
   check(`'Charlotte, NC' -> Mecklenburg rows incl. the LUESA ordinance, county-issued (${r.permitScope}, ${munis(r)})`, r.market==='Charlotte'&&(r.permits||[]).some(x=>x.municipality==='Mecklenburg County NC (LUESA)')&&r.permitCountyName==='Mecklenburg County'&&r.permitScope==='county-issued');
   console.log('\n=== County-issued towns (NC, founder 2026-11-28) ===');

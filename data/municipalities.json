@@ -5795,5 +5795,186 @@
     "lat": 33.0058,
     "lng": -80.1793,
     "note": "Spans Dorchester County, Berkeley County, Charleston County"
+  },
+  {
+    "name": "Boerne",
+    "market": "San Antonio",
+    "state": "TX",
+    "county": "Kendall",
+    "lat": 29.7947,
+    "lng": -98.732
+  },
+  {
+    "name": "Pooler",
+    "market": "Savannah",
+    "state": "GA",
+    "county": "Chatham",
+    "lat": 32.1155,
+    "lng": -81.2471
+  },
+  {
+    "name": "Richmond Hill",
+    "market": "Savannah",
+    "state": "GA",
+    "county": "Bryan",
+    "lat": 31.9383,
+    "lng": -81.3034
+  },
+  {
+    "name": "Mooresville",
+    "market": "Charlotte",
+    "state": "NC",
+    "county": "Iredell",
+    "lat": 35.5849,
+    "lng": -80.8101
+  },
+  {
+    "name": "Statesville",
+    "market": "Charlotte",
+    "state": "NC",
+    "county": "Iredell",
+    "lat": 35.7826,
+    "lng": -80.8873,
+    "permitsBy": "county"
+  },
+  {
+    "name": "Troutman",
+    "market": "Charlotte",
+    "state": "NC",
+    "county": "Iredell",
+    "lat": 35.7007,
+    "lng": -80.8881,
+    "permitsBy": "county"
+  },
+  {
+    "name": "Columbia",
+    "market": "Columbia",
+    "state": "SC",
+    "county": "Richland",
+    "lat": 34.0007,
+    "lng": -81.0348,
+    "note": "Spans Richland County, Lexington County"
+  },
+  {
+    "name": "Lexington",
+    "market": "Columbia",
+    "state": "SC",
+    "county": "Lexington",
+    "lat": 33.9815,
+    "lng": -81.2362
+  },
+  {
+    "name": "West Columbia",
+    "market": "Columbia",
+    "state": "SC",
+    "county": "Lexington",
+    "lat": 33.9935,
+    "lng": -81.074
+  },
+  {
+    "name": "Cayce",
+    "market": "Columbia",
+    "state": "SC",
+    "county": "Lexington",
+    "lat": 33.9657,
+    "lng": -81.0742,
+    "note": "Spans Lexington County, Richland County"
+  },
+  {
+    "name": "Irmo",
+    "market": "Columbia",
+    "state": "SC",
+    "county": "Lexington",
+    "lat": 34.086,
+    "lng": -81.1832,
+    "note": "Spans Lexington County, Richland County"
+  },
+  {
+    "name": "Greensboro",
+    "market": "Greensboro",
+    "state": "NC",
+    "county": "Guilford",
+    "lat": 36.0726,
+    "lng": -79.792
+  },
+  {
+    "name": "High Point",
+    "market": "Greensboro",
+    "state": "NC",
+    "county": "Guilford",
+    "lat": 35.9557,
+    "lng": -80.0053,
+    "note": "Spans Guilford County, Davidson County, Randolph County, Forsyth County"
+  },
+  {
+    "name": "Winston-Salem",
+    "market": "Greensboro",
+    "state": "NC",
+    "county": "Forsyth",
+    "lat": 36.0999,
+    "lng": -80.2442
+  },
+  {
+    "name": "Jamestown",
+    "market": "Greensboro",
+    "state": "NC",
+    "county": "Guilford",
+    "lat": 35.9943,
+    "lng": -79.9351,
+    "permitsBy": "county"
+  },
+  {
+    "name": "Oak Ridge",
+    "market": "Greensboro",
+    "state": "NC",
+    "county": "Guilford",
+    "lat": 36.1735,
+    "lng": -79.9889,
+    "permitsBy": "county"
+  },
+  {
+    "name": "Pleasant Garden",
+    "market": "Greensboro",
+    "state": "NC",
+    "county": "Guilford",
+    "lat": 35.9618,
+    "lng": -79.762,
+    "permitsBy": "county"
+  },
+  {
+    "name": "Sedalia",
+    "market": "Greensboro",
+    "state": "NC",
+    "county": "Guilford",
+    "lat": 36.0715,
+    "lng": -79.6195,
+    "permitsBy": "county"
+  },
+  {
+    "name": "Stokesdale",
+    "market": "Greensboro",
+    "state": "NC",
+    "county": "Guilford",
+    "lat": 36.2368,
+    "lng": -79.9795,
+    "permitsBy": "county"
+  },
+  {
+    "name": "Summerfield",
+    "market": "Greensboro",
+    "state": "NC",
+    "county": "Guilford",
+    "lat": 36.2088,
+    "lng": -79.9045,
+    "permitsBy": "county"
+  },
+  {
+    "name": "Whitsett",
+    "market": "Greensboro",
+    "state": "NC",
+    "county": "Guilford",
+    "lat": 36.0743,
+    "lng": -79.5631,
+    "permitsBy": "county"
   }
 ]
