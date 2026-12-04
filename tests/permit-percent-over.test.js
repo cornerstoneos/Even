@@ -55,6 +55,6 @@ for(const [market,muni,wt,v,before] of [['Washington DC','Washington DC','Altera
 const unread=[];for(const m of batch)for(const r of m.permits)if(/percent_over/i.test(String(r.method||''))&&!/^base_plus_percent_over$/i.test(String(r.method).trim()))unread.push(`${m.market}: ${r.work_type} (${r.method})`);
 check(`not repriced (listed): ${unread.length} rows: ${unread.join('; ')}`, unread.length===5&&unread.every(x=>/^(Washington DC|Raleigh)/.test(x)));
 const pctOver=[];for(const m of batch)for(const r of m.permits)if(/^base_plus_percent_over$/i.test(String(r.method||'').trim()))pctOver.push(m.market);
-check(`repriced rows: ${pctOver.length} (WPB 10, Pembroke Pines 2, Hallandale 1, Sacramento 5, Minneapolis 7 [Minneapolis 1 + Maple Grove 6, filed 2026-12-02])`, pctOver.length===25);
+check(`repriced rows: ${pctOver.length} (WPB 10, Pembroke Pines 2, Hallandale 1, Sacramento 8 (3 residential added 2026-12-04), Minneapolis 7 [Minneapolis 1 + Maple Grove 6, filed 2026-12-02])`, pctOver.length===28);
 console.log(`\n──────────────\n${pass} passed, ${fail} failed\n`);
 process.exit(fail?1:0);

@@ -6315,5 +6315,255 @@
     "county": "Bucks",
     "lat": 40.1773,
     "lng": -74.9066
+  },
+  {
+    "name": "Los Angeles",
+    "market": "Los Angeles",
+    "state": "CA",
+    "county": "Los Angeles",
+    "lat": 34.0522,
+    "lng": -118.2437
+  },
+  {
+    "name": "Long Beach",
+    "market": "Los Angeles",
+    "state": "CA",
+    "county": "Los Angeles",
+    "lat": 33.7701,
+    "lng": -118.1937
+  },
+  {
+    "name": "Santa Clarita",
+    "market": "Los Angeles",
+    "state": "CA",
+    "county": "Los Angeles",
+    "lat": 34.3917,
+    "lng": -118.5426
+  },
+  {
+    "name": "Pasadena",
+    "market": "Los Angeles",
+    "state": "CA",
+    "county": "Los Angeles",
+    "lat": 34.1478,
+    "lng": -118.1445
+  },
+  {
+    "name": "Riverside",
+    "market": "Los Angeles",
+    "state": "CA",
+    "county": "Riverside",
+    "lat": 33.9533,
+    "lng": -117.3962,
+    "note": "Inland Empire; no Riverside metro market in the batch, filed under Los Angeles"
+  },
+  {
+    "name": "Corona",
+    "market": "Los Angeles",
+    "state": "CA",
+    "county": "Riverside",
+    "lat": 33.8753,
+    "lng": -117.5664,
+    "note": "Inland Empire; filed under Los Angeles"
+  },
+  {
+    "name": "Ontario",
+    "market": "Los Angeles",
+    "state": "CA",
+    "county": "San Bernardino",
+    "lat": 34.0633,
+    "lng": -117.6509,
+    "note": "Inland Empire; filed under Los Angeles"
+  },
+  {
+    "name": "Rancho Cucamonga",
+    "market": "Los Angeles",
+    "state": "CA",
+    "county": "San Bernardino",
+    "lat": 34.1064,
+    "lng": -117.5931,
+    "note": "Inland Empire; filed under Los Angeles"
+  },
+  {
+    "name": "San Diego",
+    "market": "San Diego",
+    "state": "CA",
+    "county": "San Diego",
+    "lat": 32.7157,
+    "lng": -117.1611
+  },
+  {
+    "name": "Escondido",
+    "market": "San Diego",
+    "state": "CA",
+    "county": "San Diego",
+    "lat": 33.1192,
+    "lng": -117.0864
+  },
+  {
+    "name": "San Francisco",
+    "market": "San Francisco",
+    "state": "CA",
+    "county": "San Francisco",
+    "lat": 37.7749,
+    "lng": -122.4194
+  },
+  {
+    "name": "Daly City",
+    "market": "San Francisco",
+    "state": "CA",
+    "county": "San Mateo",
+    "lat": 37.6879,
+    "lng": -122.4702
+  },
+  {
+    "name": "Oakland",
+    "market": "Oakland",
+    "state": "CA",
+    "county": "Alameda",
+    "lat": 37.8044,
+    "lng": -122.2712
+  },
+  {
+    "name": "Hayward",
+    "market": "Oakland",
+    "state": "CA",
+    "county": "Alameda",
+    "lat": 37.6688,
+    "lng": -122.0808
+  },
+  {
+    "name": "Berkeley",
+    "market": "Oakland",
+    "state": "CA",
+    "county": "Alameda",
+    "lat": 37.8716,
+    "lng": -122.2727
+  },
+  {
+    "name": "Concord",
+    "market": "Oakland",
+    "state": "CA",
+    "county": "Contra Costa",
+    "lat": 37.978,
+    "lng": -122.0311
+  },
+  {
+    "name": "San Jose",
+    "market": "San Jose",
+    "state": "CA",
+    "county": "Santa Clara",
+    "lat": 37.3382,
+    "lng": -121.8863
+  },
+  {
+    "name": "Milpitas",
+    "market": "San Jose",
+    "state": "CA",
+    "county": "Santa Clara",
+    "lat": 37.4323,
+    "lng": -121.8996
+  },
+  {
+    "name": "Sacramento",
+    "market": "Sacramento",
+    "state": "CA",
+    "county": "Sacramento",
+    "lat": 38.5816,
+    "lng": -121.4944
+  },
+  {
+    "name": "Roseville",
+    "market": "Sacramento",
+    "state": "CA",
+    "county": "Placer",
+    "lat": 38.7521,
+    "lng": -121.288
+  },
+  {
+    "name": "Seattle",
+    "market": "Seattle",
+    "state": "WA",
+    "county": "King",
+    "lat": 47.6062,
+    "lng": -122.3321
+  },
+  {
+    "name": "Redmond",
+    "market": "Seattle",
+    "state": "WA",
+    "county": "King",
+    "lat": 47.674,
+    "lng": -122.1215
+  },
+  {
+    "name": "Tacoma",
+    "market": "Seattle",
+    "state": "WA",
+    "county": "Pierce",
+    "lat": 47.2529,
+    "lng": -122.4443
+  },
+  {
+    "name": "Portland",
+    "market": "Portland",
+    "state": "OR",
+    "county": "Multnomah",
+    "lat": 45.5152,
+    "lng": -122.6784,
+    "note": "Spans Multnomah County, Washington County, Clackamas County"
+  },
+  {
+    "name": "Gresham",
+    "market": "Portland",
+    "state": "OR",
+    "county": "Multnomah",
+    "lat": 45.4982,
+    "lng": -122.4312
+  },
+  {
+    "name": "Denver",
+    "market": "Denver",
+    "state": "CO",
+    "county": "Denver",
+    "lat": 39.7392,
+    "lng": -104.9903,
+    "note": "Consolidated City and County of Denver",
+    "permitsBy": "county"
+  },
+  {
+    "name": "Aurora",
+    "market": "Denver",
+    "state": "CO",
+    "county": "Arapahoe",
+    "lat": 39.7294,
+    "lng": -104.8319,
+    "note": "Spans Arapahoe County, Adams County, Douglas County"
+  },
+  {
+    "name": "Thornton",
+    "market": "Denver",
+    "state": "CO",
+    "county": "Adams",
+    "lat": 39.868,
+    "lng": -104.9719,
+    "note": "Spans Adams County, Weld County"
+  },
+  {
+    "name": "Westminster",
+    "market": "Denver",
+    "state": "CO",
+    "county": "Adams",
+    "lat": 39.8367,
+    "lng": -105.0372,
+    "note": "Spans Adams County, Jefferson County"
+  },
+  {
+    "name": "Las Vegas",
+    "market": "Las Vegas",
+    "state": "NV",
+    "county": "Clark",
+    "lat": 36.1699,
+    "lng": -115.1398
   }
 ]
