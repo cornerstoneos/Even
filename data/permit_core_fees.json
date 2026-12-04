@@ -7,6 +7,6 @@
     "electrical": "electric|wiring",
     "plumbing": "plumb",
     "mechanical": "mechanical|hvac|\\ba/?c\\b|air condition|refrigeration",
-    "roofing": "roof"
+    "roofing": "(?<![a-z])roof|reroof"
   }
 }

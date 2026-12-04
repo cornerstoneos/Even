@@ -4006,6 +4006,39 @@ const isBasePlusPer1000=row=>/^base_plus_per_1000$/i.test(String(row&&row.method
 // the CEO chat 2026-11-07: rate = percent number, threshold written as "over $X").
 // Only the exact method; DC/Raleigh's suffixed methods keep the older reading.
 const isBasePlusPercentOver=row=>/^base_plus_percent_over$/i.test(String(row&&row.method||'').trim());
+// "$45 base fee + $0.08 per sq ft" (Pasco County, Res. BCS 26-0249): the base is
+// ADDED, not a minimum (Saturday fix 2026-12-05; was priced max(rate x sq ft, $45)).
+const isBasePlusPerSqft=row=>/^base_plus_per_sqft$/i.test(String(row&&row.method||'').trim());
+// tiered_per_1000 (Saturday fix 2026-12-05): "$66.24 first $1,000 + $11.03/$1,000
+// up to $25,000, then $8.28/$1,000 above $25,000" (Orlando, Jan 2026). min_fee covers
+// the first $1,000 (or the "first $X" in the notes); each "$R/$1,000" in the notes is
+// one tier, read in order, with its top from "to/up to $T", "from $A-$B" or "above $C".
+// Each $1,000 or fraction inside a tier is charged at that tier's rate. Was priced at
+// the minimum only. Returns null when the tiers can't be read (caller falls back).
+function tieredPer1000Fee(row,value){
+  const notes=String(row&&row.notes||'').replace(/,/g,'');
+  const base=permitNum(row.min_fee)||0;
+  const first=notes.match(/first\s*\$\s?(\d+(?:\.\d+)?)/i);
+  let lo=first?+first[1]:1000;
+  const re=/\$\s?(\d+(?:\.\d+)?)\s*\/\s*\$1000([^$]*?(?:\$\s?(\d+(?:\.\d+)?)\s*-\s*)?\$\s?(\d+(?:\.\d+)?)|[^$]*?above[^$]*\$\s?(\d+(?:\.\d+)?))?/gi;
+  const tiers=[];let m;
+  while((m=re.exec(notes))){
+    const rate=+m[1];
+    const above=/\b(above|over)\b/i.test(m[2]||'');
+    const hi=above?Infinity:(m[4]!=null?+m[4]:Infinity);
+    tiers.push({rate,hi});
+    if(hi===Infinity) break;
+  }
+  if(!tiers.length||!(+value>0)) return null;
+  let fee=base;
+  for(const t of tiers){
+    if(+value<=lo) break;
+    const top=Math.min(+value,t.hi);
+    fee+=t.rate*Math.ceil(round2(top-lo)/1000);
+    lo=t.hi;
+  }
+  return round2(fee);
+}
 function percentOverThreshold(row){
   const m=String(row&&row.notes||'').match(/\bover\s+(?:the\s+first\s+)?\$\s?([\d,.]+\s*[MK]?)/i);
   if(m) return permitMoney(m[1]);
@@ -4044,6 +4077,14 @@ function computePermitFee(row,value,qty,sqft){
   // such a row keeps the older value reading until it is re-filed.
   const pm=isBasePlusPercent(row)&&+value>0&&String(row.rate==null?'':row.rate).replace(/,/g,'').match(/(\d*\.?\d+)\s*%/);
   if(pm) return {fee:round2(min+(+value)*parseFloat(pm[1])/100),basis,approx:false};
+  if(/^tiered_per_1000$/i.test(String(row.method||'').trim())&&+value>0){
+    const tf=tieredPer1000Fee(row,value);
+    if(tf!=null) return {fee:tf,basis,approx:false};
+  }
+  if(isBasePlusPerSqft(row)&&r!=null){
+    const area=+qty>0?+qty:(+sqft>0?+sqft:0);
+    if(area) return {fee:round2(min+r*area),basis,approx:false};
+  }
   if(isBasePlusPercentOver(row)&&r!=null&&+value>0){
     const over=percentOverThreshold(row);
     if(over!=null) return {fee:round2(min+(r/100)*Math.max(0,+value-over)),basis,approx:false};
