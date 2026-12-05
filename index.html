@@ -4060,11 +4060,27 @@ function permitBracketRow(row,value,permitEntries){
   }
   return row;
 }
+function bandsFee(row,value,qty,sqft){
+  const bands=Array.isArray(row&&row.bands)?row.bands:null;
+  if(!bands||!bands.length) return null;
+  const onSqft=row.bands_on==='sqft';
+  const x=onSqft?(+qty>0?+qty:(+sqft>0?+sqft:0)):+value;
+  if(!(x>0)) return null;
+  let b=bands[0];
+  for(const t of bands) if(x>+t.from) b=t;
+  const over=Math.max(0,x-(+b.from||0));
+  const step=b.per_sqft!=null?(+b.per_sqft)*over:b.per1000!=null?(+b.per1000)*Math.ceil(over/1000):((+b.pct||0)/100)*over;
+  return (+b.base||0)+step;
+}
 function computePermitFee(row,value,qty,sqft){
   const basis=permitBasis(row);
   const r=permitNum(row.rate);
   const min=permitNum(row.min_fee)||0;
   let fee=null;
+  // Bands read from the schedule (2026-12-05): fee = base + pct% x (value - from) in the band the
+  // job falls in (per_sqft bands use the job's sq ft). Bases come from the printed tiers.
+  const bf=bandsFee(row,value,qty,sqft);
+  if(bf!=null) return {fee:round2(Math.max(bf,min)),basis,approx:false};
   // Base + rate per $1,000 (or fraction) above the bracket's start. A row whose
   // bracket can't be read keeps the older max(rate x value/1000, base) reading.
   const br=isBasePlusPer1000(row)&&r!=null&&+value>0?permitBracket(row):null;
@@ -4261,7 +4277,7 @@ function priceScope(scope,cat,s){
     // ES: the city's fee names are English-only, so the line uses the model's Spanish name plus the city.
     const esName=`${it.description&&!/^permit\b/i.test(it.description)?it.description:'Permiso'} (${row.municipality||''})`;
     if(r.fee==null){ notes.push(es?`${esName}: no se pudo calcular la tarifa con la tabla que tenemos. Confírmala con el departamento de construcción.`:`${name}: the fee could not be figured from the schedule on file. Verify with the building department.`); continue; }
-    if(r.approx) notes.push(es?`${esName}: se muestra la tarifa mínima de la tabla; la regla completa es ${PERMIT_BASIS_ES[r.basis]||r.basis}. Confírmala con el departamento de construcción.`:`${name}: shown at the schedule's minimum fee; the full rule is ${r.basis}. Verify with the building department.`);
+    if(r.approx) notes.push(r.basis==='tiered'?(es?`${esName}: se muestra la tarifa mínima de la tabla. Esta tarifa sube con el tamaño o el valor del trabajo, así que puede ser mayor en este trabajo. Confírmala con el departamento de construcción.`:`${name}: shown at the schedule's minimum fee. This fee goes up with the job's size or value, so it may be higher on this job. Verify with the building department.`):(es?`${esName}: se muestra la tarifa mínima de la tabla; la regla completa es ${PERMIT_BASIS_ES[r.basis]||r.basis}. Confírmala con el departamento de construcción.`:`${name}: shown at the schedule's minimum fee; the full rule is ${r.basis}. Verify with the building department.`));
     data.lineItems.push({category:'Permits',description:es?esName:`Permit: ${name}`,qty:1,unit:'permit',unitCost:r.fee,total:r.fee,ref:e.ref,priced:'permit schedule',permitRow:{municipality:row.municipality,work_type:row.work_type,rate:row.rate,min_fee:row.min_fee,method:row.method,source:row.source||'',date:row.date||'',fl:cat.state==='FL',firstTierOnly:permitFirstTierOnly(row)||undefined},jobValue});
   }
 

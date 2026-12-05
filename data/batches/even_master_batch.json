@@ -10647,9 +10647,26 @@
         "min_fee": 182,
         "rate": "1.9% (\u2264$35M); + 1.0% ($35M-$100M); + 0.25% (>$100M)",
         "method": "Tiered % of construction cost",
-        "notes": "Phase permit commercial new: $6598 flat; Planning add-on: 0.70% (min $75); Fire add-on: 0.70% (min $75)",
+        "notes": "Phase permit commercial new: $6598 flat; Planning add-on: 0.70% (min $75); Fire add-on: 0.70% (min $75) BANDS (2026-12-05): Bands = the printed marginal tiers (1.9% to $35M, +1.0% to $100M, +0.25% above).",
         "date": "2026-07-17",
-        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)"
+        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 1.9
+          },
+          {
+            "from": 35000000,
+            "base": 665000.0,
+            "pct": 1.0
+          },
+          {
+            "from": 100000000,
+            "base": 1315000.0,
+            "pct": 0.25
+          }
+        ]
       },
       {
         "municipality": "Miami Beach",
@@ -10657,9 +10674,26 @@
         "min_fee": 136,
         "rate": "1.9% (\u2264$35M); + 1.0% ($35M-$100M); + 0.25% (>$100M)",
         "method": "Tiered % of construction cost",
-        "notes": "Phase permit commercial alteration: $5277 flat",
+        "notes": "Phase permit commercial alteration: $5277 flat BANDS (2026-12-05): Bands = the printed marginal tiers (1.9% to $35M, +1.0% to $100M, +0.25% above).",
         "date": "2026-07-17",
-        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)"
+        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 1.9
+          },
+          {
+            "from": 35000000,
+            "base": 665000.0,
+            "pct": 1.0
+          },
+          {
+            "from": 100000000,
+            "base": 1315000.0,
+            "pct": 0.25
+          }
+        ]
       },
       {
         "municipality": "Miami Beach",
@@ -10667,9 +10701,21 @@
         "min_fee": 157,
         "rate": "1.7% (\u2264$1.5M); + 1.0% (>$1.5M)",
         "method": "Tiered % of construction cost",
-        "notes": "Phase permit residential new SFR: $2640 flat; Planning add-on residential: 0.50% (min $75)",
+        "notes": "Phase permit residential new SFR: $2640 flat; Planning add-on residential: 0.50% (min $75) BANDS (2026-12-05): Bands = the printed marginal tiers (1.7% to $1.5M, +1.0% above).",
         "date": "2026-07-17",
-        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)"
+        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 1.7
+          },
+          {
+            "from": 1500000,
+            "base": 25500.0,
+            "pct": 1.0
+          }
+        ]
       },
       {
         "municipality": "Miami Beach",
@@ -10677,9 +10723,21 @@
         "min_fee": 122,
         "rate": "1.7% (\u2264$1.5M); + 1.0% (>$1.5M)",
         "method": "Tiered % of construction cost",
-        "notes": "Hurricane repair discount: 40% reduction for minor repairs under $20k (3-month window post-event)",
+        "notes": "Hurricane repair discount: 40% reduction for minor repairs under $20k (3-month window post-event) BANDS (2026-12-05): Bands = the printed marginal tiers (1.7% to $1.5M, +1.0% above).",
         "date": "2026-07-17",
-        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)"
+        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 1.7
+          },
+          {
+            "from": 1500000,
+            "base": 25500.0,
+            "pct": 1.0
+          }
+        ]
       },
       {
         "municipality": "Miami Beach",
@@ -10687,9 +10745,26 @@
         "min_fee": 136,
         "rate": "1.9% (\u2264$35M); + 1.0% ($35M-$100M); + 0.25% (>$100M)",
         "method": "Tiered % of construction cost",
-        "notes": "Fire review add-on: 0.70% of cost (min $75)",
+        "notes": "Fire review add-on: 0.70% of cost (min $75) BANDS (2026-12-05): Bands = the printed marginal tiers (1.9% to $35M, +1.0% to $100M, +0.25% above).",
         "date": "2026-07-17",
-        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)"
+        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 1.9
+          },
+          {
+            "from": 35000000,
+            "base": 665000.0,
+            "pct": 1.0
+          },
+          {
+            "from": 100000000,
+            "base": 1315000.0,
+            "pct": 0.25
+          }
+        ]
       },
       {
         "municipality": "Miami Beach",
@@ -10697,9 +10772,21 @@
         "min_fee": 136,
         "rate": "1.7% (\u2264$1.5M); + 1.0% (>$1.5M)",
         "method": "Tiered % of construction cost",
-        "notes": "Planning add-on residential: 0.50% of cost (min $75)",
+        "notes": "Planning add-on residential: 0.50% of cost (min $75) BANDS (2026-12-05): Bands = the printed marginal tiers (1.7% to $1.5M, +1.0% above).",
         "date": "2026-07-17",
-        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)"
+        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 1.7
+          },
+          {
+            "from": 1500000,
+            "base": 25500.0,
+            "pct": 1.0
+          }
+        ]
       },
       {
         "municipality": "Miami Beach",
@@ -10707,9 +10794,26 @@
         "min_fee": 136,
         "rate": "1.9% (\u2264$35M); + 1.0% ($35M-$100M); + 0.25% (>$100M)",
         "method": "Tiered % of construction cost",
-        "notes": "Planning add-on commercial: 0.70% (min $75); Fire add-on: 0.70% (min $75)",
+        "notes": "Planning add-on commercial: 0.70% (min $75); Fire add-on: 0.70% (min $75) BANDS (2026-12-05): Bands = the printed marginal tiers (1.9% to $35M, +1.0% to $100M, +0.25% above).",
         "date": "2026-07-17",
-        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)"
+        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 1.9
+          },
+          {
+            "from": 35000000,
+            "base": 665000.0,
+            "pct": 1.0
+          },
+          {
+            "from": 100000000,
+            "base": 1315000.0,
+            "pct": 0.25
+          }
+        ]
       },
       {
         "municipality": "Miami Beach",
@@ -10717,9 +10821,21 @@
         "min_fee": 136,
         "rate": "1.7% (\u2264$1.5M); + 1.0% (>$1.5M)",
         "method": "Tiered % of construction cost",
-        "notes": "Planning add-on residential: 0.50% (min $75)",
+        "notes": "Planning add-on residential: 0.50% (min $75) BANDS (2026-12-05): Bands = the printed marginal tiers (1.7% to $1.5M, +1.0% above).",
         "date": "2026-07-17",
-        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)"
+        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 1.7
+          },
+          {
+            "from": 1500000,
+            "base": 25500.0,
+            "pct": 1.0
+          }
+        ]
       },
       {
         "municipality": "Miami Beach",
@@ -10727,9 +10843,26 @@
         "min_fee": 136,
         "rate": "1.9% (\u2264$35M); + 1.0% ($35M-$100M); + 0.25% (>$100M)",
         "method": "Tiered % of construction cost",
-        "notes": "Fire review add-on: 0.70% commercial (min $75)",
+        "notes": "Fire review add-on: 0.70% commercial (min $75) BANDS (2026-12-05): Bands = the printed marginal tiers (1.9% to $35M, +1.0% to $100M, +0.25% above).",
         "date": "2026-07-17",
-        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)"
+        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 1.9
+          },
+          {
+            "from": 35000000,
+            "base": 665000.0,
+            "pct": 1.0
+          },
+          {
+            "from": 100000000,
+            "base": 1315000.0,
+            "pct": 0.25
+          }
+        ]
       },
       {
         "municipality": "Miami Beach",
@@ -10737,9 +10870,21 @@
         "min_fee": 136,
         "rate": "1.7% (\u2264$1.5M); + 1.0% (>$1.5M)",
         "method": "Tiered % of construction cost",
-        "notes": "",
+        "notes": "BANDS (2026-12-05): Bands = the printed marginal tiers (1.7% to $1.5M, +1.0% above).",
         "date": "2026-07-17",
-        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)"
+        "source": "City of Miami Beach Building Department Fee Guide (edition newer than the Oct 1, 2024 guide; exact edition not recorded when filed 2026-07-17)",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 1.7
+          },
+          {
+            "from": 1500000,
+            "base": 25500.0,
+            "pct": 1.0
+          }
+        ]
       },
       {
         "municipality": "Miami Beach",
@@ -10747,10 +10892,22 @@
         "min_fee": 122,
         "rate": "1.7% (\u2264$1.5M); + 1.0% (>$1.5M)",
         "method": "Tiered % of construction cost",
-        "notes": "Same as residential building alteration: min $122, 1.7% (\u2264$1.5M); + 1.0% (>$1.5M). Fee guide has no separate roofing fee; a re-roof is a building alteration permit, so this mirrors the Alterations - Building row. Inferred from the guide's structure, not stated outright.",
+        "notes": "Same as residential building alteration: min $122, 1.7% (\u2264$1.5M); + 1.0% (>$1.5M). Fee guide has no separate roofing fee; a re-roof is a building alteration permit, so this mirrors the Alterations - Building row. Inferred from the guide's structure, not stated outright. BANDS (2026-12-05): Bands = the printed marginal tiers (1.7% to $1.5M, +1.0% above).",
         "date": "2026-10-02",
         "source": "Miami Beach Building Department Fee Guide (Oct 1, 2024, updated 3/3/2025), miamibeachfl.gov/wp-content/uploads/2025/03/Fee-Schedule-10.01.2024_Update-3.3.2025.pdf: sections are All/Building/Electrical/Mechanical/Plumbing only, no roofing section (checked 2026-10-02)",
-        "flag": "inferred_no_roof_section_in_fee_guide"
+        "flag": "inferred_no_roof_section_in_fee_guide",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 1.7
+          },
+          {
+            "from": 1500000,
+            "base": 25500.0,
+            "pct": 1.0
+          }
+        ]
       },
       {
         "municipality": "Miami Beach",
@@ -10758,10 +10915,27 @@
         "min_fee": 136,
         "rate": "1.9% (\u2264$35M); + 1.0% ($35M-$100M); + 0.25% (>$100M)",
         "method": "Tiered % of construction cost",
-        "notes": "Same as commercial building alteration: min $136, 1.9% (\u2264$35M); + 1.0% ($35M-$100M); + 0.25% (>$100M). Fee guide has no separate roofing fee; a re-roof is a building alteration permit, so this mirrors the Alterations - Building row. Inferred from the guide's structure, not stated outright.",
+        "notes": "Same as commercial building alteration: min $136, 1.9% (\u2264$35M); + 1.0% ($35M-$100M); + 0.25% (>$100M). Fee guide has no separate roofing fee; a re-roof is a building alteration permit, so this mirrors the Alterations - Building row. Inferred from the guide's structure, not stated outright. BANDS (2026-12-05): Bands = the printed marginal tiers (1.9% to $35M, +1.0% to $100M, +0.25% above).",
         "date": "2026-10-02",
         "source": "Miami Beach Building Department Fee Guide (Oct 1, 2024, updated 3/3/2025), miamibeachfl.gov/wp-content/uploads/2025/03/Fee-Schedule-10.01.2024_Update-3.3.2025.pdf: sections are All/Building/Electrical/Mechanical/Plumbing only, no roofing section (checked 2026-10-02)",
-        "flag": "inferred_no_roof_section_in_fee_guide"
+        "flag": "inferred_no_roof_section_in_fee_guide",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 1.9
+          },
+          {
+            "from": 35000000,
+            "base": 665000.0,
+            "pct": 1.0
+          },
+          {
+            "from": 100000000,
+            "base": 1315000.0,
+            "pct": 0.25
+          }
+        ]
       },
       {
         "municipality": "Coral Gables",
@@ -10769,9 +10943,21 @@
         "min_fee": 200,
         "rate": "2.00% (\u2264$250k); 2.25% (>$250k)",
         "method": "Tiered % of construction value",
-        "notes": "Valuation set by Building Official; Upfront fee credited toward final permit fee",
+        "notes": "Valuation set by Building Official; Upfront fee credited toward final permit fee BANDS (2026-12-05): Bands per City Code 105-85: 2.00% up to and including $250,000, 2.25% of the amount exceeding $250,000 (re-read 12/5 in the March 10, 2026 fee schedule).",
         "date": "2026-07-17",
-        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483"
+        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 2.0
+          },
+          {
+            "from": 250000,
+            "base": 5000.0,
+            "pct": 2.25
+          }
+        ]
       },
       {
         "municipality": "Coral Gables",
@@ -10779,9 +10965,21 @@
         "min_fee": 350,
         "rate": "2.50% (\u2264$250k); 2.75% (>$250k)",
         "method": "Tiered % of construction value",
-        "notes": "Work without permit: $250 + double fee (1st offense); escalating thereafter",
+        "notes": "Work without permit: $250 + double fee (1st offense); escalating thereafter BANDS (2026-12-05): Bands per City Code 105-85: 2.5% up to and including $250,000, 2.75% of the amount exceeding $250,000 (re-read 12/5).",
         "date": "2026-07-17",
-        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483"
+        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 2.5
+          },
+          {
+            "from": 250000,
+            "base": 6250.0,
+            "pct": 2.75
+          }
+        ]
       },
       {
         "municipality": "Coral Gables",
@@ -10799,9 +10997,21 @@
         "min_fee": 200,
         "rate": "2.00% (\u2264$250k); 2.25% (>$250k)",
         "method": "Tiered % of construction value",
-        "notes": "Temp service for construction: $200 flat",
+        "notes": "Temp service for construction: $200 flat BANDS (2026-12-05): Bands per City Code 105-85: 2.00% up to and including $250,000, 2.25% of the amount exceeding $250,000 (re-read 12/5 in the March 10, 2026 fee schedule).",
         "date": "2026-07-17",
-        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483"
+        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 2.0
+          },
+          {
+            "from": 250000,
+            "base": 5000.0,
+            "pct": 2.25
+          }
+        ]
       },
       {
         "municipality": "Coral Gables",
@@ -10809,9 +11019,21 @@
         "min_fee": 350,
         "rate": "2.50% (\u2264$250k); 2.75% (>$250k)",
         "method": "Tiered % of construction value",
-        "notes": "",
+        "notes": "BANDS (2026-12-05): Bands per City Code 105-85: 2.5% up to and including $250,000, 2.75% of the amount exceeding $250,000 (re-read 12/5).",
         "date": "2026-07-17",
-        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483"
+        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 2.5
+          },
+          {
+            "from": 250000,
+            "base": 6250.0,
+            "pct": 2.75
+          }
+        ]
       },
       {
         "municipality": "Coral Gables",
@@ -10819,9 +11041,21 @@
         "min_fee": 200,
         "rate": "2.00% (\u2264$250k); 2.25% (>$250k)",
         "method": "Tiered % of construction value",
-        "notes": "Cap water/sewer demo only: $200 res / $400 commercial; Drainfield/septic abandonment: $200 res / $400 commercial",
+        "notes": "Cap water/sewer demo only: $200 res / $400 commercial; Drainfield/septic abandonment: $200 res / $400 commercial BANDS (2026-12-05): Bands per City Code 105-85: 2.00% up to and including $250,000, 2.25% of the amount exceeding $250,000 (re-read 12/5 in the March 10, 2026 fee schedule).",
         "date": "2026-07-17",
-        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483"
+        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 2.0
+          },
+          {
+            "from": 250000,
+            "base": 5000.0,
+            "pct": 2.25
+          }
+        ]
       },
       {
         "municipality": "Coral Gables",
@@ -10829,9 +11063,21 @@
         "min_fee": 350,
         "rate": "2.50% (\u2264$250k); 2.75% (>$250k)",
         "method": "Tiered % of construction value",
-        "notes": "",
+        "notes": "BANDS (2026-12-05): Bands per City Code 105-85: 2.5% up to and including $250,000, 2.75% of the amount exceeding $250,000 (re-read 12/5).",
         "date": "2026-07-17",
-        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483"
+        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 2.5
+          },
+          {
+            "from": 250000,
+            "base": 6250.0,
+            "pct": 2.75
+          }
+        ]
       },
       {
         "municipality": "Coral Gables",
@@ -10839,9 +11085,21 @@
         "min_fee": 200,
         "rate": "2.00% (\u2264$250k); 2.25% (>$250k)",
         "method": "Tiered % of construction value",
-        "notes": "",
+        "notes": "BANDS (2026-12-05): Bands per City Code 105-85: 2.00% up to and including $250,000, 2.25% of the amount exceeding $250,000 (re-read 12/5 in the March 10, 2026 fee schedule).",
         "date": "2026-07-17",
-        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483"
+        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 2.0
+          },
+          {
+            "from": 250000,
+            "base": 5000.0,
+            "pct": 2.25
+          }
+        ]
       },
       {
         "municipality": "Coral Gables",
@@ -10849,9 +11107,21 @@
         "min_fee": 350,
         "rate": "2.50% (\u2264$250k); 2.75% (>$250k)",
         "method": "Tiered % of construction value",
-        "notes": "Boiler inspections: $250 flat each type",
+        "notes": "Boiler inspections: $250 flat each type BANDS (2026-12-05): Bands per City Code 105-85: 2.5% up to and including $250,000, 2.75% of the amount exceeding $250,000 (re-read 12/5).",
         "date": "2026-07-17",
-        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483"
+        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 2.5
+          },
+          {
+            "from": 250000,
+            "base": 6250.0,
+            "pct": 2.75
+          }
+        ]
       },
       {
         "municipality": "Coral Gables",
@@ -10879,9 +11149,21 @@
         "min_fee": 200,
         "rate": "2.00% (\u2264$250k); 2.25% (>$250k)",
         "method": "Tiered % of construction value",
-        "notes": "No separate roofing schedule: roofs are permitted as FBC Residential - Roofing and charged the Building Permit Fee (Sec. 105-85). Minimum $200.",
+        "notes": "No separate roofing schedule: roofs are permitted as FBC Residential - Roofing and charged the Building Permit Fee (Sec. 105-85). Minimum $200. BANDS (2026-12-05): Bands per City Code 105-85: 2.00% up to and including $250,000, 2.25% of the amount exceeding $250,000 (re-read 12/5 in the March 10, 2026 fee schedule).",
         "date": "2026-10-02",
-        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483; roofing filed as FBC Building/Residential - Roofing per Development Services permit guide, coralgables.com/media/4228 (checked 2026-10-02)"
+        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483; roofing filed as FBC Building/Residential - Roofing per Development Services permit guide, coralgables.com/media/4228 (checked 2026-10-02)",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 2.0
+          },
+          {
+            "from": 250000,
+            "base": 5000.0,
+            "pct": 2.25
+          }
+        ]
       },
       {
         "municipality": "Coral Gables",
@@ -10889,9 +11171,21 @@
         "min_fee": 350,
         "rate": "2.5% (\u2264$250k); 2.75% (>$250k)",
         "method": "Tiered % of construction value",
-        "notes": "No separate roofing schedule: roofs are permitted as FBC Building (Commercial) - Roofing and charged the Building Permit Fee (Sec. 105-85). Minimum $350.",
+        "notes": "No separate roofing schedule: roofs are permitted as FBC Building (Commercial) - Roofing and charged the Building Permit Fee (Sec. 105-85). Minimum $350. BANDS (2026-12-05): Bands per City Code 105-85: 2.5% up to and including $250,000, 2.75% of the amount exceeding $250,000 (re-read 12/5).",
         "date": "2026-10-02",
-        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483; roofing filed as FBC Building/Residential - Roofing per Development Services permit guide, coralgables.com/media/4228 (checked 2026-10-02)"
+        "source": "City of Coral Gables Fee Schedule (published March 10, 2026), Building Division, City Code Secs. 105-85 to 105-89, coralgables.com/media/483; roofing filed as FBC Building/Residential - Roofing per Development Services permit guide, coralgables.com/media/4228 (checked 2026-10-02)",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 2.5
+          },
+          {
+            "from": 250000,
+            "base": 6250.0,
+            "pct": 2.75
+          }
+        ]
       },
       {
         "municipality": "Miami-Dade County",
@@ -11067,10 +11361,23 @@
         "date": "2026-07-25",
         "last_verified": "2026-07-25",
         "rate": "$0.40 per square foot for the first 100,000 sq ft, plus $0.15 per square foot over 100,000 sq ft",
-        "notes": "Total permit fee achieved by adding each separate tier fee. Private provider: 15% or 30% discount.",
+        "notes": "Total permit fee achieved by adding each separate tier fee. Private provider: 15% or 30% discount. BANDS (2026-12-05): Bands on square feet: $0.40/sq ft to 100,000 sq ft, $0.15 above, added tier by tier as printed.",
         "review_type": "plan review required",
         "timeline_days": 5,
-        "timeline_note": "Range: 24 hours (1 business day) to 10 business days for initial review, per project type/complexity. Midpoint used. Reworks (post-correction reviews) run the same 24hr-10 business day range. Most projects go through 2-3 review rounds before approval."
+        "timeline_note": "Range: 24 hours (1 business day) to 10 business days for initial review, per project type/complexity. Midpoint used. Reworks (post-correction reviews) run the same 24hr-10 business day range. Most projects go through 2-3 review rounds before approval.",
+        "bands": [
+          {
+            "from": 0,
+            "base": 0,
+            "per_sqft": 0.4
+          },
+          {
+            "from": 100000,
+            "base": 40000,
+            "per_sqft": 0.15
+          }
+        ],
+        "bands_on": "sqft"
       },
       {
         "municipality": "Miami-Dade County",
@@ -11081,10 +11388,32 @@
         "last_verified": "2026-07-25",
         "min_fee": 254.4,
         "rate": "Tiered per $100 of estimated cost: up to $100,000 = $2.82; $100,001-$500,000 = $2.12; $500,001-$1,000,000 = $1.59; over $1,000,000 = $1.19",
-        "notes": "Total fee achieved by adding each separate tier fee. Minimum $254.40. Private provider 15%/30% discount.",
+        "notes": "Total fee achieved by adding each separate tier fee. Minimum $254.40. Private provider 15%/30% discount. BANDS (2026-12-05): Bands = $ per $100 tiers as percent (2.82, 2.12, 1.59, 1.19), added tier by tier as printed.",
         "review_type": "plan review required",
         "timeline_days": 5,
-        "timeline_note": "Range: 24 hours (1 business day) to 10 business days for initial review, per project type/complexity. Midpoint used. Reworks (post-correction reviews) run the same 24hr-10 business day range. Most projects go through 2-3 review rounds before approval."
+        "timeline_note": "Range: 24 hours (1 business day) to 10 business days for initial review, per project type/complexity. Midpoint used. Reworks (post-correction reviews) run the same 24hr-10 business day range. Most projects go through 2-3 review rounds before approval.",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 2.82
+          },
+          {
+            "from": 100000,
+            "base": 2820.0,
+            "pct": 2.12
+          },
+          {
+            "from": 500000,
+            "base": 11300.0,
+            "pct": 1.59
+          },
+          {
+            "from": 1000000,
+            "base": 19250.0,
+            "pct": 1.19
+          }
+        ]
       },
       {
         "municipality": "Miami-Dade County",
@@ -18961,10 +19290,27 @@
         "rate": "3.86% of first $10,000 of valuation, plus 1.94% of $10,000.01 to $100,000, plus 0.99% of $100,000.01 and up",
         "method": "tiered",
         "review_type": "plan review required",
-        "notes": "$78.00 minimum plus plan review fee if applicable. One valuation-based fee for the permit; trade work (electrical, plumbing, mechanical, roofing) is pulled as sub-permits, $20 each when no independent review is required (see Sub-Permit row). Trade-as-sub-permit reading inferred from the schedule, not stated outright.",
+        "notes": "$78.00 minimum plus plan review fee if applicable. One valuation-based fee for the permit; trade work (electrical, plumbing, mechanical, roofing) is pulled as sub-permits, $20 each when no independent review is required (see Sub-Permit row). Trade-as-sub-permit reading inferred from the schedule, not stated outright. BANDS (2026-12-05): Bands = the printed marginal tiers.",
         "source": "Village of North Palm Beach Building Department Permit Fee Schedule, village-npb.org/DocumentCenter/View/12278/BUILDING-PERMIT-FEE-SCHEDULE (fetched 2026-10-02; no effective date printed)",
         "date": "2026-10-02",
-        "last_verified": "2026-10-02"
+        "last_verified": "2026-10-02",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 3.86
+          },
+          {
+            "from": 10000,
+            "base": 386.0,
+            "pct": 1.94
+          },
+          {
+            "from": 100000,
+            "base": 2132.0,
+            "pct": 0.99
+          }
+        ]
       },
       {
         "municipality": "North Palm Beach",
@@ -19142,8 +19488,25 @@
         "last_verified": "2026-07-26",
         "min_fee": 75.0,
         "rate": "2.30% of $0-$1,500,000, plus 1.75% of $1,500,001-$5,000,000, plus 1.00% over $5,000,001",
-        "notes": "Applies to both residential and commercial \u2014 Boynton Beach does not split fee rate by occupancy, only by construction value tier. Valuation includes structural, electric, plumbing, mechanical, interior finish, site work, architectural/design fees, overhead and profit \u2014 excludes only land value.",
-        "review_type": "plan review required"
+        "notes": "Applies to both residential and commercial \u2014 Boynton Beach does not split fee rate by occupancy, only by construction value tier. Valuation includes structural, electric, plumbing, mechanical, interior finish, site work, architectural/design fees, overhead and profit \u2014 excludes only land value. BANDS (2026-12-05): Bands = the printed marginal tiers.",
+        "review_type": "plan review required",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 2.3
+          },
+          {
+            "from": 1500000,
+            "base": 34500.0,
+            "pct": 1.75
+          },
+          {
+            "from": 5000000,
+            "base": 95750.0,
+            "pct": 1.0
+          }
+        ]
       },
       {
         "municipality": "Boynton Beach",
@@ -19154,7 +19517,24 @@
         "last_verified": "2026-07-26",
         "min_fee": 75.0,
         "rate": "1.0% of $0-$1,500,000, plus 0.50% of $1,500,001-$5,000,000, plus 0.25% over $5,000,001",
-        "notes": "Credited against building permit fee at issuance; non-refundable if permit is never issued."
+        "notes": "Credited against building permit fee at issuance; non-refundable if permit is never issued. BANDS (2026-12-05): Bands = the printed marginal tiers.",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 1.0
+          },
+          {
+            "from": 1500000,
+            "base": 15000.0,
+            "pct": 0.5
+          },
+          {
+            "from": 5000000,
+            "base": 32500.0,
+            "pct": 0.25
+          }
+        ]
       },
       {
         "municipality": "Boynton Beach",
@@ -20166,9 +20546,26 @@
         "min_fee": 75,
         "rate": "1.80% of the first $100,000 (minimum $75), plus 1.30% of the remainder over $100,000, plus 0.98% of the remainder over $1,000,000",
         "method": "tiered",
-        "notes": "Based on fair market value or cost of construction as set by the Building Official. Fire, CPTED, engineering, impact and processing fees are additional. The schedule gives one valuation-based fee for building permits and does not list electrical, plumbing, mechanical or roofing separately; trade work is issued as sub-permits (see Sub-Permit row). That trade coverage is inferred from the schedule's structure, not stated outright.",
+        "notes": "Based on fair market value or cost of construction as set by the Building Official. Fire, CPTED, engineering, impact and processing fees are additional. The schedule gives one valuation-based fee for building permits and does not list electrical, plumbing, mechanical or roofing separately; trade work is issued as sub-permits (see Sub-Permit row). That trade coverage is inferred from the schedule's structure, not stated outright. BANDS (2026-12-05): Bands = the printed marginal tiers.",
         "source": "City of Palm Beach Gardens Master Fees and Charges Schedule, Building Division, FY 2026/2027 (effective Oct 1, 2026), pbgfl.gov/DocumentCenter/View/27/Fee-Schedule",
-        "date": "2026-10-02"
+        "date": "2026-10-02",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 1.8
+          },
+          {
+            "from": 100000,
+            "base": 1800.0,
+            "pct": 1.3
+          },
+          {
+            "from": 1000000,
+            "base": 13500.0,
+            "pct": 0.98
+          }
+        ]
       },
       {
         "municipality": "Palm Beach Gardens",
@@ -20636,9 +21033,31 @@
         "min_fee": 75,
         "rate": "$75 minimum for $0-$2,000; 2.25% of $2,001-$8,000 plus; 1.25% of $8,001-$90,000 plus; 0.60% of $90,001-$400,000 plus; 0.40% of $400,001 and up",
         "method": "tiered",
-        "notes": "Palm Beach County impact fees may also apply to new construction and additions.",
+        "notes": "Palm Beach County impact fees may also apply to new construction and additions. BANDS (2026-12-05): Reading (verify): the $75 minimum covers the first $2,000, then each printed percentage applies to its own band.",
         "source": "Village of Royal Palm Beach Schedule of Fees and Charges, Exhibit A (2-2025), Building Permits & Demolition Charges, royalpalmbeachfl.gov/DocumentCenter/View/913/Schedule-of-Fees-and-Charges-2-2025",
-        "date": "2026-10-02"
+        "date": "2026-10-02",
+        "bands": [
+          {
+            "from": 2000,
+            "base": 75,
+            "pct": 2.25
+          },
+          {
+            "from": 8000,
+            "base": 210.0,
+            "pct": 1.25
+          },
+          {
+            "from": 90000,
+            "base": 1235.0,
+            "pct": 0.6
+          },
+          {
+            "from": 400000,
+            "base": 3095.0,
+            "pct": 0.4
+          }
+        ]
       },
       {
         "municipality": "Royal Palm Beach",
@@ -20736,9 +21155,26 @@
         "min_fee": 75,
         "rate": "2.5% of the first $100,000 (minimum $75); add 2% of $100,001-$300,000; add 1.25% of all value over $300,000",
         "method": "tiered",
-        "notes": "Non-refundable $75 application fee at submittal, applied toward the permit fee. Schedule has one valuation-based fee for permits; trade work is issued as sub-permits whose value is included in the total construction value (see Sub Permit row). That trade coverage is inferred from the structure, not stated outright.",
+        "notes": "Non-refundable $75 application fee at submittal, applied toward the permit fee. Schedule has one valuation-based fee for permits; trade work is issued as sub-permits whose value is included in the total construction value (see Sub Permit row). That trade coverage is inferred from the structure, not stated outright. BANDS (2026-12-05): Bands = the printed marginal tiers (\"add 2% of $100,001-$300,000\").",
         "source": "City of Greenacres Building Division Permit Fee Schedule, effective Oct 1, 2024 (Res. 2024-46), greenacresfl.gov/385/Building-Division-Permit-Fees",
-        "date": "2026-10-02"
+        "date": "2026-10-02",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 2.5
+          },
+          {
+            "from": 100000,
+            "base": 2500.0,
+            "pct": 2.0
+          },
+          {
+            "from": 300000,
+            "base": 6500.0,
+            "pct": 1.25
+          }
+        ]
       },
       {
         "municipality": "Greenacres",
@@ -21246,9 +21682,51 @@
         "min_fee": 75,
         "rate": "$75 minimum up to $1,000; $100 for the first $2,500 (over $1,000); then 2.5% of $2,500-$10,000; 2.25% of $10,000-$100,000; 2% of $100,000-$500,000; 1.5% of $500,000-$1,000,000; 1.25% of $1,000,000-$10,000,000; 1% above $10,000,000 (cumulative)",
         "method": "tiered",
-        "notes": "Valuation uses ICC building valuation data. Primary or master permits include the cost of all sub-permits (electrical, plumbing, mechanical, roofing) when detailed on the plans and included in the estimated value.",
+        "notes": "Valuation uses ICC building valuation data. Primary or master permits include the cost of all sub-permits (electrical, plumbing, mechanical, roofing) when detailed on the plans and included in the estimated value. BANDS (2026-12-05): Bands: $75 up to $1,000; $100 for the first $2,500; then the printed cumulative percentages.",
         "source": "City of Riviera Beach Resolution 14-24, Schedule of Building Permit, Review and Other Related Fees (effective Feb 1, 2024), rivierabch.com Building_Fee_Schedule_2024.pdf; a newer one may exist",
-        "date": "2026-10-02"
+        "date": "2026-10-02",
+        "bands": [
+          {
+            "from": 0,
+            "base": 75,
+            "pct": 0
+          },
+          {
+            "from": 1000,
+            "base": 100,
+            "pct": 0
+          },
+          {
+            "from": 2500,
+            "base": 100,
+            "pct": 2.5
+          },
+          {
+            "from": 10000,
+            "base": 287.5,
+            "pct": 2.25
+          },
+          {
+            "from": 100000,
+            "base": 2312.5,
+            "pct": 2.0
+          },
+          {
+            "from": 500000,
+            "base": 10312.5,
+            "pct": 1.5
+          },
+          {
+            "from": 1000000,
+            "base": 17812.5,
+            "pct": 1.25
+          },
+          {
+            "from": 10000000,
+            "base": 130312.5,
+            "pct": 1.0
+          }
+        ]
       },
       {
         "municipality": "Riviera Beach",
@@ -448485,22 +448963,86 @@
       {
         "municipality": "Pompano Beach",
         "work_type": "Building Permit Fee (with Zoning Review)",
-        "min_fee": null,
+        "min_fee": 65,
         "rate": null,
         "method": "percent_of_value_tiered",
-        "notes": "Up to $250,000: 1.65% of value; $250,001-$500,000: $4,125 plus 1.55% over $250,000; $500,001-$1,000,000: $8,000 plus 1.45% over $500,000; $1,000,000-$5,000,000: $15,250 plus 1.35% over $1,000,000; $5,000,000-$10,000,000: $69,250 plus 1.25% over $5,000,000; Over $10,000,000: $131,750 plus 1.15% over $10,000,000. Applies to Building/Electrical/Mechanical/Plumbing (General) permits: per the city's Permit Fee Estimator, each trade permit is estimated separately on that trade's own value, not the total job cost. Minimum $65 (all permits), $75 roofing.",
+        "notes": "Up to $250,000: 1.65% of value; $250,001-$500,000: $4,125 plus 1.55% over $250,000; $500,001-$1,000,000: $8,000 plus 1.45% over $500,000; $1,000,000-$5,000,000: $15,250 plus 1.35% over $1,000,000; $5,000,000-$10,000,000: $69,250 plus 1.25% over $5,000,000; Over $10,000,000: $131,750 plus 1.15% over $10,000,000. Applies to Building/Electrical/Mechanical/Plumbing (General) permits: per the city's Permit Fee Estimator, each trade permit is estimated separately on that trade's own value, not the total job cost. Minimum $65 (all permits), $75 roofing. BANDS (2026-12-05): Bands match the printed bases ($4,125 at $250K ... $131,750 at $10M). Minimum $65 ($75 roofing) per notes.",
         "date": "2026-09-17",
-        "source": "City of Pompano Beach Building Department Fee Schedule (updated 2/10/26), cdn.pompanobeachfl.gov/city/pages/building_inspections/FEE-SCHEDULE.pdf; Permit Fee Estimator, pompanobeachfl.gov/government/building-inspections/resources/permit-fee-estimator (checked 2026-10-02)"
+        "source": "City of Pompano Beach Building Department Fee Schedule (updated 2/10/26), cdn.pompanobeachfl.gov/city/pages/building_inspections/FEE-SCHEDULE.pdf; Permit Fee Estimator, pompanobeachfl.gov/government/building-inspections/resources/permit-fee-estimator (checked 2026-10-02)",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 1.65
+          },
+          {
+            "from": 250000,
+            "base": 4125.0,
+            "pct": 1.55
+          },
+          {
+            "from": 500000,
+            "base": 8000.0,
+            "pct": 1.45
+          },
+          {
+            "from": 1000000,
+            "base": 15250.0,
+            "pct": 1.35
+          },
+          {
+            "from": 5000000,
+            "base": 69250.0,
+            "pct": 1.25
+          },
+          {
+            "from": 10000000,
+            "base": 131750.0,
+            "pct": 1.15
+          }
+        ]
       },
       {
         "municipality": "Pompano Beach",
         "work_type": "Building Permit Fee (without Zoning Review)",
-        "min_fee": null,
+        "min_fee": 65,
         "rate": null,
         "method": "percent_of_value_tiered",
-        "notes": "Up to $250,000: 2.75% of value; $250,001-$500,000: $6,875 plus 2.65% over $250,000; $500,001-$1,000,000: $13,500 plus 2.55% over $500,000; $1,000,000-$5,000,000: $26,250 plus 2.45% over $1,000,000; $5,000,000-$10,000,000: $124,250 plus 2.35% over $5,000,000; Over $10,000,000: $241,750 plus 2.25% over $10,000,000. Applies to Building/Electrical/Mechanical/Plumbing (General) permits: per the city's Permit Fee Estimator, each trade permit is estimated separately on that trade's own value, not the total job cost. Minimum $65 (all permits), $75 roofing.",
+        "notes": "Up to $250,000: 2.75% of value; $250,001-$500,000: $6,875 plus 2.65% over $250,000; $500,001-$1,000,000: $13,500 plus 2.55% over $500,000; $1,000,000-$5,000,000: $26,250 plus 2.45% over $1,000,000; $5,000,000-$10,000,000: $124,250 plus 2.35% over $5,000,000; Over $10,000,000: $241,750 plus 2.25% over $10,000,000. Applies to Building/Electrical/Mechanical/Plumbing (General) permits: per the city's Permit Fee Estimator, each trade permit is estimated separately on that trade's own value, not the total job cost. Minimum $65 (all permits), $75 roofing. BANDS (2026-12-05): Bands match the printed bases ($6,875 at $250K ... $241,750 at $10M). Minimum $65 ($75 roofing) per notes.",
         "date": "2026-09-17",
-        "source": "City of Pompano Beach Building Department Fee Schedule (updated 2/10/26), cdn.pompanobeachfl.gov/city/pages/building_inspections/FEE-SCHEDULE.pdf; Permit Fee Estimator, pompanobeachfl.gov/government/building-inspections/resources/permit-fee-estimator (checked 2026-10-02)"
+        "source": "City of Pompano Beach Building Department Fee Schedule (updated 2/10/26), cdn.pompanobeachfl.gov/city/pages/building_inspections/FEE-SCHEDULE.pdf; Permit Fee Estimator, pompanobeachfl.gov/government/building-inspections/resources/permit-fee-estimator (checked 2026-10-02)",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 2.75
+          },
+          {
+            "from": 250000,
+            "base": 6875.0,
+            "pct": 2.65
+          },
+          {
+            "from": 500000,
+            "base": 13500.0,
+            "pct": 2.55
+          },
+          {
+            "from": 1000000,
+            "base": 26250.0,
+            "pct": 2.45
+          },
+          {
+            "from": 5000000,
+            "base": 124250.0,
+            "pct": 2.35
+          },
+          {
+            "from": 10000000,
+            "base": 241750.0,
+            "pct": 2.25
+          }
+        ]
       },
       {
         "municipality": "Pompano Beach",
@@ -451440,10 +451982,27 @@
         "min_fee": null,
         "rate": 0.022,
         "method": "percent_of_value_cumulative_tier",
-        "notes": "Cumulative value per applicable tier",
+        "notes": "Cumulative value per applicable tier BANDS (2026-12-05): Reading (verify): \"cumulative value per applicable tier\" = 2.2% to $1M, 1.65% of $1M-$2M, 1.15% above, added tier by tier; work up to $1,000 is its own row ($100 minimum).",
         "source": "City of Hollywood - Comprehensive Schedule of Fees, hollywoodfl.org (pages 3-6)",
         "date": "2026-09-23",
-        "flag": "verified_from_source_pdf"
+        "flag": "verified_from_source_pdf",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 2.2
+          },
+          {
+            "from": 1000000,
+            "base": 22000.0,
+            "pct": 1.65
+          },
+          {
+            "from": 2000000,
+            "base": 38500.0,
+            "pct": 1.15
+          }
+        ]
       },
       {
         "municipality": "Hollywood",
@@ -451451,10 +452010,27 @@
         "min_fee": null,
         "rate": 0.0165,
         "method": "percent_of_value_cumulative_tier",
-        "notes": null,
+        "notes": "BANDS (2026-12-05): Reading (verify): \"cumulative value per applicable tier\" = 2.2% to $1M, 1.65% of $1M-$2M, 1.15% above, added tier by tier; work up to $1,000 is its own row ($100 minimum).",
         "source": "City of Hollywood - Comprehensive Schedule of Fees, hollywoodfl.org (pages 3-6)",
         "date": "2026-09-23",
-        "flag": "verified_from_source_pdf"
+        "flag": "verified_from_source_pdf",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 2.2
+          },
+          {
+            "from": 1000000,
+            "base": 22000.0,
+            "pct": 1.65
+          },
+          {
+            "from": 2000000,
+            "base": 38500.0,
+            "pct": 1.15
+          }
+        ]
       },
       {
         "municipality": "Hollywood",
@@ -451462,10 +452038,27 @@
         "min_fee": null,
         "rate": 0.0115,
         "method": "percent_of_value_cumulative_tier",
-        "notes": null,
+        "notes": "BANDS (2026-12-05): Reading (verify): \"cumulative value per applicable tier\" = 2.2% to $1M, 1.65% of $1M-$2M, 1.15% above, added tier by tier; work up to $1,000 is its own row ($100 minimum).",
         "source": "City of Hollywood - Comprehensive Schedule of Fees, hollywoodfl.org (pages 3-6)",
         "date": "2026-09-23",
-        "flag": "verified_from_source_pdf"
+        "flag": "verified_from_source_pdf",
+        "bands": [
+          {
+            "from": 0.0,
+            "base": 0.0,
+            "pct": 2.2
+          },
+          {
+            "from": 1000000,
+            "base": 22000.0,
+            "pct": 1.65
+          },
+          {
+            "from": 2000000,
+            "base": 38500.0,
+            "pct": 1.15
+          }
+        ]
       },
       {
         "municipality": "Hollywood",
@@ -456466,9 +457059,31 @@
         "min_fee": 150,
         "rate": "$150 up to $1,000 per structure per trade; over $1,000 to $1,250,000: $150 plus 2% of cost over $1,000; $1,250,000-$3,000,000: $21,000 plus 1.6% of cost over $1,250,000; over $3,000,000: $48,000 plus 1.5% of cost over $3,000,000",
         "method": "tiered",
-        "notes": "Applies to all trades (building, electrical, plumbing, mechanical): the schedule states the minimum 'per structure per trade'. Roofing is not listed separately. Cost of construction as attested by the applicant; Building Official may use contract or RS Means.",
+        "notes": "Applies to all trades (building, electrical, plumbing, mechanical): the schedule states the minimum 'per structure per trade'. Roofing is not listed separately. Cost of construction as attested by the applicant; Building Official may use contract or RS Means. BANDS (2026-12-05): Bands use the bases exactly as printed ($21,000 at $1.25M, $48,000 at $3M); the printed $21,000 is lower than 150 + 2% x $1,249,000, so the schedule is followed as written.",
         "source": "City of Wilton Manors Consolidated Fee Schedule, Community Development Services (effective Oct 1, 2024), wiltonmanors.gov/DocumentCenter/View/8749/Consolidated-Fee-Schedule-Effective-10-01-24; a newer one may exist",
-        "date": "2026-10-02"
+        "date": "2026-10-02",
+        "bands": [
+          {
+            "from": 0,
+            "base": 150,
+            "pct": 0
+          },
+          {
+            "from": 1000,
+            "base": 150,
+            "pct": 2.0
+          },
+          {
+            "from": 1250000,
+            "base": 21000,
+            "pct": 1.6
+          },
+          {
+            "from": 3000000,
+            "base": 48000,
+            "pct": 1.5
+          }
+        ]
       },
       {
         "municipality": "Wilton Manors",
@@ -456716,9 +457331,31 @@
         "min_fee": 75,
         "rate": "$75 up to $5,000 per structure per trade; 2.5% of construction cost over $5,000 to $2,000,000; 2% over $2,000,000 to $5,000,000; 1.5% over $5,000,000",
         "method": "tiered",
-        "notes": "Initial permit fee is on total cost of construction; all additional sub permit fees (electrical, plumbing, mechanical, gas) are based on the job value of the work covered by that permit. First inspection included. The $75 application fee is applied against the final permit cost.",
+        "notes": "Initial permit fee is on total cost of construction; all additional sub permit fees (electrical, plumbing, mechanical, gas) are based on the job value of the work covered by that permit. First inspection included. The $75 application fee is applied against the final permit cost. BANDS (2026-12-05): Reading (verify): $75 covers work up to $5,000, then 2.5% of cost over $5,000 to $2M, 2% to $5M, 1.5% above.",
         "source": "City of Deerfield Beach Building Permit Fee Schedule, Resolution No. 2024/202 (December 17, 2024), deerfield-beach.com/DocumentCenter/View/200/Building-Permit-Fee-Schedule",
-        "date": "2026-10-02"
+        "date": "2026-10-02",
+        "bands": [
+          {
+            "from": 0,
+            "base": 75,
+            "pct": 0
+          },
+          {
+            "from": 5000,
+            "base": 75,
+            "pct": 2.5
+          },
+          {
+            "from": 2000000,
+            "base": 49950.0,
+            "pct": 2.0
+          },
+          {
+            "from": 5000000,
+            "base": 109950.0,
+            "pct": 1.5
+          }
+        ]
       },
       {
         "municipality": "Deerfield Beach",
