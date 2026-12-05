@@ -93,7 +93,9 @@ check('admin page script parses', ok&&blocks.length===1);
 // Home (founder 12/5): first tab, text kept in crm_settings 'home', directives/content/foundation owner-only
 check('Home is the first tab and opens by default', /<button data-go="home" class="on">Home<\/button><button data-go="today">/.test(adm)&&/<section data-tab="today" class="hide">/.test(adm));
 check('Home text is not in the public file (no directives or funnel copy)', !/Makinton|Reach who decides|Make the connection/.test(adm));
-check('Home: directives, content and foundation show only for the owner', /owner && \(h\.directives/.test(adm)&&/\$\{owner \? `<h2>Content today/.test(adm)&&/owner && \(h\.foundation/.test(adm));
+check('Home: tasks, tonight, decide and content show only for the owner', /owner \? listCard\('Your tasks'/.test(adm)&&/\$\{owner \? `<h2>Content today/.test(adm));
+check('Home: Done clears an item and logs it; answers are saved on the question', /v\.cleared = v\.cleared \|\| \[\]/.test(adm)&&/q\.answer = a\.dataset\.v/.test(adm));
+check('Home: market map has all 46 markets, 3 South Florida', (()=>{const t=root('admin/usmap.js');const m=JSON.parse(t.slice(t.indexOf('=')+1).trim().replace(/;$/,''));return m.dots.length===46&&m.dots.filter(d=>d.g==='sf').length===3;})());
 check('Home: role read from crm_members, unknown = rep', /from\('crm_members'\)\.select\('role'\)/.test(adm)&&/\|\| 'rep'/.test(adm));
 
 console.log(`\n──────────────\n${pass} passed, ${fail} failed\n`);

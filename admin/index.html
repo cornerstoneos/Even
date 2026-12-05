@@ -16,6 +16,7 @@
      This page holds no data itself; the contractor app never loads it. -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="core.js"></script>
+<script src="usmap.js"></script>
 <style>
 :root{--bg:#0b0b0b;--panel:#151515;--l2:#1d1d1d;--rim:#2a2a2a;--gold:#FFB300;--white:#f4f4f4;--muted:#9a9a9a;--green:#3ecf8e;--red:#ff6b6b}
 *{box-sizing:border-box}
@@ -106,12 +107,17 @@ details>summary:after{content:' +';color:var(--muted)}details[open]>summary:afte
 .wheel svg{position:absolute;inset:0;width:100%;height:100%}
 .wn{position:absolute;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--l2);border:2px solid var(--c);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;line-height:1.15;padding:8px}
 .wc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:var(--gold);font-weight:800;font-size:15px;width:30%}
-.dayrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.dayseg{flex:1 1 120px;border-radius:12px;padding:8px 10px;background:var(--l2);border-top:4px solid var(--c)}
-.dayseg b{display:block;color:var(--c);font-size:13px}.dayseg span{font-size:14px;font-weight:700}
-.found{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.found span{border:1px solid #3a3320;color:#e9d9a8;border-radius:20px;padding:4px 10px;font-size:13px}
-.dec{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin-top:6px}
-.dec div{background:var(--l2);border-radius:9px;padding:8px 10px;font-size:13.5px}.dec div:before{content:'\2713  ';color:var(--green);font-weight:800}
+.tk{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--rim)}.tk:first-child{border-top:0}
+.tk .grow{font-size:14.5px}.tk button{flex:0 0 auto}
+.hcard{--c:var(--gold);border-left:4px solid var(--c)}
+.dq{padding:10px 0;border-top:1px solid var(--rim)}.dq:first-child{border-top:0}
+.dq .q{font-size:14.5px;margin-bottom:6px}.dq .row button.sel{border-color:var(--green);color:var(--green);font-weight:700}
+.dq .ans{font-size:12.5px;color:var(--green);margin-top:4px}
+.usmap{width:100%;height:auto;display:block}
+.usmap .st{fill:#1a1a1a;stroke:#333;stroke-width:.6}.usmap .st.live{fill:#2b2410;stroke:#4a3c14}
+.usmap .dot{fill:#4aa3ff}.usmap .dot.fl{fill:var(--gold)}.usmap .dot.sf{fill:var(--gold);stroke:#fff;stroke-width:1.2}
+.usmap .halo{fill:var(--gold);opacity:.25}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted);margin-top:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 @media(max-width:520px){.paths{grid-template-columns:1fr}}
 </style>
 </head>
@@ -363,6 +369,43 @@ function wheelHtml(items) {
     ${items.map((t, i) => { const [x, y] = pos(i); return `<div class="wn" style="left:${x}%;top:${y}%;--c:${cs[i % cs.length]}">${esc(t)}</div>`; }).join('')}
     <div class="wc">Even</div></div>`;
 }
+// Tasks / Tonight: tap Done and it's cleared (logged in home.cleared so the CEO chat sees what got done).
+function listCard(title, key, items, color) {
+  items = items || [];
+  return `<h2>${esc(title)}</h2><div class="card hcard" style="--c:${color}">${items.length ? items.map(x => `<div class="tk"><div class="grow">${esc(x.t)}</div><button class="b sm" data-hdone="${key}:${esc(x.id)}">Done</button></div>`).join('') : '<div class="muted">All clear.</div>'}</div>`;
+}
+// Decide: tap an answer; it's saved for the CEO chat to act on (the question stays until then, answer shown).
+function decideCard(items) {
+  items = items || []; if (!items.length) return '';
+  return `<h2>Decide</h2><div class="card hcard" style="--c:#b48cff">${items.map(d => `<div class="dq"><div class="q">${esc(d.q)}</div>
+    <div class="row">${(d.opts || []).map(o => `<button class="b sm${d.answer === o ? ' sel' : ''}" data-hans="${esc(d.id)}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+    ${d.answer ? `<div class="ans">Answered: ${esc(d.answer)}. Claude picks it up from here.</div>` : ''}</div>`).join('')}</div>`;
+}
+// Markets: static US map (admin/usmap.js), South Florida emphasized.
+function mapHtml() {
+  const M = window.USMAP; if (!M) return '';
+  const order = { w: 0, mw: 0, ne: 0, tx: 0, se: 0, fl: 1, sf: 2 };
+  const dots = [...M.dots].sort((a, b) => order[a.g] - order[b.g]);
+  return `<h2>Where Even is live: ${M.dots.length} markets</h2><div class="card"><svg class="usmap" viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="Map of Even markets">
+    ${M.states.map(st => `<path class="st${st.live ? ' live' : ''}" d="${st.d}"/>`).join('')}
+    ${dots.filter(d => d.g === 'sf').map(d => `<circle class="halo" cx="${d.x}" cy="${d.y}" r="14"/>`).join('')}
+    ${dots.map(d => `<circle class="dot ${d.g === 'sf' ? 'sf' : d.g === 'fl' ? 'fl' : ''}" cx="${d.x}" cy="${d.y}" r="${d.g === 'sf' ? 4.5 : d.g === 'fl' ? 3.5 : 3}"><title>${esc(d.m)}</title></circle>`).join('')}</svg>
+    <div class="legend"><span><i style="background:var(--gold);box-shadow:0 0 0 3px rgba(255,179,0,.3)"></i>South Florida: home base</span><span><i style="background:var(--gold)"></i>Rest of Florida</span><span><i style="background:#4aa3ff"></i>${M.dots.filter(d => d.g !== 'sf' && d.g !== 'fl').length} more markets</span></div></div>`;
+}
+// Read the latest home row, change it, write it back (so a CEO-chat edit isn't overwritten by a stale copy).
+async function saveHome(mutate, msg) {
+  const { data, error } = await sb.from('crm_settings').select('value').eq('key', 'home').single(); if (error) return fail(error);
+  const v = data.value; mutate(v);
+  const { error: e2 } = await sb.from('crm_settings').upsert({ key: 'home', value: v, updated_at: new Date().toISOString() }); if (e2) return fail(e2);
+  S.settings.home = v; renderHome(); toast(msg);
+}
+document.addEventListener('click', e => {
+  const d = e.target.closest('[data-hdone]');
+  if (d) { const [key, id] = d.dataset.hdone.split(':'); d.disabled = true;
+    return saveHome(v => { const it = (v[key] || []).find(x => x.id === id); v[key] = (v[key] || []).filter(x => x.id !== id); if (it) (v.cleared = v.cleared || []).push({ list: key, t: it.t, at: new Date().toISOString() }); }, 'Cleared'); }
+  const a = e.target.closest('[data-hans]');
+  if (a) return saveHome(v => { const q = (v.decide || []).find(x => x.id === a.dataset.hans); if (q) { q.answer = a.dataset.v; q.answered_at = new Date().toISOString(); } }, 'Answer saved');
+});
 function renderHome() {
   const h = S.settings.home; if (!h) { $('home').innerHTML = '<div class="muted">No home page saved yet.</div>'; return; }
   const owner = S.role === 'owner', t = today();
@@ -382,14 +425,12 @@ function renderHome() {
       <div class="prog"><i style="width:${fill}%"></i>${mk.map((m, i) => `<span class="mk${customers >= m ? ' hit' : i === nextI ? ' next' : ''}" style="left:${i * seg}%"><b>${m.toLocaleString()}</b></span>`).join('')}</div>
       <div class="kpis"><button class="chip b" data-go="today" style="text-align:left"><div class="muted">Calls today</div><b>${callsToday}</b>${callTarget ? `<span class="muted"> / ${callTarget}</span>` : ''}</button>
         <button class="chip b" data-go="today" style="text-align:left"><div class="muted">Today's target</div><b>${pct == null ? 'Off' : pct + '%'}</b></button></div></div>
-    ${owner && (h.directives || []).length ? `<h2>Directives</h2><div class="card">${h.directives.map(d => `<div class="dir"><span class="st ${esc(d.s)}">${esc(d.s)}</span><div class="grow">${esc(d.t)}<div class="who">${esc(d.who || '')}</div></div></div>`).join('')}</div>` : ''}
+    ${owner ? listCard('Your tasks', 'tasks', h.tasks, '#FFB300') + listCard('Tonight, at the computer', 'tonight', h.tonight, '#4aa3ff') + decideCard(h.decide) : ''}
     ${(h.sales_funnel || []).length ? `<h2>Sales funnel</h2>${funnelHtml(h.sales_funnel, FUNNEL_C)}<div class="back" style="text-align:center">&#8634; Referrals go back to the top</div>` : ''}
     ${(h.supply_funnel || []).length ? `<h2>Supply houses</h2>${funnelHtml(h.supply_funnel, ['#4aa3ff', '#5fb0ff', '#7fc0ff', '#3ecf8e'])}` : ''}
-    ${(h.flywheel || []).length ? `<h2>The flywheel: everything feeds the next thing</h2>${wheelHtml(h.flywheel)}` : ''}
     ${owner ? `<h2>Content today</h2><div class="card">${c.theme ? `<div><b style="color:#b48cff">Theme of the week:</b> ${esc(c.theme)}</div>` : ''}${(c.today || []).length ? c.today.map(x => `<div class="br">&bull; ${esc(x)}</div>`).join('') : `<div class="muted">${esc(c.note || 'Nothing set.')}</div>`}</div>` : ''}
-    <h2>The day</h2><div class="dayrow">${(h.day || []).map(d => `<div class="dayseg" style="--c:${esc(d.c)}"><b>${esc(d.t)}</b><span>${esc(d.l)}</span></div>`).join('')}</div>
-    ${owner && (h.foundation || []).length ? `<h2>Foundation</h2><div class="found">${h.foundation.map(f => `<span>${esc(f)}</span>`).join('')}</div>` : ''}
-    ${(h.decided || []).length ? `<h2>Decided</h2><div class="dec">${h.decided.map(d => `<div>${esc(d)}</div>`).join('')}</div>` : ''}`;
+    ${mapHtml()}
+    ${(h.flywheel || []).length ? `<h2>The flywheel: everything feeds the next thing</h2>${wheelHtml(h.flywheel)}` : ''}`;
 }
 
 function leadHead(l) {
