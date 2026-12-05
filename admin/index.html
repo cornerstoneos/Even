@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Even Admin</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Even Sales">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
 <!-- Founder-only sales CRM. Data lives in Supabase crm_* tables, readable only by crm_members (RLS).
      This page holds no data itself; the contractor app never loads it. -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -30,7 +37,7 @@ h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute
 .chip{background:var(--l2);border:1px solid var(--rim);border-radius:10px;padding:8px}
 .chip b{font-size:20px}
 button.b,.b{background:var(--l2);color:var(--white);border:1px solid var(--rim);border-radius:9px;padding:9px 11px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
-button.b.gold{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
+button.b.gold,a.b.gold{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
 button.b.sm{padding:6px 8px;font-size:12.5px}
 button.b.sel{border-color:var(--gold);color:var(--gold)}
 .oc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
@@ -47,7 +54,22 @@ td.n,th.n{text-align:right}
 .hide{display:none!important}
 .cov-complete{color:var(--green)}.cov-partial{color:var(--gold)}.cov-not{color:var(--red)}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:8px}.form .w2{grid-column:span 2}
-@media(max-width:520px){.oc{grid-template-columns:repeat(2,1fr)}.form{grid-template-columns:1fr}.form .w2{grid-column:auto}}
+@media(max-width:520px){.oc{grid-template-columns:repeat(3,1fr)}.form{grid-template-columns:1fr}.form .w2{grid-column:auto}#who{display:none}.wrap{padding:10px 12px}}
+/* phone: 16px inputs stop iPhone zooming in; 44px tap targets */
+select,input,textarea{font-size:16px}
+button.b,.b{min-height:44px}button.b.sm,.b.sm{min-height:40px;padding:8px 10px;font-size:14px}
+.oc button{min-height:48px;font-size:14px;font-weight:600}
+.tabs button{min-height:54px;font-size:12.5px}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}.tabs{padding-bottom:env(safe-area-inset-bottom)}
+.oncall{border-color:var(--gold)}
+.step h3{margin:0 0 4px;font-size:16px;color:var(--gold)}
+.say{font-size:18px;line-height:1.45;margin:8px 0;padding:10px 12px;background:var(--l2);border-left:3px solid var(--gold);border-radius:8px}
+.say mark{background:none;color:var(--gold);font-weight:700}
+.pass{font-size:13px;color:var(--green);margin-top:4px}
+.br{font-size:15px;margin:6px 0 0 4px}
+details>summary{cursor:pointer;list-style:none;font-weight:700;font-size:16px;padding:4px 0}details>summary::-webkit-details-marker{display:none}
+details>summary:after{content:' +';color:var(--muted)}details[open]>summary:after{content:' -'}
+.done-pill{color:var(--green);border-color:#2f5d45}
 </style>
 </head>
 <body>
@@ -75,14 +97,15 @@ td.n,th.n{text-align:right}
       <div class="bar"><i id="t-bar" style="width:0"></i></div>
       <div class="muted" id="t-week" style="margin-top:8px"></div>
     </div>
+    <div class="row"><button class="b gold grow" id="go-script">Open the script</button></div>
+    <h2 id="t-list-h">Today's call list</h2>
+    <div class="card" id="t-calls"></div>
+    <h2>Follow-ups due</h2>
+    <div class="card" id="t-due"></div>
     <h2>Channels today</h2>
     <div class="chips" id="t-chips"></div>
     <h2>Quick log (no lead on file)</h2>
     <div class="card" id="quick"></div>
-    <h2>Follow-ups due</h2>
-    <div class="card" id="t-due"></div>
-    <h2>Call list (truck leads with a phone, not called yet)</h2>
-    <div class="card" id="t-calls"></div>
   </section>
 
   <!-- LEADS -->
@@ -134,6 +157,12 @@ td.n,th.n{text-align:right}
     <div class="card" id="e-list"></div>
   </section>
 
+  <!-- SCRIPT (text lives in crm_settings 'script', locked to crm_members; this public file holds none of it) -->
+  <section data-tab="script" class="hide">
+    <div id="sc-call"></div>
+    <div id="sc-body"></div>
+  </section>
+
   <!-- STATS -->
   <section data-tab="stats" class="hide">
     <h2>Rates per channel</h2>
@@ -154,7 +183,7 @@ td.n,th.n{text-align:right}
 </div>
 
 <nav class="tabs hide" id="tabs">
-  <button data-go="today" class="on">Today</button><button data-go="leads">Leads</button><button data-go="supply">Supply</button>
+  <button data-go="today" class="on">Today</button><button data-go="script">Script</button><button data-go="leads">Leads</button><button data-go="supply">Supply</button>
   <button data-go="money">Notes &amp; $</button><button data-go="stats">Stats</button>
 </nav>
 <div class="toast" id="toast"></div>
@@ -165,7 +194,7 @@ const SUPABASE_KEY = 'sb_publishable_nBf8FEP-zsgCGXlTImEDKQ_cknCqWok';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const S = { leads: [], sh: [], touches: [], objections: [], expenses: [], settings: {}, coverage: [], range: 'week', showLeads: 50 };
+const S = { leads: [], sh: [], touches: [], objections: [], expenses: [], settings: {}, coverage: [], range: 'week', showLeads: 50, autoMore: 15, callLead: null };
 const leadById = id => S.leads.find(l => l.id === id);
 const shById = id => S.sh.find(s => s.id === id);
 let toastT;
@@ -263,20 +292,19 @@ document.addEventListener('click', async e => {
 });
 
 // ---------- render ----------
-function renderAll() { renderToday(); renderLeads(); renderSupply(); renderMoney(); renderStats(); }
+function renderAll() { renderToday(); renderScript(); renderLeads(); renderSupply(); renderMoney(); renderStats(); }
 
 function leadHead(l) {
   const handles = [l.ig && `IG @${esc(l.ig)}`, l.fb && `FB ${esc(l.fb)}`, l.tiktok && `TT @${esc(l.tiktok)}`].filter(Boolean).join(' · ');
   const tel = (l.phone || '').match(/\(?\d{3}\)?[\s.-]*\d{3}[\s.-]*\d{4}/);
   return `<div class="row"><span class="nm grow">${esc(l.business)} <span class="muted">${esc(l.id)}</span></span><span class="pill g">${esc(l.stage)}</span></div>
     <div class="muted">${esc([l.trade, l.city, l.county].filter(Boolean).join(' · '))}${handles ? ' · ' + handles : ''}</div>
-    <div class="row" style="margin-top:4px">${tel ? `<a class="b sm" href="tel:${tel[0].replace(/\D/g, '')}">Call ${esc(tel[0])}</a>` : '<span class="muted">No phone</span>'}
-    ${l.do_not_contact ? '<span class="pill" style="color:var(--red)">Do not contact</span>' : ''}</div>`;
-}
-function leadCard(l, def) {
-  return `<div class="lead">${leadHead(l)}${l.do_not_contact ? '' : logPanel('L:' + l.id, ['call', 'whatsapp', 'ig', 'fb', 'fb_personal', 'tiktok'], def || (l.phone ? 'call' : l.ig ? 'ig' : 'fb'))}</div>`;
+    <div class="row" style="margin-top:4px">${tel ? `<a class="b sm${l.do_not_contact ? '' : ' gold'}" href="tel:${tel[0].replace(/\D/g, '')}"${l.do_not_contact ? '' : ` data-script="${esc(l.id)}"`}>Call ${esc(tel[0])}</a>` : '<span class="muted">No phone</span>'}
+    ${l.do_not_contact ? '<span class="pill" style="color:var(--red)">Do not contact</span>' : `<button class="b sm" data-script="${esc(l.id)}">Script</button>`}</div>`;
 }
 
+// Compact card for the day's lists: Call (also opens the script for this lead) + Script. Logging happens on the Script tab.
+const callCard = l => `<div class="lead">${leadHead(l)}</div>`;
 function renderToday() {
   const t = today(), set = S.settings, targets = set.channel_targets || {};
   const rt = CRM.rollingTarget({ today: t, goal: Number(set.weekly_goal || 630), floor: Number(set.daily_floor || 10), workDays: set.work_days, touches: S.touches });
@@ -292,12 +320,22 @@ function renderToday() {
   const due = CRM.followUpsDue(S.touches, t, 'lead_id', openLead);
   const dueSh = CRM.followUpsDue(S.touches, t, 'supply_house_id', id => shById(id)?.stage !== 'partner');
   $('t-due').innerHTML = (due.length || dueSh.length)
-    ? due.map(x => `<div class="muted" style="margin-top:6px">Due ${esc(x.next_follow_up)} · last: ${esc(CRM.CHANNEL_LABEL[x.channel])}, ${esc(x.outcome)}${x.note ? ', ' + esc(x.note) : ''}</div>` + leadCard(leadById(x.lead_id), x.channel === 'supply_house' ? 'call' : x.channel)).join('')
+    ? due.map(x => `<div class="muted" style="margin-top:6px">Due ${esc(x.next_follow_up)} · last: ${esc(CRM.CHANNEL_LABEL[x.channel])}, ${esc(x.outcome)}${x.note ? ', ' + esc(x.note) : ''}</div>` + callCard(leadById(x.lead_id))).join('')
       + dueSh.map(x => shCard(shById(x.supply_house_id), `Due ${x.next_follow_up}`)).join('')
     : '<div class="muted">Nothing due today.</div>';
-  const touched = new Set(S.touches.map(x => x.lead_id));
-  const calls = S.leads.filter(l => l.phone && l.source === 'truck' && !l.do_not_contact && !touched.has(l.id) && l.stage === 'New').slice(0, 10);
-  $('t-calls').innerHTML = calls.length ? calls.map(l => leadCard(l, 'call')).join('') : '<div class="muted">No uncalled truck leads with a phone.</div>';
+  const cl = CRM.callList(S.leads, S.touches, S.settings.call_list, t, S.autoMore);
+  let h = '';
+  if (cl.planned) {
+    $('t-list-h').textContent = `Today's call list: ${cl.plannedDone} of ${cl.planned} done`;
+    h += cl.plannedLeft.length ? cl.plannedLeft.map(callCard).join('') : '<div class="muted">List done. Keep going with the leads below.</div>';
+    h += `<div class="muted" style="margin-top:12px">More uncalled leads with a phone (${cl.autoTotal})</div>`;
+  } else {
+    $('t-list-h').textContent = `Call list (uncalled leads with a phone, trucks first: ${cl.autoTotal})`;
+  }
+  h += cl.auto.length ? cl.auto.map(callCard).join('') : '<div class="muted">No uncalled leads with a phone.</div>';
+  if (cl.autoTotal > cl.auto.length) h += '<button class="b" id="t-more" style="margin-top:8px">Show more</button>';
+  $('t-calls').innerHTML = h;
+  const tm = $('t-more'); if (tm) tm.onclick = () => { S.autoMore += 15; renderToday(); };
 }
 
 function leadMatches(l, q) {
@@ -355,6 +393,57 @@ $('l-new').onclick = () => {
   };
 };
 ['l-q', 'l-stage', 'l-county'].forEach(id => $(id).addEventListener('input', () => { S.showLeads = 50; renderLeads(); }));
+
+// ---------- script (founder 2026-12-05: the script lives in the admin) ----------
+const fillHtml = (txt, l) => esc(CRM.fillScript(txt, l)).replace(/\[[^\]]+\]/g, m => `<mark>${m}</mark>`);
+function nextOnList(curId) {
+  const cl = CRM.callList(S.leads, S.touches, S.settings.call_list, today(), 50);
+  return [...cl.plannedLeft, ...cl.auto].find(l => l.id !== curId);
+}
+function renderScript() {
+  const l = S.callLead ? leadById(S.callLead) : null, sc = S.settings.script;
+  if (l) {
+    const nx = nextOnList(l.id);
+    $('sc-call').innerHTML = `<div class="card oncall"><div class="muted">On this call</div>${leadHead(l).replace(/<button class="b sm" data-script[^>]*>Script<\/button>/, '')}
+      <div class="muted" style="margin:8px 0 4px">${esc(l.notes || '')}</div>
+      ${l.do_not_contact ? '' : logPanel('L:' + l.id, ['call', 'whatsapp', 'ig', 'fb', 'fb_personal', 'tiktok'], 'call')}
+      <div class="row" style="margin-top:8px">${nx ? `<button class="b gold grow" data-script="${esc(nx.id)}">Next: ${esc(nx.business)}</button>` : ''}<button class="b" id="sc-clear">Close</button></div></div>`;
+    $('sc-clear').onclick = () => { S.callLead = null; renderScript(); };
+  } else {
+    $('sc-call').innerHTML = '<div class="muted" style="margin:8px 0">Tap Script on any lead to call with it here: name filled in, outcome buttons on top.</div>';
+  }
+  if (!sc || !sc.steps) { $('sc-body').innerHTML = '<div class="card muted">Script not loaded yet.</div>'; return; }
+  const ctx = l || {};
+  $('sc-body').innerHTML = `<div class="card"><b>${esc(sc.title || 'Script')}</b>${sc.goal ? `<div class="muted" style="margin-top:4px">${esc(sc.goal)}</div>` : ''}</div>`
+    + sc.steps.map((st, i) => `<div class="card step"><h3>${esc(st.title)}</h3>
+        ${(st.say || []).map(x => `<div class="say">${fillHtml(x, ctx)}</div>`).join('')}
+        ${(st.branches || []).map(x => `<div class="br">${fillHtml(x, ctx)}</div>`).join('')}
+        ${st.pass ? `<div class="pass">Pass: ${esc(st.pass)}</div>` : ''}</div>`).join('')
+    + `<h2>Objections</h2>` + (sc.objections || []).map((o, i) => `<div class="card"><details><summary>"${esc(o.q)}"</summary>
+        <div class="say">${fillHtml(o.a, ctx)}</div><button class="b sm" data-heard="${i}">They said this: log it</button></details></div>`).join('')
+    + ((sc.voicemails || []).length ? `<h2>Voicemail</h2>` + sc.voicemails.map(v => `<div class="card"><details><summary>${esc(v.label)}</summary><div class="say">${fillHtml(v.text, ctx)}</div></details></div>`).join('') : '')
+    + ((sc.rules || []).length ? `<h2>Rules</h2><div class="card">${sc.rules.map(r => `<div class="br">${esc(r)}</div>`).join('')}</div>` : '')
+    + ((sc.selfscore || []).length ? `<h2>After every call</h2><div class="card">${sc.selfscore.map(r => `<label class="row br"><input type="checkbox"> ${esc(r)}</label>`).join('')}</div>` : '');
+}
+function goTab(name) {
+  document.querySelectorAll('[data-go]').forEach(x => x.classList.toggle('on', x.dataset.go === name));
+  document.querySelectorAll('section[data-tab]').forEach(s => s.classList.toggle('hide', s.dataset.tab !== name));
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-script]');
+  if (b) { S.callLead = b.dataset.script; renderScript(); goTab('script'); return; }
+  const hd = e.target.closest('[data-heard]');
+  if (hd) {
+    const o = S.settings.script.objections[Number(hd.dataset.heard)];
+    const verbatim = prompt('Their exact words (optional)', '');
+    if (verbatim === null) return;
+    const row = { category: o.q, verbatim: verbatim.trim() || null, channel: 'call', lead_id: S.callLead || null };
+    const { data, error } = await sb.from('crm_objections').insert(row).select().single(); if (error) return fail(error);
+    S.objections.push(data); toast('Objection logged'); renderMoney();
+  }
+});
+$('go-script').onclick = () => goTab('script');
 
 // ---------- supply houses ----------
 function shCard(s, extra) {
@@ -469,11 +558,7 @@ document.querySelectorAll('[data-csv]').forEach(b => b.onclick = () => {
 });
 
 // ---------- tabs ----------
-document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
-  document.querySelectorAll('[data-go]').forEach(x => x.classList.toggle('on', x === b));
-  document.querySelectorAll('section[data-tab]').forEach(s => s.classList.toggle('hide', s.dataset.tab !== b.dataset.go));
-  window.scrollTo(0, 0);
-});
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goTab(b.dataset.go));
 $('l-stage').innerHTML += opts(CRM.STAGES); $('l-county').innerHTML += opts(CRM.COUNTIES); $('s-stage').innerHTML += opts(CRM.SH_STAGES);
 sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_IN' && $('app').classList.contains('hide')) boot(); });
 boot().catch(e => showGate('Could not load: ' + e.message));

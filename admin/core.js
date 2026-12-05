@@ -140,8 +140,36 @@
     return [cols.map(csvCell).join(',')].concat(rows.map(r => cols.map(c => csvCell(r[c])).join(','))).join('\r\n') + '\r\n';
   }
 
+  // ---- today's call list (founder 2026-12-05: the list is set the night before) ----
+  // settingsList = crm_settings 'call_list' {date, ids}. If it is set for today, those leads come
+  // first in that order; leads already touched today drop out. The rest of the day falls back to
+  // uncalled leads with a phone: truck sightings first, then everything else, oldest id first.
+  function callList(leads, touches, settingsList, today, limit) {
+    const byId = {}; for (const l of leads) byId[l.id] = l;
+    const touchedToday = new Set(), touchedEver = new Set();
+    for (const t of touches) { if (!t.lead_id) continue; touchedEver.add(t.lead_id); if (t.touch_date === today) touchedToday.add(t.lead_id); }
+    const callable = l => l && !l.do_not_contact && l.stage !== 'Customer' && l.stage !== 'Lost';
+    const set = settingsList && settingsList.date === today ? (settingsList.ids || []) : [];
+    const planned = set.map(id => byId[id]).filter(callable);
+    const left = planned.filter(l => !touchedToday.has(l.id));
+    const inPlan = new Set(set);
+    const hasPhone = l => /\d{3}\D*\d{3}\D*\d{4}/.test(l.phone || '');
+    const auto = leads.filter(l => callable(l) && hasPhone(l) && l.stage === 'New' && !touchedEver.has(l.id) && !inPlan.has(l.id))
+      .sort((a, b) => (a.source === 'truck' ? 0 : 1) - (b.source === 'truck' ? 0 : 1) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    return { planned: planned.length, plannedLeft: left, plannedDone: planned.length - left.length, auto: auto.slice(0, limit || 15), autoTotal: auto.length };
+  }
+
+  // ---- script placeholders ----
+  // [name] / [nombre] / [Name] and [city] fill from the lead; anything still in [brackets] stays
+  // marked so the caller sees what to say in their own words. Returns plain text parts.
+  function fillScript(text, lead) {
+    const l = lead || {};
+    const who = l.name || null, city = l.city || null;
+    return String(text || '').replace(/\[(name|nombre|Name)\]/g, (m) => who || m).replace(/\[city\]/g, m => city || m);
+  }
+
   const api = { CHANNELS, CHANNEL_LABEL, OUTCOMES, STAGES, SH_STAGES, COUNTIES, EXPENSE_CATS, NOTE_PRESETS, OBJECTIONS,
     etToday, addDays, weekStart, workDaysLeft, rollingTarget, countBy, channelRates, stageAfter, defaultFollowUp,
-    followUpsDue, byCity, nextId, csvCell, toCSV };
+    followUpsDue, byCity, nextId, csvCell, toCSV, callList, fillScript };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.CRM = api;
 })(this);

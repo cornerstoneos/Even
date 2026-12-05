@@ -60,6 +60,20 @@ const csv=CRM.toCSV([{a:'x, "y"',b:'=HYPERLINK("bad")',c:['p','q'],d:null}],['a'
 check('CSV quotes commas and quotes, joins lists', csv.includes('"x, ""y"""')&&csv.includes('"p; q"'), csv);
 check('CSV defuses spreadsheet formulas', csv.includes(`"'=HYPERLINK(""bad"")"`), csv);
 
+console.log('\n=== Call list set the night before (2026-12-05) ===');
+const LL=[{id:'L001',phone:'(305) 555-0001',stage:'New',source:'dbpr'},{id:'L002',phone:'(305) 555-0002',stage:'New',source:'truck'},
+  {id:'L003',phone:'(305) 555-0003',stage:'New',source:'truck'},{id:'L004',phone:'',stage:'New',source:'truck'},
+  {id:'L005',phone:'(305) 555-0005',stage:'Contacted',source:'truck'},{id:'L006',phone:'(305) 555-0006',stage:'New',source:'truck',do_not_contact:true}];
+let cl=CRM.callList(LL,[],null,'2026-12-07');
+check('no list set: uncalled leads with a phone, trucks first', cl.planned===0&&cl.auto.map(l=>l.id).join()==='L002,L003,L001', cl.auto.map(l=>l.id).join());
+cl=CRM.callList(LL,[{lead_id:'L003',touch_date:'2026-12-07'}],{date:'2026-12-07',ids:['L005','L003','L006']},'2026-12-07');
+check('list set for today: its leads first in order, touched-today drop out, do-not-contact never shows', cl.planned===2&&cl.plannedDone===1&&cl.plannedLeft.map(l=>l.id).join()==='L005', JSON.stringify(cl.plannedLeft));
+check('leads on the list are not repeated in the fallback list', !cl.auto.some(l=>l.id==='L005'||l.id==='L003'));
+cl=CRM.callList(LL,[],{date:'2026-12-06',ids:['L005']},'2026-12-07');
+check("yesterday's list does not show today", cl.planned===0);
+check('script fills [name] and [city] from the lead, leaves the rest marked', CRM.fillScript('Hey [name] in [city], saw your truck on [road]',{name:'Joe',city:'Davie'})==='Hey Joe in Davie, saw your truck on [road]');
+check('script with no lead keeps [name]', CRM.fillScript('Hey [name]',null)==='Hey [name]');
+
 console.log('\n=== Contractors never get admin code ===');
 const app=root('index.html');
 check('the contractor app does not load or link the admin page', !/admin\/core\.js|\/admin\/|crm_/.test(app));
@@ -67,6 +81,9 @@ const adm=root('admin/index.html');
 check('admin page loads its logic from admin/core.js', /<script src="core\.js"><\/script>/.test(adm));
 check('admin page checks access with the database gate before loading data', adm.indexOf("rpc('crm_can_access')")>0&&adm.indexOf("rpc('crm_can_access')")<adm.indexOf('await loadAll()'));
 check('admin page is not indexed by search engines', /noindex/.test(adm)&&/\/admin\/\*[\s\S]*X-Robots-Tag: noindex/.test(root('_headers')));
+check('the sales script text is not in the public admin page (it loads from the locked crm_settings table)', !/who handles your estimates/i.test(adm)&&/S\.settings\.script/.test(adm));
+check('admin installs as its own home-screen app scoped to /admin/', /rel="manifest" href="manifest\.webmanifest"/.test(adm)&&JSON.parse(root('admin/manifest.webmanifest')).start_url==='/admin/');
+check('phone inputs are 16px so iPhone does not zoom in', /select,input,textarea\{font-size:16px\}/.test(adm));
 check('admin page holds no lead data (no phone numbers in the source)', !/\(\d{3}\) \d{3}-\d{4}/.test(adm));
 check('admin page uses only the public key (no service key)', !/service_role|SUPABASE_SERVICE/.test(adm));
 const blocks=[...adm.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)];
