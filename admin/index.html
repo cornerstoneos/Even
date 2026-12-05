@@ -64,7 +64,8 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}.tabs{padding-botto
 .oncall{border-color:var(--gold)}
 .step h3{margin:0 0 4px;font-size:16px;color:var(--gold)}
 .say{font-size:18px;line-height:1.45;margin:8px 0;padding:10px 12px;background:var(--l2);border-left:3px solid var(--gold);border-radius:8px}
-.say mark{background:none;color:var(--gold);font-weight:700}
+.say mark{background:none;color:#22d3ee;font-weight:700;border-bottom:2px dashed #22d3ee}
+.say .fill{color:#fff;font-weight:700;background:rgba(255,255,255,.10);border-radius:5px;padding:0 4px}
 .pass{font-size:13px;color:var(--green);margin-top:4px}
 .br{font-size:15px;margin:6px 0 0 4px;color:#c9c9c9}
 /* script colors (founder 12/5): gold = say it, blue = ask it, purple = the ask, gray = do it, red-orange = don't */
@@ -405,7 +406,12 @@ $('l-new').onclick = () => {
 ['l-q', 'l-stage', 'l-county'].forEach(id => $(id).addEventListener('input', () => { S.showLeads = 50; renderLeads(); }));
 
 // ---------- script (founder 2026-12-05: the script lives in the admin) ----------
-const fillHtml = (txt, l) => esc(CRM.fillScript(txt, l)).replace(/\[[^\]]+\]/g, m => `<mark>${m}</mark>`);
+// Each [placeholder]: filled from the lead -> white highlight (their real name, trade, city);
+// still empty -> cyan dashed (you fill it in on the call: your name, the road, their numbers).
+const fillHtml = (txt, l) => esc(String(txt || '')).replace(/\[[^\]]+\]/g, m => {
+  const got = CRM.fillScript(m, l);
+  return got !== m ? `<span class="fill">${esc(got)}</span>` : `<mark>${m}</mark>`;
+});
 function nextOnList(curId) {
   const cl = CRM.callList(S.leads, S.touches, S.settings.call_list, today(), 50);
   return [...cl.plannedLeft, ...cl.auto].find(l => l.id !== curId);
