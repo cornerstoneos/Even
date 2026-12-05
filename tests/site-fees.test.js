@@ -1,0 +1,53 @@
+// Even OS site fee stack (engineering Stage 1, 2026-12-05): the rule file, the math on rules whose
+// formula is printed in their own notes/trigger, and the safety walls (never sealed, nothing stored).
+const fs = require('fs'), path = require('path');
+let pass = 0, fail = 0;
+const check = (n, c, d) => { c ? (pass++, console.log(`  PASS  ${n}`)) : (fail++, console.log(`  FAIL  ${n}\n         ${d || ''}`)); };
+const root = p => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
+const E = require('../site-fees/engine.js');
+const R = JSON.parse(root('data/site_fees/rules.json')).rules;
+const rule = id => R.find(r => r.id === id);
+const amt = (id, p, c) => E.priceRule(rule(id), p, c).amount;
+
+console.log('\n=== Rule file ===');
+check(`${R.length} rules, ids unique`, R.length >= 200 && new Set(R.map(r => r.id)).size === R.length);
+check('every rule has a source link, document title and scope', R.every(r => r.source_url && r.doc_title && r.scope && r.scope.kind));
+const P = { units: 10, bldg_sqft: 20000, site_acres: 3, site_work_cost: 5e5, utility_cost: 2e5, construction_cost: 4e6, daily_trips: 800, wetland_acres: 0, boat_slips: 0, gpd: 3500, ercs: 10, linear_ft: 250, count: 2, new_impervious_sqft: 40000, disturbed_acres: 3 };
+let crash = []; for (const r of R) { try { E.priceRule(r, P, {}); } catch (e) { crash.push(r.id); } }
+check('every rule prices or says what it needs, no crash', !crash.length, crash.join(', '));
+
+console.log('\n=== Math matches the printed rule ===');
+check('Broward plat review "$1,163 base + $38 per acre", 3 ac = $1,277', amt('BC-PLAT-REVIEW', { site_acres: 3 }) === 1277);
+check('Pompano engineering permit 4% of $500,000 = $20,000', amt('PB-ENG-PERMIT', { site_work_cost: 500000 }) === 20000);
+check('FDOT connection: 800 daily trips = Category C, $1,000', amt('FDOT-CONN', { daily_trips: 800 }) === 1000);
+check('Miami-Dade ROW utility work "$290 for 100 LF + $150 per added 100 LF or fraction", 250 LF = $590', amt('MDC-DTPW-ROW-UTIL', { linear_ft: 250 }) === 590);
+check('Miami-Dade admin site plan, 12 ac + 40 units = 2 x $847.09 + 40 x $51.30 = $3,746.18 (above the $1,691.15 minimum)', amt('MDC-RER-ASPR-RES', { site_acres: 12, units: 40 }) === 3746.18);
+check('same site plan, 1 ac + 2 units falls to the $1,691.15 minimum', amt('MDC-RER-ASPR-RES', { site_acres: 1, units: 2 }) === 1691.15);
+check('WASD water connection $1.39 per gpd x 14,000 = $19,460', amt('MDC-WASD-WATER-CONN', { gpd: 14000 }) === 19460);
+const st = { site: { county: 'miami-dade', city: '', utilities: [] }, project: { type: 'residential', units: 40, site_acres: 12, sitePlan: true, newBuilding: true }, picks: { 'MDC-RER-ASPR-RES': { on: true }, 'MDC-RER-SURCHARGE': { on: true } } };
+const sur = E.buildStack(R, st).lines.find(l => l.rule.id === 'MDC-RER-SURCHARGE');
+check('RER 7.5% surcharge is 7.5% of the checked RER fees ($3,746.18 x 7.5% = $280.96)', sur.price.amount === 280.96, JSON.stringify(sur.price));
+
+console.log('\n=== Never a guess ===');
+check('unknown number = "needs input", no amount', E.priceRule(rule('PB-ENG-PERMIT'), {}, {}).amount === null && E.priceRule(rule('PB-ENG-PERMIT'), {}, {}).status === 'needs-input');
+check('rate table not loaded = "see source", no amount', E.priceRule(rule('MDC-IMPACT-FIRE'), P, {}).status === 'see-source');
+check('ERP tier needs wetland acres: without it, PM picks the row', E.priceRule(rule('SFWMD-ERP-IND'), { site_acres: 3 }, {}).status === 'pick');
+
+console.log('\n=== Scope ===');
+const lines = s => E.buildStack(R, { site: s, project: {}, picks: {} }).lines.map(l => l.rule.id);
+const pb = lines({ county: 'broward', city: 'Pompano Beach', utilities: [] });
+check('Pompano site gets Pompano + Broward + SFWMD rules, not Hollywood or Miami-Dade', pb.includes('PB-ENG-PERMIT') && pb.includes('BC-PLAT-REVIEW') && pb.includes('SFWMD-ERP-IND') && !pb.some(i => /^HWD-|^MDC-/.test(i)));
+check('state road fees only when the site connects to a state road', !pb.includes('FDOT-CONN') && lines({ county: 'broward', city: 'Pompano Beach', utilities: [], stateRoad: true }).includes('FDOT-CONN'));
+const inCity = lines({ county: 'palm-beach', city: 'Boca Raton', utilities: [] });
+check('unincorporated county fees stay off a city site', !inCity.some(i => rule(i).scope.kind === 'uninc'));
+
+console.log('\n=== Walls (security + compliance track S6-S8) ===');
+const page = root('site-fees/index.html');
+check('page and printout carry "Planning estimate for PE review. Not sealed or signed."', (page.match(/Planning estimate for PE review\. Not sealed or signed\./g) || []).length >= 2 && /Not sealed or signed/.test(page.slice(page.indexOf("$('xlsx')"))));
+check('no seal, signature or certification field anywhere', !/seal block|signature line|certif(y|ied) by/i.test(page));
+check('page stores and sends nothing (no POST, no storage, no keys)', !/method:\s*'POST'|localStorage|sessionStorage|supabase|service_role|sk_live/i.test(page + root('site-fees/engine.js')));
+check('page is unlisted (noindex meta + header) and the contractor app does not link it', /noindex/.test(page) && /\/site-fees\/\*[\s\S]*noindex/.test(root('_headers')) && !/site-fees/.test(root('index.html')));
+check('product never named "Engineering" on the page (Fla. Stat. 471.031)', !/even engineering|engineering services/i.test(page));
+
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

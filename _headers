@@ -7,3 +7,5 @@
   X-Robots-Tag: noindex, nofollow
 /sw.js
   Cache-Control: no-cache, no-store, must-revalidate
+/site-fees/*
+  X-Robots-Tag: noindex, nofollow

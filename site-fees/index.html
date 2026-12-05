@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Even OS · Site fee stack</title>
+<!-- Even OS for site development: the agency fee stack for one site (Broward, Miami-Dade, Palm Beach).
+     Unlisted preview. Nothing typed here is sent or stored anywhere: the page runs in the browser only.
+     Fee rules: /data/site_fees/rules.json (public agency documents, each rule cites its source). -->
+<script src="engine.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<style>
+:root{--bg:#0b0b0b;--panel:#151515;--l2:#1d1d1d;--rim:#2a2a2a;--gold:#FFB300;--white:#f4f4f4;--muted:#9a9a9a;--green:#3ecf8e;--red:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{padding:14px 20px;border-bottom:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header b{color:var(--gold)}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 20px 80px}
+.stamp{font-size:12.5px;color:var(--gold);border:1px solid #5a4500;border-radius:8px;padding:6px 10px}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.card{background:var(--panel);border:1px solid var(--rim);border-radius:12px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+select,input{background:var(--l2);color:var(--white);border:1px solid var(--rim);border-radius:8px;padding:8px;font:inherit;font-size:15px;width:100%}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--white)}.chk input{width:auto}
+.muted{color:var(--muted);font-size:13px}
+.b{background:var(--l2);color:var(--white);border:1px solid var(--rim);border-radius:9px;padding:9px 12px;font:inherit;cursor:pointer}
+.b.gold{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
+.total{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:3;border-bottom:1px solid var(--rim)}
+.total .big{font-size:34px;font-weight:800;color:var(--gold)}
+.agency{margin-top:14px}
+.line{display:grid;grid-template-columns:26px 1fr 140px;gap:10px;padding:10px 0;border-top:1px solid var(--rim)}
+.line:first-of-type{border-top:0}
+.line.off .nm,.line.off .amt{opacity:.5}
+.nm{font-weight:600}.amt{text-align:right;font-weight:700}
+.amt.open{color:var(--muted);font-weight:500;font-size:13px}
+.tag{font-size:11px;border:1px solid var(--rim);border-radius:20px;padding:1px 7px;margin-left:6px;color:var(--muted);white-space:nowrap}
+.tag.v{color:var(--gold);border-color:#5a4500}.tag.s{color:var(--green);border-color:#2f5d45}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.ctl select,.ctl input{width:auto;max-width:100%;font-size:13px;padding:6px}
+.src{font-size:12.5px;color:var(--muted);margin-top:4px}.src a{color:var(--muted)}
+details summary{cursor:pointer;color:var(--muted);font-size:12.5px}
+.warn{border-color:#5a4500}
+@media(max-width:640px){.line{grid-template-columns:26px 1fr}.amt{grid-column:2;text-align:left}}
+@media print{
+  :root{--bg:#fff;--panel:#fff;--l2:#fff;--rim:#ccc;--white:#000;--muted:#444;--gold:#000}
+  .noprint,.ctl,details,.line.off{display:none!important}
+  .total{position:static}
+  body{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div><b>Even OS</b> · Site fee stack <span class="muted">· preview</span></div>
+  <div class="stamp">Planning estimate for PE review. Not sealed or signed.</div>
+</header>
+<div class="wrap">
+  <div class="card noprint">
+    <div class="muted">Every fee below comes from the agency's own published document: amount, rule, date and link on each line. Code does the math; you confirm which fees apply. Nothing you type leaves this page.</div>
+  </div>
+
+  <div class="noprint">
+  <h2>1. The site</h2>
+  <div class="card grid">
+    <label class="f">Project name or address (for the printout)<input id="name" placeholder="e.g. 1201 NE 5th Ave"></label>
+    <label class="f">County<select id="county"><option value="broward">Broward</option><option value="miami-dade">Miami-Dade</option><option value="palm-beach">Palm Beach</option></select></label>
+    <label class="f">City<select id="city"></select></label>
+    <div><div class="muted" style="margin-bottom:4px">Water / sewer provider</div><div id="utils"></div></div>
+    <label class="f">New or changed connection to a state road?<select id="stateRoad"><option value="">No / don't know</option><option value="1">Yes</option></select></label>
+  </div>
+
+  <h2>2. The project</h2>
+  <div class="card grid">
+    <label class="f">What are you building?<select id="type"><option value="residential">Residential</option><option value="nonresidential">Non-residential (retail, office, industrial...)</option><option value="mixed">Mixed use</option></select></label>
+    <label class="f">Units<input id="units" type="number" min="0" inputmode="numeric" placeholder="I don't know yet"></label>
+    <label class="f">Building sq ft<input id="bldg_sqft" type="number" min="0" inputmode="numeric" placeholder="I don't know yet"></label>
+    <label class="f">Site acres<input id="site_acres" type="number" min="0" step="0.01" inputmode="decimal" placeholder="I don't know yet"></label>
+    <label class="f">What do you have so far?<select id="stage"><option value="address">Address only</option><option value="concept">Concept sketch</option><option value="siteplan">Site plan</option></select></label>
+    <label class="f">Plat required?<select id="plat"><option value="">No / don't know</option><option value="1">Yes</option></select></label>
+    <label class="chk"><input type="checkbox" id="newBuilding" checked> New building or added units / sq ft</label>
+    <label class="chk"><input type="checkbox" id="connects" checked> New water / sewer connection</label>
+  </div>
+  <details class="card"><summary>More numbers (unlock more fees; blank = "I don't know yet")</summary>
+    <div class="grid" style="margin-top:10px" id="more"></div>
+  </details>
+  </div>
+
+  <h2>3. Fee stack <span id="where" class="muted" style="text-transform:none;letter-spacing:0"></span></h2>
+  <div class="total">
+    <div><div class="muted">Total of priced fees you checked</div><div class="big" id="total">$0.00</div></div>
+    <div class="muted" id="counts"></div>
+    <div class="noprint" style="margin-left:auto;display:flex;gap:8px"><button class="b" id="pdf">PDF</button><button class="b gold" id="xlsx">Excel</button></div>
+  </div>
+  <div id="gaps"></div>
+  <div id="stack"></div>
+  <div class="card muted" style="margin-top:18px">Planning estimate for PE review. Not sealed or signed. Fees are taken from each agency's published schedule on the date shown; agencies change them, confirm before you file. Lines marked VERIFY have an open reading question noted on the line. Unchecked lines are not in the total.</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const E = window.SiteFees;
+let RULES = [], picks = {};
+// Known gaps per county (schedules not in our data yet), from the Stage 1 data pass 2026-12-05.
+const GAPS = {
+  broward: 'Not in our data yet: Broward school impact fees, Broward County WWS capacity fees, Fort Lauderdale (current capacity guide), Pompano Beach capacity fees, Coral Springs, Davie, Plantation, Miramar.',
+  'miami-dade': 'Not in our data yet: City of Miami and Doral city fees. WASD charges need gallons per day: enter it under More numbers (DERM: 1 ERU = 350 gpd; the County Code 24-43.1(5) use table is not loaded yet).',
+  'palm-beach': 'Not in our data yet: Jupiter water fees; West Palm Beach and Delray Beach are partial. PBCWUD service-area map is not public: pick the provider yourself.',
+};
+const MORE = ['disturbed_acres', 'new_impervious_sqft', 'site_work_cost', 'utility_cost', 'construction_cost', 'daily_trips', 'wetland_acres', 'boat_slips', 'gpd', 'ercs', 'linear_ft'];
+$('more').innerHTML = MORE.map(k => `<label class="f">${esc(E.INPUTS[k])}<input id="${k}" type="number" min="0" step="any" placeholder="I don't know yet"></label>`).join('');
+
+function fillPlaces() {
+  const c = $('county').value;
+  $('city').innerHTML = `<option value="">Unincorporated ${esc(E.COUNTIES[c])}</option>` + E.citiesFor(RULES, c).map(x => `<option>${esc(x)}</option>`).join('') + '<option value="__other">Another city (its fees are not in our data yet)</option>';
+  $('utils').innerHTML = E.utilitiesFor(RULES, c).map(u => `<label class="chk"><input type="checkbox" data-u="${esc(u)}"> ${esc(u)}</label>`).join('') || '<div class="muted">City utility (shown with the city) or none in our data</div>';
+}
+function state() {
+  const v = id => $(id).value;
+  const project = { type: v('type'), units: v('units'), bldg_sqft: v('bldg_sqft'), site_acres: v('site_acres'), plat: !!v('plat'), sitePlan: v('stage') === 'siteplan',
+    newBuilding: $('newBuilding').checked, connects: $('connects').checked };
+  MORE.forEach(k => project[k] = v(k));
+  if (project.disturbed_acres === '' && project.site_acres !== '') project.disturbed_acres = project.site_acres;
+  const city = v('city');
+  return { site: { county: v('county'), city: city === '__other' ? '__other' : city, utilities: [...document.querySelectorAll('[data-u]:checked')].map(x => x.dataset.u), stateRoad: !!v('stateRoad') }, project, picks };
+}
+
+let last = null;
+function render() {
+  const st = state(), stack = E.buildStack(RULES, st); last = { st, stack };
+  $('total').textContent = E.money(stack.total);
+  const c = stack.counts;
+  $('counts').innerHTML = `${c.priced} of ${c.included} checked fees priced` + (c.open ? ` · <b style="color:var(--gold)">${c.open} need a pick or a number</b>` : '') + (c.verify ? ` · ${c.verify} VERIFY` : '') + (c.partial ? ` · ${c.partial} with extra charges noted` : '');
+  const cityTxt = st.site.city === '__other' ? 'another city' : st.site.city || 'unincorporated';
+  $('where').textContent = `· ${E.COUNTIES[st.site.county]}, ${cityTxt}${$('name').value ? ' · ' + $('name').value : ''}`;
+  $('gaps').innerHTML = `<div class="card warn muted">${esc(GAPS[st.site.county])}${st.site.city === '__other' ? ' <b>City fees for this site are not included.</b>' : ''}</div>`;
+  const groups = {};
+  stack.lines.forEach(l => (groups[l.rule.agency] = groups[l.rule.agency] || []).push(l));
+  $('stack').innerHTML = Object.entries(groups).map(([ag, ls]) => `<div class="card agency"><div class="nm" style="color:var(--gold)">${esc(ag)}</div>${ls.map(lineHtml).join('')}</div>`).join('');
+}
+function lineHtml(l) {
+  const r = l.rule, pr = l.price, pk = picks[r.id] || {};
+  const amt = pr.amount != null ? E.money(pr.amount) : ({ pick: 'Pick a row', 'needs-input': 'Needs a number', 'see-source': 'See source', derived: '-' }[pr.status] || '-');
+  let ctl = '';
+  if ((r.method === 'tiered' || r.method === 'per_unit_lookup') && (r.tiers || []).length) {
+    ctl += `<select data-tier="${esc(r.id)}"><option value="">${r.method === 'tiered' ? 'Row: from your numbers' : 'Pick the row'}</option>${r.tiers.map((t, i) => `<option value="${i}"${String(pk.tier) === String(i) ? ' selected' : ''}>${esc(E.rowLabel(t))}</option>`).join('')}</select>`;
+    const ti = pk.tier != null && pk.tier !== '' ? r.tiers[+pk.tier] : pr.tier != null ? r.tiers[pr.tier] : null;
+    if (ti && E.rowColumns(ti).length > 1) ctl += `<select data-col="${esc(r.id)}">${E.rowColumns(ti).map(c => `<option${(pk.col || E.defaultColumn(ti)) === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>`;
+  }
+  if (pr.qtyKey && !['flat', 'tiered', 'sum_with_min', 'percent_of_fee', 'table_lookup'].includes(r.method))
+    ctl += `<input data-qty="${esc(r.id)}" type="number" step="any" placeholder="${esc(E.INPUTS[pr.qtyKey] || 'qty')}" value="${esc(pk.qty ?? '')}" title="${esc(E.INPUTS[pr.qtyKey] || '')} for this fee only">`;
+  if (pr.amount == null || pr.status === 'manual') ctl += `<input data-man="${esc(r.id)}" type="number" step="0.01" placeholder="Enter amount $" value="${esc(pk.manual ?? '')}">`;
+  return `<div class="line${l.on ? '' : ' off'}">
+    <input type="checkbox" data-on="${esc(r.id)}"${l.on ? ' checked' : ''} title="Applies to this project">
+    <div><div class="nm">${esc(r.fee_name)}${l.verify ? '<span class="tag v">VERIFY</span>' : ''}${l.on && l.suggested ? '<span class="tag s">suggested</span>' : ''}</div>
+      <div class="muted">${esc(pr.formula)}${pr.partial ? ' · plus: ' + esc((pr.extras || []).join(', ')) + ' (see source)' : ''}</div>
+      <div class="muted">When: ${esc(r.trigger)}</div>
+      <div class="ctl">${ctl}</div>
+      <div class="src">${esc(r.doc_title)}${r.page_or_section ? ', ' + esc(r.page_or_section) : ''}${r.effective_date ? ' · effective ' + esc(r.effective_date) : ''} · <a href="${esc(r.source_url)}" target="_blank" rel="noopener">source</a>${r.pending_2027 ? ' · <b>2027 change on file</b>' : ''}</div>
+      ${r.notes ? `<details><summary>Notes</summary><div class="muted">${esc(r.notes)}</div></details>` : ''}</div>
+    <div class="amt${pr.amount == null ? ' open' : ''}">${amt}</div></div>`;
+}
+document.addEventListener('change', e => {
+  const t = e.target, pick = id => (picks[id] = picks[id] || {});
+  if (t.dataset.on) pick(t.dataset.on).on = t.checked;
+  else if (t.dataset.tier) { pick(t.dataset.tier).tier = t.value; delete picks[t.dataset.tier].col; }
+  else if (t.dataset.col) pick(t.dataset.col).col = t.value;
+  else if (t.dataset.qty) pick(t.dataset.qty).qty = t.value;
+  else if (t.dataset.man) pick(t.dataset.man).manual = t.value;
+  else if (t.id === 'county') { picks = {}; fillPlaces(); }
+  else if (t.id === 'city') picks = {};
+  render();
+});
+document.addEventListener('input', e => { if (e.target.matches('#name,.grid input[type=number]')) render(); });
+
+$('pdf').onclick = () => window.print();
+$('xlsx').onclick = () => {
+  if (!window.XLSX) return alert('Excel export is still loading, try again in a second.');
+  const { st, stack } = last, inc = stack.lines.filter(l => l.on);
+  const head = [['Even OS site fee stack: planning estimate for PE review. Not sealed or signed.'], [$('name').value || '', E.COUNTIES[st.site.county], st.site.city || 'Unincorporated'], [],
+    ['Agency', 'Fee', 'Amount', 'How it was figured', 'Status', 'Source document', 'Section', 'Effective', 'Link']];
+  const rows = inc.map(l => [l.rule.agency, l.rule.fee_name, l.price.amount, l.price.formula, (l.price.amount == null ? 'OPEN: ' + l.price.status : 'priced') + (l.verify ? ', VERIFY' : ''), l.rule.doc_title, l.rule.page_or_section || '', l.rule.effective_date || '', l.rule.source_url]);
+  const ws = XLSX.utils.aoa_to_sheet(head.concat(rows));
+  const first = head.length + 1, lastRow = head.length + rows.length, tr = lastRow + 2;
+  XLSX.utils.sheet_add_aoa(ws, [['', 'Total of priced fees', { f: `SUM(C${first}:C${lastRow})` }]], { origin: 'A' + tr });
+  ws['!cols'] = [{ wch: 32 }, { wch: 46 }, { wch: 14 }, { wch: 50 }, { wch: 16 }, { wch: 50 }, { wch: 16 }, { wch: 12 }, { wch: 40 }];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Fee stack');
+  XLSX.writeFile(wb, 'even-os-fee-stack.xlsx');
+};
+
+fetch('/data/site_fees/rules.json', { cache: 'no-store' }).then(r => r.json()).then(d => { RULES = d.rules; fillPlaces(); render(); })
+  .catch(() => { $('stack').innerHTML = '<div class="card">Could not load the fee rules. Refresh the page.</div>'; });
+</script>
+</body>
+</html>
