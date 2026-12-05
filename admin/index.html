@@ -93,7 +93,8 @@ details>summary:after{content:' +';color:var(--muted)}details[open]>summary:afte
   <section data-tab="today">
     <div class="card">
       <div class="row"><div class="grow"><div class="muted">Today's target</div><div class="big" id="t-target">-</div></div>
-        <div style="text-align:right"><div class="muted">Done today</div><div class="big" id="t-done" style="color:var(--white)">0</div></div></div>
+        <div style="text-align:center"><div class="muted">Done</div><div class="big" id="t-done" style="color:var(--white)">0</div></div>
+        <div style="text-align:right"><div class="muted">Of target</div><div class="big" id="t-pct">0%</div></div></div>
       <div class="bar"><i id="t-bar" style="width:0"></i></div>
       <div class="muted" id="t-week" style="margin-top:8px"></div>
     </div>
@@ -311,8 +312,9 @@ function renderToday() {
   const todays = S.touches.filter(x => x.touch_date === t);
   $('t-target').textContent = rt.dayOff ? 'Off' : rt.target;
   $('t-done').textContent = todays.length;
+  $('t-pct').textContent = rt.dayOff ? '-' : Math.round(todays.length / rt.target * 100) + '%';
   $('t-bar').style.width = rt.dayOff ? '0' : Math.min(100, Math.round(todays.length / rt.target * 100)) + '%';
-  $('t-week').textContent = rt.dayOff ? 'Sunday: day off.' : `This week ${rt.doneWeek} of ${set.weekly_goal || 630} · ${rt.left} work day${rt.left === 1 ? '' : 's'} left including today`;
+  $('t-week').textContent = rt.dayOff ? 'Sunday: day off.' : `This week ${rt.doneWeek} of ${set.weekly_goal || 630} (${Math.round(rt.doneWeek / (set.weekly_goal || 630) * 100)}%) · ${rt.left} work day${rt.left === 1 ? '' : 's'} left including today. Busy days roll forward: the target re-spreads what's left.`;
   const by = CRM.countBy(todays, 'channel');
   $('t-chips').innerHTML = CRM.CHANNELS.map(c => `<div class="chip"><div class="muted">${CRM.CHANNEL_LABEL[c]}</div><b>${by[c] || 0}</b>${targets[c] ? `<span class="muted"> / ${targets[c]}</span>` : ''}</div>`).join('');
   $('quick').innerHTML = `<div class="muted" style="margin-bottom:6px">For DMs and posts to people not on the lead list. Pick the channel, then tap the outcome.</div>` + logPanel('Q:', ['ig', 'fb', 'fb_personal', 'tiktok', 'whatsapp', 'group_post'], 'ig');
