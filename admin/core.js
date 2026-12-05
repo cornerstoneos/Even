@@ -165,7 +165,10 @@
   function fillScript(text, lead) {
     const l = lead || {};
     const who = l.name || null, city = l.city || null;
-    return String(text || '').replace(/\[(name|nombre|Name)\]/g, (m) => who || m).replace(/\[city\]/g, m => city || m);
+    // [trade]: the lead's first trade in plain words ("Plumbing" -> "plumbing", "HVAC (repair)" -> "HVAC").
+    const t = l.trade ? String(l.trade).split(/[(,;/]/)[0].trim() : '';
+    const trade = t ? (/^[A-Z]{2,}$/.test(t) ? t : t.toLowerCase()) : null;
+    return String(text || '').replace(/\[(name|nombre|Name)\]/g, (m) => who || m).replace(/\[city\]/g, m => city || m).replace(/\[trade\]/g, m => trade || m);
   }
 
   const api = { CHANNELS, CHANNEL_LABEL, OUTCOMES, STAGES, SH_STAGES, COUNTIES, EXPENSE_CATS, NOTE_PRESETS, OBJECTIONS,

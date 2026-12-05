@@ -72,6 +72,7 @@ check('leads on the list are not repeated in the fallback list', !cl.auto.some(l
 cl=CRM.callList(LL,[],{date:'2026-12-06',ids:['L005']},'2026-12-07');
 check("yesterday's list does not show today", cl.planned===0);
 check('script fills [name] and [city] from the lead, leaves the rest marked', CRM.fillScript('Hey [name] in [city], saw your truck on [road]',{name:'Joe',city:'Davie'})==='Hey Joe in Davie, saw your truck on [road]');
+check('script fills [trade] in plain words', CRM.fillScript('I work with [trade] contractors',{trade:'Plumbing'})==='I work with plumbing contractors'&&CRM.fillScript('[trade]',{trade:'HVAC (maintenance, repair)'})==='HVAC'&&CRM.fillScript('[trade]',{})==='[trade]');
 check('script with no lead keeps [name]', CRM.fillScript('Hey [name]',null)==='Hey [name]');
 
 console.log('\n=== Contractors never get admin code ===');
