@@ -66,7 +66,14 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}.tabs{padding-botto
 .say{font-size:18px;line-height:1.45;margin:8px 0;padding:10px 12px;background:var(--l2);border-left:3px solid var(--gold);border-radius:8px}
 .say mark{background:none;color:var(--gold);font-weight:700}
 .pass{font-size:13px;color:var(--green);margin-top:4px}
-.br{font-size:15px;margin:6px 0 0 4px}
+.br{font-size:15px;margin:6px 0 0 4px;color:#c9c9c9}
+/* script colors (founder 12/5): gold = say it, blue = ask it, purple = the ask, gray = do it, red-orange = don't */
+:root{--q:#4aa3ff;--ask:#b48cff;--dont:#ff8a5c}
+.say.q{border-left-color:var(--q)}.say.ask{border-left-color:var(--ask)}
+.step.ask h3{color:var(--ask)}
+.br.dont{color:var(--dont)}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:1px 8px;margin-right:6px;vertical-align:2px;border:1px solid currentColor}
+.tag.t-start{color:var(--gold)}.tag.t-today{color:#7fd1ff}.tag.t-time{color:#3ecf8e}.tag.t-missed{color:#ff8a5c}.tag.t-margin{color:#ffd166}.tag.t-growth{color:#b48cff}.tag.t-decision{color:#f78fb3}.tag.t-timing{color:#9fe870}
 details>summary{cursor:pointer;list-style:none;font-weight:700;font-size:16px;padding:4px 0}details>summary::-webkit-details-marker{display:none}
 details>summary:after{content:' +';color:var(--muted)}details[open]>summary:after{content:' -'}
 .done-pill{color:var(--green);border-color:#2f5d45}
@@ -403,6 +410,15 @@ function nextOnList(curId) {
   const cl = CRM.callList(S.leads, S.touches, S.settings.call_list, today(), 50);
   return [...cl.plannedLeft, ...cl.auto].find(l => l.id !== curId);
 }
+// One script line: a group tag ("Time: ...") becomes a colored pill; a question gets the blue bar;
+// lines in an 'ask' step get the purple bar; everything else is gold (say it).
+const TAGS = { start: 'Start', today: 'Today', time: 'Time', missed: 'Missed work', margin: 'Margin', growth: 'Growth', decision: 'Decision', timing: 'Timing' };
+function sayHtml(x, ctx, tone) {
+  let tag = '', body = String(x);
+  for (const [k, label] of Object.entries(TAGS)) if (body.startsWith(label + ': ')) { tag = `<span class="tag t-${k}">${label}</span>`; body = body.slice(label.length + 2); break; }
+  const cls = tone === 'ask' ? ' ask' : /\?["”]?\s*$/.test(body.trim()) ? ' q' : '';
+  return `<div class="say${cls}">${tag}${fillHtml(body, ctx)}</div>`;
+}
 function renderScript() {
   const supply = S.scriptKind === 'supply';
   const l = !supply && S.callLead ? leadById(S.callLead) : null, sh = supply && S.callSh ? shById(S.callSh) : null;
@@ -430,14 +446,14 @@ function renderScript() {
   if (!sc || !sc.steps) { $('sc-body').innerHTML = '<div class="card muted">Script not loaded yet.</div>'; return; }
   const ctx = l || (sh ? { city: sh.city } : {});
   $('sc-body').innerHTML = `<div class="card"><b>${esc(sc.title || 'Script')}</b>${sc.goal ? `<div class="muted" style="margin-top:4px">${esc(sc.goal)}</div>` : ''}</div>`
-    + sc.steps.map((st, i) => `<div class="card step"><h3>${esc(st.title)}</h3>
-        ${(st.say || []).map(x => `<div class="say">${fillHtml(x, ctx)}</div>`).join('')}
+    + sc.steps.map((st, i) => `<div class="card step${st.tone === 'ask' ? ' ask' : ''}"><h3>${esc(st.title)}</h3>
+        ${(st.say || []).map(x => sayHtml(x, ctx, st.tone)).join('')}
         ${(st.branches || []).map(x => `<div class="br">${fillHtml(x, ctx)}</div>`).join('')}
         ${st.pass ? `<div class="pass">Pass: ${esc(st.pass)}</div>` : ''}</div>`).join('')
     + `<h2>Objections</h2>` + (sc.objections || []).map((o, i) => `<div class="card"><details><summary>"${esc(o.q)}"</summary>
         <div class="say">${fillHtml(o.a, ctx)}</div><button class="b sm" data-heard="${i}">They said this: log it</button></details></div>`).join('')
     + ((sc.voicemails || []).length ? `<h2>Voicemail</h2>` + sc.voicemails.map(v => `<div class="card"><details><summary>${esc(v.label)}</summary><div class="say">${fillHtml(v.text, ctx)}</div></details></div>`).join('') : '')
-    + ((sc.rules || []).length ? `<h2>Rules</h2><div class="card">${sc.rules.map(r => `<div class="br">${esc(r)}</div>`).join('')}</div>` : '')
+    + ((sc.rules || []).length ? `<h2>Rules</h2><div class="card">${sc.rules.map(r => `<div class="br dont">${esc(r)}</div>`).join('')}</div>` : '')
     + ((sc.selfscore || []).length ? `<h2>After every call</h2><div class="card">${sc.selfscore.map(r => `<label class="row br"><input type="checkbox"> ${esc(r)}</label>`).join('')}</div>` : '');
 }
 function goTab(name) {
