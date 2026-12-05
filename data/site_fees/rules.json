@@ -13885,6 +13885,1689 @@
     "kind": "city",
     "name": "Wellington"
    }
+  },
+  {
+   "id": "HIA-SP-SF",
+   "fee_name": "Site plan review, R-1 and R-2 (per unit)",
+   "method": "per_unit",
+   "rate": 50,
+   "min": 200,
+   "trigger": "Hialeah site plan review, R-1 / R-2 zoning; $50 per unit",
+   "page_or_section": "Sec. 98-318",
+   "notes": "Adoption date not printed on the schedule (PDF created 2026-09-01; linked from the city Forms & Documents page 2026-12-05). ",
+   "agency": "City of Hialeah Planning & Zoning",
+   "jurisdiction": "Hialeah",
+   "source_url": "https://www.hialeahfl.gov/DocumentCenter/View/1501/Planning-and-Zoning-Division-Fee-Schedule-PDF",
+   "doc_title": "City of Hialeah Planning and Zoning Fee Schedule",
+   "effective_date": null,
+   "last_verified": "2026-12-05",
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Hialeah"
+   }
+  },
+  {
+   "id": "HIA-SP-MF",
+   "fee_name": "Site plan review, multiple-family residential (per unit)",
+   "method": "per_unit",
+   "rate": 50,
+   "min": 1000,
+   "trigger": "Hialeah site plan review, multiple-family residential; $50 per unit",
+   "page_or_section": "Sec. 98-318",
+   "notes": "Adoption date not printed on the schedule (PDF created 2026-09-01; linked from the city Forms & Documents page 2026-12-05). ",
+   "agency": "City of Hialeah Planning & Zoning",
+   "jurisdiction": "Hialeah",
+   "source_url": "https://www.hialeahfl.gov/DocumentCenter/View/1501/Planning-and-Zoning-Division-Fee-Schedule-PDF",
+   "doc_title": "City of Hialeah Planning and Zoning Fee Schedule",
+   "effective_date": null,
+   "last_verified": "2026-12-05",
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Hialeah"
+   }
+  },
+  {
+   "id": "HIA-SP-COM",
+   "fee_name": "Site plan review, commercial / industrial (per 1,000 sq ft of floor space)",
+   "method": "per_1000_sqft",
+   "rate": 25,
+   "min": 1500,
+   "trigger": "Hialeah site plan review, commercial or industrial; building floor space",
+   "page_or_section": "Sec. 98-318",
+   "notes": "Adoption date not printed on the schedule (PDF created 2026-09-01; linked from the city Forms & Documents page 2026-12-05). Printed \"$25.00 per 1,000 square feet of floor space\"; whether a partial 1,000 rounds up is not stated (engine rounds up).",
+   "agency": "City of Hialeah Planning & Zoning",
+   "jurisdiction": "Hialeah",
+   "source_url": "https://www.hialeahfl.gov/DocumentCenter/View/1501/Planning-and-Zoning-Division-Fee-Schedule-PDF",
+   "doc_title": "City of Hialeah Planning and Zoning Fee Schedule",
+   "effective_date": null,
+   "last_verified": "2026-12-05",
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Hialeah"
+   }
+  },
+  {
+   "id": "HIA-TPLAT-LDR",
+   "fee_name": "Tentative plat, low-density residential",
+   "method": "base_plus_per_unit",
+   "rate": 25,
+   "min": 2500,
+   "trigger": "plat required, low-density residential; base $2,500 + $25 per lot (enter lots as units)",
+   "page_or_section": "Sec. 98-347(7)",
+   "notes": "Adoption date not printed on the schedule (PDF created 2026-09-01; linked from the city Forms & Documents page 2026-12-05). ",
+   "agency": "City of Hialeah Planning & Zoning",
+   "jurisdiction": "Hialeah",
+   "source_url": "https://www.hialeahfl.gov/DocumentCenter/View/1501/Planning-and-Zoning-Division-Fee-Schedule-PDF",
+   "doc_title": "City of Hialeah Planning and Zoning Fee Schedule",
+   "effective_date": null,
+   "last_verified": "2026-12-05",
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Hialeah"
+   }
+  },
+  {
+   "id": "HIA-TPLAT-MF",
+   "fee_name": "Tentative plat, multiple-family residential",
+   "method": "base_plus_per_unit",
+   "rate": 10,
+   "min": 2500,
+   "trigger": "plat required, multiple-family residential; base $2,500 + $10 per residential unit",
+   "page_or_section": "Sec. 98-347(7)",
+   "notes": "Adoption date not printed on the schedule (PDF created 2026-09-01; linked from the city Forms & Documents page 2026-12-05). ",
+   "agency": "City of Hialeah Planning & Zoning",
+   "jurisdiction": "Hialeah",
+   "source_url": "https://www.hialeahfl.gov/DocumentCenter/View/1501/Planning-and-Zoning-Division-Fee-Schedule-PDF",
+   "doc_title": "City of Hialeah Planning and Zoning Fee Schedule",
+   "effective_date": null,
+   "last_verified": "2026-12-05",
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Hialeah"
+   }
+  },
+  {
+   "id": "HIA-TPLAT-COM",
+   "fee_name": "Tentative plat, commercial / industrial",
+   "method": "base_plus_per_acre",
+   "rate": 100,
+   "min": 4000,
+   "trigger": "plat required, commercial or industrial; base $4,000 + $100 per acre or fraction (site_acres)",
+   "page_or_section": "Sec. 98-347(7)",
+   "notes": "Adoption date not printed on the schedule (PDF created 2026-09-01; linked from the city Forms & Documents page 2026-12-05). \"or fraction thereof\": round acres up when entering.",
+   "agency": "City of Hialeah Planning & Zoning",
+   "jurisdiction": "Hialeah",
+   "source_url": "https://www.hialeahfl.gov/DocumentCenter/View/1501/Planning-and-Zoning-Division-Fee-Schedule-PDF",
+   "doc_title": "City of Hialeah Planning and Zoning Fee Schedule",
+   "effective_date": null,
+   "last_verified": "2026-12-05",
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Hialeah"
+   }
+  },
+  {
+   "id": "HIA-FPLAT",
+   "fee_name": "Final plat city / surveyor review",
+   "method": "tiered",
+   "tiers": [
+    {
+     "label": "1 through 4 lots",
+     "fee": 1500
+    },
+    {
+     "label": "5 through 10 lots",
+     "fee": 2500
+    },
+    {
+     "label": "more than 10 lots",
+     "fee": 5000
+    }
+   ],
+   "trigger": "final plat; by number of lots (pick the row)",
+   "page_or_section": "Sec. 98-347(7)",
+   "notes": "Adoption date not printed on the schedule (PDF created 2026-09-01; linked from the city Forms & Documents page 2026-12-05). Monument verification $750 extra.",
+   "agency": "City of Hialeah Planning & Zoning",
+   "jurisdiction": "Hialeah",
+   "source_url": "https://www.hialeahfl.gov/DocumentCenter/View/1501/Planning-and-Zoning-Division-Fee-Schedule-PDF",
+   "doc_title": "City of Hialeah Planning and Zoning Fee Schedule",
+   "effective_date": null,
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "status": "filed",
+   "rate": null,
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Hialeah"
+   }
+  },
+  {
+   "id": "HIA-IMPACT-POLICE",
+   "fee_name": "Police impact fee",
+   "method": "per_unit_lookup",
+   "tiers": [
+    {
+     "use": "Residential, per dwelling unit",
+     "fee": 268.87
+    },
+    {
+     "use": "Non-residential, per 1,000 sq ft floor area",
+     "fee": 511.16
+    }
+   ],
+   "trigger": "new dwelling units or non-residential floor area (impact fee); qty = units, or thousands of sq ft",
+   "notes": "Schedule is not dated (PDF created 2021-08-16) but is the one linked on the city Forms & Documents page 2026-12-05: confirm it is current before relying on it. ",
+   "agency": "City of Hialeah (impact fees)",
+   "jurisdiction": "Hialeah",
+   "source_url": "https://www.hialeahfl.gov/DocumentCenter/View/13794/Impact-Fee-Rate-Schedule",
+   "doc_title": "City of Hialeah Impact Fee Rate Schedule",
+   "effective_date": null,
+   "status": "verify",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "rate": null,
+   "page_or_section": "",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Hialeah"
+   }
+  },
+  {
+   "id": "HIA-IMPACT-PARKS",
+   "fee_name": "Parks and recreation impact fee",
+   "method": "per_unit_lookup",
+   "tiers": [
+    {
+     "use": "Single-family residential, per dwelling unit",
+     "fee": 2542
+    },
+    {
+     "use": "Multi-family (2-4 units), per dwelling unit",
+     "fee": 2232
+    },
+    {
+     "use": "Multi-family (5 or more units), per dwelling unit",
+     "fee": 1970
+    },
+    {
+     "use": "Mobile home, per dwelling unit",
+     "fee": 2268
+    }
+   ],
+   "trigger": "new residential dwelling units (impact fee); qty = units",
+   "notes": "Schedule is not dated (PDF created 2021-08-16) but is the one linked on the city Forms & Documents page 2026-12-05: confirm it is current before relying on it. ",
+   "agency": "City of Hialeah (impact fees)",
+   "jurisdiction": "Hialeah",
+   "source_url": "https://www.hialeahfl.gov/DocumentCenter/View/13794/Impact-Fee-Rate-Schedule",
+   "doc_title": "City of Hialeah Impact Fee Rate Schedule",
+   "effective_date": null,
+   "status": "verify",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "rate": null,
+   "page_or_section": "",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Hialeah"
+   }
+  },
+  {
+   "id": "HIA-IMPACT-TRANSP",
+   "fee_name": "Transportation impact fee (roadway + transit)",
+   "method": "per_unit_lookup",
+   "tiers": [
+    {
+     "use": "Industrial Park",
+     "roadway": 743,
+     "transit": 13,
+     "total": 756
+    },
+    {
+     "use": "Manufacturing",
+     "roadway": 589,
+     "transit": 10,
+     "total": 599
+    },
+    {
+     "use": "Warehousing",
+     "roadway": 261,
+     "transit": 4,
+     "total": 265
+    },
+    {
+     "use": "SF Detached",
+     "roadway": 1414,
+     "transit": 24,
+     "total": 1438
+    },
+    {
+     "use": "Multifamily (Low-rise)",
+     "roadway": 1096,
+     "transit": 19,
+     "total": 1115
+    },
+    {
+     "use": "Multifamily (High-rise)",
+     "roadway": 666,
+     "transit": 11,
+     "total": 677
+    },
+    {
+     "use": "Mobile Home",
+     "roadway": 749,
+     "transit": 13,
+     "total": 762
+    },
+    {
+     "use": "Sr. Adult Housing Attached",
+     "roadway": 554,
+     "transit": 10,
+     "total": 564
+    },
+    {
+     "use": "Hotel (per Room)",
+     "roadway": 1252,
+     "transit": 22,
+     "total": 1274
+    },
+    {
+     "use": "All Suites Hotel (per Room)",
+     "roadway": 668,
+     "transit": 12,
+     "total": 680
+    },
+    {
+     "use": "Motel (per Room)",
+     "roadway": 502,
+     "transit": 9,
+     "total": 511
+    },
+    {
+     "use": "Church/Synagogue",
+     "roadway": 848,
+     "transit": 18,
+     "total": 866
+    },
+    {
+     "use": "Day Care Center",
+     "roadway": 454,
+     "transit": 61,
+     "total": 515
+    },
+    {
+     "use": "Hospital",
+     "roadway": 1606,
+     "transit": 28,
+     "total": 1634
+    },
+    {
+     "use": "Nursing Home (per Bed)",
+     "roadway": 458,
+     "transit": 8,
+     "total": 466
+    },
+    {
+     "use": "Clinic",
+     "roadway": 5718,
+     "transit": 99,
+     "total": 5817
+    },
+    {
+     "use": "Genl Office Bldg Less than 50K",
+     "roadway": 1542,
+     "transit": 27,
+     "total": 1569
+    },
+    {
+     "use": "Genl Office Bldg 50K+ to 200K",
+     "roadway": 1133,
+     "transit": 20,
+     "total": 1153
+    },
+    {
+     "use": "Medical-Dental Office Bldg",
+     "roadway": 5212,
+     "transit": 90,
+     "total": 5302
+    },
+    {
+     "use": "Business Park",
+     "roadway": 1863,
+     "transit": 32,
+     "total": 1895
+    },
+    {
+     "use": "SC Retail Less than 50K",
+     "roadway": 989,
+     "transit": 84,
+     "total": 1073
+    },
+    {
+     "use": "SC Retail 50K+ to 200K",
+     "roadway": 1278,
+     "transit": 47,
+     "total": 1325
+    },
+    {
+     "use": "SC Retail 200K+ to 400K",
+     "roadway": 1318,
+     "transit": 35,
+     "total": 1353
+    },
+    {
+     "use": "Conv Mkt w/gas",
+     "roadway": 1915,
+     "transit": 370,
+     "total": 2285
+    },
+    {
+     "use": "Bank Drive In",
+     "roadway": 953,
+     "transit": 129,
+     "total": 1082
+    },
+    {
+     "use": "High Turnover Rest",
+     "roadway": 3423,
+     "transit": 145,
+     "total": 3568
+    },
+    {
+     "use": "Fast Food w Drive Thru",
+     "roadway": 4490,
+     "transit": 608,
+     "total": 5098
+    },
+    {
+     "use": "Service Sta w/gas (per pump)",
+     "roadway": 1148,
+     "transit": 222,
+     "total": 1370
+    }
+   ],
+   "trigger": "new development (impact fee); by land use",
+   "notes": "Schedule is not dated (PDF created 2021-08-16) but is the one linked on the city Forms & Documents page 2026-12-05: confirm it is current before relying on it. The unit for each land use (per dwelling, per 1,000 sq ft, ...) is not printed except where shown in the name: verify the unit before using.",
+   "agency": "City of Hialeah (impact fees)",
+   "jurisdiction": "Hialeah",
+   "source_url": "https://www.hialeahfl.gov/DocumentCenter/View/13794/Impact-Fee-Rate-Schedule",
+   "doc_title": "City of Hialeah Impact Fee Rate Schedule",
+   "effective_date": null,
+   "status": "verify",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "rate": null,
+   "page_or_section": "",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Hialeah"
+   }
+  },
+  {
+   "id": "HIA-PAVING",
+   "fee_name": "Slabs / paving permit (per 1,000 sq ft or fraction)",
+   "method": "per_1000_sqft",
+   "rate": 10,
+   "trigger": "new paving or slabs; per 1,000 sq ft or fraction (paving area)",
+   "page_or_section": "BD15",
+   "agency": "City of Hialeah Building Department",
+   "jurisdiction": "Hialeah",
+   "source_url": "https://www.hialeahfl.gov/DocumentCenter/View/21520/Building-Department-Fee-Schedule-Effective-March-20-2026pdf",
+   "doc_title": "City of Hialeah Building Department Fee Schedule (effective March 20, 2026)",
+   "effective_date": "2026-03-20",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "notes": "",
+   "status": "filed",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Hialeah"
+   }
+  },
+  {
+   "id": "HIA-SITE-DRAIN",
+   "fee_name": "Site drainage supplement",
+   "method": "flat",
+   "rate": 180,
+   "trigger": "site drainage work on the plumbing permit",
+   "page_or_section": "PL507",
+   "agency": "City of Hialeah Building Department",
+   "jurisdiction": "Hialeah",
+   "source_url": "https://www.hialeahfl.gov/DocumentCenter/View/21520/Building-Department-Fee-Schedule-Effective-March-20-2026pdf",
+   "doc_title": "City of Hialeah Building Department Fee Schedule (effective March 20, 2026)",
+   "effective_date": "2026-03-20",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "notes": "",
+   "status": "filed",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Hialeah"
+   }
+  },
+  {
+   "id": "CG-PAD-SP",
+   "fee_name": "Planned Area Development site plan",
+   "method": "flat",
+   "rate": 11418.75,
+   "trigger": "Coral Gables Planned Area Development site plan",
+   "page_or_section": "Development Application (p. 26)",
+   "notes": "Amounts marked * in the schedule; the asterisk meaning for this section is not stated next to it. Advertising charges ($609, or $3,806.25 for CLUP/zoning changes) are extra. ",
+   "agency": "City of Coral Gables Planning & Zoning",
+   "jurisdiction": "Coral Gables",
+   "source_url": "https://www.coralgables.com/media/483",
+   "doc_title": "Fee Schedule, The City of Coral Gables, Florida (published March 10, 2026)",
+   "effective_date": "2026-03-10",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Coral Gables"
+   }
+  },
+  {
+   "id": "CG-CU-SP",
+   "fee_name": "Conditional use site plan (public hearing)",
+   "method": "flat",
+   "rate": 11418.75,
+   "trigger": "Coral Gables conditional use site plan requiring a public hearing",
+   "page_or_section": "Development Application (p. 26)",
+   "notes": "Amounts marked * in the schedule; the asterisk meaning for this section is not stated next to it. Advertising charges ($609, or $3,806.25 for CLUP/zoning changes) are extra. ",
+   "agency": "City of Coral Gables Planning & Zoning",
+   "jurisdiction": "Coral Gables",
+   "source_url": "https://www.coralgables.com/media/483",
+   "doc_title": "Fee Schedule, The City of Coral Gables, Florida (published March 10, 2026)",
+   "effective_date": "2026-03-10",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Coral Gables"
+   }
+  },
+  {
+   "id": "CG-TPLAT",
+   "fee_name": "Subdivision review for tentative plat",
+   "method": "base_plus_per_unit",
+   "rate": 761.25,
+   "min": 7612.5,
+   "trigger": "plat required; $7,612.50 + $761.25 per lot (enter lots as units)",
+   "page_or_section": "Development Application (p. 26)",
+   "notes": "Amounts marked * in the schedule; the asterisk meaning for this section is not stated next to it. Advertising charges ($609, or $3,806.25 for CLUP/zoning changes) are extra. ",
+   "agency": "City of Coral Gables Planning & Zoning",
+   "jurisdiction": "Coral Gables",
+   "source_url": "https://www.coralgables.com/media/483",
+   "doc_title": "Fee Schedule, The City of Coral Gables, Florida (published March 10, 2026)",
+   "effective_date": "2026-03-10",
+   "last_verified": "2026-12-05",
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Coral Gables"
+   }
+  },
+  {
+   "id": "CG-IMPACT-POLICE",
+   "fee_name": "Police impact fee",
+   "method": "per_unit_lookup",
+   "tiers": [
+    {
+     "use": "Residential unit 850 sq ft or less",
+     "fee": 126
+    },
+    {
+     "use": "Residential unit 851 to 1,400 sq ft",
+     "fee": 156
+    },
+    {
+     "use": "Residential unit 1,401 to 2,500 sq ft",
+     "fee": 215
+    },
+    {
+     "use": "Residential unit 2,501 to 3,700 sq ft",
+     "fee": 270
+    },
+    {
+     "use": "Residential unit 3,701 to 4,900 sq ft",
+     "fee": 307
+    },
+    {
+     "use": "Residential unit 4,900 sq ft or more",
+     "fee": 335
+    },
+    {
+     "use": "Retail & restaurant (per 1,000 sq ft)",
+     "fee": 591
+    },
+    {
+     "use": "Institutional & industrial (per 1,000 sq ft)",
+     "fee": 213
+    },
+    {
+     "use": "Office & other services (per 1,000 sq ft)",
+     "fee": 231
+    }
+   ],
+   "trigger": "new residential units (by unit size) or non-residential floor area (per 1,000 sq ft); qty = units or thousands of sq ft",
+   "page_or_section": "City Code Sec. 2-2109(a) (effective 6-29-17), pp. 36-37",
+   "notes": "Net increase of 1,000 sq ft or less of residential or non-residential area: $0. University of Miami rows not modeled. Effective date printed 6-29-17 inside the March 10, 2026 schedule (current posting).",
+   "agency": "City of Coral Gables (impact fees)",
+   "jurisdiction": "Coral Gables",
+   "source_url": "https://www.coralgables.com/media/483",
+   "doc_title": "Fee Schedule, The City of Coral Gables, Florida (published March 10, 2026)",
+   "effective_date": "2026-03-10",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "status": "filed",
+   "rate": null,
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Coral Gables"
+   }
+  },
+  {
+   "id": "CG-IMPACT-FIRE",
+   "fee_name": "Fire impact fee",
+   "method": "per_unit_lookup",
+   "tiers": [
+    {
+     "use": "Residential unit 850 sq ft or less",
+     "fee": 142
+    },
+    {
+     "use": "Residential unit 851 to 1,400 sq ft",
+     "fee": 176
+    },
+    {
+     "use": "Residential unit 1,401 to 2,500 sq ft",
+     "fee": 242
+    },
+    {
+     "use": "Residential unit 2,501 to 3,700 sq ft",
+     "fee": 305
+    },
+    {
+     "use": "Residential unit 3,701 to 4,900 sq ft",
+     "fee": 346
+    },
+    {
+     "use": "Residential unit 4,900 sq ft or more",
+     "fee": 377
+    },
+    {
+     "use": "Retail & restaurant (per 1,000 sq ft)",
+     "fee": 290
+    },
+    {
+     "use": "Institutional & industrial (per 1,000 sq ft)",
+     "fee": 109
+    },
+    {
+     "use": "Office & other services (per 1,000 sq ft)",
+     "fee": 397
+    }
+   ],
+   "trigger": "new residential units (by unit size) or non-residential floor area (per 1,000 sq ft); qty = units or thousands of sq ft",
+   "page_or_section": "City Code Sec. 2-2109(a) (effective 6-29-17), pp. 36-37",
+   "notes": "Net increase of 1,000 sq ft or less of residential or non-residential area: $0. University of Miami rows not modeled. Effective date printed 6-29-17 inside the March 10, 2026 schedule (current posting).",
+   "agency": "City of Coral Gables (impact fees)",
+   "jurisdiction": "Coral Gables",
+   "source_url": "https://www.coralgables.com/media/483",
+   "doc_title": "Fee Schedule, The City of Coral Gables, Florida (published March 10, 2026)",
+   "effective_date": "2026-03-10",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "status": "filed",
+   "rate": null,
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Coral Gables"
+   }
+  },
+  {
+   "id": "CG-IMPACT-MUNI",
+   "fee_name": "Municipal impact fee",
+   "method": "per_unit_lookup",
+   "tiers": [
+    {
+     "use": "Residential unit 850 sq ft or less",
+     "fee": 430
+    },
+    {
+     "use": "Residential unit 851 to 1,400 sq ft",
+     "fee": 533
+    },
+    {
+     "use": "Residential unit 1,401 to 2,500 sq ft",
+     "fee": 735
+    },
+    {
+     "use": "Residential unit 2,501 to 3,700 sq ft",
+     "fee": 924
+    },
+    {
+     "use": "Residential unit 3,701 to 4,900 sq ft",
+     "fee": 1049
+    },
+    {
+     "use": "Residential unit 4,900 sq ft or more",
+     "fee": 1143
+    },
+    {
+     "use": "Retail & restaurant (per 1,000 sq ft)",
+     "fee": 880
+    },
+    {
+     "use": "Institutional & industrial (per 1,000 sq ft)",
+     "fee": 332
+    },
+    {
+     "use": "Office & other services (per 1,000 sq ft)",
+     "fee": 1202
+    }
+   ],
+   "trigger": "new residential units (by unit size) or non-residential floor area (per 1,000 sq ft); qty = units or thousands of sq ft",
+   "page_or_section": "City Code Sec. 2-2109(a) (effective 6-29-17), pp. 36-37",
+   "notes": "Net increase of 1,000 sq ft or less of residential or non-residential area: $0. University of Miami rows not modeled. Effective date printed 6-29-17 inside the March 10, 2026 schedule (current posting).",
+   "agency": "City of Coral Gables (impact fees)",
+   "jurisdiction": "Coral Gables",
+   "source_url": "https://www.coralgables.com/media/483",
+   "doc_title": "Fee Schedule, The City of Coral Gables, Florida (published March 10, 2026)",
+   "effective_date": "2026-03-10",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "status": "filed",
+   "rate": null,
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Coral Gables"
+   }
+  },
+  {
+   "id": "CG-IMPACT-PARKS",
+   "fee_name": "Parks and recreation impact fee",
+   "method": "per_unit_lookup",
+   "tiers": [
+    {
+     "use": "Residential unit 850 sq ft or less",
+     "fee": 3377
+    },
+    {
+     "use": "Residential unit 851 to 1,400 sq ft",
+     "fee": 4187
+    },
+    {
+     "use": "Residential unit 1,401 to 2,500 sq ft",
+     "fee": 5774
+    },
+    {
+     "use": "Residential unit 2,501 to 3,700 sq ft",
+     "fee": 7260
+    },
+    {
+     "use": "Residential unit 3,701 to 4,900 sq ft",
+     "fee": 8239
+    },
+    {
+     "use": "Residential unit 4,900 sq ft or more",
+     "fee": 8982
+    },
+    {
+     "use": "Retail & restaurant (per 1,000 sq ft)",
+     "fee": 1244
+    },
+    {
+     "use": "Institutional & industrial (per 1,000 sq ft)",
+     "fee": 470
+    },
+    {
+     "use": "Office & other services (per 1,000 sq ft)",
+     "fee": 1700
+    }
+   ],
+   "trigger": "new residential units (by unit size) or non-residential floor area (per 1,000 sq ft); qty = units or thousands of sq ft",
+   "page_or_section": "City Code Sec. 2-2109(a) (effective 6-29-17), pp. 36-37",
+   "notes": "Net increase of 1,000 sq ft or less of residential or non-residential area: $0. University of Miami rows not modeled. Effective date printed 6-29-17 inside the March 10, 2026 schedule (current posting).",
+   "agency": "City of Coral Gables (impact fees)",
+   "jurisdiction": "Coral Gables",
+   "source_url": "https://www.coralgables.com/media/483",
+   "doc_title": "Fee Schedule, The City of Coral Gables, Florida (published March 10, 2026)",
+   "effective_date": "2026-03-10",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "status": "filed",
+   "rate": null,
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Coral Gables"
+   }
+  },
+  {
+   "id": "CG-IMPACT-MOBILITY",
+   "fee_name": "Mobility impact fee",
+   "method": "per_unit_lookup",
+   "tiers": [
+    {
+     "use": "Residential unit 850 sq ft or less",
+     "fee": 763
+    },
+    {
+     "use": "Residential unit 851 to 1,400 sq ft",
+     "fee": 946
+    },
+    {
+     "use": "Residential unit 1,401 to 2,500 sq ft",
+     "fee": 1304
+    },
+    {
+     "use": "Residential unit 2,501 to 3,700 sq ft",
+     "fee": 1640
+    },
+    {
+     "use": "Residential unit 3,701 to 4,900 sq ft",
+     "fee": 1861
+    },
+    {
+     "use": "Residential unit 4,900 sq ft or more",
+     "fee": 2029
+    },
+    {
+     "use": "Retail & restaurant (per 1,000 sq ft)",
+     "fee": 1558
+    },
+    {
+     "use": "Institutional & industrial (per 1,000 sq ft)",
+     "fee": 589
+    },
+    {
+     "use": "Office & other services (per 1,000 sq ft)",
+     "fee": 2130
+    }
+   ],
+   "trigger": "new residential units (by unit size) or non-residential floor area (per 1,000 sq ft); qty = units or thousands of sq ft",
+   "page_or_section": "City Code Sec. 2-2109(a) (effective 6-29-17), pp. 36-37",
+   "notes": "Net increase of 1,000 sq ft or less of residential or non-residential area: $0. University of Miami rows not modeled. Effective date printed 6-29-17 inside the March 10, 2026 schedule (current posting).",
+   "agency": "City of Coral Gables (impact fees)",
+   "jurisdiction": "Coral Gables",
+   "source_url": "https://www.coralgables.com/media/483",
+   "doc_title": "Fee Schedule, The City of Coral Gables, Florida (published March 10, 2026)",
+   "effective_date": "2026-03-10",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "status": "filed",
+   "rate": null,
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Coral Gables"
+   }
+  },
+  {
+   "id": "CG-IMPACT-ADMIN",
+   "fee_name": "Impact fee administrative charge",
+   "method": "per_unit_lookup",
+   "tiers": [
+    {
+     "use": "Residential unit 850 sq ft or less",
+     "fee": 41
+    },
+    {
+     "use": "Residential unit 851 to 1,400 sq ft",
+     "fee": 50
+    },
+    {
+     "use": "Residential unit 1,401 to 2,500 sq ft",
+     "fee": 70
+    },
+    {
+     "use": "Residential unit 2,501 to 3,700 sq ft",
+     "fee": 88
+    },
+    {
+     "use": "Residential unit 3,701 to 4,900 sq ft",
+     "fee": 100
+    },
+    {
+     "use": "Residential unit 4,900 sq ft or more",
+     "fee": 109
+    },
+    {
+     "use": "Retail & restaurant (per 1,000 sq ft)",
+     "fee": 83
+    },
+    {
+     "use": "Institutional & industrial (per 1,000 sq ft)",
+     "fee": 31
+    },
+    {
+     "use": "Office & other services (per 1,000 sq ft)",
+     "fee": 114
+    }
+   ],
+   "trigger": "new residential units (by unit size) or non-residential floor area (per 1,000 sq ft); qty = units or thousands of sq ft",
+   "page_or_section": "City Code Sec. 2-2109(a) (effective 6-29-17), pp. 36-37",
+   "notes": "Net increase of 1,000 sq ft or less of residential or non-residential area: $0. University of Miami rows not modeled. Effective date printed 6-29-17 inside the March 10, 2026 schedule (current posting).",
+   "agency": "City of Coral Gables (impact fees)",
+   "jurisdiction": "Coral Gables",
+   "source_url": "https://www.coralgables.com/media/483",
+   "doc_title": "Fee Schedule, The City of Coral Gables, Florida (published March 10, 2026)",
+   "effective_date": "2026-03-10",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "status": "filed",
+   "rate": null,
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Coral Gables"
+   }
+  },
+  {
+   "id": "CG-SEWER-CAP",
+   "fee_name": "Sanitary sewer capacity fee (by meter)",
+   "method": "per_unit_lookup",
+   "tiers": [
+    {
+     "meter": "0.75\"",
+     "fee": 850,
+     "service_charge": 10
+    },
+    {
+     "meter": "1\"",
+     "fee": 1420,
+     "service_charge": 10
+    },
+    {
+     "meter": "1.5\"",
+     "fee": 2831,
+     "service_charge": 10
+    },
+    {
+     "meter": "2\"",
+     "fee": 4532,
+     "service_charge": 10
+    },
+    {
+     "meter": "3\"",
+     "fee": 9073,
+     "service_charge": 10
+    },
+    {
+     "meter": "4\"",
+     "fee": 14175,
+     "service_charge": 10
+    },
+    {
+     "meter": "6\"",
+     "fee": 28342,
+     "service_charge": 10
+    },
+    {
+     "meter": "8\"",
+     "fee": 45350,
+     "service_charge": 10
+    }
+   ],
+   "trigger": "new sewer capacity (connection); by water meter size; qty = number of meters",
+   "page_or_section": "City Code Sec. 78-135(a) (effective 6-29-17), p. 38",
+   "notes": "Meters larger than 8 inches: calculated from annualized average day demand (not modeled). $10 service charge per meter listed beside each fee.",
+   "agency": "City of Coral Gables (sewer)",
+   "jurisdiction": "Coral Gables",
+   "source_url": "https://www.coralgables.com/media/483",
+   "doc_title": "Fee Schedule, The City of Coral Gables, Florida (published March 10, 2026)",
+   "effective_date": "2026-03-10",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "status": "filed",
+   "rate": null,
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Coral Gables"
+   }
+  },
+  {
+   "id": "CG-SEWER-CONN-OUT",
+   "fee_name": "Sewer connection charge, property outside a sewer district",
+   "method": "per_gpd",
+   "rate": 2.1,
+   "trigger": "property outside the city sewer districts connecting to sewer; $2,100 per 1,000 gallons per day of PEAK demand",
+   "page_or_section": "City Code Sec. 78-106",
+   "notes": "Rate is per 1,000 gpd of peak demand: enter PEAK gpd, not average.",
+   "agency": "City of Coral Gables (sewer)",
+   "jurisdiction": "Coral Gables",
+   "source_url": "https://www.coralgables.com/media/483",
+   "doc_title": "Fee Schedule, The City of Coral Gables, Florida (published March 10, 2026)",
+   "effective_date": "2026-03-10",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Coral Gables"
+   }
+  },
+  {
+   "id": "NM-IMPACT-PARKS",
+   "fee_name": "Parks and recreation impact fee",
+   "method": "per_unit_lookup",
+   "tiers": [
+    {
+     "use": "Single family det./att., per dwelling",
+     "fee": 4112
+    },
+    {
+     "use": "Multi-family, per dwelling",
+     "fee": 2780
+    }
+   ],
+   "trigger": "new dwelling units (impact fee); qty = units",
+   "notes": "Sheet cites \"Ordinance No. 15831 (November 26, 2024)\" as printed. Phase Two rates run to March 31, 2027 (next phase not filed). ",
+   "agency": "City of North Miami (impact fees)",
+   "jurisdiction": "North Miami",
+   "source_url": "https://www.northmiamifl.gov/DocumentCenter/View/23070",
+   "doc_title": "Development Impact Fee Sheet, Phase Two Rates (April 1, 2026 to March 31, 2027)",
+   "effective_date": "2026-04-01",
+   "page_or_section": "Phase Two rates",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "status": "filed",
+   "rate": null,
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "North Miami"
+   }
+  },
+  {
+   "id": "NM-IMPACT-GENGOV",
+   "fee_name": "General government impact fee",
+   "method": "per_unit_lookup",
+   "tiers": [
+    {
+     "use": "Single family det./att., per dwelling",
+     "fee": 1860
+    },
+    {
+     "use": "Multi-family, per dwelling",
+     "fee": 1287
+    },
+    {
+     "use": "Retail/commercial, per 1,000 sq ft",
+     "fee": 3100
+    },
+    {
+     "use": "Office, per 1,000 sq ft",
+     "fee": 1790
+    },
+    {
+     "use": "Industrial/warehouse, per 1,000 sq ft",
+     "fee": 281
+    },
+    {
+     "use": "Public/institutional, per 1,000 sq ft",
+     "fee": 948
+    }
+   ],
+   "trigger": "new development (impact fee); qty = units or thousands of sq ft",
+   "notes": "Sheet cites \"Ordinance No. 15831 (November 26, 2024)\" as printed. Phase Two rates run to March 31, 2027 (next phase not filed). ",
+   "agency": "City of North Miami (impact fees)",
+   "jurisdiction": "North Miami",
+   "source_url": "https://www.northmiamifl.gov/DocumentCenter/View/23070",
+   "doc_title": "Development Impact Fee Sheet, Phase Two Rates (April 1, 2026 to March 31, 2027)",
+   "effective_date": "2026-04-01",
+   "page_or_section": "Phase Two rates",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "status": "filed",
+   "rate": null,
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "North Miami"
+   }
+  },
+  {
+   "id": "NM-WATER-IMPACT",
+   "fee_name": "Water impact fee (per meter)",
+   "method": "per_unit_lookup",
+   "tiers": [
+    {
+     "meter": "3/4\" disc",
+     "fee": 6344
+    },
+    {
+     "meter": "1\" disc",
+     "fee": 10595
+    },
+    {
+     "meter": "1.5\" disc",
+     "fee": 21125
+    },
+    {
+     "meter": "2\" disc",
+     "fee": 33814
+    },
+    {
+     "meter": "1.5\" turbine",
+     "fee": 67690
+    },
+    {
+     "meter": "2\" turbine",
+     "fee": 84565
+    },
+    {
+     "meter": "3\" turbine",
+     "fee": 190319
+    },
+    {
+     "meter": "4\" turbine",
+     "fee": 422952
+    },
+    {
+     "meter": "5\" turbine",
+     "fee": 592082
+    },
+    {
+     "meter": "6\" turbine",
+     "fee": 845840
+    },
+    {
+     "meter": "8\" turbine",
+     "fee": 1480236
+    }
+   ],
+   "trigger": "new water meter (water impact fee, city utility); qty = number of meters",
+   "notes": "Sheet cites \"Ordinance No. 15831 (November 26, 2024)\" as printed. Phase Two rates run to March 31, 2027 (next phase not filed). ",
+   "agency": "City of North Miami (impact fees)",
+   "jurisdiction": "North Miami",
+   "source_url": "https://www.northmiamifl.gov/DocumentCenter/View/23070",
+   "doc_title": "Development Impact Fee Sheet, Phase Two Rates (April 1, 2026 to March 31, 2027)",
+   "effective_date": "2026-04-01",
+   "page_or_section": "Phase Two rates",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "status": "filed",
+   "rate": null,
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "North Miami"
+   }
+  },
+  {
+   "id": "NM-SEWER-IMPACT",
+   "fee_name": "Sewer impact fee (per meter)",
+   "method": "per_unit_lookup",
+   "tiers": [
+    {
+     "meter": "3/4\" non-turbine",
+     "fee": 1768
+    },
+    {
+     "meter": "1\" non-turbine",
+     "fee": 2953
+    },
+    {
+     "meter": "1.5\" non-turbine",
+     "fee": 5887
+    },
+    {
+     "meter": "2\" non-turbine",
+     "fee": 9423
+    },
+    {
+     "meter": "1.5\" turbine",
+     "fee": 18865
+    },
+    {
+     "meter": "2\" turbine",
+     "fee": 23567
+    },
+    {
+     "meter": "3\" turbine",
+     "fee": 53040
+    },
+    {
+     "meter": "4\" turbine",
+     "fee": 117873
+    },
+    {
+     "meter": "5\" turbine",
+     "fee": 165007
+    },
+    {
+     "meter": "6\" turbine",
+     "fee": 235727
+    }
+   ],
+   "trigger": "new sewer connection by water meter size (sewer impact fee); qty = number of meters",
+   "notes": "Sheet cites \"Ordinance No. 15831 (November 26, 2024)\" as printed. Phase Two rates run to March 31, 2027 (next phase not filed). Meter-size cells are split across lines in the PDF; read as 3/4\", 1\", 1.5\", 2\" non-turbine then 1.5\"-6\" turbine.",
+   "agency": "City of North Miami (impact fees)",
+   "jurisdiction": "North Miami",
+   "source_url": "https://www.northmiamifl.gov/DocumentCenter/View/23070",
+   "doc_title": "Development Impact Fee Sheet, Phase Two Rates (April 1, 2026 to March 31, 2027)",
+   "effective_date": "2026-04-01",
+   "page_or_section": "Phase Two rates",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "status": "filed",
+   "rate": null,
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "North Miami"
+   }
+  },
+  {
+   "id": "NM-STORM-IMPACT",
+   "fee_name": "Stormwater impact fee (impervious cover)",
+   "method": "per_sqft",
+   "rate": 0.78,
+   "status": "verify",
+   "trigger": "new impervious cover; new_impervious_sqft",
+   "notes": "Sheet cites \"Ordinance No. 15831 (November 26, 2024)\" as printed. Phase Two rates run to March 31, 2027 (next phase not filed). Unit printed as \"-N/A-\" next to $0.78: per sq ft of impervious cover assumed, verify.",
+   "agency": "City of North Miami (impact fees)",
+   "jurisdiction": "North Miami",
+   "source_url": "https://www.northmiamifl.gov/DocumentCenter/View/23070",
+   "doc_title": "Development Impact Fee Sheet, Phase Two Rates (April 1, 2026 to March 31, 2027)",
+   "effective_date": "2026-04-01",
+   "page_or_section": "Phase Two rates",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "North Miami"
+   }
+  },
+  {
+   "id": "PBG-ENG-PERMIT",
+   "fee_name": "Infrastructure, land clearing or misc. engineering permit",
+   "method": "graduated_percent",
+   "min": 150,
+   "tiers": [
+    {
+     "upto": 20000,
+     "pct": 3
+    },
+    {
+     "upto": 100000,
+     "pct": 2.5
+    },
+    {
+     "pct": 2
+    }
+   ],
+   "trigger": "engineering permit on site infrastructure; 3% of the first $20,000 (minimum $150) + 2.5% of $20,000-$100,000 + 2% over $100,000 (site_work_cost)",
+   "notes": "Cost estimate reviewed by the City Engineer before the final fee; 25% due at submittal. Engineering hourly rates and escrow can apply on top.",
+   "agency": "City of Palm Beach Gardens Engineering",
+   "page_or_section": "Engineering (p. 7)",
+   "jurisdiction": "Palm Beach Gardens",
+   "source_url": "https://www.pbgfl.gov/641/Fee-Schedule-PDF",
+   "doc_title": "City of Palm Beach Gardens Master Fees and Charges Schedule (effective October 1, 2026)",
+   "effective_date": "2026-10-01",
+   "last_verified": "2026-12-05",
+   "max": null,
+   "status": "filed",
+   "rate": null,
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "Palm Beach Gardens"
+   }
+  },
+  {
+   "id": "PBG-ROW-PERMIT",
+   "fee_name": "Right-of-way permit",
+   "method": "percent",
+   "rate": 5,
+   "min": 75,
+   "trigger": "work in city right-of-way; 5% of valuation (enter ROW work value as site work cost)",
+   "notes": "No fee when issued with a master permit.",
+   "agency": "City of Palm Beach Gardens Engineering",
+   "page_or_section": "Engineering (p. 7)",
+   "jurisdiction": "Palm Beach Gardens",
+   "source_url": "https://www.pbgfl.gov/641/Fee-Schedule-PDF",
+   "doc_title": "City of Palm Beach Gardens Master Fees and Charges Schedule (effective October 1, 2026)",
+   "effective_date": "2026-10-01",
+   "last_verified": "2026-12-05",
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "Palm Beach Gardens"
+   }
+  },
+  {
+   "id": "PBG-ENG-ESCROW",
+   "fee_name": "Engineering escrow (refundable deposit)",
+   "method": "flat",
+   "rate": 1000,
+   "trigger": "permits/petitions needing other engineering review (plats, site plans, NPDES, MOT, etc.), plus hourly rates",
+   "notes": "Deposit, returned after completion if invoices are paid; hourly rates (City Engineer $175/hr etc.) billed on top, not modeled.",
+   "agency": "City of Palm Beach Gardens Engineering",
+   "page_or_section": "Engineering (p. 7)",
+   "jurisdiction": "Palm Beach Gardens",
+   "source_url": "https://www.pbgfl.gov/641/Fee-Schedule-PDF",
+   "doc_title": "City of Palm Beach Gardens Master Fees and Charges Schedule (effective October 1, 2026)",
+   "effective_date": "2026-10-01",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "Palm Beach Gardens"
+   }
+  },
+  {
+   "id": "PBG-SP-MAJOR",
+   "fee_name": "Site plan review (major) and amendment (not PUD/PCD)",
+   "method": "flat",
+   "rate": 2000,
+   "trigger": "major site plan review",
+   "agency": "City of Palm Beach Gardens Planning & Zoning",
+   "page_or_section": "Planning & Zoning",
+   "jurisdiction": "Palm Beach Gardens",
+   "source_url": "https://www.pbgfl.gov/641/Fee-Schedule-PDF",
+   "doc_title": "City of Palm Beach Gardens Master Fees and Charges Schedule (effective October 1, 2026)",
+   "effective_date": "2026-10-01",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "notes": "",
+   "status": "filed",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "Palm Beach Gardens"
+   }
+  },
+  {
+   "id": "PBG-PUD-SP",
+   "fee_name": "PUD overlay rezoning and site plan review",
+   "method": "flat",
+   "rate": 3000,
+   "trigger": "planned unit development overlay rezoning + site plan",
+   "agency": "City of Palm Beach Gardens Planning & Zoning",
+   "page_or_section": "Planning & Zoning",
+   "jurisdiction": "Palm Beach Gardens",
+   "source_url": "https://www.pbgfl.gov/641/Fee-Schedule-PDF",
+   "doc_title": "City of Palm Beach Gardens Master Fees and Charges Schedule (effective October 1, 2026)",
+   "effective_date": "2026-10-01",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "notes": "",
+   "status": "filed",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "Palm Beach Gardens"
+   }
+  },
+  {
+   "id": "PBG-PLAT",
+   "fee_name": "Plat application",
+   "method": "flat",
+   "rate": 750,
+   "trigger": "plat required",
+   "agency": "City of Palm Beach Gardens Planning & Zoning",
+   "page_or_section": "Planning & Zoning",
+   "jurisdiction": "Palm Beach Gardens",
+   "source_url": "https://www.pbgfl.gov/641/Fee-Schedule-PDF",
+   "doc_title": "City of Palm Beach Gardens Master Fees and Charges Schedule (effective October 1, 2026)",
+   "effective_date": "2026-10-01",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "notes": "",
+   "status": "filed",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "Palm Beach Gardens"
+   }
+  },
+  {
+   "id": "PBG-SUBDIV",
+   "fee_name": "Subdivision",
+   "method": "flat",
+   "rate": 1650,
+   "trigger": "subdivision application",
+   "agency": "City of Palm Beach Gardens Planning & Zoning",
+   "page_or_section": "Planning & Zoning",
+   "jurisdiction": "Palm Beach Gardens",
+   "source_url": "https://www.pbgfl.gov/641/Fee-Schedule-PDF",
+   "doc_title": "City of Palm Beach Gardens Master Fees and Charges Schedule (effective October 1, 2026)",
+   "effective_date": "2026-10-01",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "notes": "",
+   "status": "filed",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "Palm Beach Gardens"
+   }
+  },
+  {
+   "id": "LWB-SP-MAJOR",
+   "fee_name": "Major site plan approval",
+   "method": "flat",
+   "rate": 3675,
+   "trigger": "major site plan approval",
+   "agency": "City of Lake Worth Beach Planning & Zoning",
+   "page_or_section": "Planning & Zoning fees, Site Plans",
+   "notes": "FY2027 schedule (agenda attachment); Resolution 42-2026 adoption date per Gemini, not printed on the pages read. Plus department review fees; additional SPRT reviews beyond 2 resubmittals $370 each.",
+   "jurisdiction": "Lake Worth Beach",
+   "source_url": "https://mccmeetingspublic.blob.core.usgovcloudapi.net/lakewthfl-meet-74b57caea1bb4bd0bdedd31e70c4477f/ITEM-Attachment-001-1fb1c89ce2f64de09e2644592c5eba30.pdf",
+   "doc_title": "City of Lake Worth Beach Schedule of Fees and Charges for Services, Fiscal Year 2027 (Exhibit A)",
+   "effective_date": "2026-10-01",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "Lake Worth Beach"
+   }
+  },
+  {
+   "id": "LWB-SP-MINOR",
+   "fee_name": "Minor site plan approval",
+   "method": "flat",
+   "rate": 1850,
+   "trigger": "minor site plan approval",
+   "agency": "City of Lake Worth Beach Planning & Zoning",
+   "page_or_section": "Planning & Zoning fees, Site Plans",
+   "notes": "FY2027 schedule (agenda attachment); Resolution 42-2026 adoption date per Gemini, not printed on the pages read. ",
+   "jurisdiction": "Lake Worth Beach",
+   "source_url": "https://mccmeetingspublic.blob.core.usgovcloudapi.net/lakewthfl-meet-74b57caea1bb4bd0bdedd31e70c4477f/ITEM-Attachment-001-1fb1c89ce2f64de09e2644592c5eba30.pdf",
+   "doc_title": "City of Lake Worth Beach Schedule of Fees and Charges for Services, Fiscal Year 2027 (Exhibit A)",
+   "effective_date": "2026-10-01",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "Lake Worth Beach"
+   }
+  },
+  {
+   "id": "LWB-WATER-CAP",
+   "fee_name": "Water reserved capacity charge (per ERU)",
+   "method": "per_erc",
+   "rate": 3659,
+   "agency": "City of Lake Worth Beach Water Utility",
+   "trigger": "new water service from the city utility; per ERU (meter ERUs: 5/8x3/4\"=1, 1\"=2.5, 1.5\"=5, 2\"=8, 3\"=15, 4\"=25, 6\"=50, 8\"=80; multi-family unit = 0.66 ERU)",
+   "page_or_section": "Water & Sewer Utility Charges, item 1",
+   "notes": "FY2027 schedule (agenda attachment); Resolution 42-2026 adoption date per Gemini, not printed on the pages read. Paid at building permit issuance.",
+   "jurisdiction": "Lake Worth Beach",
+   "source_url": "https://mccmeetingspublic.blob.core.usgovcloudapi.net/lakewthfl-meet-74b57caea1bb4bd0bdedd31e70c4477f/ITEM-Attachment-001-1fb1c89ce2f64de09e2644592c5eba30.pdf",
+   "doc_title": "City of Lake Worth Beach Schedule of Fees and Charges for Services, Fiscal Year 2027 (Exhibit A)",
+   "effective_date": "2026-10-01",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "Lake Worth Beach"
+   }
+  },
+  {
+   "id": "LWB-SEWER-CAP",
+   "fee_name": "Sewer reserved capacity charge (per ERU)",
+   "method": "per_erc",
+   "rate": 2483,
+   "agency": "City of Lake Worth Beach Water Utility",
+   "trigger": "new sewer service from the city utility; per ERU (same ERU table as water)",
+   "page_or_section": "Water & Sewer Utility Charges, item 1",
+   "notes": "FY2027 schedule (agenda attachment); Resolution 42-2026 adoption date per Gemini, not printed on the pages read. ",
+   "jurisdiction": "Lake Worth Beach",
+   "source_url": "https://mccmeetingspublic.blob.core.usgovcloudapi.net/lakewthfl-meet-74b57caea1bb4bd0bdedd31e70c4477f/ITEM-Attachment-001-1fb1c89ce2f64de09e2644592c5eba30.pdf",
+   "doc_title": "City of Lake Worth Beach Schedule of Fees and Charges for Services, Fiscal Year 2027 (Exhibit A)",
+   "effective_date": "2026-10-01",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "Lake Worth Beach"
+   }
+  },
+  {
+   "id": "RPB-SP",
+   "fee_name": "Site plan review",
+   "method": "base_plus_per_acre",
+   "rate": 300,
+   "min": 3500,
+   "agency": "Village of Royal Palm Beach Planning & Zoning",
+   "trigger": "site plan review; $3,500 + $300 per acre (site_acres)",
+   "notes": "Adoption date not printed on the pages read (Gemini: adopted September 17, 2026). Plus 5 hours of legal review fee (rate not modeled).",
+   "jurisdiction": "Royal Palm Beach",
+   "source_url": "https://royalpalmbeachfl.gov/DocumentCenter/View/4636/Schedule-of-Fees-and-Charges",
+   "doc_title": "Village of Royal Palm Beach Schedule of Fees and Charges, Exhibit A, Resolution No. 26-18",
+   "effective_date": null,
+   "page_or_section": "Sec. 11, Planning, Zoning, Engineering, Building and Subdivision Services Fees",
+   "last_verified": "2026-12-05",
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "Royal Palm Beach"
+   }
+  },
+  {
+   "id": "RPB-SP-MOD-MAJOR",
+   "fee_name": "Major site plan modification",
+   "method": "base_plus_per_acre",
+   "rate": 300,
+   "min": 2500,
+   "agency": "Village of Royal Palm Beach Planning & Zoning",
+   "trigger": "major site plan modification; $2,500 + $300 per acre",
+   "notes": "Adoption date not printed on the pages read (Gemini: adopted September 17, 2026). ",
+   "jurisdiction": "Royal Palm Beach",
+   "source_url": "https://royalpalmbeachfl.gov/DocumentCenter/View/4636/Schedule-of-Fees-and-Charges",
+   "doc_title": "Village of Royal Palm Beach Schedule of Fees and Charges, Exhibit A, Resolution No. 26-18",
+   "effective_date": null,
+   "page_or_section": "Sec. 11, Planning, Zoning, Engineering, Building and Subdivision Services Fees",
+   "last_verified": "2026-12-05",
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "Royal Palm Beach"
+   }
+  },
+  {
+   "id": "RPB-PRELIM-PLAT",
+   "fee_name": "Preliminary plat",
+   "method": "flat",
+   "rate": 2000,
+   "agency": "Village of Royal Palm Beach Planning & Zoning",
+   "trigger": "plat required (preliminary)",
+   "notes": "Adoption date not printed on the pages read (Gemini: adopted September 17, 2026). ",
+   "jurisdiction": "Royal Palm Beach",
+   "source_url": "https://royalpalmbeachfl.gov/DocumentCenter/View/4636/Schedule-of-Fees-and-Charges",
+   "doc_title": "Village of Royal Palm Beach Schedule of Fees and Charges, Exhibit A, Resolution No. 26-18",
+   "effective_date": null,
+   "page_or_section": "Sec. 11, Planning, Zoning, Engineering, Building and Subdivision Services Fees",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "Royal Palm Beach"
+   }
+  },
+  {
+   "id": "RPB-FINAL-PLAT",
+   "fee_name": "Final plat approval",
+   "method": "flat",
+   "rate": 2200,
+   "agency": "Village of Royal Palm Beach Planning & Zoning",
+   "trigger": "plat required (final)",
+   "notes": "Adoption date not printed on the pages read (Gemini: adopted September 17, 2026). ",
+   "jurisdiction": "Royal Palm Beach",
+   "source_url": "https://royalpalmbeachfl.gov/DocumentCenter/View/4636/Schedule-of-Fees-and-Charges",
+   "doc_title": "Village of Royal Palm Beach Schedule of Fees and Charges, Exhibit A, Resolution No. 26-18",
+   "effective_date": null,
+   "page_or_section": "Sec. 11, Planning, Zoning, Engineering, Building and Subdivision Services Fees",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "Royal Palm Beach"
+   }
+  },
+  {
+   "id": "RPB-ENG-PERMIT",
+   "fee_name": "Engineering permit fee",
+   "method": "percent",
+   "rate": 3,
+   "min": 120,
+   "agency": "Village of Royal Palm Beach Engineering",
+   "trigger": "engineering permit; 3% of paving, drainage and earthwork costs (site_work_cost)",
+   "notes": "Adoption date not printed on the pages read (Gemini: adopted September 17, 2026). ",
+   "jurisdiction": "Royal Palm Beach",
+   "source_url": "https://royalpalmbeachfl.gov/DocumentCenter/View/4636/Schedule-of-Fees-and-Charges",
+   "doc_title": "Village of Royal Palm Beach Schedule of Fees and Charges, Exhibit A, Resolution No. 26-18",
+   "effective_date": null,
+   "page_or_section": "Sec. 11, Planning, Zoning, Engineering, Building and Subdivision Services Fees",
+   "last_verified": "2026-12-05",
+   "max": null,
+   "tiers": null,
+   "status": "filed",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "Royal Palm Beach"
+   }
+  },
+  {
+   "id": "RPB-ENG-REVIEW",
+   "fee_name": "Engineering fee (plan review and inspection)",
+   "method": "percent",
+   "rate": 3,
+   "agency": "Village of Royal Palm Beach Engineering",
+   "status": "verify",
+   "trigger": "engineering plan review and inspection; 3% of paving, drainage and earthwork costs (site_work_cost)",
+   "notes": "Adoption date not printed on the pages read (Gemini: adopted September 17, 2026). Listed separately from the 3% engineering permit fee; whether both apply to the same project is a reading question.",
+   "jurisdiction": "Royal Palm Beach",
+   "source_url": "https://royalpalmbeachfl.gov/DocumentCenter/View/4636/Schedule-of-Fees-and-Charges",
+   "doc_title": "Village of Royal Palm Beach Schedule of Fees and Charges, Exhibit A, Resolution No. 26-18",
+   "effective_date": null,
+   "page_or_section": "Sec. 11, Planning, Zoning, Engineering, Building and Subdivision Services Fees",
+   "last_verified": "2026-12-05",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "Royal Palm Beach"
+   }
   }
  ]
 }

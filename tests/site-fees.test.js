@@ -28,6 +28,17 @@ const st = { site: { county: 'miami-dade', city: '', utilities: [] }, project: {
 const sur = E.buildStack(R, st).lines.find(l => l.rule.id === 'MDC-RER-SURCHARGE');
 check('RER 7.5% surcharge is 7.5% of the checked RER fees ($3,746.18 x 7.5% = $280.96)', sur.price.amount === 280.96, JSON.stringify(sur.price));
 
+console.log('\n=== Round 2 cities (read 2026-12-05) ===');
+check('Palm Beach Gardens engineering permit at $300,000: 3% of $20,000 + 2.5% of $80,000 + 2% of $200,000 = $6,600', amt('PBG-ENG-PERMIT', { site_work_cost: 300000 }) === 6600);
+check('Palm Beach Gardens engineering permit on $3,000 hits the $150 minimum', amt('PBG-ENG-PERMIT', { site_work_cost: 3000 }) === 150);
+check('Hialeah commercial site plan 20,000 sq ft = 20 x $25 = $500, minimum $1,500', amt('HIA-SP-COM', { bldg_sqft: 20000 }) === 1500);
+check('Hialeah multi-family site plan 40 units = $2,000', amt('HIA-SP-MF', { units: 40 }) === 2000);
+check('Lake Worth Beach water capacity 10 ERU = $36,590', amt('LWB-WATER-CAP', { ercs: 10 }) === 36590);
+check('Royal Palm Beach site plan 5 acres = $3,500 + 5 x $300 = $5,000', amt('RPB-SP', { site_acres: 5 }) === 5000);
+check('Coral Gables parks impact, 1,401-2,500 sq ft unit x 10 units = $57,740', amt('CG-IMPACT-PARKS', { units: 10 }, { tier: 2 }) === 57740);
+check('North Miami 2" turbine water impact, 1 meter = $84,565', amt('NM-WATER-IMPACT', {}, { tier: 5, qty: 1 }) === 84565);
+check('new cities appear in the city picker', ['Hialeah', 'Coral Gables', 'North Miami'].every(c => E.citiesFor(R, 'miami-dade').includes(c)) && ['Palm Beach Gardens', 'Lake Worth Beach', 'Royal Palm Beach'].every(c => E.citiesFor(R, 'palm-beach').includes(c)));
+
 console.log('\n=== Never a guess ===');
 check('unknown number = "needs input", no amount', E.priceRule(rule('PB-ENG-PERMIT'), {}, {}).amount === null && E.priceRule(rule('PB-ENG-PERMIT'), {}, {}).status === 'needs-input');
 check('rate table not loaded = "see source", no amount', E.priceRule(rule('MDC-IMPACT-FIRE'), P, {}).status === 'see-source');

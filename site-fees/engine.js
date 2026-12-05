@@ -41,6 +41,7 @@
     if (m === 'per_1000_sqft' || m === 'base_plus_per_1000_sqft') return /paving|parking|pavement/.test(t) ? 'new_impervious_sqft' : 'bldg_sqft';
     if (m === 'per_sqft') return /impervious/.test(t) ? 'new_impervious_sqft' : 'bldg_sqft';
     if (m === 'percent' || m === 'base_plus_percent') return /utility facilit|water\/sewer|facilities|developer-built water/.test(t) ? 'utility_cost' : /development cost/.test(t) ? 'construction_cost' : 'site_work_cost';
+    if (m === 'graduated_percent') return 'site_work_cost';
     if (m === 'base_plus_per_1000') return 'construction_cost';
     if (m === 'per_erc') return 'ercs';
     if (m === 'per_gpd') return 'gpd';
@@ -164,6 +165,16 @@
         sum += comp.rate * e.value; parts.push(money(comp.rate) + ' x ' + fmt(e.value) + ' (' + comp.component + ')');
       }
       return res(clampMinMax(rule, sum, parts), parts.join(' + '));
+    }
+    if (m === 'graduated_percent') {
+      if (q == null) return need(key);
+      let amt = 0, lo = 0; const parts = [];
+      for (const t of rule.tiers || []) {
+        const hi = t.upto == null ? Infinity : t.upto, slice = Math.max(0, Math.min(q, hi) - lo);
+        if (slice > 0) { amt += t.pct / 100 * slice; parts.push(fmt(t.pct) + '% of ' + money(slice)); }
+        lo = hi; if (q <= hi) break;
+      }
+      return res(clampMinMax(rule, amt, parts), parts.join(' + '));
     }
     if (m === 'percent_of_fee') return res(null, fmt(rate) + '% of another fee', { status: 'derived' });
     if (m === 'table_lookup' || ((m === 'tiered' || m === 'per_unit_lookup') && !(rule.tiers || []).length))
