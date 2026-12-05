@@ -90,6 +90,11 @@ check('admin page uses only the public key (no service key)', !/service_role|SUP
 const blocks=[...adm.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)];
 let ok=true; for(const m of blocks){try{new Function(m[1]);}catch(e){ok=false;}}
 check('admin page script parses', ok&&blocks.length===1);
+// Home (founder 12/5): first tab, text kept in crm_settings 'home', directives/content/foundation owner-only
+check('Home is the first tab and opens by default', /<button data-go="home" class="on">Home<\/button><button data-go="today">/.test(adm)&&/<section data-tab="today" class="hide">/.test(adm));
+check('Home text is not in the public file (no directives or funnel copy)', !/Makinton|Reach who decides|Make the connection/.test(adm));
+check('Home: directives, content and foundation show only for the owner', /owner && \(h\.directives/.test(adm)&&/\$\{owner \? `<h2>Content today/.test(adm)&&/owner && \(h\.foundation/.test(adm));
+check('Home: role read from crm_members, unknown = rep', /from\('crm_members'\)\.select\('role'\)/.test(adm)&&/\|\| 'rep'/.test(adm));
 
 console.log(`\n──────────────\n${pass} passed, ${fail} failed\n`);
 process.exit(fail?1:0);

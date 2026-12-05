@@ -78,6 +78,41 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}.tabs{padding-botto
 details>summary{cursor:pointer;list-style:none;font-weight:700;font-size:16px;padding:4px 0}details>summary::-webkit-details-marker{display:none}
 details>summary:after{content:' +';color:var(--muted)}details[open]>summary:after{content:' -'}
 .done-pill{color:var(--green);border-color:#2f5d45}
+/* HOME (founder 12/5): the heartbeat. Text lives in crm_settings 'home'. */
+.mantra{font-size:17px;line-height:1.4;font-style:italic;color:var(--white);border-left:3px solid var(--gold);padding:4px 0 4px 12px;margin:6px 0 4px}
+.prog{position:relative;height:12px;background:var(--l2);border-radius:8px;margin:30px 6px 26px}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#b07a00,var(--gold));border-radius:8px}
+.mk{position:absolute;top:-4px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--bg);border:2px solid var(--rim)}
+.mk.hit{background:var(--gold);border-color:var(--gold)}.mk.next{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,179,0,.18)}
+.mk b{position:absolute;top:24px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--muted);white-space:nowrap}
+.mk.next b,.mk.hit b{color:var(--gold)}
+.hd{display:flex;justify-content:space-between;align-items:baseline}.hd .nx{font-size:22px;font-weight:800;color:var(--gold)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.dir{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--rim)}.dir:first-child{border-top:0}
+.dir .st{flex:0 0 auto;font-size:11px;font-weight:800;border-radius:20px;padding:2px 8px;border:1px solid currentColor;text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
+.st.now{color:var(--gold)}.st.ready{color:var(--green)}.st.next{color:#4aa3ff}.st.decide{color:#b48cff}.st.later{color:var(--muted)}.st.done{color:var(--green)}
+.dir .who{font-size:12px;color:var(--muted)}
+.funnel{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:8px}
+.fs{--c:var(--gold);background:var(--l2);border:1px solid var(--rim);border-top:3px solid var(--c);border-radius:10px;padding:8px 12px;text-align:center}
+.fs h4{margin:0;font-size:14px;color:var(--c)}.fs .ln{font-size:13.5px;color:#d6d6d6;margin-top:2px}
+.fs .n{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--c);color:#000;font-size:12px;line-height:20px;margin-right:6px}
+.fdown{color:var(--muted);font-size:14px;line-height:1}
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;text-align:left}
+.path{border:1px solid var(--rim);border-radius:9px;padding:6px 8px;font-size:12.5px}.path b{display:block;color:var(--white);font-size:13px}
+.path .pn{color:var(--muted)}.path .ft{color:var(--green);margin-top:3px}
+.closes{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}.closes span{border:1px solid #6a4fb0;color:#cdb8ff;border-radius:20px;padding:3px 10px;font-size:12.5px}
+.back{font-size:12.5px;color:var(--gold);margin-top:4px}
+.wheel{position:relative;width:100%;max-width:440px;aspect-ratio:1;margin:6px auto 0}
+.wheel svg{position:absolute;inset:0;width:100%;height:100%}
+.wn{position:absolute;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--l2);border:2px solid var(--c);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;line-height:1.15;padding:8px}
+.wc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:var(--gold);font-weight:800;font-size:15px;width:30%}
+.dayrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.dayseg{flex:1 1 120px;border-radius:12px;padding:8px 10px;background:var(--l2);border-top:4px solid var(--c)}
+.dayseg b{display:block;color:var(--c);font-size:13px}.dayseg span{font-size:14px;font-weight:700}
+.found{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.found span{border:1px solid #3a3320;color:#e9d9a8;border-radius:20px;padding:4px 10px;font-size:13px}
+.dec{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin-top:6px}
+.dec div{background:var(--l2);border-radius:9px;padding:8px 10px;font-size:13.5px}.dec div:before{content:'\2713  ';color:var(--green);font-weight:800}
+@media(max-width:520px){.paths{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -97,8 +132,11 @@ details>summary:after{content:' +';color:var(--muted)}details[open]>summary:afte
 </div>
 
 <div class="wrap hide" id="app">
+  <!-- HOME: the heartbeat (text in crm_settings 'home'; owner sees every lane, reps only the sales lanes) -->
+  <section data-tab="home"><div id="home"></div></section>
+
   <!-- TODAY -->
-  <section data-tab="today">
+  <section data-tab="today" class="hide">
     <div class="card">
       <div class="row"><div class="grow"><div class="muted">Today's target</div><div class="big" id="t-target">-</div></div>
         <div style="text-align:center"><div class="muted">Done</div><div class="big" id="t-done" style="color:var(--white)">0</div></div>
@@ -192,7 +230,7 @@ details>summary:after{content:' +';color:var(--muted)}details[open]>summary:afte
 </div>
 
 <nav class="tabs hide" id="tabs">
-  <button data-go="today" class="on">Today</button><button data-go="script">Script</button><button data-go="leads">Leads</button><button data-go="supply">Supply</button>
+  <button data-go="home" class="on">Home</button><button data-go="today">Today</button><button data-go="script">Script</button><button data-go="leads">Leads</button><button data-go="supply">Supply</button>
   <button data-go="money">Notes &amp; $</button><button data-go="stats">Stats</button>
 </nav>
 <div class="toast" id="toast"></div>
@@ -244,6 +282,7 @@ async function loadAll() {
     all('crm_objections', 'id'), all('crm_expenses', 'id'), all('crm_settings', 'key')]);
   Object.assign(S, { leads, sh, touches, objections, expenses });
   S.settings = Object.fromEntries(settings.map(r => [r.key, r.value]));
+  try { const { data: me } = await sb.from('crm_members').select('role').maybeSingle(); S.role = (me && me.role) || 'rep'; } catch (e) { S.role = 'rep'; }
   try { S.coverage = (await (await fetch('/data/city_coverage.json', { cache: 'no-store' })).json()).cities || []; } catch (e) { S.coverage = []; }
 }
 
@@ -301,7 +340,57 @@ document.addEventListener('click', async e => {
 });
 
 // ---------- render ----------
-function renderAll() { renderToday(); renderScript(); renderLeads(); renderSupply(); renderMoney(); renderStats(); }
+function renderAll() { renderHome(); renderToday(); renderScript(); renderLeads(); renderSupply(); renderMoney(); renderStats(); }
+
+// HOME = the heartbeat (founder 12/5): progress to 2,000, directives, both funnels, the flywheel, content, the day.
+// Text lives in crm_settings 'home' (private). Owner sees everything; a rep sees the funnels, flywheel and decisions.
+const FUNNEL_C = ['#FFB300', '#ffc533', '#ffd166', '#3ecf8e', '#4aa3ff', '#b48cff', '#f78fb3'];
+function funnelHtml(stages, colors) {
+  const n = stages.length;
+  return `<div class="funnel">${stages.map((st, i) => `${i ? '<div class="fdown">&#9660;</div>' : ''}<div class="fs" style="--c:${colors[i % colors.length]};width:${100 - i * (40 / Math.max(1, n - 1))}%">
+    <h4><span class="n">${i + 1}</span>${esc(st.h)}</h4>${st.l ? `<div class="ln">${esc(st.l)}</div>` : ''}
+    ${st.paths ? `<div class="paths">${st.paths.map(x => `<div class="path"><b>${esc(x.p)}</b><span class="pn">${esc(x.pain)}</span><div class="ft">&rarr; ${esc(x.f)}</div></div>`).join('')}</div>` : ''}
+    ${st.closes ? `<div class="closes">${st.closes.map(c => `<span>${esc(c)}</span>`).join('')}</div>` : ''}</div>`).join('')}</div>`;
+}
+function wheelHtml(items) {
+  const n = items.length, R = 36, cs = ['#FFB300', '#3ecf8e', '#4aa3ff', '#b48cff', '#ffd166', '#f78fb3'];
+  const pos = i => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [50 + R * Math.cos(a), 50 + R * Math.sin(a)]; };
+  // arrows along the ring, between nodes
+  const arcs = items.map((_, i) => { const a1 = -Math.PI / 2 + (i + .32) * 2 * Math.PI / n, a2 = -Math.PI / 2 + (i + .68) * 2 * Math.PI / n;
+    return `<path d="M ${50 + R * Math.cos(a1)} ${50 + R * Math.sin(a1)} A ${R} ${R} 0 0 1 ${50 + R * Math.cos(a2)} ${50 + R * Math.sin(a2)}" fill="none" stroke="#FFB300" stroke-width=".8" marker-end="url(#ah)"/>`; }).join('');
+  return `<div class="wheel"><svg viewBox="0 0 100 100"><defs><marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#FFB300"/></marker></defs>
+    <circle cx="50" cy="50" r="${R}" fill="none" stroke="#2a2a2a" stroke-width="1.6"/>${arcs}</svg>
+    ${items.map((t, i) => { const [x, y] = pos(i); return `<div class="wn" style="left:${x}%;top:${y}%;--c:${cs[i % cs.length]}">${esc(t)}</div>`; }).join('')}
+    <div class="wc">Even</div></div>`;
+}
+function renderHome() {
+  const h = S.settings.home; if (!h) { $('home').innerHTML = '<div class="muted">No home page saved yet.</div>'; return; }
+  const owner = S.role === 'owner', t = today();
+  const customers = S.leads.filter(l => l.stage === 'Customer').length;
+  const mk = h.markers || [1, 130, 200, 250, 500, 2000], nextI = mk.findIndex(n => customers < n);
+  // evenly spaced markers; the fill moves proportionally inside each segment
+  const seg = 100 / (mk.length - 1);
+  let fill = 0; mk.forEach((m, i) => { if (i && customers >= mk[i - 1]) fill = (i - 1) * seg + Math.min(1, (customers - mk[i - 1]) / (m - mk[i - 1])) * seg; });
+  const rt = CRM.rollingTarget({ today: t, goal: Number(S.settings.weekly_goal || 630), floor: Number(S.settings.daily_floor || 10), workDays: S.settings.work_days, touches: S.touches });
+  const callsToday = S.touches.filter(x => x.touch_date === t && x.channel === 'call').length;
+  const callTarget = Number((S.settings.channel_targets || {}).call || 0);
+  const pct = rt.dayOff ? null : Math.round(S.touches.filter(x => x.touch_date === t).length / rt.target * 100);
+  const c = h.content || {};
+  $('home').innerHTML = `
+    ${h.mantra ? `<div class="mantra">"${esc(h.mantra)}"</div>` : ''}
+    <div class="card"><div class="hd"><span class="muted">On the way to ${mk[mk.length - 1].toLocaleString()}</span><span class="nx">${nextI < 0 ? mk[mk.length - 1].toLocaleString() + '+' : 'Next: #' + mk[nextI].toLocaleString()}</span></div>
+      <div class="prog"><i style="width:${fill}%"></i>${mk.map((m, i) => `<span class="mk${customers >= m ? ' hit' : i === nextI ? ' next' : ''}" style="left:${i * seg}%"><b>${m.toLocaleString()}</b></span>`).join('')}</div>
+      <div class="kpis"><button class="chip b" data-go="today" style="text-align:left"><div class="muted">Calls today</div><b>${callsToday}</b>${callTarget ? `<span class="muted"> / ${callTarget}</span>` : ''}</button>
+        <button class="chip b" data-go="today" style="text-align:left"><div class="muted">Today's target</div><b>${pct == null ? 'Off' : pct + '%'}</b></button></div></div>
+    ${owner && (h.directives || []).length ? `<h2>Directives</h2><div class="card">${h.directives.map(d => `<div class="dir"><span class="st ${esc(d.s)}">${esc(d.s)}</span><div class="grow">${esc(d.t)}<div class="who">${esc(d.who || '')}</div></div></div>`).join('')}</div>` : ''}
+    ${(h.sales_funnel || []).length ? `<h2>Sales funnel</h2>${funnelHtml(h.sales_funnel, FUNNEL_C)}<div class="back" style="text-align:center">&#8634; Referrals go back to the top</div>` : ''}
+    ${(h.supply_funnel || []).length ? `<h2>Supply houses</h2>${funnelHtml(h.supply_funnel, ['#4aa3ff', '#5fb0ff', '#7fc0ff', '#3ecf8e'])}` : ''}
+    ${(h.flywheel || []).length ? `<h2>The flywheel: everything feeds the next thing</h2>${wheelHtml(h.flywheel)}` : ''}
+    ${owner ? `<h2>Content today</h2><div class="card">${c.theme ? `<div><b style="color:#b48cff">Theme of the week:</b> ${esc(c.theme)}</div>` : ''}${(c.today || []).length ? c.today.map(x => `<div class="br">&bull; ${esc(x)}</div>`).join('') : `<div class="muted">${esc(c.note || 'Nothing set.')}</div>`}</div>` : ''}
+    <h2>The day</h2><div class="dayrow">${(h.day || []).map(d => `<div class="dayseg" style="--c:${esc(d.c)}"><b>${esc(d.t)}</b><span>${esc(d.l)}</span></div>`).join('')}</div>
+    ${owner && (h.foundation || []).length ? `<h2>Foundation</h2><div class="found">${h.foundation.map(f => `<span>${esc(f)}</span>`).join('')}</div>` : ''}
+    ${(h.decided || []).length ? `<h2>Decided</h2><div class="dec">${h.decided.map(d => `<div>${esc(d)}</div>`).join('')}</div>` : ''}`;
+}
 
 function leadHead(l) {
   const handles = [l.ig && `IG @${esc(l.ig)}`, l.fb && `FB ${esc(l.fb)}`, l.tiktok && `TT @${esc(l.tiktok)}`].filter(Boolean).join(' · ');
@@ -600,6 +689,7 @@ document.querySelectorAll('[data-csv]').forEach(b => b.onclick = () => {
 
 // ---------- tabs ----------
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => goTab(b.dataset.go));
+document.addEventListener('click', e => { const g = e.target.closest('#home [data-go]'); if (g) goTab(g.dataset.go); });
 $('l-stage').innerHTML += opts(CRM.STAGES); $('l-county').innerHTML += opts(CRM.COUNTIES); $('s-stage').innerHTML += opts(CRM.SH_STAGES);
 sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_IN' && $('app').classList.contains('hide')) boot(); });
 boot().catch(e => showGate('Could not load: ' + e.message));
