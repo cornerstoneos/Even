@@ -195,7 +195,7 @@ const SUPABASE_KEY = 'sb_publishable_nBf8FEP-zsgCGXlTImEDKQ_cknCqWok';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const S = { leads: [], sh: [], touches: [], objections: [], expenses: [], settings: {}, coverage: [], range: 'week', showLeads: 50, autoMore: 15, callLead: null };
+const S = { leads: [], sh: [], touches: [], objections: [], expenses: [], settings: {}, coverage: [], range: 'week', showLeads: 50, autoMore: 15, callLead: null, scriptKind: 'contractor', callSh: null };
 const leadById = id => S.leads.find(l => l.id === id);
 const shById = id => S.sh.find(s => s.id === id);
 let toastT;
@@ -404,19 +404,31 @@ function nextOnList(curId) {
   return [...cl.plannedLeft, ...cl.auto].find(l => l.id !== curId);
 }
 function renderScript() {
-  const l = S.callLead ? leadById(S.callLead) : null, sc = S.settings.script;
-  if (l) {
+  const supply = S.scriptKind === 'supply';
+  const l = !supply && S.callLead ? leadById(S.callLead) : null, sh = supply && S.callSh ? shById(S.callSh) : null;
+  const sc = supply ? S.settings.script_supply : S.settings.script;
+  const toggle = `<div class="row" style="margin:8px 0"><button class="b sm${supply ? '' : ' sel'}" data-kind="contractor">Contractor</button><button class="b sm${supply ? ' sel' : ''}" data-kind="supply">Supply house</button></div>`;
+  if (sh) {
+    const tel = (sh.phone || '').match(/\(?\d{3}\)?[\s.-]*\d{3}[\s.-]*\d{4}|1-\d{3}-\d{3}-\d{4}/);
+    $('sc-call').innerHTML = toggle + `<div class="card oncall"><div class="muted">On this call</div><div class="row"><span class="nm grow">${esc(sh.name)} <span class="muted">${esc(sh.id)}</span></span><span class="pill g">${esc(sh.stage)}</span></div>
+      <div class="muted">${esc([(sh.category || []).join(', '), sh.city, sh.county].filter(Boolean).join(' · '))}${sh.contact ? ' · contact: ' + esc(sh.contact) : ''}</div>
+      <div class="row" style="margin-top:4px">${tel ? `<a class="b sm gold" href="tel:${tel[0].replace(/\D/g, '')}">Call ${esc(tel[0])}</a>` : '<span class="muted">No phone</span>'}</div>
+      <div class="muted" style="margin:8px 0 4px">${esc(sh.notes || '')}</div>
+      ${logPanel('V:' + sh.id, ['supply_house', 'call'], 'call')}
+      <div class="row" style="margin-top:8px"><button class="b" id="sc-clear">Close</button></div></div>`;
+    $('sc-clear').onclick = () => { S.callSh = null; renderScript(); };
+  } else if (l) {
     const nx = nextOnList(l.id);
-    $('sc-call').innerHTML = `<div class="card oncall"><div class="muted">On this call</div>${leadHead(l).replace(/<button class="b sm" data-script[^>]*>Script<\/button>/, '')}
+    $('sc-call').innerHTML = toggle + `<div class="card oncall"><div class="muted">On this call</div>${leadHead(l).replace(/<button class="b sm" data-script[^>]*>Script<\/button>/, '')}
       <div class="muted" style="margin:8px 0 4px">${prepFor(l.id) ? '<b>Prep:</b> ' + esc(prepFor(l.id)) + '<br>' : ''}${esc(l.notes || '')}</div>
       ${l.do_not_contact ? '' : logPanel('L:' + l.id, ['call', 'whatsapp', 'ig', 'fb', 'fb_personal', 'tiktok'], 'call')}
       <div class="row" style="margin-top:8px">${nx ? `<button class="b gold grow" data-script="${esc(nx.id)}">Next: ${esc(nx.business)}</button>` : ''}<button class="b" id="sc-clear">Close</button></div></div>`;
     $('sc-clear').onclick = () => { S.callLead = null; renderScript(); };
   } else {
-    $('sc-call').innerHTML = '<div class="muted" style="margin:8px 0">Tap Script on any lead to call with it here: name filled in, outcome buttons on top.</div>';
+    $('sc-call').innerHTML = toggle + `<div class="muted" style="margin:8px 0">${supply ? 'Tap Script on any supply house to call with it here.' : 'Tap Script on any lead to call with it here: name filled in, outcome buttons on top.'}</div>`;
   }
   if (!sc || !sc.steps) { $('sc-body').innerHTML = '<div class="card muted">Script not loaded yet.</div>'; return; }
-  const ctx = l || {};
+  const ctx = l || (sh ? { city: sh.city } : {});
   $('sc-body').innerHTML = `<div class="card"><b>${esc(sc.title || 'Script')}</b>${sc.goal ? `<div class="muted" style="margin-top:4px">${esc(sc.goal)}</div>` : ''}</div>`
     + sc.steps.map((st, i) => `<div class="card step"><h3>${esc(st.title)}</h3>
         ${(st.say || []).map(x => `<div class="say">${fillHtml(x, ctx)}</div>`).join('')}
@@ -435,13 +447,17 @@ function goTab(name) {
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-script]');
-  if (b) { S.callLead = b.dataset.script; renderScript(); goTab('script'); return; }
+  if (b) { S.scriptKind = 'contractor'; S.callLead = b.dataset.script; renderScript(); goTab('script'); return; }
+  const sb2 = e.target.closest('[data-shscript]');
+  if (sb2) { S.scriptKind = 'supply'; S.callSh = sb2.dataset.shscript; renderScript(); goTab('script'); return; }
+  const kd = e.target.closest('[data-kind]');
+  if (kd) { S.scriptKind = kd.dataset.kind; renderScript(); return; }
   const hd = e.target.closest('[data-heard]');
   if (hd) {
-    const o = S.settings.script.objections[Number(hd.dataset.heard)];
+    const o = (S.scriptKind === 'supply' ? S.settings.script_supply : S.settings.script).objections[Number(hd.dataset.heard)];
     const verbatim = prompt('Their exact words (optional)', '');
     if (verbatim === null) return;
-    const row = { category: o.q, verbatim: verbatim.trim() || null, channel: 'call', lead_id: S.callLead || null };
+    const row = { category: o.q, verbatim: verbatim.trim() || null, channel: S.scriptKind === 'supply' ? 'supply_house' : 'call', lead_id: S.scriptKind === 'supply' ? null : (S.callLead || null) };
     const { data, error } = await sb.from('crm_objections').insert(row).select().single(); if (error) return fail(error);
     S.objections.push(data); toast('Objection logged'); renderMoney();
   }
@@ -454,7 +470,7 @@ function shCard(s, extra) {
   return `<div class="lead"><div class="row"><span class="nm grow">${esc(s.name)} <span class="muted">${esc(s.id)}</span></span>
     <select data-shstage="${s.id}">${opts(CRM.SH_STAGES, s.stage)}</select></div>
     <div class="muted">${esc([(s.category || []).join(', '), s.city, s.county].filter(Boolean).join(' · '))}${s.last_visit ? ' · last visit ' + esc(s.last_visit) : ''}${extra ? ' · ' + esc(extra) : ''}</div>
-    <div class="row" style="margin-top:4px">${tel ? `<a class="b sm" href="tel:${tel[0].replace(/\D/g, '')}">Call</a>` : ''}<button class="b sm" data-shlog="${s.id}">Log visit / call</button></div>
+    <div class="row" style="margin-top:4px">${tel ? `<a class="b sm" href="tel:${tel[0].replace(/\D/g, '')}">Call</a>` : ''}<button class="b sm" data-shscript="${s.id}">Script</button><button class="b sm" data-shlog="${s.id}">Log visit / call</button></div>
     <div id="y-${s.id}"></div></div>`;
 }
 function renderSupply() {
