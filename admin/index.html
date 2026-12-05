@@ -305,7 +305,8 @@ function leadHead(l) {
 }
 
 // Compact card for the day's lists: Call (also opens the script for this lead) + Script. Logging happens on the Script tab.
-const callCard = l => `<div class="lead">${leadHead(l)}</div>`;
+const prepFor = id => ((S.settings.call_list || {}).prep || {})[id];
+const callCard = l => `<div class="lead">${leadHead(l)}${prepFor(l.id) ? `<div class="muted" style="margin-top:6px">Prep: ${esc(prepFor(l.id))}</div>` : ''}</div>`;
 function renderToday() {
   const t = today(), set = S.settings, targets = set.channel_targets || {};
   const rt = CRM.rollingTarget({ today: t, goal: Number(set.weekly_goal || 630), floor: Number(set.daily_floor || 10), workDays: set.work_days, touches: S.touches });
@@ -407,7 +408,7 @@ function renderScript() {
   if (l) {
     const nx = nextOnList(l.id);
     $('sc-call').innerHTML = `<div class="card oncall"><div class="muted">On this call</div>${leadHead(l).replace(/<button class="b sm" data-script[^>]*>Script<\/button>/, '')}
-      <div class="muted" style="margin:8px 0 4px">${esc(l.notes || '')}</div>
+      <div class="muted" style="margin:8px 0 4px">${prepFor(l.id) ? '<b>Prep:</b> ' + esc(prepFor(l.id)) + '<br>' : ''}${esc(l.notes || '')}</div>
       ${l.do_not_contact ? '' : logPanel('L:' + l.id, ['call', 'whatsapp', 'ig', 'fb', 'fb_personal', 'tiktok'], 'call')}
       <div class="row" style="margin-top:8px">${nx ? `<button class="b gold grow" data-script="${esc(nx.id)}">Next: ${esc(nx.business)}</button>` : ''}<button class="b" id="sc-clear">Close</button></div></div>`;
     $('sc-clear').onclick = () => { S.callLead = null; renderScript(); };
