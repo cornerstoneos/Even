@@ -531,7 +531,7 @@ function renderStats() {
   const set = S.settings, tg = set.channel_targets || {};
   $('cfg').innerHTML = `<label>Weekly goal <input type="number" id="cf-goal" value="${esc(set.weekly_goal || 630)}"></label>
     <label>Daily floor <input type="number" id="cf-floor" value="${esc(set.daily_floor || 10)}"></label>
-    ${['ig', 'fb', 'tiktok', 'supply_house'].map(c => `<label>${CRM.CHANNEL_LABEL[c]} a day <input type="number" data-tg="${c}" value="${esc(tg[c] || 0)}"></label>`).join('')}
+    ${['call', 'ig', 'fb', 'tiktok', 'supply_house'].map(c => `<label>${CRM.CHANNEL_LABEL[c]} a day <input type="number" data-tg="${c}" value="${esc(tg[c] || 0)}"></label>`).join('')}
     <button class="b gold w2" id="cf-save">Save targets</button>`;
   $('cf-save').onclick = async () => {
     const targets = {}; document.querySelectorAll('[data-tg]').forEach(i => targets[i.dataset.tg] = Number(i.value) || 0);
