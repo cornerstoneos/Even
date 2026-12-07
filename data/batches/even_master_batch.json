@@ -10530,6 +10530,78 @@
         "unit": "hourly",
         "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
         "date": "2025-05"
+      },
+      {
+        "trade": "Brickmasons and Blockmasons",
+        "low": 18.38,
+        "mid": 27.16,
+        "high": 38.22,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Paving, Surfacing, and Tamping Equipment Operators",
+        "low": 18.29,
+        "mid": 22.51,
+        "high": 29.16,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Insulation Workers, Mechanical",
+        "low": 18.38,
+        "mid": 23.88,
+        "high": 30.02,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Pipelayers",
+        "low": 18.4,
+        "mid": 23.05,
+        "high": 28.75,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Reinforcing Iron and Rebar Workers",
+        "low": 21.73,
+        "mid": 23.35,
+        "high": 31.67,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Structural Iron and Steel Workers",
+        "low": 19.66,
+        "mid": 28.98,
+        "high": 37.05,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Elevator and Escalator Installers and Repairers",
+        "low": 29.3,
+        "mid": 52.01,
+        "high": 59.53,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Security and Fire Alarm Systems Installers",
+        "low": 18.01,
+        "mid": 29.11,
+        "high": 36.82,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
       }
     ],
     "permits": [
@@ -22062,6 +22134,78 @@
         "low": 18.71,
         "mid": 26.36,
         "high": 26.36,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Brickmasons and Blockmasons",
+        "low": 18.38,
+        "mid": 27.16,
+        "high": 38.22,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Paving, Surfacing, and Tamping Equipment Operators",
+        "low": 18.29,
+        "mid": 22.51,
+        "high": 29.16,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Insulation Workers, Mechanical",
+        "low": 18.38,
+        "mid": 23.88,
+        "high": 30.02,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Pipelayers",
+        "low": 18.4,
+        "mid": 23.05,
+        "high": 28.75,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Reinforcing Iron and Rebar Workers",
+        "low": 21.73,
+        "mid": 23.35,
+        "high": 31.67,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Structural Iron and Steel Workers",
+        "low": 19.66,
+        "mid": 28.98,
+        "high": 37.05,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Elevator and Escalator Installers and Repairers",
+        "low": 29.3,
+        "mid": 52.01,
+        "high": 59.53,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Security and Fire Alarm Systems Installers",
+        "low": 18.01,
+        "mid": 29.11,
+        "high": 36.82,
         "unit": "hourly",
         "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
         "date": "2025-05"
@@ -350405,6 +350549,60 @@
         "unit": "hourly",
         "source": "BLS OEWS Query System, Jacksonville FL (CBSA 27260), May 2025",
         "date": "2025-05"
+      },
+      {
+        "trade": "Brickmasons and Blockmasons",
+        "low": 18.35,
+        "mid": 28.12,
+        "high": 46.16,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Jacksonville FL (CBSA 27260), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Floor Layers, Except Carpet, Wood, and Hard Tiles",
+        "low": 14.18,
+        "mid": 27.38,
+        "high": 44.24,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Jacksonville FL (CBSA 27260), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Paving, Surfacing, and Tamping Equipment Operators",
+        "low": 18.64,
+        "mid": 22.74,
+        "high": 28.46,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Jacksonville FL (CBSA 27260), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Pipelayers",
+        "low": 18.41,
+        "mid": 22.93,
+        "high": 27.89,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Jacksonville FL (CBSA 27260), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Structural Iron and Steel Workers",
+        "low": 19.18,
+        "mid": 23.5,
+        "high": 32.22,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Jacksonville FL (CBSA 27260), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Security and Fire Alarm Systems Installers",
+        "low": 22.68,
+        "mid": 29.17,
+        "high": 35.87,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Jacksonville FL (CBSA 27260), May 2025",
+        "date": "2025-05"
       }
     ],
     "permits": [
@@ -374546,6 +374744,78 @@
         "low": 16.73,
         "mid": 22.15,
         "high": 30.26,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Orlando-Kissimmee-Sanford FL (CBSA 36740), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Brickmasons and Blockmasons",
+        "low": 17.86,
+        "mid": 24.26,
+        "high": 30.63,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Orlando-Kissimmee-Sanford FL (CBSA 36740), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Carpet Installers",
+        "low": 17.31,
+        "mid": 22.95,
+        "high": 30.64,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Orlando-Kissimmee-Sanford FL (CBSA 36740), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Paving, Surfacing, and Tamping Equipment Operators",
+        "low": 18.16,
+        "mid": 22.78,
+        "high": 29.25,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Orlando-Kissimmee-Sanford FL (CBSA 36740), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Pipelayers",
+        "low": 18.09,
+        "mid": 22.43,
+        "high": 28,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Orlando-Kissimmee-Sanford FL (CBSA 36740), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Reinforcing Iron and Rebar Workers",
+        "low": 21.3,
+        "mid": 22.45,
+        "high": 30.59,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Orlando-Kissimmee-Sanford FL (CBSA 36740), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Structural Iron and Steel Workers",
+        "low": 17.62,
+        "mid": 23.27,
+        "high": 35.23,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Orlando-Kissimmee-Sanford FL (CBSA 36740), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Elevator and Escalator Installers and Repairers",
+        "low": 28.1,
+        "mid": 50.42,
+        "high": 59,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Orlando-Kissimmee-Sanford FL (CBSA 36740), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Security and Fire Alarm Systems Installers",
+        "low": 19.65,
+        "mid": 29.03,
+        "high": 35.91,
         "unit": "hourly",
         "source": "BLS OEWS Query System, Orlando-Kissimmee-Sanford FL (CBSA 36740), May 2025",
         "date": "2025-05"
@@ -411249,6 +411519,87 @@
         "low": 16,
         "mid": 22.12,
         "high": 31.9,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Tampa-St. Petersburg-Clearwater FL (CBSA 45300), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Brickmasons and Blockmasons",
+        "low": 17.85,
+        "mid": 27.64,
+        "high": 30.98,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Tampa-St. Petersburg-Clearwater FL (CBSA 45300), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Carpet Installers",
+        "low": 17.52,
+        "mid": 23.82,
+        "high": 32.39,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Tampa-St. Petersburg-Clearwater FL (CBSA 45300), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Floor Layers, Except Carpet, Wood, and Hard Tiles",
+        "low": 19.22,
+        "mid": 27.41,
+        "high": 39.02,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Tampa-St. Petersburg-Clearwater FL (CBSA 45300), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Paving, Surfacing, and Tamping Equipment Operators",
+        "low": 17.29,
+        "mid": 22.62,
+        "high": 29.28,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Tampa-St. Petersburg-Clearwater FL (CBSA 45300), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Pipelayers",
+        "low": 18.02,
+        "mid": 22.98,
+        "high": 28.45,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Tampa-St. Petersburg-Clearwater FL (CBSA 45300), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Reinforcing Iron and Rebar Workers",
+        "low": 21.56,
+        "mid": 24.43,
+        "high": 30.96,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Tampa-St. Petersburg-Clearwater FL (CBSA 45300), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Structural Iron and Steel Workers",
+        "low": 19.07,
+        "mid": 23.42,
+        "high": 32.95,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Tampa-St. Petersburg-Clearwater FL (CBSA 45300), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Elevator and Escalator Installers and Repairers",
+        "low": 28.46,
+        "mid": 50.96,
+        "high": 59.79,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Tampa-St. Petersburg-Clearwater FL (CBSA 45300), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Security and Fire Alarm Systems Installers",
+        "low": 19.53,
+        "mid": 29.34,
+        "high": 37.49,
         "unit": "hourly",
         "source": "BLS OEWS Query System, Tampa-St. Petersburg-Clearwater FL (CBSA 45300), May 2025",
         "date": "2025-05"
@@ -448023,6 +448374,78 @@
         "low": 18.71,
         "mid": 26.36,
         "high": 26.36,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Brickmasons and Blockmasons",
+        "low": 18.38,
+        "mid": 27.16,
+        "high": 38.22,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Paving, Surfacing, and Tamping Equipment Operators",
+        "low": 18.29,
+        "mid": 22.51,
+        "high": 29.16,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Insulation Workers, Mechanical",
+        "low": 18.38,
+        "mid": 23.88,
+        "high": 30.02,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Pipelayers",
+        "low": 18.4,
+        "mid": 23.05,
+        "high": 28.75,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Reinforcing Iron and Rebar Workers",
+        "low": 21.73,
+        "mid": 23.35,
+        "high": 31.67,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Structural Iron and Steel Workers",
+        "low": 19.66,
+        "mid": 28.98,
+        "high": 37.05,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Elevator and Escalator Installers and Repairers",
+        "low": 29.3,
+        "mid": 52.01,
+        "high": 59.53,
+        "unit": "hourly",
+        "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
+        "date": "2025-05"
+      },
+      {
+        "trade": "Security and Fire Alarm Systems Installers",
+        "low": 18.01,
+        "mid": 29.11,
+        "high": 36.82,
         "unit": "hourly",
         "source": "BLS OEWS Query System, Miami-Fort Lauderdale-West Palm Beach FL (CBSA 33100), May 2025",
         "date": "2025-05"
