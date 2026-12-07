@@ -16,7 +16,12 @@ const SOCS = {
   '472121': 'Glaziers', '472073': 'Construction Equipment Operators', '473013': 'Helpers--Electricians',
   '473015': 'Helpers--Pipelayers, Plumbers, Pipefitters, and Steamfitters', '473016': 'Helpers--Roofers', '499071': 'Maintenance and Repair Workers, General',
   '474031': 'Fence Erectors', '373011': 'Landscaping and Groundskeeping Workers',
-  '371012': 'First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers', '373013': 'Tree Trimmers and Pruners'
+  '371012': 'First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers', '373013': 'Tree Trimmers and Pruners',
+  // Commercial + specialty trades (founder 2026-12-07)
+  '472221': 'Structural Iron and Steel Workers', '472021': 'Brickmasons and Blockmasons', '472042': 'Floor Layers, Except Carpet, Wood, and Hard Tiles',
+  '472041': 'Carpet Installers', '492098': 'Security and Fire Alarm Systems Installers', '474021': 'Elevator and Escalator Installers and Repairers',
+  '472071': 'Paving, Surfacing, and Tamping Equipment Operators', '472171': 'Reinforcing Iron and Rebar Workers', '472151': 'Pipelayers',
+  '472132': 'Insulation Workers, Mechanical'
 };
 const TYPES = { '06': 'low', '08': 'mid', '10': 'high' };
 const areas = (process.env.AREAS || Object.keys(AREAS).join(',')).split(',').map(s => s.trim()).filter(Boolean);
