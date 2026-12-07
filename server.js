@@ -1283,6 +1283,31 @@ app.post('/api/quote-requests/:id/draft', async (req, res) => {
   res.json({ ok: out.ok, draft_status: out.ok ? 'ready' : out.code });
 });
 
+// ─── Admin: lead from a photo (founder 2026-12-06) ───────────────────────────
+// Only a crm_members login (the admin) may use it, so nobody else spends AI money here.
+// 1-4 photos in; the light model reads what's visible; details come back for the
+// Add-lead form, where the founder checks them before saving. Photos are never stored.
+const leadPhoto = require('./lib/leadphoto');
+app.post('/api/admin/lead-from-photo', async (req, res) => {
+  const ident = await signedInUser(req, res); if (!ident) return;
+  const m = await sbRest('GET', `crm_members?user_id=eq.${ident.user.id}&select=role`);
+  if (!(m.data || [])[0]) return res.status(403).json({ error: { code: 'not_admin' } });
+  if (!usage().rateOk(ident.ipHash, 'price_sheet')) return res.status(429).json({ error: { code: 'rate_limited' } });
+  const images = leadPhoto.cleanImages(req.body && req.body.images);
+  if (!images.length) return res.status(400).json({ error: { code: 'no_image' } });
+  try {
+    const out = await anthropicCall({ model: guardModels.LIGHT(), max_tokens: 700, messages: [{ role: 'user', content: [
+      ...images.map(i => ({ type: 'image', source: { type: 'base64', media_type: i.media_type, data: i.data } })),
+      { type: 'text', text: leadPhoto.PROMPT }] }] });
+    const lead = leadPhoto.parseLead(out.text);
+    if (!lead) return res.status(502).json({ error: { code: 'unreadable_answer' } });
+    res.json({ lead });
+  } catch (e) {
+    logError('lead_photo', e.message || String(e), {});
+    res.status(502).json({ error: { code: 'ai_error' } });
+  }
+});
+
 // ─── Build it and walk away (founder spec 2026-10-31) ─────────────────────────
 // A signed-in contractor taps Build; the estimate request carries what the server
 // needs to finish the job without the page: the price catalog and pricing

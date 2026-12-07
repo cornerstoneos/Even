@@ -23,6 +23,11 @@ globalThis.fetch = async (url, opts = {}) => {
     log('files-upload ' + JSON.stringify({ beta: (opts.headers || {})['anthropic-beta'], size: f ? f.size : 0, type: f ? f.type : null }));
     return json({ id: 'file_test' + Math.random().toString(36).slice(2, 12), type: 'file' });
   }
+  // Lead from a photo (lead-photo.test.js): the model "reads" a truck.
+  if (url.includes('api.anthropic.com') && String(opts.body).includes("contractor's truck, van, business card")) {
+    log('anthropic-leadphoto ' + JSON.parse(opts.body).messages[0].content.filter(c => c.type === 'image').length);
+    return json({ content: [{ type: 'text', text: '{"business":"Acme Plumbing LLC","name":null,"trade":"plumbing","phone":"1-954-555-0123","phone2":"305.555.0199","website":"acmeplumbing.com","email":null,"license":"CFC1234567","city":"Davie","slogan_or_services":"Repipes, water heaters","readable":true}' }], stop_reason: 'end_turn' });
+  }
   if (url.includes('api.anthropic.com')) {
     log('anthropic');
     { const b = JSON.parse(opts.body); log('req ' + JSON.stringify({ model: b.model, fileDoc: opts.body.includes('"type":"file"'), beta: (opts.headers || {})['anthropic-beta'], fallbacks: b.fallbacks || null, thinking: b.thinking || null, effort: b.output_config?.effort || null })); }
@@ -155,7 +160,7 @@ globalThis.fetch = async (url, opts = {}) => {
     if (m === 'PATCH') { const b = JSON.parse(opts.body); t.filter(matches).forEach(r => Object.assign(r, b)); save(d); return new Response(null, { status: 204 }); }
     if (m === 'DELETE') { d['__' + name] = t.filter(r => !matches(r)); save(d); return new Response(null, { status: 204 }); }
   }
-  for (const name of ['contractor_pages', 'quote_requests', 'suppliers', 'partner_prices', 'supplier_signups']) {
+  for (const name of ['contractor_pages', 'quote_requests', 'suppliers', 'partner_prices', 'supplier_signups', 'crm_members']) {
     if (!url.includes('/rest/v1/' + name)) continue;
     const t = rows(name);
     log(`db ${name} ${m} ${svc}`);
