@@ -90,6 +90,12 @@ check('admin page uses only the public key (no service key)', !/service_role|SUP
 const blocks=[...adm.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)];
 let ok=true; for(const m of blocks){try{new Function(m[1]);}catch(e){ok=false;}}
 check('admin page script parses', ok&&blocks.length===1);
+// Truck vs list intro (founder 12/7)
+check('isTruck: tag truck or source mentions a truck', CRM.isTruck({tags:['truck']})&&CRM.isTruck({tags:[],source:'Truck - Collins Ave'})&&!CRM.isTruck({tags:['dbpr'],source:'DBPR license file'}));
+check('introLine: truck lead sees only the truck intro, label removed', CRM.introLine('Truck lead: "Hey"',{id:'L1',tags:['truck']})==='"Hey"'&&CRM.introLine('List lead: "Hey"',{id:'L1',tags:['truck']})===null);
+check('introLine: list lead sees only the list intro', CRM.introLine('List lead: "Hi"',{id:'L2',tags:[]})==='"Hi"'&&CRM.introLine('Truck lead: "Hi"',{id:'L2',tags:[]})===null);
+check('introLine: no lead on the call shows both; other lines untouched', CRM.introLine('Truck lead: x',null)==='Truck lead: x'&&CRM.introLine('Then the reason',{id:'L1'})==='Then the reason');
+check('script uses introLine; lead card shows Truck/List', /CRM\.introLine\(x, l\)/.test(adm)&&/CRM\.isTruck\(l\) \? 'Truck' : 'List'/.test(adm));
 // Home (founder 12/5): first tab, text kept in crm_settings 'home', directives/content/foundation owner-only
 check('Home is the first tab and opens by default', /<button data-go="home" class="on">Home<\/button><button data-go="today">/.test(adm)&&/<section data-tab="today" class="hide">/.test(adm));
 check('Home text is not in the public file (no directives or funnel copy)', !/Makinton|Reach who decides|Make the connection/.test(adm));

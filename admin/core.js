@@ -162,6 +162,18 @@
   // ---- script placeholders ----
   // [name] / [nombre] / [Name] and [city] fill from the lead; anything still in [brackets] stays
   // marked so the caller sees what to say in their own words. Returns plain text parts.
+  // Truck lead = spotted on the road (tag 'truck' or a source mentioning a truck); else a list lead.
+  function isTruck(lead) {
+    return !!lead && ((Array.isArray(lead.tags) && lead.tags.includes('truck')) || /truck/i.test(lead.source || ''));
+  }
+  // Script lines starting "Truck lead:" / "List lead:" show only for that kind of lead
+  // (both when no lead is on the call). Returns the line without its label, or null to hide it.
+  function introLine(text, lead) {
+    const m = /^(Truck|List) lead:\s*/.exec(String(text));
+    if (!m) return text;
+    if (!lead || !lead.id) return text;
+    return (m[1] === 'Truck') === isTruck(lead) ? String(text).slice(m[0].length) : null;
+  }
   function fillScript(text, lead) {
     const l = lead || {};
     const who = l.name || null, city = l.city || null;
@@ -173,6 +185,6 @@
 
   const api = { CHANNELS, CHANNEL_LABEL, OUTCOMES, STAGES, SH_STAGES, COUNTIES, EXPENSE_CATS, NOTE_PRESETS, OBJECTIONS,
     etToday, addDays, weekStart, workDaysLeft, rollingTarget, countBy, channelRates, stageAfter, defaultFollowUp,
-    followUpsDue, byCity, nextId, csvCell, toCSV, callList, fillScript };
+    followUpsDue, byCity, nextId, csvCell, toCSV, callList, fillScript, isTruck, introLine };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.CRM = api;
 })(this);

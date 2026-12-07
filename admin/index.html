@@ -438,7 +438,7 @@ function renderHome() {
 function leadHead(l) {
   const handles = [l.ig && `IG @${esc(l.ig)}`, l.fb && `FB ${esc(l.fb)}`, l.tiktok && `TT @${esc(l.tiktok)}`].filter(Boolean).join(' · ');
   const tel = (l.phone || '').match(/\(?\d{3}\)?[\s.-]*\d{3}[\s.-]*\d{4}/);
-  return `<div class="row"><span class="nm grow">${esc(l.business)} <span class="muted">${esc(l.id)}</span></span><span class="pill g">${esc(l.stage)}</span></div>
+  return `<div class="row"><span class="nm grow">${esc(l.business)} <span class="muted">${esc(l.id)}</span></span><span class="pill">${CRM.isTruck(l) ? 'Truck' : 'List'}</span><span class="pill g">${esc(l.stage)}</span></div>
     <div class="muted">${esc([l.trade, l.city, l.county].filter(Boolean).join(' · '))}${handles ? ' · ' + handles : ''}</div>
     <div class="row" style="margin-top:4px">${tel ? `<a class="b sm${l.do_not_contact ? '' : ' gold'}" href="tel:${tel[0].replace(/\D/g, '')}"${l.do_not_contact ? '' : ` data-script="${esc(l.id)}"`}>Call ${esc(tel[0])}</a>` : '<span class="muted">No phone</span>'}
     ${l.do_not_contact ? '<span class="pill" style="color:var(--red)">Do not contact</span>' : `<button class="b sm" data-script="${esc(l.id)}">Script</button>`}</div>`;
@@ -635,7 +635,7 @@ function renderScript() {
   const ctx = l || (sh ? { city: sh.city } : {});
   $('sc-body').innerHTML = `<div class="card"><b>${esc(sc.title || 'Script')}</b>${sc.goal ? `<div class="muted" style="margin-top:4px">${esc(sc.goal)}</div>` : ''}</div>`
     + sc.steps.map((st, i) => `<div class="card step${st.tone === 'ask' ? ' ask' : ''}"><h3>${esc(st.title)}</h3>
-        ${(st.say || []).map(x => sayHtml(x, ctx, st.tone)).join('')}
+        ${(st.say || []).map(x => CRM.introLine(x, l)).filter(x => x != null).map(x => sayHtml(x, ctx, st.tone)).join('')}
         ${(st.branches || []).map(x => `<div class="br">${fillHtml(x, ctx)}</div>`).join('')}
         ${st.pass ? `<div class="pass">Pass: ${esc(st.pass)}</div>` : ''}</div>`).join('')
     + `<h2>Objections</h2>` + (sc.objections || []).map((o, i) => `<div class="card"><details><summary>"${esc(o.q)}"</summary>
