@@ -63,7 +63,7 @@ check(`Fence buys from Fence + Concrete (posts) (${cats&&[...cats]})`, cats&&cat
 cat=P.buildCatalog(md,cats,{trade:'Fence'});
 check(`labor: Fence Erectors + Construction Laborers only (${cat.labor.map(e=>e.row.trade).join(' | ')})`, cat.labor.length===2&&cat.labor.some(e=>e.row.trade==='Fence Erectors')&&cat.labor.some(e=>/^Construction Laborers/.test(e.row.trade)));
 const fenceMats=cat.materials.filter(e=>!/^Equipment Rental/.test(e.row.category));
-check(`materials: no fence rows on file, so only the concrete row (${fenceMats.map(e=>e.row.item).join(' | ')})`, fenceMats.length>0&&fenceMats.every(e=>/^Concrete/.test(e.row.category)));
+check(`materials: fence panels (added 12/7) + the concrete row for posts, nothing else (${fenceMats.map(e=>e.row.item).join(' | ')})`, fenceMats.some(e=>/^Fence - /.test(e.row.category))&&fenceMats.some(e=>/^Concrete/.test(e.row.category))&&fenceMats.every(e=>/^(Concrete|Fence - )/.test(e.row.category)));
 const erector=find(cat.labor,/^Fence Erectors/,'trade');
 d=P.priceScope({lineItems:[{type:'labor',ref:erector.ref,hours:24,description:'Set posts, hang rails and pickets'},
   {type:'other',category:'Fence',description:'Pressure-treated pickets, rails and posts',qty:150,unit:'lf',unitCost:18}]},cat,S);
