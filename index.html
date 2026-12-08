@@ -3897,7 +3897,8 @@ const LABOR_MULT_DEFAULT=2.2;
 // the estimate carries a "limited data" label, and confidence never reads HIGH.
 // The contractor's own labor rate still overrides, as on every trade.
 const LIMITED_TRADES={
-  'Pools':{labor:/^(Plumbers|Construction Laborers)/},
+  // + plaster, tile and concrete trades so a resurface or deck prices on real wages (test jobs 12/8).
+  'Pools':{labor:/^(Plumbers|Construction Laborers|Plasterers and Stucco Masons|Tile and Stone Setters|Cement Masons)/},
   // BLS landscaping trades + fence erectors added 2026-11-07 (EXPANSION DATA).
   'Landscaping':{labor:/^(Construction Laborers|Landscaping and Groundskeeping Workers|First-Line Supervisors of Landscaping|Tree Trimmers)/},
   'Fence':{labor:/^(Fence Erectors|Construction Laborers)/}

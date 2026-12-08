@@ -22,7 +22,7 @@ console.log('\n=== Pools: remodel ===');
 let cats=P.scopeMaterialCategories('Pools',[{trade:'Pool remodel'}]);
 check('Pools buys from Pool (+ Plumbing for pipe and fittings)', cats&&cats.has('Pool')&&cats.has('Plumbing')&&cats.size===2, cats&&[...cats]);
 let cat=P.buildCatalog(md,cats,{trade:'Pools'});
-check('labor: only Plumbers and Construction Laborers', cat.labor.length===2&&cat.labor.every(e=>/^(Plumbers|Construction Laborers)/.test(e.row.trade)), cat.labor.map(e=>e.row.trade).join(' | '));
+check('labor: Plumbers, Construction Laborers + plaster, tile, concrete (added 12/8 for resurfacing), nothing else', cat.labor.length===5&&cat.labor.every(e=>/^(Plumbers|Construction Laborers|Plasterers and Stucco Masons|Tile and Stone Setters|Cement Masons)/.test(e.row.trade))&&!cat.labor.some(e=>/^Electricians/.test(e.row.trade)), cat.labor.map(e=>e.row.trade).join(' | '));
 const pump=cat.materials.find(e=>/^Pool - Pumps/.test(e.row.category)), filt=cat.materials.find(e=>/^Pool - Filters/.test(e.row.category)), light=cat.materials.find(e=>/^Pool - Lighting/.test(e.row.category));
 check('pool equipment is in the catalog (pump, filter, light)', pump&&filt&&light);
 const plumber=find(cat.labor,/^Plumbers/,'trade'), laborer=find(cat.labor,/^Construction Laborers/,'trade');
