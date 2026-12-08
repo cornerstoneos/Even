@@ -11,7 +11,7 @@ const check=(n,c,d)=>{c?(pass++,console.log(`  PASS  ${n}`)):(fail++,console.log
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const slice=(a,b)=>{const s=html.indexOf(a),e=html.indexOf(b,s);if(s<0||e<0)throw new Error('anchor '+a);return html.slice(s,e);};
 const fnSrc=n=>{const s=html.indexOf(`function ${n}(`);if(s<0)throw new Error('missing '+n);return html.slice(s,html.indexOf('\n}',s)+2);};
-const deps=["const money0=n=>'$'+Math.round(Number(n)||0).toLocaleString('en-US');",fnSrc('categoryInScope'),fnSrc('isEquipmentRental'),slice('const ANCILLARY_RE=','// Even Suggests tiers')].join('\n');
+const deps=["const money0=n=>'$'+Math.round(Number(n)||0).toLocaleString('en-US');",fnSrc('categoryInScope'),fnSrc('isEquipmentRental'),fnSrc('isGeneralConditions'),slice('const ANCILLARY_RE=','// Even Suggests tiers')].join('\n');
 const E=new Function(deps+'\n'+slice('const LABOR_MULT_DEFAULT=','// ══ END PRICING ENGINE ══')+';return {priceScope,buildCatalog,catalogPromptText,computePermitFee,permitBasis};')();
 const batch=JSON.parse(fs.readFileSync(path.join(root,'data/batches/even_master_batch.json'),'utf8'));
 const srv=fs.readFileSync(path.join(root,'server.js'),'utf8');

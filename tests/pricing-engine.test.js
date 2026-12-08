@@ -17,7 +17,7 @@ const slice=(startMark,endMark)=>{
 const fnSrc=name=>{const s=html.indexOf(`function ${name}(`);const e=html.indexOf('\n}',s)+2;if(s<0) throw new Error('missing '+name);return html.slice(s,e);};
 const deps=[
   "const money0=n=>'$'+Math.round(Number(n)||0).toLocaleString('en-US');",
-  fnSrc('categoryInScope'),fnSrc('isEquipmentRental'),
+  fnSrc('categoryInScope'),fnSrc('isEquipmentRental'),fnSrc('isGeneralConditions'),
   slice('const ANCILLARY_RE=','// Even Suggests tiers'),
 ].join('\n');
 const engine=slice('const LABOR_MULT_DEFAULT=','// ══ END PRICING ENGINE ══');

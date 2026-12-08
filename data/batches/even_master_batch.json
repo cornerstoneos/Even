@@ -10521,6 +10521,105 @@
         "source": "Super Arbor (published price, checked on the product page 2026-12-07): https://superarbor.io/products/boral-galena-concrete-field-tile-17-in-x-10-in-spanish-profile-roof-tile-10-colors-class-a",
         "date": "2026-12-07",
         "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Dumpster",
+        "item": "20-yard roll-off dumpster, 7-14 days, delivery + pickup, 2-3 tons included",
+        "unit": "haul",
+        "low": 472.5,
+        "mid": 495.0,
+        "high": 495.0,
+        "source": "Dumpsters.miami $495 / 7 days incl. delivery, pickup, 2 tons ($85/ton over, $15/day extra) https://dumpsters.miami/ ; Dumpster Hauling Miami $472.50 / 14 days, 3 tons https://www.dumspterhaulingmiami.com/product/2063/ (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Dumpster",
+        "item": "30-yard roll-off dumpster, 7-14 days, delivery + pickup, 3 tons included",
+        "unit": "haul",
+        "low": 577.5,
+        "mid": 595.0,
+        "high": 595.0,
+        "source": "Dumpsters.miami $595 / 7 days incl. delivery, pickup, 3 tons https://dumpsters.miami/ ; Dumpster Hauling Miami $577.50 / 14 days, 3 tons https://www.dumspterhaulingmiami.com/product/2064/ (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Portable Toilet",
+        "item": "Construction portable toilet, weekly service (2x/week = high)",
+        "unit": "per 28 days",
+        "low": 139.0,
+        "mid": 139.0,
+        "high": 239.0,
+        "source": "Potty Pro Rentals: $139 (1x/week), $239 (2x/week) per 28-day cycle, $5/day after https://pottyprorentals.com/porta-potty-rental-fort-lauderdale.html (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Temporary Fence",
+        "item": "Temporary chain link fence panels with stands, delivered + installed + removed (initial term)",
+        "unit": "linear ft",
+        "low": 5.7,
+        "mid": 5.7,
+        "high": 11.4,
+        "source": "Lawrence Fence Solutions: $5.70-$11.40/ft initial term incl. install + removal; gates $589 each; travel charge may apply south of north Palm Beach County https://lawrencefence.net/temporary-fence-rental/cost (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Temporary Fence",
+        "item": "Temporary fence, each extra month after the initial term",
+        "unit": "linear ft per month",
+        "low": 0.95,
+        "mid": 0.95,
+        "high": 0.95,
+        "source": "Lawrence Fence Solutions https://lawrencefence.net/temporary-fence-rental/cost (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Temporary Power",
+        "item": "FPL temporary/construction service, overhead: install + remove service and meter (up to 200A; usage billed monthly)",
+        "unit": "each",
+        "low": 626.89,
+        "mid": 626.89,
+        "high": 626.89,
+        "source": "FPL Electric Tariff Tenth Revised Sheet No. 4.030, effective 2026-01-01 https://www.fpl.com/content/dam/fplgp/us/en/rates/pdf/electric-tariff-section4.pdf (read 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Temporary Power",
+        "item": "FPL temporary/construction service, underground: connect + disconnect to direct-buried service incl. meter (up to 200A)",
+        "unit": "each",
+        "low": 501.71,
+        "mid": 501.71,
+        "high": 501.71,
+        "source": "FPL Electric Tariff Tenth Revised Sheet No. 4.030, effective 2026-01-01 https://www.fpl.com/content/dam/fplgp/us/en/rates/pdf/electric-tariff-section4.pdf (read 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Final Cleaning",
+        "item": "Post-construction final cleaning (commercial or residential), starting price",
+        "unit": "sq ft",
+        "low": 0.5,
+        "mid": 0.5,
+        "high": 0.5,
+        "source": "The Sparkle Squad Cleaning: from $0.50/sq ft; windows + debris hauling extra https://www.thesparklesquadco.com/post-construction-cleaning-miami (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Permit Expediting",
+        "item": "Building permit expediter, starting price per permit (city fees not included)",
+        "unit": "per permit",
+        "low": 500.0,
+        "mid": 500.0,
+        "high": 500.0,
+        "source": "Construction Permit Resolutions (Plantation): typically starts at $500 https://www.permitcpr.com/Fees (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
       }
     ],
     "labor": [
@@ -32808,6 +32907,105 @@
         "high": 260.85,
         "source": "Super Arbor (published price, checked on the product page 2026-12-07): https://superarbor.io/products/boral-galena-concrete-field-tile-17-in-x-10-in-spanish-profile-roof-tile-10-colors-class-a",
         "date": "2026-12-07",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Dumpster",
+        "item": "20-yard roll-off dumpster, 7-14 days, delivery + pickup, 2-3 tons included",
+        "unit": "haul",
+        "low": 472.5,
+        "mid": 495.0,
+        "high": 495.0,
+        "source": "Dumpsters.miami $495 / 7 days incl. delivery, pickup, 2 tons ($85/ton over, $15/day extra) https://dumpsters.miami/ ; Dumpster Hauling Miami $472.50 / 14 days, 3 tons https://www.dumspterhaulingmiami.com/product/2063/ (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Dumpster",
+        "item": "30-yard roll-off dumpster, 7-14 days, delivery + pickup, 3 tons included",
+        "unit": "haul",
+        "low": 577.5,
+        "mid": 595.0,
+        "high": 595.0,
+        "source": "Dumpsters.miami $595 / 7 days incl. delivery, pickup, 3 tons https://dumpsters.miami/ ; Dumpster Hauling Miami $577.50 / 14 days, 3 tons https://www.dumspterhaulingmiami.com/product/2064/ (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Portable Toilet",
+        "item": "Construction portable toilet, weekly service (2x/week = high)",
+        "unit": "per 28 days",
+        "low": 139.0,
+        "mid": 139.0,
+        "high": 239.0,
+        "source": "Potty Pro Rentals: $139 (1x/week), $239 (2x/week) per 28-day cycle, $5/day after https://pottyprorentals.com/porta-potty-rental-fort-lauderdale.html (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Temporary Fence",
+        "item": "Temporary chain link fence panels with stands, delivered + installed + removed (initial term)",
+        "unit": "linear ft",
+        "low": 5.7,
+        "mid": 5.7,
+        "high": 11.4,
+        "source": "Lawrence Fence Solutions: $5.70-$11.40/ft initial term incl. install + removal; gates $589 each; travel charge may apply south of north Palm Beach County https://lawrencefence.net/temporary-fence-rental/cost (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Temporary Fence",
+        "item": "Temporary fence, each extra month after the initial term",
+        "unit": "linear ft per month",
+        "low": 0.95,
+        "mid": 0.95,
+        "high": 0.95,
+        "source": "Lawrence Fence Solutions https://lawrencefence.net/temporary-fence-rental/cost (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Temporary Power",
+        "item": "FPL temporary/construction service, overhead: install + remove service and meter (up to 200A; usage billed monthly)",
+        "unit": "each",
+        "low": 626.89,
+        "mid": 626.89,
+        "high": 626.89,
+        "source": "FPL Electric Tariff Tenth Revised Sheet No. 4.030, effective 2026-01-01 https://www.fpl.com/content/dam/fplgp/us/en/rates/pdf/electric-tariff-section4.pdf (read 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Temporary Power",
+        "item": "FPL temporary/construction service, underground: connect + disconnect to direct-buried service incl. meter (up to 200A)",
+        "unit": "each",
+        "low": 501.71,
+        "mid": 501.71,
+        "high": 501.71,
+        "source": "FPL Electric Tariff Tenth Revised Sheet No. 4.030, effective 2026-01-01 https://www.fpl.com/content/dam/fplgp/us/en/rates/pdf/electric-tariff-section4.pdf (read 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Final Cleaning",
+        "item": "Post-construction final cleaning (commercial or residential), starting price",
+        "unit": "sq ft",
+        "low": 0.5,
+        "mid": 0.5,
+        "high": 0.5,
+        "source": "The Sparkle Squad Cleaning: from $0.50/sq ft; windows + debris hauling extra https://www.thesparklesquadco.com/post-construction-cleaning-miami (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Permit Expediting",
+        "item": "Building permit expediter, starting price per permit (city fees not included)",
+        "unit": "per permit",
+        "low": 500.0,
+        "mid": 500.0,
+        "high": 500.0,
+        "source": "Construction Permit Resolutions (Plantation): typically starts at $500 https://www.permitcpr.com/Fees (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
         "tier": "supplier_direct"
       }
     ],
@@ -448785,6 +448983,105 @@
         "high": 260.85,
         "source": "Super Arbor (published price, checked on the product page 2026-12-07): https://superarbor.io/products/boral-galena-concrete-field-tile-17-in-x-10-in-spanish-profile-roof-tile-10-colors-class-a",
         "date": "2026-12-07",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Dumpster",
+        "item": "20-yard roll-off dumpster, 7-14 days, delivery + pickup, 2-3 tons included",
+        "unit": "haul",
+        "low": 472.5,
+        "mid": 495.0,
+        "high": 495.0,
+        "source": "Dumpsters.miami $495 / 7 days incl. delivery, pickup, 2 tons ($85/ton over, $15/day extra) https://dumpsters.miami/ ; Dumpster Hauling Miami $472.50 / 14 days, 3 tons https://www.dumspterhaulingmiami.com/product/2063/ (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Dumpster",
+        "item": "30-yard roll-off dumpster, 7-14 days, delivery + pickup, 3 tons included",
+        "unit": "haul",
+        "low": 577.5,
+        "mid": 595.0,
+        "high": 595.0,
+        "source": "Dumpsters.miami $595 / 7 days incl. delivery, pickup, 3 tons https://dumpsters.miami/ ; Dumpster Hauling Miami $577.50 / 14 days, 3 tons https://www.dumspterhaulingmiami.com/product/2064/ (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Portable Toilet",
+        "item": "Construction portable toilet, weekly service (2x/week = high)",
+        "unit": "per 28 days",
+        "low": 139.0,
+        "mid": 139.0,
+        "high": 239.0,
+        "source": "Potty Pro Rentals: $139 (1x/week), $239 (2x/week) per 28-day cycle, $5/day after https://pottyprorentals.com/porta-potty-rental-fort-lauderdale.html (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Temporary Fence",
+        "item": "Temporary chain link fence panels with stands, delivered + installed + removed (initial term)",
+        "unit": "linear ft",
+        "low": 5.7,
+        "mid": 5.7,
+        "high": 11.4,
+        "source": "Lawrence Fence Solutions: $5.70-$11.40/ft initial term incl. install + removal; gates $589 each; travel charge may apply south of north Palm Beach County https://lawrencefence.net/temporary-fence-rental/cost (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Temporary Fence",
+        "item": "Temporary fence, each extra month after the initial term",
+        "unit": "linear ft per month",
+        "low": 0.95,
+        "mid": 0.95,
+        "high": 0.95,
+        "source": "Lawrence Fence Solutions https://lawrencefence.net/temporary-fence-rental/cost (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Temporary Power",
+        "item": "FPL temporary/construction service, overhead: install + remove service and meter (up to 200A; usage billed monthly)",
+        "unit": "each",
+        "low": 626.89,
+        "mid": 626.89,
+        "high": 626.89,
+        "source": "FPL Electric Tariff Tenth Revised Sheet No. 4.030, effective 2026-01-01 https://www.fpl.com/content/dam/fplgp/us/en/rates/pdf/electric-tariff-section4.pdf (read 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Temporary Power",
+        "item": "FPL temporary/construction service, underground: connect + disconnect to direct-buried service incl. meter (up to 200A)",
+        "unit": "each",
+        "low": 501.71,
+        "mid": 501.71,
+        "high": 501.71,
+        "source": "FPL Electric Tariff Tenth Revised Sheet No. 4.030, effective 2026-01-01 https://www.fpl.com/content/dam/fplgp/us/en/rates/pdf/electric-tariff-section4.pdf (read 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Final Cleaning",
+        "item": "Post-construction final cleaning (commercial or residential), starting price",
+        "unit": "sq ft",
+        "low": 0.5,
+        "mid": 0.5,
+        "high": 0.5,
+        "source": "The Sparkle Squad Cleaning: from $0.50/sq ft; windows + debris hauling extra https://www.thesparklesquadco.com/post-construction-cleaning-miami (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
+        "tier": "supplier_direct"
+      },
+      {
+        "category": "General Conditions - Permit Expediting",
+        "item": "Building permit expediter, starting price per permit (city fees not included)",
+        "unit": "per permit",
+        "low": 500.0,
+        "mid": 500.0,
+        "high": 500.0,
+        "source": "Construction Permit Resolutions (Plantation): typically starts at $500 https://www.permitcpr.com/Fees (published price, checked on the page 2026-12-08)",
+        "date": "2026-12-08",
         "tier": "supplier_direct"
       }
     ],

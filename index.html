@@ -3225,11 +3225,17 @@ function categoryInScope(category,roots){
 // isn't trade-scoped at all: "Equipment Rental" split into "Equipment Rental -
 // Excavators" / "...Trenchers" / etc must still read as equipment rental, not
 // as an unmatched category that starts counting toward material-tier grounding.
+// Commercial job costs (dumpster, portable toilet, temp fence/power, final clean, permit expediter):
+// only offered on Light Commercial / Commercial jobs, never counted in material confidence (founder 2026-12-08).
+function isGeneralConditions(category){
+  return category==='General Conditions'||!!(category&&category.startsWith('General Conditions - '));
+}
+const isCommercialProject=pt=>/commercial/i.test(pt||'');
 function isEquipmentRental(category){
   return category==='Equipment Rental'||!!(category&&category.startsWith('Equipment Rental - '));
 }
 function inScopeMaterials(materials,categories){
-  return (materials||[]).filter(r=>r&&!isEquipmentRental(r.category)
+  return (materials||[]).filter(r=>r&&!isEquipmentRental(r.category)&&!isGeneralConditions(r.category)
     &&categoryInScope(r.category,categories));
 }
 
@@ -4129,7 +4135,7 @@ function computePermitFee(row,value,qty,sqft){
 function buildCatalog(md,scopeCats,own){
   const cat={materials:[],labor:[],permits:[],partner:[],suppliers:[],subs:[],byRef:{},state:(md&&md.state)||null};
   if(md){
-    (md.materials||[]).filter(r=>r&&r.mid!=null&&(isEquipmentRental(r.category)||categoryInScope(r.category,scopeCats)))
+    (md.materials||[]).filter(r=>r&&r.mid!=null&&(isGeneralConditions(r.category)?!!(own&&own.commercial):(isEquipmentRental(r.category)||categoryInScope(r.category,scopeCats))))
       .forEach((row,i)=>{const e={ref:'M'+(i+1),kind:'material',row};cat.materials.push(e);cat.byRef[e.ref]=e;});
     const lt=own&&LIMITED_TRADES[own.trade];
     (md.labor||[]).filter(r=>r&&r.mid!=null&&(!lt||lt.labor.test(r.trade||'')))
@@ -4475,7 +4481,7 @@ async function _calculateEstimate(btn,jobAtStart){
   // is in that pricing. Must exist before the pricing block is built.
   const scopeCats=scopeMaterialCategories(ctx.trade,window._scopeData?.tradeBreakdown);
   const partnerRows=marketData?await fetchPartnerPrices(ctx.location):[];
-  const catalog=buildCatalog(marketData,scopeCats,{suppliers:window._mySuppliers,subs:window._mySubs,partner:partnerRows,trade:ctx.trade});
+  const catalog=buildCatalog(marketData,scopeCats,{suppliers:window._mySuppliers,subs:window._mySubs,partner:partnerRows,trade:ctx.trade,commercial:isCommercialProject(ctx.projtype)});
   const pricingBlock=pricingBlockFor(marketData,hvhzNote,catalog,ctx.location);
   const confTrades={trade:ctx.trade,tradeBreakdown:window._scopeData?.tradeBreakdown};
   const confidenceTier=capConfidence(computeConfidenceTier(marketData,scopeCats,confTrades),ctx.trade);
