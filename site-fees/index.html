@@ -189,9 +189,14 @@ $('find').onclick = async () => {
     document.querySelectorAll('[data-u]').forEach(x => { x.checked = (r.utilities || []).includes(x.dataset.u); });
     const cityTxt = r.city === '__other' ? `${r.found} (its city fees are not in our data yet)` : r.city === '' ? `${r.found} (county rules apply)` : r.found;
     const utilTxt = (r.utilityCodes || []).length ? `Water/sewer on the county map: ${r.utilityCodes.join(', ')}` + (r.utilities.length ? '' : ' (no fee rules for it in our data)') : (r.county === 'palm-beach' ? 'Water/sewer: not on a public map, pick it yourself' : 'Water/sewer: none found on the map');
+    const sr = r.stateRoad || {};
+    let srTxt = '';
+    if (sr.roads && sr.roads.length) { $('stateRoad').value = '1'; srTxt = `<br><b>Next to a state road: ${esc(sr.roads.join(', '))}</b>${sr.how === 'point' ? ' (near the address; parcel not found)' : ''}. Set to Yes: change it if the site's driveway and drainage won't connect to it.`; }
+    else if (sr.roads) { $('stateRoad').value = ''; srTxt = '<br>No state road next to the parcel.'; }
+    else srTxt = '<br>State road map did not answer: answer the state road question yourself.';
     msg.innerHTML = `Found: ${esc(r.geo.matched)} · ${esc(E.COUNTIES[r.county])} · ${esc(cityTxt)}<br>${esc(utilTxt)}` +
       (r.info.length ? '<br>' + r.info.map(i => esc(i.label + ': ' + i.value)).join(' · ') : '') +
-      (r.warnings.length ? '<br><b>' + esc(r.warnings.join(' ')) + '</b>' : '') +
+      srTxt + (r.warnings.length ? '<br><b>' + esc(r.warnings.join(' ')) + '</b>' : '') +
       `<br>From: ${esc(r.sources.join('; '))}. Check it and change anything that's off.`;
     render();
   } catch (e) { msg.textContent = 'The public maps did not answer. Pick the county and city yourself.'; }

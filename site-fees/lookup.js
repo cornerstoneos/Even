@@ -29,6 +29,15 @@
       info: [{ url: 'https://maps.co.palm-beach.fl.us/arcgis/rest/services/OpenData/Planning_Open_Data/MapServer/14', field: 'FNAME', extra: 'FZONE', label: 'Impact fee zones', all: true }],
     },
   };
+  // Parcel outlines (for state-road frontage) and FDOT TDA state roads (ArcGIS Online copy, CORS open; gis.fdot.gov blocks automated requests).
+  const PARCELS = {
+    broward: 'https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/BCPA_Parcels/FeatureServer/53',
+    'miami-dade': 'https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/Parcelpoly_gdb/FeatureServer/0',
+    'palm-beach': 'https://maps.co.palm-beach.fl.us/arcgis/rest/services/Parcels/Parcels/MapServer/0',
+  };
+  const STATE_ROADS = { url: 'https://services1.arcgis.com/O1JpcwDW8sjYuddV/arcgis/rest/services/State_Roads_TDA/FeatureServer/0', src: 'FDOT Transportation Data and Analytics, State Roads (RCI)' };
+  const FRONTAGE_M = 30;  // parcel edge to state road centerline: covers typical right-of-way half-widths
+  const NEAR_M = 60;      // no parcel found (point on a road): looser "near" check
   // County map codes -> the utility names our fee rules use.
   const UTILITY_MAP = {
     broward: { 'BC Water & Wastewater': 'Broward County Water & Wastewater (WWS)' },
@@ -70,8 +79,11 @@
     const c = ((m.geographies || {}).Counties || [])[0] || {};
     return { x: m.coordinates.x, y: m.coordinates.y, matched: m.matchedAddress, county: COUNTY_FIPS[c.GEOID] || null, countyName: c.BASENAME || c.NAME || '' };
   }
-  async function pointQuery(layerUrl, x, y) {
-    const q = new URLSearchParams({ geometry: x + ',' + y, geometryType: 'esriGeometryPoint', inSR: '4326', spatialRel: 'esriSpatialRelIntersects', outFields: '*', returnGeometry: 'false', f: 'json' });
+  async function pointQuery(layerUrl, x, y, opt) {
+    opt = opt || {};
+    const q = new URLSearchParams({ geometry: opt.geometry || (x + ',' + y), geometryType: opt.geometryType || 'esriGeometryPoint', inSR: '4326', spatialRel: 'esriSpatialRelIntersects', outFields: '*', returnGeometry: opt.geom ? 'true' : 'false', outSR: '4326', f: 'json' });
+    if (opt.distance) { q.set('distance', String(opt.distance)); q.set('units', 'esriSRUnit_Meter'); }
+    if (opt.geom) return fetch(layerUrl + '/query?' + q, { signal: AbortSignal.timeout(15000) }).then(r => r.json()).then(d => { if (d.error) throw new Error(d.error.message || 'map error'); return (d.features || []).map(f => Object.assign({}, f.attributes, { __geometry: f.geometry })); });
     const r = await fetch(layerUrl + '/query?' + q, { signal: AbortSignal.timeout(15000) });
     const d = await r.json();
     if (d.error) throw new Error(d.error.message || 'map error');
@@ -94,6 +106,8 @@
     }
     out.utilityCodes = [...new Set(codes)];
     out.utilities = mapUtilities(g.county, codes);
+    out.stateRoad = await stateRoadCheck(g, pq);
+    if (out.stateRoad.roads) out.sources.push(STATE_ROADS.src);
     for (const i of L.info) {
       try {
         const rows = await pq(i.url, g.x, g.y);
@@ -104,6 +118,30 @@
     return out;
   }
 
-  const api = { COUNTY_FIPS, LAYERS, UTILITY_MAP, normalize, matchCity, mapUtilities, geocode, pointQuery, lookup };
+  // Frontage: state road centerline within FRONTAGE_M of the parcel outline (or NEAR_M of the point if no parcel).
+  // Maps can't see the driveway: the user still confirms whether the site connects to it.
+  async function stateRoadCheck(g, pq) {
+    try {
+      let rows = [], how = 'parcel';
+      const parcel = (await pq(PARCELS[g.county], g.x, g.y, { geom: true }))[0];
+      const box = parcel && parcel.__geometry && parcel.__geometry.rings ? bbox(parcel.__geometry.rings) : null;
+      // A real parcel is small; anything over ~1 km across is a merged map shape, so fall back to the point.
+      if (box && box.xmax - box.xmin < 0.01 && box.ymax - box.ymin < 0.01) {
+        // The parcel's bounding box keeps the request short (full outlines can exceed URL limits).
+        rows = await pq(STATE_ROADS.url, g.x, g.y, { geometry: JSON.stringify(box), geometryType: 'esriGeometryEnvelope', distance: FRONTAGE_M });
+      } else { how = 'point'; rows = await pq(STATE_ROADS.url, g.x, g.y, { distance: NEAR_M }); }
+      return roadsFrom(rows, how);
+    } catch (e) { return { roads: null, how: 'error' }; }
+  }
+  function bbox(rings) {
+    const pts = [].concat(...rings), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    return { xmin: Math.min(...xs), ymin: Math.min(...ys), xmax: Math.max(...xs), ymax: Math.max(...ys), spatialReference: { wkid: 4326 } };
+  }
+  function roadsFrom(rows, how) {
+    const roads = [...new Set((rows || []).map(a => String(a.ROUTE || ('SR ' + (a.RouteNum || ''))).replace(/\s+/g, ' ').trim()).filter(r => r && r !== 'SR'))];
+    return { roads, how };
+  }
+
+  const api = { COUNTY_FIPS, LAYERS, PARCELS, STATE_ROADS, UTILITY_MAP, normalize, matchCity, mapUtilities, roadsFrom, bbox, stateRoadCheck, geocode, pointQuery, lookup };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SiteLookup = api;
 })(this);

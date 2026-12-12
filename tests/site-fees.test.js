@@ -80,6 +80,16 @@ check('lookup only GETs public map services (no POST, no storage, no keys)', !/m
   check('address outside the 3 counties says so', /Orange County/.test(out.error) && !out.county);
   const down = await LK.lookup('x', R, E.citiesFor, { geocode: fake.geocode, pointQuery: async () => { throw new Error('down'); } });
   check('a map that does not answer -> warning, user picks it', down.city === null && down.warnings.length >= 1);
+  const sq = [[[-80.150, 26.120], [-80.149, 26.120], [-80.149, 26.121], [-80.150, 26.121]]];
+  const roadsFake = (parcelRings) => async (url, x, y, opt) => /Parcel/.test(url) ? (parcelRings ? [{ __geometry: { rings: parcelRings } }] : []) : /State_Roads/.test(url) ? [{ ROUTE: 'SR  842', _opt: opt }] : [];
+  const srA = await LK.stateRoadCheck({ county: 'broward', x: -80.1495, y: 26.1205 }, roadsFake(sq));
+  check('state road next to the parcel -> "SR 842" (spaces cleaned), checked from the parcel outline', JSON.stringify(srA) === '{"roads":["SR 842"],"how":"parcel"}');
+  const huge = [[[-80.5, 26.0], [-80.0, 26.0], [-80.0, 26.9], [-80.5, 26.9]]];
+  const srB = await LK.stateRoadCheck({ county: 'palm-beach', x: -80.05, y: 26.71 }, roadsFake(huge));
+  check('a county-sized map shape is not used as a parcel -> falls back to the point check', srB.how === 'point');
+  const srC = await LK.stateRoadCheck({ county: 'broward', x: 0, y: 0 }, async () => { throw new Error('down'); });
+  check('state road map down -> roads null, user answers the question', srC.roads === null);
+  check('page pre-sets the state road answer to Yes only when a road is found, and tells the user to confirm', /sr\.roads && sr\.roads\.length\) \{ \$\('stateRoad'\)\.value = '1'/.test(page) && /change it if the site's driveway and drainage won't connect/.test(page));
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
 })();
