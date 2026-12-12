@@ -60,5 +60,26 @@ check('page stores and sends nothing (no POST, no storage, no keys)', !/method:\
 check('page is unlisted (noindex meta + header) and the contractor app does not link it', /noindex/.test(page) && /\/site-fees\/\*[\s\S]*noindex/.test(root('_headers')) && !/site-fees/.test(root('index.html')));
 check('product never named "Engineering" on the page (Fla. Stat. 471.031)', !/even engineering|engineering services/i.test(page));
 
-console.log(`\n${pass} passed, ${fail} failed`);
-process.exit(fail ? 1 : 0);
+console.log('\n=== Address lookup (public maps, 2026-12-12) ===');
+const LK = require('../site-fees/lookup.js');
+const bc = E.citiesFor(R, 'broward'), md = E.citiesFor(R, 'miami-dade'), pbc = E.citiesFor(R, 'palm-beach');
+check('county map "FORT LAUDERDALE" -> our Fort Lauderdale rules', LK.matchCity('FORT LAUDERDALE', bc).city === 'Fort Lauderdale');
+check('Broward BMSD (unincorporated) -> county rules only', LK.matchCity('BMSD- CENTRAL COUNTY', bc).city === '');
+check('a city we have no fees for -> "another city", name kept', LK.matchCity('PLANTATION', bc).city === '__other' && LK.matchCity('PLANTATION', bc).found === 'PLANTATION');
+check('Miami-Dade "UNINCORPORATED MIAMI-DADE" -> unincorporated', LK.matchCity('UNINCORPORATED MIAMI-DADE', md).city === '');
+check('Palm Beach "Unincorporated" and "CITY OF ..." names match', LK.matchCity('Unincorporated', pbc).city === '' && LK.matchCity('City of West Palm Beach', pbc).city === 'West Palm Beach');
+check('utility codes map to our rule names (MDWS -> WASD, BC W&W -> Broward WWS), unknown codes dropped', JSON.stringify(LK.mapUtilities('miami-dade', ['MDWS', 'CH'])) === '["Miami-Dade Water & Sewer (WASD)"]' && LK.mapUtilities('broward', ['BC Water & Wastewater'])[0] === 'Broward County Water & Wastewater (WWS)');
+check('every mapped utility name exists in the fee rules', Object.entries(LK.UTILITY_MAP).every(([c, m]) => Object.values(m).every(u => E.utilitiesFor(R, c).includes(u))));
+check('lookup only GETs public map services (no POST, no storage, no keys)', !/method:\s*'POST'|localStorage|sessionStorage|supabase|token=|apikey|key=/i.test(root('site-fees/lookup.js')));
+(async () => {
+  const fake = { geocode: async () => ({ x: -80.14, y: 26.12, matched: 'X', county: 'broward', countyName: 'Broward' }),
+    pointQuery: async url => /Municipality/.test(url) ? [{ CITYNAME: 'FORT LAUDERDALE' }] : /WaterandSewer/.test(url) ? [{ UTL_NAME: 'BC Water & Wastewater' }] : /Flood/.test(url) ? [{ FLD_ZONE: 'AH' }] : [] };
+  const r = await LK.lookup('x', R, E.citiesFor, fake);
+  check('lookup fills county, city and utility from the map answers', r.county === 'broward' && r.city === 'Fort Lauderdale' && r.utilities[0] === 'Broward County Water & Wastewater (WWS)' && r.info.some(i => i.value === 'AH'));
+  const out = await LK.lookup('x', R, E.citiesFor, { geocode: async () => ({ x: 0, y: 0, county: null, countyName: 'Orange' }), pointQuery: async () => [] });
+  check('address outside the 3 counties says so', /Orange County/.test(out.error) && !out.county);
+  const down = await LK.lookup('x', R, E.citiesFor, { geocode: fake.geocode, pointQuery: async () => { throw new Error('down'); } });
+  check('a map that does not answer -> warning, user picks it', down.city === null && down.warnings.length >= 1);
+  console.log(`\n${pass} passed, ${fail} failed`);
+  process.exit(fail ? 1 : 0);
+})();

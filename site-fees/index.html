@@ -9,6 +9,7 @@
      Unlisted preview. Nothing typed here is sent or stored anywhere: the page runs in the browser only.
      Fee rules: /data/site_fees/rules.json (public agency documents, each rule cites its source). -->
 <script src="engine.js"></script>
+<script src="lookup.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <style>
 :root{--bg:#0b0b0b;--panel:#151515;--l2:#1d1d1d;--rim:#2a2a2a;--gold:#FFB300;--white:#f4f4f4;--muted:#9a9a9a;--green:#3ecf8e;--red:#ff6b6b}
@@ -57,13 +58,14 @@ details summary{cursor:pointer;color:var(--muted);font-size:12.5px}
 </header>
 <div class="wrap">
   <div class="card noprint">
-    <div class="muted">Every fee below comes from the agency's own published document: amount, rule, date and link on each line. Code does the math; you confirm which fees apply. Nothing you type leaves this page.</div>
+    <div class="muted">Every fee below comes from the agency's own published document: amount, rule, date and link on each line. Code does the math; you confirm which fees apply. Even saves nothing you type. "Find from address" sends only the address to the U.S. Census geocoder and the county's public map to look up the site.</div>
   </div>
 
   <div class="noprint">
   <h2>1. The site</h2>
   <div class="card grid">
-    <label class="f">Project name or address (for the printout)<input id="name" placeholder="e.g. 1201 NE 5th Ave"></label>
+    <label class="f">Site address (or project name for the printout)<input id="name" placeholder="e.g. 100 N Andrews Ave, Fort Lauderdale, FL 33301"></label>
+    <div style="display:flex;flex-direction:column;gap:6px;justify-content:flex-end"><button class="b gold" id="find" type="button">Find from address</button><div class="muted" id="findmsg" style="font-size:12px"></div></div>
     <label class="f">County<select id="county"><option value="broward">Broward</option><option value="miami-dade">Miami-Dade</option><option value="palm-beach">Palm Beach</option></select></label>
     <label class="f">City<select id="city"></select></label>
     <div><div class="muted" style="margin-bottom:4px">Water / sewer provider</div><div id="utils"></div></div>
@@ -174,6 +176,27 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('input', e => { if (e.target.matches('#name,.grid input[type=number]')) render(); });
 
+$('find').onclick = async () => {
+  const a = $('name').value.trim(), msg = $('findmsg'), L = window.SiteLookup;
+  if (!a) { msg.textContent = 'Type the site address first.'; return; }
+  if (!L) { msg.textContent = 'Lookup is still loading, try again.'; return; }
+  $('find').disabled = true; msg.textContent = 'Looking it up on public maps...';
+  try {
+    const r = await L.lookup(a, RULES, E.citiesFor);
+    if (r.error && !r.county) { msg.textContent = r.error; return; }
+    $('county').value = r.county; picks = {}; fillPlaces();
+    if (r.city != null) $('city').value = r.city;
+    document.querySelectorAll('[data-u]').forEach(x => { x.checked = (r.utilities || []).includes(x.dataset.u); });
+    const cityTxt = r.city === '__other' ? `${r.found} (its city fees are not in our data yet)` : r.city === '' ? `${r.found} (county rules apply)` : r.found;
+    const utilTxt = (r.utilityCodes || []).length ? `Water/sewer on the county map: ${r.utilityCodes.join(', ')}` + (r.utilities.length ? '' : ' (no fee rules for it in our data)') : (r.county === 'palm-beach' ? 'Water/sewer: not on a public map, pick it yourself' : 'Water/sewer: none found on the map');
+    msg.innerHTML = `Found: ${esc(r.geo.matched)} · ${esc(E.COUNTIES[r.county])} · ${esc(cityTxt)}<br>${esc(utilTxt)}` +
+      (r.info.length ? '<br>' + r.info.map(i => esc(i.label + ': ' + i.value)).join(' · ') : '') +
+      (r.warnings.length ? '<br><b>' + esc(r.warnings.join(' ')) + '</b>' : '') +
+      `<br>From: ${esc(r.sources.join('; '))}. Check it and change anything that's off.`;
+    render();
+  } catch (e) { msg.textContent = 'The public maps did not answer. Pick the county and city yourself.'; }
+  finally { $('find').disabled = false; }
+};
 $('pdf').onclick = () => window.print();
 $('xlsx').onclick = () => {
   if (!window.XLSX) return alert('Excel export is still loading, try again in a second.');
