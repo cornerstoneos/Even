@@ -1226,7 +1226,7 @@ app.post('/api/quote-request', async (req, res) => {
   // After the answer: the homeowner never waits on the AI.
   if (!overCap) buildQuoteDraft(saved).catch(() => {});
   const es = row.lang === 'es';
-  sendEmail(row.email, es ? `Recibimos tu solicitud: ${page.company || ''}`.trim() : `We got your request: ${page.company || ''}`.trim(),
+  sendEmail(row.email, es ? (page.company ? `Recibimos tu solicitud: ${page.company}` : 'Recibimos tu solicitud') : (page.company ? `We got your request: ${page.company}` : 'We got your request'),
     es ? `Hola ${row.name},\n\n${page.company || 'El contratista'} recibió tu solicitud de estimado y te contactará pronto.${page.phone ? '\nTeléfono: ' + page.phone : ''}\n` : `Hi ${row.name},\n\n${page.company || 'The contractor'} got your estimate request and will be in touch soon.${page.phone ? '\nPhone: ' + page.phone : ''}\n`);
   sbRest('GET', `users?id=eq.${page.user_id}&select=email,prefs`).then(r => {
     const u = (r.data || [])[0]; if (!u) return;
