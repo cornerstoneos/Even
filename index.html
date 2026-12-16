@@ -2291,13 +2291,15 @@ async function handleSignOut(){
   updateUserBadge();
 }
 
-// Founder's Club: paste the Stripe payment link for the $30/mo price here and the
-// card appears in the Pro window. Empty = hidden (the price isn't set up yet).
-const FOUNDERS_LINK = '';
+// Founder's Club (first 10, founder 2026-12-16): $30/mo or $300/yr for life.
+// Empty FOUNDERS_LINK = card hidden. The webhook marks Pro from client_reference_id,
+// so these links work the same as the $49 ones.
+const FOUNDERS_LINK = 'https://buy.stripe.com/bJedR8aeV0Up5wj9AWgEg04';
+const FOUNDERS_ANNUAL_LINK = 'https://buy.stripe.com/00wfZgevb9qV2k76oKgEg03';
 function handleUpgrade(plan){
   const MONTHLY_LINK = 'https://buy.stripe.com/dRm4gy1IpgTnbUH00mgEg02';
   const ANNUAL_LINK  = 'https://buy.stripe.com/14A9AS3QxauZ1g328ugEg01';
-  const base = plan==='founders'&&FOUNDERS_LINK ? FOUNDERS_LINK : plan==='annual' ? ANNUAL_LINK : MONTHLY_LINK;
+  const base = plan==='founders'&&FOUNDERS_LINK ? FOUNDERS_LINK : plan==='founders_annual'&&FOUNDERS_ANNUAL_LINK ? FOUNDERS_ANNUAL_LINK : plan==='annual' ? ANNUAL_LINK : MONTHLY_LINK;
   const email = currentUser?.email ? '&prefilled_email='+encodeURIComponent(currentUser.email) : '';
   window.location.href = base + '?client_reference_id='+(currentUser?.id||'guest') + email;
 }
@@ -6232,13 +6234,14 @@ async function submitDataTrade(){
     <div class="pro-modal-features">
       <div data-es="✓ Estimados ilimitados &nbsp;·&nbsp; ✓ Sube fotos y planos<br>✓ Agrega y edita partidas<br>✓ Registro de costos reales<br>✓ Inglés y español &nbsp;·&nbsp; ✓ Precios del mercado regional">✓ Unlimited estimates &nbsp;·&nbsp; ✓ Photo &amp; plan upload<br>✓ Add &amp; edit line items<br>✓ Actual cost tracker<br>✓ English &amp; Spanish &nbsp;·&nbsp; ✓ Regional market pricing</div>
     </div>
-    <!-- Founder's Club (first 30, $30/mo for life). Shown only once FOUNDERS_LINK
-         (a Stripe payment link for the $30 price) is filled in below. -->
+    <!-- Founder's Club (first 10, $30/mo or $300/yr for life). Shown only once FOUNDERS_LINK is filled in. -->
     <div class="d-fc" id="pro-modal-fc" hidden>
-      <div class="d-fc-k" data-es="Club de Fundadores · primeros 30 contratistas">Founder's Club · first 30 contractors</div>
+      <div class="d-fc-k" data-es="Club de Fundadores · primeros 10 contratistas">Founder's Club · first 10 contractors</div>
       <div class="d-fc-amt">$30<span data-es="/mes de por vida">/mo for life</span></div>
+      <div class="d-fc-feat" style="margin-top:2px" data-es="o $300 al año (2 meses gratis)">or $300 a year (2 months free)</div>
       <div class="d-fc-feat" data-es="✓ Estimados ilimitados<br>✓ Tu primer estimado hecho con el fundador<br>✓ Un mes gratis por cada referido">✓ Unlimited estimates<br>✓ Your first estimate built with the founder<br>✓ A free month for every referral</div>
-      <button class="cta d-big-btn" style="height:52px;font-size:16px;margin:10px 0 0" onclick="closeProModal();handleUpgrade('founders')" data-es="Únete al Club de Fundadores">Join the Founder's Club</button>
+      <button class="cta d-big-btn" style="height:52px;font-size:16px;margin:10px 0 0" onclick="closeProModal();handleUpgrade('founders')" data-es="Únete al Club de Fundadores · $30/mes">Join the Founder's Club · $30/mo</button>
+      <button class="cta d-big-btn" style="height:44px;font-size:15px;margin:8px 0 0;background:transparent;border:1px solid currentColor" onclick="closeProModal();handleUpgrade('founders_annual')" data-es="Pagar el año · $300/año">Pay for the year · $300/yr</button>
     </div>
     <div class="pro-modal-pricing">
       <div class="pro-modal-plan hero">
