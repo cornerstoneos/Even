@@ -1167,7 +1167,7 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
     <div class="topbar-right" style="display:flex;align-items:center;gap:10px">
       <span id="user-badge" style="display:none"></span>
       <button id="dashboard-topbar-btn" onclick="navigate('dashboard')" style="display:none;background:none;border:none;padding:5px;cursor:pointer;line-height:0;position:relative" title="Your jobs"><i data-lucide="folder" style="width:17px;height:17px;stroke:var(--gold)"></i><span id="req-dot" class="req-count" hidden></span></button>
-      <button id="gopro-topbar-btn" onclick="handleUpgrade('monthly')" style="display:none;background:linear-gradient(135deg,#FFB300,#e09900);border:none;color:#000;padding:5px 11px;border-radius:20px;font-size:10px;font-weight:700;cursor:pointer;font-family:'DM Mono',monospace;letter-spacing:.5px"><img src="assets/logo-hero.png" width="16" height="16" alt="" style="object-fit:contain;vertical-align:middle;margin-right:3px"> <span data-es="HAZTE PRO">GO PRO</span></button>
+      <button id="gopro-topbar-btn" onclick="goPro()" style="display:none;background:linear-gradient(135deg,#FFB300,#e09900);border:none;color:#000;padding:5px 11px;border-radius:20px;font-size:10px;font-weight:700;cursor:pointer;font-family:'DM Mono',monospace;letter-spacing:.5px"><img src="assets/logo-hero.png" width="16" height="16" alt="" style="object-fit:contain;vertical-align:middle;margin-right:3px"> <span data-es="HAZTE PRO">GO PRO</span></button>
       <button id="topbar-auth-btn" onclick="toggleAuthPanel()" style="background:var(--panel);border:1px solid var(--rim);color:var(--muted);padding:5px 10px;border-radius:6px;font-size:10px;cursor:pointer;font-family:'DM Mono',monospace;letter-spacing:.5px" data-es="INICIAR SESIÓN">SIGN IN</button>
       <div class="lang-toggle">
         <button class="lang-btn active" onclick="setLang('en',this)">EN</button>
@@ -1658,7 +1658,7 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
               <div style="font-size:11px;font-weight:700;color:var(--text-accent);font-family:'DM Mono',monospace;letter-spacing:.5px" data-es="¿MÁS TRABAJOS ESTA SEMANA?">MORE JOBS THIS WEEK?</div>
               <div id="upsell-sub" style="font-size:11px;color:var(--muted);margin-top:2px" data-es="Estimados ilimitados · $49/mes">Unlimited estimates · $49/mo</div>
             </div>
-            <button onclick="handleUpgrade('monthly')" style="background:var(--gold);border:none;color:#000;padding:8px 14px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:'DM Mono',monospace" data-es="Hazte Pro →">Go Pro →</button>
+            <button onclick="goPro()" style="background:var(--gold);border:none;color:#000;padding:8px 14px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:'DM Mono',monospace" data-es="Hazte Pro →">Go Pro →</button>
           </div>
 
       <!-- Desktop only: the download buttons move here (see placeEstimateDownloads). -->
@@ -4984,6 +4984,12 @@ function openProModal(title, desc, limitReached){
   document.getElementById('pro-feature-modal').classList.add('open');
   trackEvent('pro_modal_shown');
 }
+// GO PRO buttons (founder 2026-12-16): open the Pro window so the Founder's Club
+// ($30/mo, $300/yr) shows before the $49 and $490 plans, instead of jumping to $49.
+function goPro(){
+  const es=appLang==='es';
+  openProModal('Even Pro', es?'Estimados ilimitados, fotos y planos, tus propias tarifas.':'Unlimited estimates, photo and plan upload, your own rates.');
+}
 function closeProModal(){
   document.getElementById('pro-feature-modal').classList.remove('open');
 }
@@ -7419,7 +7425,7 @@ function renderRequests(){
         ${ready?`<button class="req-btn primary" onclick="openRequest('${r.id}','estimate')">${es?'ABRIR BORRADOR':'OPEN DRAFT'}</button>
           <button class="req-btn" onclick="openRequest('${r.id}','questions')">${es?'RESPONDER PREGUNTAS':'ANSWER QUESTIONS'}</button>`
         :`${['limit','failed'].includes(r.draft_status)&&!(r.draft_status==='limit'&&!isPro)?`<button class="req-btn primary" onclick="retryRequestDraft('${r.id}',this)">${es?'ARMAR BORRADOR':'BUILD DRAFT'}</button>`:''}
-          ${r.draft_status==='limit'&&!isPro?`<button class="req-btn primary" onclick="handleUpgrade('monthly')">${es?'HAZTE PRO':'GO PRO'}</button>`:''}
+          ${r.draft_status==='limit'&&!isPro?`<button class="req-btn primary" onclick="goPro()">${es?'HAZTE PRO':'GO PRO'}</button>`:''}
           ${['limit','failed','capped'].includes(r.draft_status)?`<button class="req-btn" onclick="openRequest('${r.id}','input')">${es?'ARMARLO YO':'BUILD IT MYSELF'}</button>`:''}`}
         ${r.status==='archived'?`<button class="req-btn" onclick="setRequestStatus('${r.id}','reviewed')">${es?'RESTAURAR':'RESTORE'}</button>`:`<button class="req-btn" onclick="setRequestStatus('${r.id}','archived')">${es?'ARCHIVAR':'ARCHIVE'}</button>`}
       </div>
@@ -7730,7 +7736,7 @@ async function loadDashboard(){
   _proOnly.forEach(id=>{ const el=document.getElementById(id); if(el) el.style.display=isPro?'':'none'; });
   if(!isPro){
     const le=document.getElementById('dashboard-list');
-    if(le) le.innerHTML=`<div style="text-align:center;padding:26px 16px;color:var(--muted);font-size:13px">${appLang==='es'?'Guardar trabajos y el historial de ofertas vienen con Pro.':'Saved jobs and bid history come with Pro.'}<div style="margin-top:12px"><button class="req-btn primary" onclick="handleUpgrade('monthly')">${appLang==='es'?'HAZTE PRO':'GO PRO'}</button></div></div>`;
+    if(le) le.innerHTML=`<div style="text-align:center;padding:26px 16px;color:var(--muted);font-size:13px">${appLang==='es'?'Guardar trabajos y el historial de ofertas vienen con Pro.':'Saved jobs and bid history come with Pro.'}<div style="margin-top:12px"><button class="req-btn primary" onclick="goPro()">${appLang==='es'?'HAZTE PRO':'GO PRO'}</button></div></div>`;
     return;
   }
   const listEl=document.getElementById('dashboard-list');
@@ -8076,7 +8082,7 @@ function renderBidBar(){
     bar.hidden=false;
     bar.innerHTML=`<div class="bid-head"><span class="d-k" style="margin:0">${es?'Historial de ofertas':'Bid history'}</span></div>
       <div class="bid-note">${es?'Guardar trabajos y revisar ofertas (Oferta 1, Oferta 2...) viene con Pro.':'Saving jobs and revising bids (Bid 1, Bid 2...) comes with Pro.'}</div>
-      <button class="bid-btn primary" onclick="handleUpgrade('monthly')">${es?'HAZTE PRO':'GO PRO'}</button>`;
+      <button class="bid-btn primary" onclick="goPro()">${es?'HAZTE PRO':'GO PRO'}</button>`;
     return;
   }
   const cur=job.bids.find(b=>b.id===window._currentEstimateId);
