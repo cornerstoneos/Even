@@ -51,7 +51,9 @@ const panel=html.slice(html.indexOf('<div id="topbar-auth-panel"'),html.indexOf(
 check('Google first, then email', panel.indexOf('signInWithGoogle()')<panel.indexOf('id="auth-email"'));
 check('plain words about the free account (EN/ES)', /Free account: \$\{more\} more estimates and PDF downloads\./.test(html)&&/Cuenta gratis: \$\{more\} estimados más/.test(html));
 check('"Create free account" button', /'Create free account'/.test(html)&&/'Crear cuenta gratis'/.test(html));
-check("Founder's Club card stays hidden until its Stripe link exists", /const FOUNDERS_LINK = '';/.test(html)&&/fc\.hidden=!FOUNDERS_LINK/.test(html));
+// Founder 2026-12-16: Founder's Club is live, first 10, $30/mo or $300/yr. The card still hides itself if the link is ever emptied.
+check("Founder's Club card hides itself when its Stripe link is empty", /fc\.hidden=!FOUNDERS_LINK/.test(html));
+check("Founder's Club live: monthly + annual links, both buttons, first 10 (EN/ES)", /const FOUNDERS_LINK = 'https:\/\/buy\.stripe\.com\//.test(html)&&/const FOUNDERS_ANNUAL_LINK = 'https:\/\/buy\.stripe\.com\//.test(html)&&/handleUpgrade\('founders'\)/.test(html)&&/handleUpgrade\('founders_annual'\)/.test(html)&&/first 10 contractors/.test(html)&&/primeros 10 contratistas/.test(html)&&!/first 30 contractors/.test(html));
 console.log('\n=== Dashboard (polish round 7) ===');
 const dash=html.slice(html.indexOf('<div class="screen" id="s-dashboard">'),html.indexOf('<div class="screen" id="s-dashboard">')+40000);
 check('"Your jobs" with 3 stats: won this month, avg margin, open bids', /Your jobs/.test(dash)&&/Won this month/.test(dash)&&/Avg margin/.test(dash)&&/Open bids/.test(dash));
