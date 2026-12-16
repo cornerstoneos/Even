@@ -1158,11 +1158,16 @@ app.get('/api/partner-prices', async (req, res) => {
 // RESEND_API_KEY and NOTIFY_FROM_EMAIL on Railway (even-os.com must be verified
 // in Resend first). No address is written in this public repo.
 const quoteEmailOn = () => process.env.QUOTE_EMAIL_ENABLED === '1' && !!process.env.RESEND_API_KEY && !!process.env.NOTIFY_FROM_EMAIL;
-async function sendEmail(to, subject, text) {
+// replyTo: 'founder' (default, Even's own reply address) or a specific address.
+// Mail to a contractor's client must never reply to Even (founder 2026-12-16:
+// the client's reply belongs to the contractor), so that call passes the
+// contractor's email, or null for no reply-to at all.
+async function sendEmail(to, subject, text, replyTo = 'founder') {
   if (!quoteEmailOn() || !to) return false;
+  const rt = replyTo === 'founder' ? (process.env.REPLY_TO_EMAIL || '') : (replyTo || '');
   try {
     const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.RESEND_API_KEY}` },
-      body: JSON.stringify({ from: process.env.NOTIFY_FROM_EMAIL, to: [to], subject, text, ...(process.env.REPLY_TO_EMAIL ? { reply_to: process.env.REPLY_TO_EMAIL } : {}) }) });
+      body: JSON.stringify({ from: process.env.NOTIFY_FROM_EMAIL, to: [to], subject, text, ...(rt ? { reply_to: rt } : {}) }) });
     if (!r.ok) logError('email', 'resend_' + r.status, null);
     return r.ok;
   } catch (e) { logError('email', e.message, null); return false; }
@@ -1226,14 +1231,15 @@ app.post('/api/quote-request', async (req, res) => {
   // After the answer: the homeowner never waits on the AI.
   if (!overCap) buildQuoteDraft(saved).catch(() => {});
   const es = row.lang === 'es';
+  const owner = ((await sbRest('GET', `users?id=eq.${page.user_id}&select=email,prefs`).catch(() => ({}))).data || [])[0] || null;
   sendEmail(row.email, es ? (page.company ? `Recibimos tu solicitud: ${page.company}` : 'Recibimos tu solicitud') : (page.company ? `We got your request: ${page.company}` : 'We got your request'),
-    es ? `Hola ${row.name},\n\n${page.company || 'El contratista'} recibió tu solicitud de estimado y te contactará pronto.${page.phone ? '\nTeléfono: ' + page.phone : ''}\n` : `Hi ${row.name},\n\n${page.company || 'The contractor'} got your estimate request and will be in touch soon.${page.phone ? '\nPhone: ' + page.phone : ''}\n`);
-  sbRest('GET', `users?id=eq.${page.user_id}&select=email,prefs`).then(r => {
-    const u = (r.data || [])[0]; if (!u) return;
+    es ? `Hola ${row.name},\n\n${page.company || 'El contratista'} recibió tu solicitud de estimado y te contactará pronto.${page.phone ? '\nTeléfono: ' + page.phone : ''}\n` : `Hi ${row.name},\n\n${page.company || 'The contractor'} got your estimate request and will be in touch soon.${page.phone ? '\nPhone: ' + page.phone : ''}\n`, owner?.email || null);
+  (async () => {
+    const u = owner; if (!u) return;
     const ces = (u.prefs || {}).lang === 'es';
     sendEmail(u.email, ces ? 'Nueva solicitud de estimado en Even' : 'New estimate request on Even',
       ces ? `${row.name} (${row.city}) te pidió un estimado. Tu borrador se está preparando.\nÁbrelo en https://even-os.com/?requests=1\n` : `${row.name} (${row.city}) asked you for an estimate. Your draft is being built.\nOpen it at https://even-os.com/?requests=1\n`);
-  }).catch(() => {});
+  })().catch(() => {});
 });
 
 // Contractor side: their own page (any signed-in account; drafts count toward
