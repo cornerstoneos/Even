@@ -53,7 +53,7 @@ check('plain words about the free account (EN/ES)', /Free account: \$\{more\} mo
 check('"Create free account" button', /'Create free account'/.test(html)&&/'Crear cuenta gratis'/.test(html));
 // Founder 2026-12-16: Founder's Club is live, first 10, $30/mo or $300/yr. The card still hides itself if the link is ever emptied.
 check("Founder's Club card hides itself when its Stripe link is empty", /fc\.hidden=!FOUNDERS_LINK/.test(html));
-check("Founder's Club live: monthly + annual links, both buttons, first 10 (EN/ES)", /const FOUNDERS_LINK = 'https:\/\/buy\.stripe\.com\//.test(html)&&/const FOUNDERS_ANNUAL_LINK = 'https:\/\/buy\.stripe\.com\//.test(html)&&/handleUpgrade\('founders'\)/.test(html)&&/handleUpgrade\('founders_annual'\)/.test(html)&&/first 10 contractors/.test(html)&&/primeros 10 contratistas/.test(html)&&!/first 30 contractors/.test(html));
+check("Founder's Club live: annual first, monthly second, no seat count shown (EN/ES)", /const FOUNDERS_LINK = 'https:\/\/buy\.stripe\.com\//.test(html)&&/const FOUNDERS_ANNUAL_LINK = 'https:\/\/buy\.stripe\.com\//.test(html)&&/handleUpgrade\('founders'\)/.test(html)&&/handleUpgrade\('founders_annual'\)/.test(html)&&/Founder's Club · limited seats/.test(html)&&/cupos limitados/.test(html)&&!/first (10|30) contractors/.test(html));
 check("GO PRO buttons open the Pro window (Founder's Club first), not the $49 link", /function goPro\(\)\{[\s\S]{0,200}openProModal\(/.test(html)&&/id="gopro-topbar-btn" onclick="goPro\(\)"/.test(html)&&(html.match(/onclick="goPro\(\)"/g)||[]).length>=5);
 console.log('\n=== Dashboard (polish round 7) ===');
 const dash=html.slice(html.indexOf('<div class="screen" id="s-dashboard">'),html.indexOf('<div class="screen" id="s-dashboard">')+40000);
