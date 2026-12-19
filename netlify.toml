@@ -1,3 +1,9 @@
+# Skip the even-os.com build when a push only touches files this site never serves
+# (founder 12/16: every Netlify build costs ~15 credits). git diff --quiet exits 0
+# (skip) when nothing outside these paths changed. Railway runs server.js and lib/.
+[build]
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)marketing' ':(exclude)tests' ':(exclude).github' ':(exclude)data-pipeline' ':(exclude)server.js' ':(exclude)lib' ':(exclude)nixpacks.toml' ':(exclude)*.md'"
+
 [functions]
   directory = "netlify/functions"
 

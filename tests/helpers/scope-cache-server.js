@@ -105,6 +105,11 @@ globalThis.fetch = async (url, opts = {}) => {
       // Win-back list (winback.test.js): not Pro, has an email, not unsubscribed.
       return json(Object.entries(t).map(([k, v]) => ({ id: k, ...v })).filter(r => !r.is_pro && r.email && !r.email_unsub && (!u.searchParams.get('id') || u.searchParams.get('id') === 'eq.' + r.id)));
     }
+    if (m === 'GET' && !id && u.searchParams.get('email')) {
+      // Stripe webhook email match (access.test.js): payment link with no account id.
+      const em = u.searchParams.get('email').replace(/^eq\./, '');
+      return json(Object.entries(t).filter(([, v]) => v.email === em).map(([k, v]) => ({ id: k, ...v })));
+    }
     if (m === 'GET') return json(t[id] ? [t[id]] : []);
     if (m === 'POST') { const b = JSON.parse(opts.body); if (!t[b.id]) t[b.id] = { estimate_count: 0, is_pro: b.id === USERS['tok-pro'].id }; save(d); return new Response('', { status: 201 }); }
     if (m === 'PATCH' && u.searchParams.get('winback_count')) {

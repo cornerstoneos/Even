@@ -103,6 +103,10 @@ check('Home: tasks, tonight, decide and content show only for the owner', /owner
 check('Home: Done clears an item and logs it; answers are saved on the question', /v\.cleared = v\.cleared \|\| \[\]/.test(adm)&&/q\.answer = a\.dataset\.v/.test(adm));
 check('Home: market map has all 46 markets, 3 South Florida', (()=>{const t=root('admin/usmap.js');const m=JSON.parse(t.slice(t.indexOf('=')+1).trim().replace(/;$/,''));return m.dots.length===46&&m.dots.filter(d=>d.g==='sf').length===3;})());
 check('Home: role read from crm_members, unknown = rep', /from\('crm_members'\)\.select\('role'\)/.test(adm)&&/\|\| 'rep'/.test(adm));
+// Call card (founder 12/16): one tap = one save, plus a typed note
+check('outcome tap locks the whole row while saving and skips a repeat within 60s', /SAVING\.add\(k\); row\.forEach\(b => b\.disabled = true\)/.test(adm)&&/Date\.now\(\) - last < 60000/.test(adm)&&/finally \{\s*SAVING\.delete\(k\)/.test(adm));
+check('typed note box saves with the outcome (joined with the quick note)', /class="tnote"/.test(adm)&&/note = \[note, typed\]\.filter\(Boolean\)\.join/.test(adm));
+check('a failed save returns false so it is not marked as saved', /if \(error\) \{ fail\(error\); return false; \}/.test(adm));
 
 console.log(`\n──────────────\n${pass} passed, ${fail} failed\n`);
 process.exit(fail?1:0);

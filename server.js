@@ -303,8 +303,16 @@ app.post('/webhook/stripe', express.raw({ type: 'application/json' }), async (re
   try {
     if (event.type === 'checkout.session.completed') {
       const session = event.data.object;
-      const userId = session.client_reference_id;
+      let userId = session.client_reference_id;
       const customerId = session.customer;
+      // A payment link sent by text or email (founder 12/16) has no account id on it.
+      // Match the account by the email typed at checkout instead.
+      if (!userId || userId === 'guest') {
+        const email = String(session.customer_details?.email || session.customer_email || '').trim().toLowerCase();
+        const row = email ? await supabaseFind('users', { email }, 'id') : null;
+        userId = row?.id || null;
+        if (!userId) logError('stripe_webhook', 'paid_without_account', { stage: 'match', hasEmail: !!email });
+      }
       if (userId && userId !== 'guest') {
         await supabaseUpdate('users', { id: userId }, { is_pro: true, stripe_customer_id: customerId });
         console.log(`Pro activated: user=${userId} customer=${customerId}`);
@@ -1183,7 +1191,7 @@ function quoteIpOk(ipHash) {
 }
 async function pageBySlug(slug) {
   if (!SLUG_RE.test(slug)) return null;
-  const r = await sbRest('GET', `contractor_pages?slug=eq.${slug}&active=eq.true&select=user_id,slug,company,phone,logo_url,trades`);
+  const r = await sbRest('GET', `contractor_pages?slug=eq.${slug}&active=eq.true&select=user_id,slug,company,phone,logo_url,trades,thanks_msg`);
   return (r.data || [])[0] || null;
 }
 
@@ -1193,7 +1201,7 @@ app.get('/api/q/:slug', async (req, res) => {
   if (!U.rateOk(ident.ipHash, 'page')) return res.status(429).json({ error: { code: 'rate_limited' } });
   const page = await pageBySlug(String(req.params.slug || '').toLowerCase());
   if (!page) return res.status(404).json({ error: { code: 'not_found' } });
-  res.json({ slug: page.slug, company: page.company || '', phone: page.phone || '', logo: page.logo_url || '', trades: (page.trades || []).filter(t => QUOTE_TRADES.includes(t)) });
+  res.json({ slug: page.slug, company: page.company || '', phone: page.phone || '', logo: page.logo_url || '', thanks: page.thanks_msg || '', trades: (page.trades || []).filter(t => QUOTE_TRADES.includes(t)) });
 });
 
 app.post('/api/quote-request', async (req, res) => {
@@ -1233,7 +1241,7 @@ app.post('/api/quote-request', async (req, res) => {
   const es = row.lang === 'es';
   const owner = ((await sbRest('GET', `users?id=eq.${page.user_id}&select=email,prefs`).catch(() => ({}))).data || [])[0] || null;
   sendEmail(row.email, es ? (page.company ? `Recibimos tu solicitud: ${page.company}` : 'Recibimos tu solicitud') : (page.company ? `We got your request: ${page.company}` : 'We got your request'),
-    es ? `Hola ${row.name},\n\n${page.company || 'El contratista'} recibió tu solicitud de estimado y te contactará pronto.${page.phone ? '\nTeléfono: ' + page.phone : ''}\n` : `Hi ${row.name},\n\n${page.company || 'The contractor'} got your estimate request and will be in touch soon.${page.phone ? '\nPhone: ' + page.phone : ''}\n`, owner?.email || null);
+    es ? `Hola ${row.name},\n\n${page.company || 'El contratista'} recibió tu solicitud de estimado y te contactará pronto.${page.thanks_msg ? '\n\n' + page.thanks_msg : ''}${page.phone ? '\nTeléfono: ' + page.phone : ''}\n` : `Hi ${row.name},\n\n${page.company || 'The contractor'} got your estimate request and will be in touch soon.${page.thanks_msg ? '\n\n' + page.thanks_msg : ''}${page.phone ? '\nPhone: ' + page.phone : ''}\n`, owner?.email || null);
   (async () => {
     const u = owner; if (!u) return;
     const ces = (u.prefs || {}).lang === 'es';
@@ -1252,7 +1260,7 @@ async function signedInUser(req, res) {
 }
 app.get('/api/my-page', async (req, res) => {
   const ident = await signedInUser(req, res); if (!ident) return;
-  const r = await sbRest('GET', `contractor_pages?user_id=eq.${ident.user.id}&select=slug,company,phone,logo_url,trades,active`);
+  const r = await sbRest('GET', `contractor_pages?user_id=eq.${ident.user.id}&select=slug,company,phone,logo_url,trades,active,thanks_msg`);
   res.json({ page: (r.data || [])[0] || null, emailOn: quoteEmailOn() });
 });
 app.put('/api/my-page', async (req, res) => {
@@ -1267,6 +1275,9 @@ app.put('/api/my-page', async (req, res) => {
   const u = ((await sbRest('GET', `users?id=eq.${ident.user.id}&select=logo_url`)).data || [])[0] || {};
   const row = { user_id: ident.user.id, slug, company: clip(b.company, 120), phone: clip(b.phone, 40), logo_url: u.logo_url || null,
     trades: trades.length ? trades : ['General Contractor'], active: b.active !== false, updated_at: new Date().toISOString() };
+  // The contractor's own thank-you line (founder 12/16). Only sent by the settings card; the
+  // background company/phone sync leaves it out so it is never wiped.
+  if (b.thanks_msg !== undefined) row.thanks_msg = clipText(b.thanks_msg, 300) || null;
   const r = await sbRest('POST', 'contractor_pages?on_conflict=user_id', row, 'resolution=merge-duplicates,return=representation');
   if (!r.ok) {
     if (r.status === 409 || /duplicate|unique/i.test(JSON.stringify(r.data || ''))) return res.status(409).json({ error: { code: 'slug_taken' } });
@@ -1274,7 +1285,7 @@ app.put('/api/my-page', async (req, res) => {
     return res.status(500).json({ error: { code: 'unavailable' } });
   }
   const p = r.data[0];
-  res.json({ page: { slug: p.slug, company: p.company, phone: p.phone, logo_url: p.logo_url, trades: p.trades, active: p.active } });
+  res.json({ page: { slug: p.slug, company: p.company, phone: p.phone, logo_url: p.logo_url, trades: p.trades, active: p.active, thanks_msg: p.thanks_msg || '' } });
 });
 // Retry a draft that failed (server restart, limit since lifted). Own rows only.
 app.post('/api/quote-requests/:id/draft', async (req, res) => {

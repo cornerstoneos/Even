@@ -41,6 +41,7 @@ button.b,.b{background:var(--l2);color:var(--white);border:1px solid var(--rim);
 button.b.gold,a.b.gold{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
 button.b.sm{padding:6px 8px;font-size:12.5px}
 button.b.sel{border-color:var(--gold);color:var(--gold)}
+button.b:disabled{opacity:.45;cursor:default}button.b.saving{opacity:1;border-color:var(--gold);color:var(--gold)}
 .oc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 .oc button{padding:10px 2px;font-size:12.5px}
 .oc .pos{border-color:#2f5d45}.oc .neg{border-color:#5d2f2f}
@@ -299,7 +300,7 @@ async function logTouch({ lead_id = null, supply_house_id = null, channel, outco
   const t = today();
   const next_follow_up = follow === undefined ? CRM.defaultFollowUp(outcome, t) : follow;
   const { data, error } = await sb.from('crm_touches').insert({ lead_id, supply_house_id, channel, outcome, note, next_follow_up, touch_date: t }).select().single();
-  if (error) return fail(error);
+  if (error) { fail(error); return false; }
   // Older touches on the same lead/supply house are handled once a newer one is logged.
   const prev = S.touches.filter(x => (lead_id && x.lead_id === lead_id) || (supply_house_id && x.supply_house_id === supply_house_id));
   if (prev.some(x => !x.done)) {
@@ -325,7 +326,8 @@ async function logTouch({ lead_id = null, supply_house_id = null, channel, outco
 function logPanel(key, channels, defChannel) {
   return `<div class="row lp" data-k="${key}">
     ${channels.map(c => `<button class="b sm ch${c === defChannel ? ' sel' : ''}" data-ch="${c}">${CRM.CHANNEL_LABEL[c]}</button>`).join('')}
-    <select class="note"><option value="">Note (optional)</option>${opts(CRM.NOTE_PRESETS)}<option value="__other">Other...</option></select>
+    <select class="note"><option value="">Quick note</option>${opts(CRM.NOTE_PRESETS)}<option value="__other">Other...</option></select>
+    <input class="tnote" type="text" maxlength="300" placeholder="Type a note (who, when to call back...)" style="flex:1 1 220px;min-width:160px">
     <select class="fu"><option value="auto">Follow-up: auto</option><option value="1">+1 day</option><option value="3">+3 days</option><option value="7">+7 days</option><option value="14">+14 days</option><option value="none">No follow-up</option></select>
   </div>
   <div class="oc" data-k="${key}">${CRM.OUTCOMES.map(o => `<button class="b ${['yes', 'appointment', 'sale'].includes(o) ? 'pos' : o === 'not interested' ? 'neg' : ''}" data-oc="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
@@ -338,14 +340,29 @@ document.addEventListener('click', async e => {
   const k = oc.parentNode.dataset.k, lp = oc.parentNode.previousElementSibling; // the panel right above these buttons
   const channel = lp.querySelector('.ch.sel')?.dataset.ch;
   if (!channel) return toast('Pick a channel first');
+  // One tap = one save (founder 12/16: the save is slow, a second tap logged the call twice).
+  // Lock the whole outcome row at once, and ignore a repeat of the same lead + outcome within 60s.
+  if (SAVING.has(k)) return;
+  const dupKey = k + '|' + oc.dataset.oc, last = RECENT.get(dupKey);
+  if (last && Date.now() - last < 60000) return toast('Already saved');
   let note = lp.querySelector('.note').value;
   if (note === '__other') { note = prompt('Note'); if (note == null) return; }
+  const typed = (lp.querySelector('.tnote')?.value || '').trim();
+  note = [note, typed].filter(Boolean).join(' · ');
   const fu = lp.querySelector('.fu').value;
   const follow = fu === 'auto' ? undefined : fu === 'none' ? null : CRM.addDays(today(), Number(fu));
   const [kind, id] = k.split(':');
-  oc.disabled = true;
-  await logTouch({ lead_id: kind === 'L' ? id : null, supply_house_id: kind === 'V' ? id : null, channel, outcome: oc.dataset.oc, note: note || null, follow });
+  const row = oc.parentNode.querySelectorAll('button');
+  SAVING.add(k); row.forEach(b => b.disabled = true); oc.classList.add('saving'); toast('Saving...');
+  try {
+    const ok = await logTouch({ lead_id: kind === 'L' ? id : null, supply_house_id: kind === 'V' ? id : null, channel, outcome: oc.dataset.oc, note: note || null, follow });
+    if (ok !== false) RECENT.set(dupKey, Date.now());
+  } finally {
+    SAVING.delete(k);
+    if (oc.isConnected) { row.forEach(b => b.disabled = false); oc.classList.remove('saving'); }
+  }
 });
+const SAVING = new Set(), RECENT = new Map();
 
 // ---------- render ----------
 function renderAll() { renderHome(); renderToday(); renderScript(); renderLeads(); renderSupply(); renderMoney(); renderStats(); }

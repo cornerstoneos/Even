@@ -6373,6 +6373,8 @@ async function submitDataTrade(){
             <div class="link-slug-row"><span class="link-prefix">even-os.com/q/</span><input id="link-slug" class="finput" maxlength="40" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="your-company" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9-]/g,'')"></div>
             <label class="link-label" data-es="Tipos de trabajo que el cliente puede elegir">Work types the client can pick</label>
             <div id="link-trades" class="link-trades"></div>
+            <label class="link-label" for="link-thanks" data-es="Tu mensaje de gracias (opcional)">Your thank-you message (optional)</label>
+            <textarea id="link-thanks" class="finput" maxlength="300" rows="2" style="width:100%;resize:vertical" placeholder="We'll call you within 24 hours."></textarea>
             <label class="link-switch"><input type="checkbox" id="link-active" checked> <span data-es="Enlace activo">Link is on</span></label>
             <div class="link-actions">
               <button class="link-btn primary" onclick="saveQuoteLink()" id="link-save-btn" data-es="GUARDAR">SAVE</button>
@@ -7313,6 +7315,8 @@ function renderQuoteLinkCard(){
   const prev=tw.querySelectorAll('input').length?new Set([...tw.querySelectorAll('input:checked')].map(i=>i.value)):picked;
   tw.innerHTML=QL_TRADES.map(t=>`<label><input type="checkbox" value="${t}"${prev.has(t)?' checked':''}> ${escapeHtml(tradeLabel(t,appLang))}</label>`).join('');
   document.getElementById('link-active').checked=p?p.active!==false:true;
+  const th=document.getElementById('link-thanks'); if(th&&document.activeElement!==th) th.value=p?(p.thanks_msg||''):th.value;
+  if(th) th.placeholder=es?'Te llamamos en menos de 24 horas.':"We'll call you within 24 hours.";
   const on=!!(p&&p.active!==false);
   document.getElementById('link-state-tag').textContent=p?(on?(es?'Activo':'On'):(es?'Apagado':'Off')):(es?'Sin configurar':'Not set up');
   document.getElementById('link-sum').textContent=p?`even-os.com/q/${p.slug}${on?'':(es?' (apagado)':' (off)')}`:(es?'El cliente pide un estimado, tú recibes un borrador':'Clients request a quote, you get a draft');
@@ -7331,7 +7335,7 @@ async function saveQuoteLink(){
   if(!biz.company){ st.textContent=es?'Agrega el nombre de tu negocio en Tu negocio para que el cliente vea quién eres.':'Add your company name under Your business so the client sees who you are.'; }
   btn.disabled=true;
   try{
-    const r=await fetch(`${API_ORIGIN}/api/my-page`,{method:'PUT',headers:await apiHeaders(),body:JSON.stringify({slug,trades,active:document.getElementById('link-active').checked,company:biz.company||'',phone:biz.phone||''})});
+    const r=await fetch(`${API_ORIGIN}/api/my-page`,{method:'PUT',headers:await apiHeaders(),body:JSON.stringify({slug,trades,active:document.getElementById('link-active').checked,company:biz.company||'',phone:biz.phone||'',thanks_msg:(document.getElementById('link-thanks')?.value||'').trim()})});
     const d=await r.json().catch(()=>({}));
     if(!r.ok){ st.textContent=d.error?.code==='slug_taken'?(es?'Ese enlace ya está tomado. Prueba otro.':'That link is taken. Try another one.'):(es?'No se pudo guardar. Intenta de nuevo.':"Couldn't save. Try again."); return; }
     window._myPage=d.page; renderQuoteLinkCard();

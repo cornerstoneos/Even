@@ -99,6 +99,7 @@ button.send:disabled{opacity:.55;cursor:default}
       <div class="tick">&#10003;</div>
       <h1 data-t="doneTitle"></h1>
       <div class="lead" id="done-text" style="margin:8px 0 0"></div>
+      <div class="lead" id="done-msg" style="margin:10px 0 0" hidden></div>
     </div>
   </div>
 
@@ -191,6 +192,8 @@ async function send(ev){
     const d=await r.json().catch(()=>({}));
     if(!r.ok) throw Object.assign(new Error('x'),{codes:d.error?.fields||d.error?.code||'other'});
     $('qf').hidden=true; $('done').hidden=false; $('done-text').textContent=TEXT[lang].doneText(page.company);
+    // The contractor's own line (founder 12/16), shown as plain text.
+    if(page.thanks){ $('done-msg').textContent=page.thanks; $('done-msg').hidden=false; }
     window.scrollTo({top:0});
   }catch(e){ showErr(e.codes||'other'); }
   finally{ btn.disabled=false; btn.textContent=TEXT[lang].send; }

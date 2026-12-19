@@ -148,8 +148,11 @@ const waitDraft=async(pred,ms=8000)=>{const t=Date.now();while(Date.now()-t<ms){
   check('saved margins and language travel with the account (used by drafts)', /oh: sliderVals\.oh, profit: sliderVals\.profit, cushion: sliderVals\.cushion/.test(html)&&/lang: appLang/.test(html));
   check('the inbox reads only through RLS with the signed-in session (no service key in the page)', !/service_role|SUPABASE_SERVICE/.test(html));
   const sjs=fs.readFileSync(path.join(root,'server.js'),'utf8');
-  check("client's request email replies to the contractor, never to Even's founder address (12/16)", /async function sendEmail\(to, subject, text, replyTo = 'founder'\)/.test(sjs)&&/will be in touch soon\.\$\{page\.phone[^`]*`, owner\?\.email \|\| null\)/.test(sjs));
+  check("client's request email replies to the contractor, never to Even's founder address (12/16)", /async function sendEmail\(to, subject, text, replyTo = 'founder'\)/.test(sjs)&&/will be in touch soon\.[^`]*`, owner\?\.email \|\| null\)/.test(sjs));
   check('no dangling colon in the client subject when there is no company name', /page\.company \? `We got your request: \$\{page\.company\}` : 'We got your request'/.test(sjs));
+  const qh=fs.readFileSync(path.join(root,'q.html'),'utf8');
+  check("contractor's own thank-you message: saved from settings, shown on the Got it page and in the client email (12/16)", /id="link-thanks"/.test(html)&&/thanks_msg:\(document\.getElementById\('link-thanks'\)/.test(html)&&/if\(page\.thanks\)\{ \$\('done-msg'\)\.textContent=page\.thanks/.test(qh)&&/page\.thanks_msg \? '\\n\\n' \+ page\.thanks_msg : ''/.test(sjs));
+  check('the background company/phone sync never wipes the message (only sent when present)', /if \(b\.thanks_msg !== undefined\) row\.thanks_msg = clipText\(b\.thanks_msg, 300\)/.test(sjs));
   }finally{ srv.kill(); }
   console.log(`\n──────────────\n${pass} passed, ${fail} failed`);
   process.exit(fail?1:0);

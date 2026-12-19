@@ -142,6 +142,16 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await sleep(200);
     check('pro_started from a signed Stripe webhook', good.status===200&&(db().__events||[]).some(e=>e.event==='pro_started'&&e.user_id===uid), good.status+' '+JSON.stringify((db().__events||[]).slice(-3)));
     check('and the account is Pro (set by the server, not the browser)', db().__users[uid].is_pro===true, JSON.stringify(db().__users[uid]));
+    // Founder 12/16: a payment link sent by text has no account id; match by the checkout email.
+    const uid2='22222222-2222-2222-2222-222222222222';
+    { const d=db(); d.__users=d.__users||{}; d.__users[uid2]={estimate_count:0,is_pro:false,email:'linkbuyer@example.com'}; require('fs').writeFileSync(DB,JSON.stringify(d)); }
+    await sleep(100);
+    const p2=JSON.stringify({type:'checkout.session.completed',data:{object:{customer:'cus_link',customer_details:{email:'LinkBuyer@Example.com'}}}});
+    const ts2=Math.floor(Date.now()/1000);
+    const sig2=crypto.createHmac('sha256','whsec_test').update(`${ts2}.${p2}`,'utf8').digest('hex');
+    const r2=await fetch(`http://localhost:${port}/webhook/stripe`,{method:'POST',headers:{'content-type':'application/json','stripe-signature':`t=${ts2},v1=${sig2}`},body:p2});
+    await sleep(250);
+    check('a payment link with no account id turns Pro by the checkout email (any case)', r2.status===200&&db().__users[uid2].is_pro===true&&db().__users[uid2].stripe_customer_id==='cus_link', JSON.stringify(db().__users[uid2]));
   }
 
   console.log('\n=== (8) funnel events ===');
