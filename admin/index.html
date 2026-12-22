@@ -453,7 +453,9 @@ function renderHome() {
 }
 
 function leadHead(l) {
-  const handles = [l.ig && `IG @${esc(l.ig)}`, l.fb && `FB ${esc(l.fb)}`, l.tiktok && `TT @${esc(l.tiktok)}`].filter(Boolean).join(' · ');
+  const soc = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener" style="color:#4aa3ff">${esc(t)}</a>`;
+  const web = (h, base) => /^https?:\/\//i.test(h) ? h : base + String(h).replace(/^@/, '');
+  const handles = [l.ig && soc(web(l.ig, 'https://www.instagram.com/'), 'Instagram'), l.fb && soc(web(l.fb, 'https://www.facebook.com/'), 'Facebook'), l.tiktok && soc(web(l.tiktok, 'https://www.tiktok.com/@'), 'TikTok')].filter(Boolean).join(' · ');
   const tel = (l.phone || '').match(/\(?\d{3}\)?[\s.-]*\d{3}[\s.-]*\d{4}/);
   return `<div class="row"><span class="nm grow">${esc(l.business)} <span class="muted">${esc(l.id)}</span></span><span class="pill">${CRM.isTruck(l) ? 'Truck' : 'List'}</span><span class="pill g">${esc(l.stage)}</span></div>
     <div class="muted">${esc([l.trade, l.city, l.county].filter(Boolean).join(' · '))}${handles ? ' · ' + handles : ''}</div>
