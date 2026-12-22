@@ -1,0 +1,83 @@
+// QXO account connection (lib/qxo.js + server.js routes), QXO itself faked.
+// Response shapes copied from developers.qxo.com reference, 2026-12-22.
+const crypto=require('crypto'),fs=require('fs'),path=require('path');
+const {createQxo,cleanPrices}=require('../lib/qxo');
+let pass=0,fail=0;
+const check=(n,c,d)=>{c?(pass++,console.log(`  PASS  ${n}`)):(fail++,console.log(`  FAIL  ${n}\n         ${d}`))};
+const code=async p=>{try{await p;return 'ok';}catch(e){return e.code||e.message;}};
+const A='11111111-1111-1111-1111-111111111111',B='22222222-2222-2222-2222-222222222222';
+const J=(b,s=200)=>new Response(JSON.stringify(b),{status:s});
+function rig(over={}){
+  let t=1e12,n=0; const db={},log=[]; const q={tokenDown:false,refreshDead:false,api:[],pricing:null,accounts:null,...over};
+  const store={get:async u=>db[u]?{...db[u]}:null,put:async(u,f)=>{db[u]={...(db[u]||{}),...f};},del:async u=>{delete db[u];}};
+  const fetch=async(url,o={})=>{
+    url=String(url); const body=new URLSearchParams(o.body||''); log.push({url,body,auth:(o.headers||{}).Authorization});
+    if(url.endsWith('/token')){
+      if(q.tokenDown) return J({error:'server_error'},503);
+      if(body.get('grant_type')==='refresh_token'){ await new Promise(r=>setTimeout(r,15)); if(q.refreshDead||body.get('refresh_token')!=='R'+n) return J({error:'invalid_grant'},400); }
+      n++; return J({access_token:'A'+n,refresh_token:'R'+n,expires_in:1800});
+    }
+    if(url.endsWith('/userinfo')) return J({commercetools_id:'prof-1'});
+    if(url.includes('/accounts?')) return J({accounts:q.accounts||[{accountLegacyId:'280381',accountName:'Test Co',accountEnabled:true,isAccountClosed:false,accountViewPrices:true,branch:{branchName:'DENVER HUB BRANCH',address:{state:'CO'}}}]});
+    if(url.includes('/pricing?')){ if(q.api.length) return J({},q.api.shift()); return J(q.pricing||{success:true,result:{priceInfo:{'39596':{EA:199.21},'250315':{PC:0},'334229':{BAG:83.33}},unavailableSkuList:['334229','250315']},messages:null}); }
+    return new Response('',{status:200});
+  };
+  const Q=createQxo({clientId:'cid',redirectUri:'https://srv/cb',env:'uat',secret:'s3cret',store,fetch,now:()=>t});
+  const signIn=async u=>{ const url=new URL(Q.start(u)); const tk=await Q.callback({code:'c',state:url.searchParams.get('state')}); return Q.finish(u,tk); };
+  return {Q,db,log,q,signIn,tick:ms=>{t+=ms;}};
+}
+(async()=>{
+  console.log('\n=== sign-in ===');
+  { const r=rig(), u=new URL(r.Q.start(A)), p=u.searchParams;
+    check('goes to the QXO test realm with PKCE and offline_access', u.href.startsWith('https://identity-uat.qxo.digital/realms/becnus/')&&p.get('code_challenge_method')==='S256'&&p.get('scope')==='openid offline_access'&&p.get('redirect_uri')==='https://srv/cb', u.href);
+    const tk=await r.Q.callback({code:'c',state:p.get('state')});
+    const v=r.log[0].body.get('code_verifier');
+    check('the verifier sent later matches the challenge sent first', crypto.createHash('sha256').update(v).digest('base64url')===p.get('code_challenge'), v);
+    check('nothing is connected until the Even user confirms', !r.db[A], JSON.stringify(r.db));
+    check('a different Even account cannot finish it', await code(r.Q.finish(B,tk))==='wrong_account'&&!r.db[A]&&!r.db[B], '');
+    check('and the ticket is burned by the attempt', await code(r.Q.finish(A,tk))==='expired', '');
+    check('a sign-in answer cannot be replayed', await code(r.Q.callback({code:'c',state:p.get('state')}))==='expired', '');
+  }
+  { const r=rig(), s=new URL(r.Q.start(A)).searchParams.get('state'); r.tick(11*60000); check('a sign-in left open 10+ minutes expires', await code(r.Q.callback({code:'c',state:s}))==='expired',''); }
+  { const r=rig(), d=await r.signIn(A);
+    check('one account is picked on its own', d.account_id==='280381'&&d.accounts[0].branch==='DENVER HUB BRANCH', JSON.stringify(d));
+    check('tokens are encrypted at rest', !/A1|R1/.test(Buffer.from(r.db[A].tokens.split('.')[2],'base64url').toString('latin1')), r.db[A].tokens);
+    check('status never carries a token', !/token|A1|R1/.test(JSON.stringify(await r.Q.status(A))), '');
+    r.db[B]={...r.db[A]};
+    check("another user's token row will not open", await code(r.Q.prices(B,[{item:'39596'}]))==='reconnect', '');
+  }
+  { const two=['111','222'].map(id=>({accountLegacyId:id,accountEnabled:true,isAccountClosed:false,branch:{}})); const r=rig({accounts:[...two,{accountLegacyId:'333',isAccountClosed:true}]}); const d=await r.signIn(A);
+    check('two accounts: the contractor picks, closed ones are hidden', d.account_id===null&&d.accounts.length===2&&await code(r.Q.prices(A,[{item:'1'}]))==='pick_account', JSON.stringify(d));
+    check("an account that isn't theirs is refused", await code(r.Q.pickAccount(A,'999'))==='bad_account', '');
+    await r.Q.pickAccount(A,'222'); await r.Q.prices(A,[{item:'39596'}]); check('the picked account is the one priced', /accountId=222/.test(r.log.at(-1).url), r.log.at(-1).url);
+  }
+  console.log('\n=== prices ===');
+  { const r=rig(); await r.signIn(A); const p=await r.Q.prices(A,[{item:'39596',uom:'ea'},{item:'250315'},{item:'334229'},{item:'bad item!'}]);
+    check('the whole list goes in one request', r.log.filter(x=>x.url.includes('/pricing')).length===1&&decodeURIComponent(r.log.at(-1).url).includes('skuIds=39596:EA,250315,334229'), r.log.at(-1).url);
+    check('a price of 0 is no price, never free', !p['250315']&&p['39596'].EA.price===199.21, JSON.stringify(p));
+    check('out of stock is marked, price kept', p['334229'].BAG.inStock===false&&p['39596'].EA.inStock===true, JSON.stringify(p));
+    check('no price is saved anywhere', !/199|83\.33/.test(JSON.stringify(r.db)), '');
+  }
+  { const r=rig({pricing:{success:false,result:null,messages:[{code:4002}]}}); await r.signIn(A); check('nothing priced comes back empty, not an error', JSON.stringify(await r.Q.prices(A,[{item:'1'}]))==='{}', ''); }
+  { const r=rig(); await r.signIn(A); r.q.api=[429]; const n=r.log.length; check('429 backs off: no instant retry', await code(r.Q.prices(A,[{item:'1'}]))==='slow_down'&&r.log.length===n+1, ''); }
+  check('empty result is safe', JSON.stringify(cleanPrices(null))==='{}', '');
+  console.log('\n=== staying signed in ===');
+  { const r=rig(); await r.signIn(A); r.tick(29.5*60000);
+    await Promise.all([1,2,3].map(()=>r.Q.prices(A,[{item:'39596'}])));
+    check('three calls at once refresh only once', r.log.filter(x=>x.body.get('grant_type')==='refresh_token').length===1, '');
+    r.tick(29.5*60000); check('the newest refresh token is the one used next', await code(r.Q.prices(A,[{item:'39596'}]))==='ok', '');
+  }
+  { const r=rig(); await r.signIn(A); r.q.api=[401]; check('a 401 refreshes and retries once', await code(r.Q.prices(A,[{item:'39596'}]))==='ok', ''); r.q.api=[401,401]; check('twice is an error, not a loop', await code(r.Q.prices(A,[{item:'39596'}]))==='qxo_unavailable', ''); }
+  { const r=rig(); await r.signIn(A); r.tick(40*60000); r.q.tokenDown=true; check('QXO being down does not disconnect anyone', await code(r.Q.prices(A,[{item:'1'}]))==='qxo_unavailable'&&!!r.db[A], '');
+    r.q.tokenDown=false; r.q.refreshDead=true; check('a sign-in QXO ended asks to reconnect', await code(r.Q.prices(A,[{item:'1'}]))==='reconnect'&&!r.db[A], ''); }
+  { const r=rig(); await r.signIn(A); await r.Q.disconnect(A); check('disconnect deletes ours and revokes at QXO', !r.db[A]&&/\/revoke$/.test(r.log.at(-1).url), ''); }
+  check('off without a client id', createQxo({redirectUri:'x',secret:'s'}).on===false, '');
+  console.log('\n=== wiring ===');
+  const srv=fs.readFileSync(path.join(__dirname,'..','server.js'),'utf8'),html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+  check('internal accounts only until QXO approves us', /u\.is_internal === true/.test(srv)&&(srv.match(/api\/suppliers\/qxo[^\n]*qxoRoute/g)||[]).length===6, (srv.match(/api\/suppliers\/qxo[^\n]*qxoRoute/g)||[]).length);
+  check('the app finishes a sign-in on return, card hidden by default', /qxoReturn\(\);/.test(html)&&/id="qxo-card" hidden/.test(html), '');
+  // Whole rolls and bundles on the list (founder's 12/22 run showed 2.2 rolls). QXO refuses fractions too.
+  const wq=new Function(html.slice(html.indexOf('const WHOLE_UNITS='),html.indexOf('function buildMaterialList('))+';return wholeQty;')();
+  check('counted items round up, measured ones keep their decimals', wq(2.2,'per roll')===3&&wq(5.5,'bundle (33.33 sf)')===6&&wq(66,'ea')===66&&wq(3.0000000001,'ea')===3&&wq(2.5,'cu yd')===2.5&&wq(120.4,'lf')===120.4&&wq(1.5,'gal')===1.5&&wq(2.5,'each/ft')===2.5, [wq(2.2,'per roll'),wq(5.5,'bundle (33.33 sf)'),wq(2.5,'cu yd'),wq(2.5,'each/ft')].join());
+  console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail?1:0);
+})().catch(e=>{console.error(e);process.exit(1);});

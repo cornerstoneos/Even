@@ -1515,6 +1515,76 @@ async function unsubscribe(req, res) {
 app.get('/api/unsubscribe', unsubscribe);
 app.post('/api/unsubscribe', unsubscribe);
 
+// ─── QXO account connection (founder 2026-12-22) ──────────────────────────────
+// lib/qxo.js holds the rules. Off until QXO_CLIENT_ID is set on Railway, and even
+// then only accounts flagged is_internal see it: QXO has to approve us before any
+// contractor does. QXO_ENV stays "uat" (their test system) until they do.
+const qxoStore = {
+  async get(userId) {
+    const r = await sbRest('GET', `supplier_connections?user_id=eq.${userId}&supplier=eq.qxo&select=tokens,profile_id,account_id,accounts`);
+    if (!r.ok) throw Object.assign(new Error('store'), { code: 'unavailable', status: 503 });
+    return (r.data || [])[0] || null;
+  },
+  async put(userId, f) {
+    const row = { ...f, updated_at: new Date().toISOString() };
+    const r = f.accounts
+      ? await sbRest('POST', 'supplier_connections?on_conflict=user_id,supplier', { user_id: userId, supplier: 'qxo', ...row }, 'resolution=merge-duplicates,return=minimal')
+      : await sbRest('PATCH', `supplier_connections?user_id=eq.${userId}&supplier=eq.qxo`, row, 'return=minimal');
+    if (!r.ok) throw Object.assign(new Error('store'), { code: 'unavailable', status: 503 });
+  },
+  async del(userId) { await sbRest('DELETE', `supplier_connections?user_id=eq.${userId}&supplier=eq.qxo`); }
+};
+const QXO = require('./lib/qxo').createQxo({
+  clientId: process.env.QXO_CLIENT_ID,
+  redirectUri: process.env.QXO_REDIRECT_URI || 'https://even-production.up.railway.app/api/suppliers/qxo/callback',
+  env: process.env.QXO_ENV === 'production' ? 'production' : 'uat',
+  secret: process.env.SUPABASE_SERVICE_ROLE_KEY, store: qxoStore
+});
+const APP_URL = 'https://even-os.com';
+async function qxoAllowed(userId) {
+  if (!QXO.on) return false;
+  const u = ((await sbRest('GET', `users?id=eq.${userId}&select=is_internal`)).data || [])[0];
+  return !!(u && u.is_internal === true);
+}
+// Every route but the callback: signed in, allowed, errors as a plain code.
+const qxoRoute = fn => async (req, res) => {
+  const ident = await signedInUser(req, res); if (!ident) return;
+  try {
+    if (!(await qxoAllowed(ident.user.id))) return res.status(404).json({ error: { code: 'not_available' } });
+    if (!usage().rateOk(ident.ipHash, 'event')) return res.status(429).json({ error: { code: 'rate_limited' } });
+    res.json(await fn(ident.user.id, req) || { ok: true });
+  } catch (e) {
+    if (!e.code || !e.status) logError('qxo', e.message, null);
+    else if (e.status >= 500) logError('qxo', e.code, null);
+    res.status(e.status || 500).json({ error: { code: e.status ? e.code : 'unavailable' } });
+  }
+};
+app.get('/api/suppliers/qxo', async (req, res) => {
+  const ident = await signedInUser(req, res); if (!ident) return;
+  try {
+    if (!(await qxoAllowed(ident.user.id))) return res.json({ available: false });
+    res.json({ available: true, test: QXO.env !== 'production', ...(await QXO.status(ident.user.id)) });
+  } catch (e) { res.status(503).json({ error: { code: 'unavailable' } }); }
+});
+app.post('/api/suppliers/qxo/start', qxoRoute(async id => ({ url: QXO.start(id) })));
+app.get('/api/suppliers/qxo/callback', async (req, res) => {
+  res.set('Cache-Control', 'no-store').set('Referrer-Policy', 'no-referrer');
+  try {
+    if (!QXO.on) throw Object.assign(new Error('off'), { code: 'off', status: 404 });
+    const q = req.query, one = v => (typeof v === 'string' ? v : '');
+    const ticket = await QXO.callback({ code: one(q.code), state: one(q.state), error: one(q.error) });
+    res.redirect(303, `${APP_URL}/?qxo=connect#qt=${ticket}`);
+  } catch (e) {
+    if (e.code !== 'cancelled' && e.code !== 'expired') logError('qxo', 'callback_' + (e.code || e.message), null);
+    res.redirect(303, `${APP_URL}/?qxo=${e.code === 'cancelled' ? 'stopped' : 'error'}`);
+  }
+});
+app.post('/api/suppliers/qxo/finish', qxoRoute((id, req) => QXO.finish(id, (req.body || {}).ticket)));
+app.put('/api/suppliers/qxo/account', qxoRoute((id, req) => QXO.pickAccount(id, (req.body || {}).account_id)));
+app.post('/api/suppliers/qxo/prices', qxoRoute(async (id, req) => ({ prices: await QXO.prices(id, Array.isArray((req.body || {}).items) ? req.body.items.slice(0, 60) : []) })));
+app.get('/api/suppliers/qxo/search', qxoRoute(async (id, req) => ({ result: await QXO.search(id, clip(req.query.q, 100), req.query.page) })));
+app.delete('/api/suppliers/qxo', qxoRoute(id => QXO.disconnect(id)));
+
 // ─── Supplier signup page (even-os.com/suppliers, founder 2026-10-15) ────────
 // A supply house sends its contractor price sheet; no account. The file goes to
 // the PRIVATE bucket supplier-sheets, the details to supplier_signups (server

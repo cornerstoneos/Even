@@ -2014,6 +2014,7 @@ async function loadUserData(){
     refreshRequestBadge();
     loadBuilds(); refreshPushSubscription();
     { const m=/[?&]build=([0-9a-f-]{36})\b/.exec(location.search); if(m){ history.replaceState(null,'',location.pathname); openBuild(m[1]); } }
+    qxoReturn();
     if(/[?&]requests=1\b/.test(location.search)){ history.replaceState(null,'',location.pathname); navigate('dashboard'); }
   } catch(e) {
     console.error('Load user error:', e);
@@ -6435,7 +6436,7 @@ async function submitDataTrade(){
           </div>
         </div>
       </div></div>
-        <button class="d-row-link d-fold" onclick="toggleFold('set-shops',this);loadSupplierList();renderShops()"><span><span data-es="Dónde compro">Where I shop</span><span class="d-fold-sum" id="shop-sum" data-es="Tus casas de materiales y tu vendedor">Your supply houses and your rep</span></span><span class="d-chev">›</span></button>
+        <button class="d-row-link d-fold" onclick="toggleFold('set-shops',this);loadSupplierList();renderShops();loadQxo()"><span><span data-es="Dónde compro">Where I shop</span><span class="d-fold-sum" id="shop-sum" data-es="Tus casas de materiales y tu vendedor">Your supply houses and your rep</span></span><span class="d-chev">›</span></button>
         <div id="set-shops" class="d-fold-body" hidden><div class="gc" style="margin-top:10px">
           <div class="gc-head"><div class="gc-title"><i data-lucide="store" style="width:13px;height:13px;stroke:currentColor;vertical-align:middle;margin-right:5px"></i><span data-es="Mis casas de materiales">My supply houses</span></div></div>
           <div class="gc-body" style="padding:14px 12px">
@@ -6443,6 +6444,7 @@ async function submitDataTrade(){
             <div class="shop-add"><input id="shop-input" class="finput" list="shop-options" maxlength="120" placeholder="84 Lumber" onkeydown="if(event.key==='Enter')addShop()"><datalist id="shop-options"></datalist><button class="bid-btn primary" onclick="addShop()" data-es="AGREGAR">ADD</button></div>
             <div class="ml-note" data-es="Elige de la lista o escribe la tuya.">Pick from the list or type your own.</div>
             <div id="shop-list"></div>
+            <div id="qxo-card" hidden></div>
           </div>
         </div></div>
         <button class="d-row-link d-fold" id="dash-margins-btn" onclick="openYourSettings()"><span><span data-es="Mano de obra y márgenes">Labor and margins</span><span class="d-fold-sum" id="dash-settings-sum"></span></span><span class="d-chev">›</span></button>
@@ -7124,7 +7126,7 @@ function setSliderVal(key,val,min,max){
 //  MATERIAL LIST + WHERE I SHOP (quote engine phase A, founder 2026-10-13)
 // ══════════════════════════
 // The material list IS the cost sheet, filtered: same rows, same quantities
-// (waste included), from the same estimate. Labor, permits, overhead, profit and
+// (waste included, whole rolls/bundles rounded up), from the same estimate. Labor, permits, overhead, profit and
 // every price are stripped: the supply house quotes its own price. It is a
 // request for quote, never a purchase order. Addressed to the contractor's
 // primary supply house when one is set (My supply houses, saved to the account).
@@ -7139,11 +7141,15 @@ function isMaterialLine(l){
 window._myShops=[];
 try{ window._myShops=JSON.parse(localStorage.getItem('even_shops')||'[]')||[]; }catch(e){}
 function primaryShop(){ const s=(window._myShops||[]).filter(x=>x&&x.name); return s.find(x=>x.primary)||s[0]||null; }
+// You can't buy 2.2 rolls: things sold whole round up on the list. Measured units
+// (ft, sq ft, gal, cu yd) keep their decimals. The cost sheet is not touched.
+const WHOLE_UNITS=/^(ea|each|pc|pcs|piece|pieces|roll|rolls|rl|bundle|bundles|bdl|box|boxes|bag|bags|sheet|sheets|case|cases|pack|packs|tube|tubes|can|cans|pail|pails|bucket|buckets|set|sets|pair|pairs|kit|kits|unit|units|stick|sticks|board|boards|panel|panels|pallet|pallets)(?=$|\s|\()/i;
+function wholeQty(q,unit){ return WHOLE_UNITS.test(String(unit||'ea').trim().replace(/^per\s+/i,''))?Math.ceil(q-1e-6):q; }
 function buildMaterialList(data,lang){
   const es=lang==='es', biz=getBiz(), shop=primaryShop();
   const rows=(data.lineItems||[]).filter(isMaterialLine).map(l=>({
     description:String(l.description||'').replace(/\s*\(incl\. \d+% (waste|de desperdicio)\)/i,'').trim(),
-    qty:+l.qty, unit:unitLabel(l.unit||'ea',lang)}));
+    qty:wholeQty(+l.qty,l.unit), unit:unitLabel(l.unit||'ea',lang)}));
   const L=es?{title:'Lista de materiales',sub:'Solicitud de cotización',to:'Para',from:'De',job:'Trabajo',date:'Fecha',number:'Estimado n.º',item:'Material',qty:'Cant.',unit:'Unidad',
       waste:'Las cantidades ya incluyen el desperdicio.',rfq:'Solicitud de cotización, no es una orden de compra.',please:'Por favor cotiza estos materiales.',prepared:'Preparado con Even',none:'Este estimado no tiene materiales. No hay nada que enviar al proveedor.',lic:'Lic.'}
     :{title:'Material list',sub:'Request for quote',to:'To',from:'From',job:'Job',date:'Date',number:'Estimate #',item:'Material',qty:'Qty',unit:'Unit',
@@ -7281,6 +7287,62 @@ function renderShops(){
         <input class="finput" inputmode="tel" placeholder="${es?'Teléfono del vendedor':'Rep phone'}" value="${escapeHtml(s.rep_phone||'')}" onchange="updateShop(${i},'rep_phone',this.value)">
       </div></div>`).join('')
     :`<div class="ml-note">${es?'Todavía no agregaste ninguna. Tu lista de materiales sale sin destinatario hasta que agregues una.':'None yet. Your material list goes out unaddressed until you add one.'}</div>`;
+}
+
+// QXO account connection (founder 2026-12-22). The server decides who sees it
+// (internal accounts only while QXO tests us). Sign-in happens on QXO's own page;
+// this page never holds a QXO password or token.
+window._qxo=null;
+async function qxoApi(path,method,body){
+  const r=await fetch(`${API_ORIGIN}/api/suppliers/qxo${path||''}`,{method:method||'GET',headers:await apiHeaders(),body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(30000)});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok) throw Object.assign(new Error('qxo'),{code:d.error?.code});
+  return d;
+}
+async function loadQxo(){
+  if(!currentUser) return;
+  try{ window._qxo=await qxoApi(); }catch(e){ return; }
+  renderQxo();
+}
+function renderQxo(){
+  const el=document.getElementById('qxo-card'), q=window._qxo, es=appLang==='es'; if(!el) return;
+  el.hidden=!(q&&q.available); if(el.hidden) return;
+  const test=q.test?` <span class="shop-tag">${es?'Prueba':'Test'}</span>`:'';
+  el.innerHTML=`<div class="shop-card"><div class="shop-top"><b>QXO</b>${test}</div>`+(q.connected
+    ?`<div class="ml-note">${es?'Conectado. Tus precios de QXO los ves solo tú.':'Connected. Only you see your QXO prices.'}</div>
+      <select class="finput" style="width:100%;margin:8px 0" aria-label="${es?'Cuenta de QXO':'QXO account'}" onchange="pickQxo(this.value)">
+        ${q.account_id?'':`<option value="">${es?'Elige una cuenta':'Pick an account'}</option>`}
+        ${(q.accounts||[]).map(a=>`<option value="${escapeHtml(a.id)}"${a.id===q.account_id?' selected':''}>${escapeHtml([a.name,a.branch,a.state].filter(Boolean).join(' · '))}</option>`).join('')}
+      </select>
+      <button class="link-btn" onclick="disconnectQxo()">${es?'DESCONECTAR':'DISCONNECT'}</button>`
+    :`<div class="ml-note" style="margin-bottom:8px">${es?'Entra con tu cuenta de QXO para usar tus propios precios. Tu contraseña se queda en QXO.':'Sign in with your QXO account to use your own prices. Your password stays with QXO.'}</div>
+      <button class="link-btn primary" onclick="connectQxo(this)">${es?'CONECTAR QXO':'CONNECT QXO'}</button>`)+'</div>';
+}
+async function connectQxo(btn){
+  btn.disabled=true;
+  try{ location.href=(await qxoApi('/start','POST',{})).url; }
+  catch(e){ btn.disabled=false; showToast(appLang==='es'?'No se pudo abrir QXO. Intenta de nuevo.':"Couldn't open QXO. Try again.",4500); }
+}
+async function pickQxo(id){
+  if(!id) return;
+  try{ await qxoApi('/account','PUT',{account_id:id}); }catch(e){ showToast(appLang==='es'?'No se pudo guardar. Intenta de nuevo.':"Couldn't save. Try again.",4500); }
+  loadQxo();
+}
+async function disconnectQxo(){
+  try{ await qxoApi('','DELETE'); showToast(appLang==='es'?'QXO desconectado.':'QXO disconnected.',3500); }catch(e){}
+  loadQxo();
+}
+// Back from QXO. The ticket is in the # part so it never reaches a server log.
+// Nothing connects unless this signed-in Even account is the one that started.
+async function qxoReturn(){
+  const what=new URLSearchParams(location.search).get('qxo'); if(!what) return;
+  const ticket=(location.hash.match(/qt=([\w-]+)/)||[])[1], es=appLang==='es';
+  history.replaceState(null,'',location.pathname);
+  if(what==='connect'&&ticket&&currentUser){
+    try{ await qxoApi('/finish','POST',{ticket}); showToast(es?'QXO conectado.':'QXO connected.',4500); }
+    catch(e){ showToast(e.code==='wrong_account'?(es?'Entraste a Even con otra cuenta. Conecta QXO desde esta.':"You're signed in to a different Even account. Connect QXO from this one."):(es?'No se pudo conectar QXO. Intenta de nuevo.':"QXO didn't connect. Try again."),6000); }
+    loadQxo();
+  } else if(what==='error') showToast(es?'No se pudo conectar QXO. Intenta de nuevo.':"QXO didn't connect. Try again.",6000);
 }
 
 // ══════════════════════════
