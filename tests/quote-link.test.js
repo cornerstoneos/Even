@@ -60,6 +60,7 @@ const waitDraft=async(pred,ms=8000)=>{const t=Date.now();while(Date.now()-t<ms){
   const q=fs.readFileSync(path.join(root,'q.html'),'utf8');
   check('homeowner page shows no dollar amounts or pricing words', !/\$\s?\d|unitCost|totalBid|priceScope|market_data/.test(q));
   check('homeowner page has English and Spanish', /Request an estimate/.test(q)&&/Pide un estimado/.test(q)&&/Powered by/.test(q)&&/Funciona con/.test(q));
+  check('homeowner page: every trade is one tap, and a problem marks its own box (12/22)', /id="trade-chips"/.test(q)&&/trade:trade\|\|page\.trades\[0\]/.test(q)&&['description','city','zip','name','contact','email','phone'].every(k=>new RegExp('[{,]'+k+':\\[').test(q.slice(q.indexOf('const FIELD=')))), '');
   check('homeowner page has no em dashes', !q.includes('—'), (q.match(/.{30}—.{30}/)||[])[0]);
   check('homeowner page has the honeypot field', /id="f-website"/.test(q)&&/website:v\('f-website'\)/.test(q));
   check('homeowner page fits a phone (viewport, 16px inputs, no fixed widths)', /width=device-width/.test(q)&&/font:16px/.test(q)&&!/width:\s*[4-9]\d\dpx/.test(q.replace(/max-width:560px/,'')));
