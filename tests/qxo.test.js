@@ -1,7 +1,7 @@
 // QXO account connection (lib/qxo.js + server.js routes), QXO itself faked.
 // Response shapes copied from developers.qxo.com reference, 2026-12-22.
 const crypto=require('crypto'),fs=require('fs'),path=require('path');
-const {createQxo,cleanPrices}=require('../lib/qxo');
+const {createQxo,cleanPrices,dropPrices}=require('../lib/qxo');
 let pass=0,fail=0;
 const check=(n,c,d)=>{c?(pass++,console.log(`  PASS  ${n}`)):(fail++,console.log(`  FAIL  ${n}\n         ${d}`))};
 const code=async p=>{try{await p;return 'ok';}catch(e){return e.code||e.message;}};
@@ -56,6 +56,8 @@ function rig(over={}){
     check('the whole list goes in one request', r.log.filter(x=>x.url.includes('/pricing')).length===1&&decodeURIComponent(r.log.at(-1).url).includes('skuIds=39596:EA,250315,334229'), r.log.at(-1).url);
     check('a price of 0 is no price, never free', !p['250315']&&p['39596'].EA.price===199.21, JSON.stringify(p));
     check('out of stock is marked, price kept', p['334229'].BAG.inStock===false&&p['39596'].EA.inStock===true, JSON.stringify(p));
+    const kept=dropPrices({items:[{itemNumber:'1',unitPrice:9.5,currentSKU:{listPrice:3,uom:'EA'}}]});
+    check('the item check saves items without their prices', JSON.stringify(kept)==='{"items":[{"itemNumber":"1","currentSKU":{"uom":"EA"}}]}', JSON.stringify(kept));
     check('no price is saved anywhere', !/199|83\.33/.test(JSON.stringify(r.db)), '');
   }
   { const r=rig({pricing:{success:false,result:null,messages:[{code:4002}]}}); await r.signIn(A); check('nothing priced comes back empty, not an error', JSON.stringify(await r.Q.prices(A,[{item:'1'}]))==='{}', ''); }
@@ -74,7 +76,7 @@ function rig(over={}){
   check('off without a client id', createQxo({redirectUri:'x',secret:'s'}).on===false, '');
   console.log('\n=== wiring ===');
   const srv=fs.readFileSync(path.join(__dirname,'..','server.js'),'utf8'),html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
-  check('internal accounts only until QXO approves us', /u\.is_internal === true/.test(srv)&&(srv.match(/api\/suppliers\/qxo[^\n]*qxoRoute/g)||[]).length===6, (srv.match(/api\/suppliers\/qxo[^\n]*qxoRoute/g)||[]).length);
+  check('internal accounts only until QXO approves us', /u\.is_internal === true/.test(srv)&&(srv.match(/api\/suppliers\/qxo[^\n]*qxoRoute/g)||[]).length===7, (srv.match(/api\/suppliers\/qxo[^\n]*qxoRoute/g)||[]).length);
   check('the app finishes a sign-in on return, card hidden by default', /qxoReturn\(\);/.test(html)&&/id="qxo-card" hidden/.test(html), '');
   // Whole rolls and bundles on the list (founder's 12/22 run showed 2.2 rolls). QXO refuses fractions too.
   const wq=new Function(html.slice(html.indexOf('const WHOLE_UNITS='),html.indexOf('function buildMaterialList('))+';return wholeQty;')();

@@ -7314,6 +7314,7 @@ function renderQxo(){
         ${q.account_id?'':`<option value="">${es?'Elige una cuenta':'Pick an account'}</option>`}
         ${(q.accounts||[]).map(a=>`<option value="${escapeHtml(a.id)}"${a.id===q.account_id?' selected':''}>${escapeHtml([a.name,a.branch,a.state].filter(Boolean).join(' · '))}</option>`).join('')}
       </select>
+      ${q.test&&q.account_id?`<button class="link-btn primary" onclick="checkQxo(this)">${es?'PROBAR ARTÍCULOS':'RUN ITEM CHECK'}</button><div class="ml-note" id="qxo-check" style="margin:8px 0" aria-live="polite"></div>`:''}
       <button class="link-btn" onclick="disconnectQxo()">${es?'DESCONECTAR':'DISCONNECT'}</button>`
     :`<div class="ml-note" style="margin-bottom:8px">${es?'Entra con tu cuenta de QXO para usar tus propios precios. Tu contraseña se queda en QXO.':'Sign in with your QXO account to use your own prices. Your password stays with QXO.'}</div>
       <button class="link-btn primary" onclick="connectQxo(this)">${es?'CONECTAR QXO':'CONNECT QXO'}</button>`)+'</div>';
@@ -7327,6 +7328,24 @@ async function pickQxo(id){
   if(!id) return;
   try{ await qxoApi('/account','PUT',{account_id:id}); }catch(e){ showToast(appLang==='es'?'No se pudo guardar. Intenta de nuevo.':"Couldn't save. Try again.",4500); }
   loadQxo();
+}
+// Test mode: prices three sample items, then looks up each roofing line.
+async function checkQxo(btn){
+  const es=appLang==='es', out=()=>document.getElementById('qxo-check'), say=t=>{ const e=out(); if(e) e.textContent=t; };
+  btn.disabled=true; say(es?'Revisando precios…':'Checking prices…');
+  let head='', ok=0, n=0;
+  try{
+    const d=await qxoApi('/check','POST',{i:-1}); n=d.total;
+    const got=Object.entries(d.prices||{}).flatMap(([item,u])=>Object.entries(u).map(([uom,v])=>`${item}: $${v.price.toFixed(2)} / ${uom}`));
+    head=got.length?got.join(' · '):(es?'Sin precio para los artículos de muestra':'No price for the sample items');
+  }catch(e){ say((es?'La prueba de precios falló: ':'Price check failed: ')+(e.code||'network')); btn.disabled=false; return; }
+  let bad='';
+  for(let i=0;i<n;i++){
+    say(`${head}. ${es?'Artículos':'Items'} ${i+1}/${n}…`);
+    try{ await qxoApi('/check','POST',{i}); ok++; }catch(e){ bad=e.code||'network'; if(bad==='slow_down'||bad==='reconnect'||bad==='rate_limited') break; }
+  }
+  say(`${head}. ${es?'Artículos revisados':'Items checked'}: ${ok}/${n}${bad?' ('+bad+')':''}`);
+  btn.disabled=false;
 }
 async function disconnectQxo(){
   try{ await qxoApi('','DELETE'); showToast(appLang==='es'?'QXO desconectado.':'QXO disconnected.',3500); }catch(e){}

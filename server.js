@@ -1583,6 +1583,20 @@ app.post('/api/suppliers/qxo/finish', qxoRoute((id, req) => QXO.finish(id, (req.
 app.put('/api/suppliers/qxo/account', qxoRoute((id, req) => QXO.pickAccount(id, (req.body || {}).account_id)));
 app.post('/api/suppliers/qxo/prices', qxoRoute(async (id, req) => ({ prices: await QXO.prices(id, Array.isArray((req.body || {}).items) ? req.body.items.slice(0, 60) : []) })));
 app.get('/api/suppliers/qxo/search', qxoRoute(async (id, req) => ({ result: await QXO.search(id, clip(req.query.q, 100), req.query.page) })));
+// Test mode only: one search per call, saved without prices to the private
+// crm_settings table so the item map comes from real QXO results.
+const { CHECK_TERMS, CHECK_PRICES, dropPrices } = require('./lib/qxo');
+app.post('/api/suppliers/qxo/check', qxoRoute(async (id, req) => {
+  if (QXO.env === 'production') throw Object.assign(new Error('off'), { code: 'not_available', status: 404 });
+  const i = parseInt((req.body || {}).i, 10);
+  if (i === -1) return { prices: await QXO.prices(id, CHECK_PRICES), total: CHECK_TERMS.length };
+  const term = CHECK_TERMS[i];
+  if (!term) throw Object.assign(new Error('bad'), { code: 'bad_request', status: 400 });
+  const result = dropPrices(await QXO.search(id, term));
+  const r = await sbRest('POST', 'crm_settings?on_conflict=key', { key: `qxo_check_${i}`, value: { term, result }, updated_at: new Date().toISOString() }, 'resolution=merge-duplicates,return=minimal');
+  if (!r.ok) throw Object.assign(new Error('store'), { code: 'unavailable', status: 503 });
+  return { term };
+}));
 app.delete('/api/suppliers/qxo', qxoRoute(id => QXO.disconnect(id)));
 
 // ─── Supplier signup page (even-os.com/suppliers, founder 2026-10-15) ────────
