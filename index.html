@@ -1088,7 +1088,7 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
       <div class="loading-progress-bar-fill" id="loading-bar"></div>
     </div>
     <div class="loading-progress-text">
-      <span class="loading-progress-step" id="loading-step-text">Initializing…</span>
+      <span class="loading-progress-step" id="loading-step-text" data-es="Iniciando…">Initializing…</span>
       <span class="loading-progress-pct" id="loading-pct">0%</span>
     </div>
   </div>
@@ -1128,7 +1128,7 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
       <!-- Monthly — HERO -->
       <div style="background:var(--panel);border:1px solid var(--rim);border-radius:14px;padding:18px 14px;position:relative">
-        <div style="font-size:9px;color:var(--muted);font-weight:700;letter-spacing:1.5px;margin-bottom:6px;font-family:'DM Mono',monospace">MONTHLY</div>
+        <div style="font-size:9px;color:var(--muted);font-weight:700;letter-spacing:1.5px;margin-bottom:6px;font-family:'DM Mono',monospace" data-es="MENSUAL">MONTHLY</div>
         <div style="font-size:32px;font-weight:500;color:var(--white);line-height:1;font-family:'DM Mono',monospace;letter-spacing:-.5px">$49</div>
         <div style="font-size:10px;color:var(--muted);margin-bottom:14px" data-es="/mes">/month</div>
         <button onclick="handleUpgrade('monthly')" style="width:100%;padding:11px 6px;background:var(--gold);border:none;border-radius:9px;color:#000;font-weight:700;font-size:12px;cursor:pointer" data-es="Empezar mensual">Start Monthly</button>
@@ -1136,15 +1136,15 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
       <!-- Annual -->
       <div style="background:var(--panel);border:1px solid var(--rim2);border-radius:14px;padding:18px 14px;position:relative">
         <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;font-size:8px;font-weight:700;letter-spacing:1px;padding:2px 10px;border-radius:20px;white-space:nowrap;font-family:'DM Mono',monospace;" data-es="AHORRA $98">SAVE $98</div>
-        <div style="font-size:9px;color:var(--muted);font-weight:700;letter-spacing:1.5px;margin-bottom:6px;font-family:'DM Mono',monospace">ANNUAL</div>
+        <div style="font-size:9px;color:var(--muted);font-weight:700;letter-spacing:1.5px;margin-bottom:6px;font-family:'DM Mono',monospace" data-es="ANUAL">ANNUAL</div>
         <div style="font-size:32px;font-weight:500;color:var(--white);line-height:1;font-family:'DM Mono',monospace;letter-spacing:-.5px">$490</div>
-        <div style="font-size:10px;color:var(--muted);margin-bottom:14px">/year</div>
-        <button onclick="handleUpgrade('annual')" style="width:100%;padding:11px 6px;background:transparent;border:1.5px solid var(--rim2);border-radius:9px;color:var(--white2);font-weight:600;font-size:12px;cursor:pointer">Go Annual</button>
+        <div style="font-size:10px;color:var(--muted);margin-bottom:14px" data-es="/año">/year</div>
+        <button onclick="handleUpgrade('annual')" style="width:100%;padding:11px 6px;background:transparent;border:1.5px solid var(--rim2);border-radius:9px;color:var(--white2);font-weight:600;font-size:12px;cursor:pointer" data-es="Elegir anual">Go Annual</button>
       </div>
     </div>
 
     <button onclick="openDataTrade()" style="background:var(--panel);border:1px solid var(--rim);color:var(--white2);padding:13px;border-radius:10px;font-size:13px;cursor:pointer;width:100%;margin-bottom:8px;font-weight:600"><i data-lucide="building-2" style="width:14px;height:14px;stroke:currentColor;vertical-align:middle;margin-right:5px"></i><span data-es="Comparte el costo de un trabajo y recibe 1 estimado gratis">Share a job cost, get 1 free estimate</span></button>
-    <button onclick="navigate('input')" style="background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline">Maybe later</button>
+    <button onclick="navigate('input')" style="background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline" data-es="Quizás después">Maybe later</button>
     <div style="margin-top:14px">
       <button onclick="handleSignOut()" style="background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer" data-es="Cerrar sesión">Sign out</button>
     </div>
@@ -1160,14 +1160,14 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
   <div class="topbar">
     <div class="topbar-left">
       <button class="icon-btn menu-btn" id="menu-btn" onclick="openSidebar()" aria-label="Menu" title="Menu"><i data-lucide="menu" style="width:18px;height:18px;stroke:currentColor"></i><span id="menu-dot" class="menu-dot" hidden></span></button>
-      <button class="icon-btn theme-btn" onclick="toggleTheme()" title="Toggle theme"><i data-lucide="moon" class="theme-moon" style="width:16px;height:16px;stroke:currentColor"></i><i data-lucide="sun" class="theme-sun" style="width:16px;height:16px;stroke:currentColor;display:none"></i></button>
+      <button class="icon-btn theme-btn" onclick="toggleTheme()" title="Toggle theme" data-title-es="Cambiar tema"><i data-lucide="moon" class="theme-moon" style="width:16px;height:16px;stroke:currentColor"></i><i data-lucide="sun" class="theme-sun" style="width:16px;height:16px;stroke:currentColor;display:none"></i></button>
     </div>
-    <div class="topbar-brand" onclick="goHome()" style="cursor:pointer" title="New estimate">
+    <div class="topbar-brand" onclick="goHome()" style="cursor:pointer" title="New estimate" data-title-es="Nuevo estimado">
       <div class="topbar-logo">even<b>.</b></div>
     </div>
     <div class="topbar-right" style="display:flex;align-items:center;gap:10px">
       <span id="user-badge" style="display:none"></span>
-      <button id="dashboard-topbar-btn" onclick="navigate('dashboard')" style="display:none;background:none;border:none;padding:5px;cursor:pointer;line-height:0;position:relative" title="Your jobs"><i data-lucide="folder" style="width:17px;height:17px;stroke:var(--gold)"></i><span id="req-dot" class="req-count" hidden></span></button>
+      <button id="dashboard-topbar-btn" onclick="navigate('dashboard')" style="display:none;background:none;border:none;padding:5px;cursor:pointer;line-height:0;position:relative" title="Your jobs" data-title-es="Tus trabajos"><i data-lucide="folder" style="width:17px;height:17px;stroke:var(--gold)"></i><span id="req-dot" class="req-count" hidden></span></button>
       <button id="gopro-topbar-btn" onclick="goPro()" style="display:none;background:linear-gradient(135deg,#FFB300,#e09900);border:none;color:#000;padding:5px 11px;border-radius:20px;font-size:10px;font-weight:700;cursor:pointer;font-family:'DM Mono',monospace;letter-spacing:.5px"><img src="assets/logo-hero.png" width="16" height="16" alt="" style="object-fit:contain;vertical-align:middle;margin-right:3px"> <span data-es="HAZTE PRO">GO PRO</span></button>
       <button id="topbar-auth-btn" onclick="toggleAuthPanel()" style="background:var(--panel);border:1px solid var(--rim);color:var(--muted);padding:5px 10px;border-radius:6px;font-size:10px;cursor:pointer;font-family:'DM Mono',monospace;letter-spacing:.5px" data-es="INICIAR SESIÓN">SIGN IN</button>
       <div class="lang-toggle">
@@ -1180,7 +1180,7 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
 <!-- Sidebar (founder 2026-10-31): search, New estimate, Jobs, Requests, Settings, Recents. Replaces the dashboard tab bar. -->
   <div id="sb-overlay" class="sb-overlay" onclick="closeSidebar()" hidden></div>
   <aside id="sidebar" class="sidebar" aria-hidden="true" aria-label="Menu">
-    <div class="sb-head"><div class="topbar-logo">even<b>.</b></div><button class="sb-x" onclick="closeSidebar()" aria-label="Close">×</button></div>
+    <div class="sb-head"><div class="topbar-logo">even<b>.</b></div><button class="sb-x" onclick="closeSidebar()" aria-label="Close" data-aria-label-es="Cerrar">×</button></div>
     <div class="sb-signed-in">
       <input id="sb-q" class="sb-q" type="search" autocomplete="off" placeholder="Search jobs" data-placeholder-es="Buscar trabajos" oninput="renderSidebar()">
     </div>
@@ -1219,14 +1219,14 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
       </button>
       <div class="d-auth-or" data-es="o con tu correo">or with email</div>
       <input id="auth-email" type="email" placeholder="Email" style="padding:10px 12px;background:var(--bg);border:1px solid var(--rim);border-radius:8px;color:var(--white);font-size:13px;outline:none;width:100%;box-sizing:border-box" data-placeholder-es="Correo"/>
-      <input id="auth-password" type="password" placeholder="Password" style="padding:10px 12px;background:var(--bg);border:1px solid var(--rim);border-radius:8px;color:var(--white);font-size:13px;outline:none;width:100%;box-sizing:border-box"/>
+      <input id="auth-password" type="password" placeholder="Password" data-placeholder-es="Contraseña" style="padding:10px 12px;background:var(--bg);border:1px solid var(--rim);border-radius:8px;color:var(--white);font-size:13px;outline:none;width:100%;box-sizing:border-box"/>
       <button id="auth-submit-btn" class="d-auth-submit" onclick="handleAuth()">Sign In</button>
       <div id="auth-error" style="color:#ff6b6b;font-size:11px;text-align:center;min-height:14px"></div>
       <div class="d-auth-switch" id="auth-switch"></div>
     </div>
   </div>
   <div id="auth-signed-in" style="display:none;text-align:center">
-    <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Signed in as<br><span id="auth-user-email" style="color:var(--text-accent)"></span></div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:12px"><span data-es="Sesión iniciada como">Signed in as</span><br><span id="auth-user-email" style="color:var(--text-accent)"></span></div>
     <button onclick="handleSignOut()" style="background:none;border:1px solid var(--rim);color:var(--muted);padding:8px 16px;border-radius:6px;font-size:11px;cursor:pointer" data-es="Cerrar sesión">Sign Out</button>
   </div>
   <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--rim);font-size:11px;color:var(--muted);text-align:center;line-height:1.5">
@@ -1489,7 +1489,7 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
             <div class="pay-opt-sub" data-en="30% deposit · 40% rough-in · 30% completion" data-es="30% depósito · 40% obra gruesa · 30% finalización">30% deposit · 40% rough-in · 30% completion</div>
           </div>
           <div class="pay-opt" data-sched="simple" onclick="selectPaySched(this,'50% deposit required to schedule · 50% upon project completion. Price valid 30 days.')">
-            <div class="pay-opt-name" data-en="Simple 50/50" data-es="Simple 50/50">Simple 50/50</div>
+            <div class="pay-opt-name" data-en="Simple 50/50" data-es="Mitad y mitad (50/50)">Simple 50/50</div>
             <div class="pay-opt-sub" data-en="50% deposit · 50% on completion" data-es="50% depósito · 50% al finalizar">50% deposit · 50% on completion</div>
           </div>
           <div class="pay-opt" data-sched="milestone" onclick="selectPaySched(this,'25% deposit to schedule · 25% at material delivery · 25% at rough-in · 25% upon final walkthrough. Price valid 30 days.')">
@@ -1637,7 +1637,7 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
             <div style="width:100%">
               <div class="bid-lbl" id="bid-headline-lbl" data-en="Estimated Project Investment" data-es="Inversión Estimada del Proyecto">Estimated Project Investment</div>
               <div class="bid-val" id="bid-range-display" style="font-size:22px">—</div>
-              <div style="font-size:10px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:5px"><span id="bid-headline-caption" data-en="Bid range · confidence-adjusted" data-es="Rango de oferta · ajustado por confianza">Bid range · confidence-adjusted</span><button class="sub-info" id="bid-intel-btn" style="display:none" onclick="document.getElementById('bid-intel').classList.toggle('open')" title="What sets this range"><i data-lucide="info" style="width:12px;height:12px;stroke:currentColor;pointer-events:none"></i></button></div>
+              <div style="font-size:10px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:5px"><span id="bid-headline-caption" data-en="Bid range · confidence-adjusted" data-es="Rango de oferta · ajustado por confianza">Bid range · confidence-adjusted</span><button class="sub-info" id="bid-intel-btn" style="display:none" onclick="document.getElementById('bid-intel').classList.toggle('open')" title="What sets this range" data-title-es="Qué define este rango"><i data-lucide="info" style="width:12px;height:12px;stroke:currentColor;pointer-events:none"></i></button></div>
               <!-- The receipts behind the range width. Collapsed by default — the label
                    stays quiet, the depth is one tap away for whoever wants the back end. -->
               
@@ -1723,7 +1723,7 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
             <div class="pay-opt-name" data-en="Standard 30/40/30" data-es="Estándar 30/40/30">Standard 30/40/30</div>
           </div>
           <div class="pay-opt" data-sched="simple" onclick="selectPaySched(this,'50% deposit required to schedule · 50% upon project completion. Price valid 30 days.')">
-            <div class="pay-opt-name" data-en="Simple 50/50" data-es="Simple 50/50">Simple 50/50</div>
+            <div class="pay-opt-name" data-en="Simple 50/50" data-es="Mitad y mitad (50/50)">Simple 50/50</div>
           </div>
           <div class="pay-opt" data-sched="milestone" onclick="selectPaySched(this,'25% deposit to schedule · 25% at material delivery · 25% at rough-in · 25% upon final walkthrough. Price valid 30 days.')">
             <div class="pay-opt-name" data-en="Milestone 25/25/25/25" data-es="Hitos 25/25/25/25">Milestone 25/25/25/25</div>
@@ -2338,7 +2338,7 @@ async function checkUpgradeReturn(){
       isPro=true;
       refreshUsage();
       updateUserBadge();
-      showToast('✦ Welcome to Even Pro — unlimited estimates unlocked.');
+      showToast(appLang==='es'?'✦ Ya tienes Even Pro. Estimados ilimitados.':'✦ Welcome to Even Pro. Unlimited estimates unlocked.');
       return;
     }
     await new Promise(r=>setTimeout(r, 1200));
@@ -2388,6 +2388,11 @@ function setLang(lang,btn){
   });
   document.querySelectorAll('[data-placeholder-es]:not([data-placeholder-en])').forEach(el=>el.setAttribute('data-placeholder-en',el.placeholder));
   document.querySelectorAll('[data-placeholder-'+lang+']').forEach(el=>{ el.placeholder=el.getAttribute('data-placeholder-'+lang).replace(/\\n/g,'\n'); });
+  // Tooltips and screen-reader labels follow the language too.
+  ['title','aria-label'].forEach(a=>document.querySelectorAll(`[data-${a}-es]`).forEach(el=>{
+    if(!el.hasAttribute(`data-${a}-en`)) el.setAttribute(`data-${a}-en`,el.getAttribute(a)||'');
+    el.setAttribute(a,el.getAttribute(`data-${a}-${lang}`));
+  }));
   document.querySelectorAll('[data-en]').forEach(el=>{
     const v=el.getAttribute('data-'+lang);
     if(!v) return;
@@ -3847,27 +3852,34 @@ function renderPermitScopeNote(){
   const meta=window._marketMeta;
   if(!meta||!meta.market){ el.style.display='none'; return; }
   const city=meta.municipality;
-  const county=meta.permitCounty?escapeHtml(meta.permitCounty):'county-level';
+  const pes=appLang==='es';
+  const county=meta.permitCounty?escapeHtml(meta.permitCounty):(pes?'el condado':'county-level');
   let msg='';
   if(meta.permitScope==='county-fallback'&&meta.permitCount>0){
-    msg=`Permit fees estimated from the ${county} schedule. ${escapeHtml(city||'This city')}'s own fees aren't in our database yet — actual city fees may differ.`;
+    msg=pes?`Permisos estimados con las tarifas de ${county}. Las tarifas propias de ${escapeHtml(city||'esta ciudad')} todavía no están en nuestra base; las reales pueden variar.`
+      :`Permit fees estimated from the ${county} schedule. ${escapeHtml(city||'This city')}'s own fees aren't in our database yet — actual city fees may differ.`;
   }else if(meta.permitScope==='county-fallback'&&!meta.permitCount){
-    msg=`No city or county permit fee data for ${escapeHtml(city||'this city')} yet — permit costs here are a general estimate, not a local fee schedule. Verify with the building department.`;
+    msg=pes?`Todavía no tenemos tarifas de permisos de la ciudad ni del condado para ${escapeHtml(city||'esta ciudad')}. Los permisos aquí son un estimado general, no una tarifa local. Verifícalos con el departamento de construcción.`
+      :`No city or county permit fee data for ${escapeHtml(city||'this city')} yet — permit costs here are a general estimate, not a local fee schedule. Verify with the building department.`;
   }else if(meta.permitScope==='municipality-partial'){
     const gaps=(meta.permitMissing||[]).join(', ');
-    msg=`Permit fees use ${escapeHtml(city||'this city')}'s schedule where we have it${gaps?` — its ${escapeHtml(gaps)} fees aren't in our database yet, so those are estimated from the ${county} schedule`:''}. Verify with the building department.`;
+    msg=pes?`Los permisos usan las tarifas de ${escapeHtml(city||'esta ciudad')} donde las tenemos${gaps?`. Todavía nos faltan algunas (${escapeHtml(gaps)}), así que esas se estiman con las tarifas de ${county}`:''}. Verifícalos con el departamento de construcción.`
+      :`Permit fees use ${escapeHtml(city||'this city')}'s schedule where we have it${gaps?` — its ${escapeHtml(gaps)} fees aren't in our database yet, so those are estimated from the ${county} schedule`:''}. Verify with the building department.`;
   }else if(meta.permitScope==='partial'){
-    msg=`Permit fees drawn from a partial ${escapeHtml(meta.market)} schedule — not every municipality in this metro is covered yet. Verify with the issuing jurisdiction.`;
+    msg=pes?`Los permisos salen de una lista parcial de ${escapeHtml(meta.market)}; todavía no cubrimos todas las ciudades de la zona. Verifícalos con la oficina que emite el permiso.`
+      :`Permit fees drawn from a partial ${escapeHtml(meta.market)} schedule — not every municipality in this metro is covered yet. Verify with the issuing jurisdiction.`;
   }else if(meta.permitScope==='county-issued'){
     msg=meta.permitCount>0
       ?(appLang==='es'?`${county} emite los permisos de ${escapeHtml(city||'esta ciudad')}, así que se usan sus tarifas.`:`${county} issues building permits for ${escapeHtml(city||'this town')}, so its fees are the ones that apply.`)
       :(appLang==='es'?`${county} emite los permisos de ${escapeHtml(city||'esta ciudad')}, pero sus tarifas todavía no están en nuestra base. Los permisos aquí son un estimado general; verifícalos con el condado.`:`${county} issues building permits for ${escapeHtml(city||'this town')}, but its fee schedule isn't in our database yet. Permit costs here are a general estimate; verify with the county.`);
   }else if(meta.permitScope==='unincorporated'){
-    msg=`${escapeHtml(city||'This area')} is unincorporated, so permit fees come from the ${county} schedule.`;
+    msg=pes?`${escapeHtml(city||'Esta zona')} no es una ciudad incorporada, así que los permisos usan las tarifas de ${county}.`
+      :`${escapeHtml(city||'This area')} is unincorporated, so permit fees come from the ${county} schedule.`;
   }else if(meta.permitScope==='county'){
     msg=meta.permitCountyAssumed
       ?(appLang==='es'?`No identificamos la ciudad en la dirección, así que los permisos usan la tabla de ${county}, el condado principal de esta zona. Si el trabajo está en otro condado, escribe la ciudad.`
         :`No city was identified from the address, so permit fees use the ${county} schedule, the main county for this area. If the job is in another county, enter the city.`)
+      :pes?`Permisos estimados con las tarifas de ${county}. No identificamos una ciudad en la dirección.`
       :`Permit fees estimated from the ${county} schedule — a specific city wasn't identified from the address entered.`;
   }else{ el.style.display='none'; return; }
   el.innerHTML=`<div class="similar-recall" style="border-color:rgba(255,179,0,.25)"><span style="color:var(--text-accent);flex-shrink:0">⚑</span><span>${msg}</span></div>`;
@@ -5073,7 +5085,7 @@ async function loadSimilarJobs(data){
     const avg=Math.round(totals.reduce((s,v)=>s+v,0)/totals.length);
     const low=Math.min(...totals),high=Math.max(...totals);
     const avgM=margins.length?Math.round(margins.reduce((s,v)=>s+v,0)/margins.length):null;
-    el.innerHTML=`<div class="similar-recall"><span style="color:var(--text-accent);flex-shrink:0">✦</span><span>Based on your last ${jobs.length} <strong>${escapeHtml(trade)}</strong> jobs — avg ${fmtK(avg)}, range ${fmtK(low)}–${fmtK(high)}${avgM?`, avg margin ${avgM}%`:''}</span></div>`;
+    el.innerHTML=`<div class="similar-recall"><span style="color:var(--text-accent);flex-shrink:0">✦</span><span>${appLang==='es'?`Según tus últimos ${jobs.length} trabajos de <strong>${escapeHtml(tradeLabel(trade,'es'))}</strong>: promedio ${fmtK(avg)}, de ${fmtK(low)} a ${fmtK(high)}${avgM?`, margen promedio ${avgM}%`:''}`:`Based on your last ${jobs.length} <strong>${escapeHtml(trade)}</strong> jobs — avg ${fmtK(avg)}, range ${fmtK(low)}–${fmtK(high)}${avgM?`, avg margin ${avgM}%`:''}`}</span></div>`;
     el.style.display='block';
   }catch(e){console.error('Similar jobs error:',e);}
 }
@@ -5089,36 +5101,37 @@ function renderBidIntel(data,loMult,hiMult){
   const meta=window._marketMeta;
   if(!tier){ btn.style.display='none'; el.classList.remove('open'); return; }
   const pct=Math.round((hiMult-1)*100);
-  const tierLabel={high:'HIGH',medium:'MEDIUM',low:'LOW'}[tier]||'MEDIUM';
+  const es=appLang==='es', cty=(meta&&meta.permitCounty)||(es?'el condado':'county');
+  const tierLabel=(es?{high:'ALTA',medium:'MEDIA',low:'BAJA'}:{high:'HIGH',medium:'MEDIUM',low:'LOW'})[tier]||(es?'MEDIA':'MEDIUM');
   const rows=[];
   if(meta&&meta.market){
-    const scopeWord={'county-issued':`${meta.permitCounty||'county'} schedule (issues permits here)`,'unincorporated':`${meta.permitCounty||'county'} schedule (unincorporated)`,'municipality':`${meta.municipality||meta.market} city schedule`,'municipality-partial':`${meta.municipality||meta.market} city schedule, partial`,'county-fallback':`${meta.permitCounty||'county'} baseline`,'county':`${meta.permitCounty||'county'} schedule`,'partial':'partial metro list'}[meta.permitScope];
+    const scopeWord=(es?{'county-issued':`tarifas de ${cty} (emite los permisos aquí)`,'unincorporated':`tarifas de ${cty} (zona no incorporada)`,'municipality':`tarifas de la ciudad de ${meta.municipality||meta.market}`,'municipality-partial':`tarifas de la ciudad de ${meta.municipality||meta.market}, parcial`,'county-fallback':`base de ${cty}`,'county':`tarifas de ${cty}`,'partial':'lista parcial de la zona'}:{'county-issued':`${meta.permitCounty||'county'} schedule (issues permits here)`,'unincorporated':`${meta.permitCounty||'county'} schedule (unincorporated)`,'municipality':`${meta.municipality||meta.market} city schedule`,'municipality-partial':`${meta.municipality||meta.market} city schedule, partial`,'county-fallback':`${meta.permitCounty||'county'} baseline`,'county':`${meta.permitCounty||'county'} schedule`,'partial':'partial metro list'})[meta.permitScope];
     rows.push(meta.permitCount>0
-      ?`<div class="bi-row on">✓ <span>Permits — ${escapeHtml(scopeWord||meta.market)} (${meta.permitCount} fees)</span></div>`
-      :`<div class="bi-row">— <span>Permits — none local yet</span></div>`);
+      ?`<div class="bi-row on">✓ <span>${es?'Permisos':'Permits'} — ${escapeHtml(scopeWord||meta.market)} (${meta.permitCount} ${es?'tarifas':'fees'})</span></div>`
+      :`<div class="bi-row">— <span>${es?'Permisos — todavía sin tarifas locales':'Permits — none local yet'}</span></div>`);
     // Name the trades the count covers. Scoped to this job, "1 local item" is
     // accurate but reads as broken without saying what it is 1 price *for*.
-    const matFor=meta.materialScope?` for ${escapeHtml(meta.materialScope)}`:'';
+    const matFor=meta.materialScope?`${es?' para ':' for '}${escapeHtml(meta.materialScope)}`:'';
     rows.push(meta.materialCount>0
-      ?`<div class="bi-row on">✓ <span>Materials — ${meta.materialCount} local price${meta.materialCount===1?'':'s'}${matFor}${meta.proMaterials?' · pro-tier':' · retail-based'}</span></div>`
-      :`<div class="bi-row">— <span>Materials — no local pricing${matFor} yet</span></div>`);
+      ?`<div class="bi-row on">✓ <span>${es?`Materiales — ${meta.materialCount} ${meta.materialCount===1?'precio':'precios'}${matFor}${meta.proMaterials?' · nivel profesional':' · basados en tienda'}`:`Materials — ${meta.materialCount} local price${meta.materialCount===1?'':'s'}${matFor}${meta.proMaterials?' · pro-tier':' · retail-based'}`}</span></div>`
+      :`<div class="bi-row">— <span>${es?`Materiales — todavía sin precios locales${matFor}`:`Materials — no local pricing${matFor} yet`}</span></div>`);
     // Which trade holds the tier down (weakest in-scope trade rule, 2026-11-05).
     if(meta.weakTrade&&tier!=='high'){
-      const es=appLang==='es', names=meta.weakTrade.cats.map(c=>catLabel(c)).join(', ');
+      const names=meta.weakTrade.cats.map(c=>catLabel(c)).join(', ');
       rows.push(`<div class="bi-row" id="bi-weak">— <span>${escapeHtml(meta.weakTrade.rank===0
         ?(es?`Sin precios de materiales para ${names}: limita la confianza`:`No material prices for ${names}: caps confidence`)
         :(es?`${names}: precios basados en tienda, limita la confianza`:`${names}: retail-based prices, caps confidence`))}</span></div>`);
     }
     const lb=data.laborBasis;
-    const lbTxt=lb?(lb.mode==='own'?` · your $${lb.rate}/hr`:` · wage × ${(+lb.mult).toFixed(1)}${Math.abs(lb.mult-LABOR_MULT_DEFAULT)<0.001?' (Even default)':''}`):'';
+    const lbTxt=lb?(lb.mode==='own'?(es?` · tu $${lb.rate}/h`:` · your $${lb.rate}/hr`):` · ${es?'salario':'wage'} × ${(+lb.mult).toFixed(1)}${Math.abs(lb.mult-LABOR_MULT_DEFAULT)<0.001?(es?' (valor de Even)':' (Even default)'):''}`):'';
     rows.push(meta.laborCount>0
-      ?`<div class="bi-row on">✓ <span>Labor — ${meta.laborCount} trades, BLS ${escapeHtml(meta.market)} metro${lbTxt}</span></div>`
-      :`<div class="bi-row">— <span>Labor — no local wage data yet</span></div>`);
+      ?`<div class="bi-row on">✓ <span>${es?`Mano de obra — ${meta.laborCount} oficios, BLS zona de ${escapeHtml(meta.market)}`:`Labor — ${meta.laborCount} trades, BLS ${escapeHtml(meta.market)} metro`}${lbTxt}</span></div>`
+      :`<div class="bi-row">— <span>${es?'Mano de obra — todavía sin salarios locales':'Labor — no local wage data yet'}</span></div>`);
   }else{
     // Saved estimates don't carry the data snapshot — say only what's true.
-    rows.push(`<div class="bi-row">— <span>Data snapshot not stored with this saved estimate</span></div>`);
+    rows.push(`<div class="bi-row">— <span>${es?'Este estimado guardado no incluye el detalle de los datos':'Data snapshot not stored with this saved estimate'}</span></div>`);
   }
-  el.innerHTML=`<div class="bi-head">±${pct}% range · ${tierLabel} confidence</div>${rows.join('')}<div class="bi-foot">Tighter data → tighter range. The range narrows as local coverage deepens.</div>`;
+  el.innerHTML=`<div class="bi-head">${es?`Rango ±${pct}% · confianza ${tierLabel}`:`±${pct}% range · ${tierLabel} confidence`}</div>${rows.join('')}<div class="bi-foot">${es?'Mejores datos → rango más corto. El rango se cierra a medida que tenemos más datos locales.':'Tighter data → tighter range. The range narrows as local coverage deepens.'}</div>`;
   btn.style.display='flex';
   el.classList.remove('open');
 }
@@ -5230,12 +5243,14 @@ function renderLaborCard(data){
     :lb.mode==='own'?(es?`tu costo $${lb.rate}/h`:`your cost $${lb.rate}/hr`)
     :(es?`salario BLS × ${(+lb.mult).toFixed(1)}`:`BLS wage × ${(+lb.mult).toFixed(1)}`);
   const ex=labor.find(l=>l.wage&&l.priced==='bls x multiplier');
+  // The three South Florida counties share one BLS metro (Miami).
+  const wm=window._marketMeta?.market||'', wageArea=/^(Miami-Dade|Broward|Palm Beach)$/.test(wm)?'Miami':wm;
   const example=ex&&lb&&lb.mode!=='own'?(es?`Ejemplo: $${(+ex.wage).toFixed(2)}/h × ${(+lb.mult).toFixed(1)} = $${(+ex.unitCost).toFixed(2)}/h.`:`Example: $${(+ex.wage).toFixed(2)}/hr × ${(+lb.mult).toFixed(1)} = $${(+ex.unitCost).toFixed(2)}/hr.`):'';
   const how=lb&&lb.mode==='own'
     ?(es?'Usamos tu costo por hora en cada partida de mano de obra. Tus gastos y ganancia se suman una sola vez, encima. Cámbialo en la primera pantalla, en Tu configuración.'
         :'We use your hourly cost on every labor line. Your overhead and profit are added once, on top. Change it on the first screen under Your settings.')
-    :(es?`BLS es la encuesta de salarios del gobierno de EE.UU. para trabajadores del área de Miami. Tomamos el salario medio por hora de cada oficio y lo multiplicamos por ${(+(lb?lb.mult:LABOR_MULT_DEFAULT)).toFixed(1)} para cubrir impuestos de nómina, seguro, herramientas, camioneta y tiempo entre trabajos. ${example} Tus gastos y ganancia se suman una sola vez, encima.${isDefault?' El 2.2 es el valor de Even: mantiene los precios donde estaban y todavía no se basa en datos de contratistas locales.':''} Cámbialo (o pon tu propio costo por hora, Pro) en la primera pantalla, en Tu configuración.`
-        :`BLS is the U.S. government's wage survey for Miami-area workers. We take each trade's median hourly wage and multiply it by ${(+(lb?lb.mult:LABOR_MULT_DEFAULT)).toFixed(1)} to cover payroll taxes, insurance, tools, the truck and time between jobs. ${example} Your overhead and profit are added once, on top.${isDefault?" 2.2 is Even's default: it keeps prices where they were and isn't based on local contractor data yet.":''} Change it (or set your own hourly cost, Pro) on the first screen under Your settings.`);
+    :(es?`BLS es la encuesta de salarios del gobierno de EE.UU. para trabajadores ${wageArea?'del área de '+escapeHtml(wageArea):'de tu área'}. Tomamos el salario medio por hora de cada oficio y lo multiplicamos por ${(+(lb?lb.mult:LABOR_MULT_DEFAULT)).toFixed(1)} para cubrir impuestos de nómina, seguro, herramientas, camioneta y tiempo entre trabajos. ${example} Tus gastos y ganancia se suman una sola vez, encima.${isDefault?' El 2.2 es el valor de Even: mantiene los precios donde estaban y todavía no se basa en datos de contratistas locales.':''} Cámbialo (o pon tu propio costo por hora, Pro) en la primera pantalla, en Tu configuración.`
+        :`BLS is the U.S. government's wage survey for ${wageArea?escapeHtml(wageArea)+'-area':'local'} workers. We take each trade's median hourly wage and multiply it by ${(+(lb?lb.mult:LABOR_MULT_DEFAULT)).toFixed(1)} to cover payroll taxes, insurance, tools, the truck and time between jobs. ${example} Your overhead and profit are added once, on top.${isDefault?" 2.2 is Even's default: it keeps prices where they were and isn't based on local contractor data yet.":''} Change it (or set your own hourly cost, Pro) on the first screen under Your settings.`);
   el.innerHTML=`<div class="d-labor-line"><span class="d-labor-k">${es?'Mano de obra':'Labor'}</span><span>${escapeHtml(basis)} · ${hrs} ${es?'h':'hrs'} · <b>${fmt(amt)}</b></span></div>
     <div class="d-info-wrap"><button class="d-info-link" onclick="toggleInfo('info-labor',this)">${es?'ⓘ Cómo funciona':'ⓘ How it works'}</button>
     <div class="d-info" id="info-labor" hidden>${escapeHtml(how)}</div></div>`;
@@ -6253,17 +6268,17 @@ async function submitDataTrade(){
     </div>
     <div class="pro-modal-pricing">
       <div class="pro-modal-plan hero">
-        <div class="pro-modal-plan-label">MONTHLY</div>
+        <div class="pro-modal-plan-label" data-es="MENSUAL">MONTHLY</div>
         <div class="pro-modal-plan-price">$49</div>
         <div class="pro-modal-plan-period" data-es="/mes">/month</div>
         <button onclick="closeProModal();handleUpgrade('monthly')" style="width:100%;padding:11px 6px;background:var(--gold);border:none;border-radius:9px;color:#000;font-weight:700;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif" data-es="Empezar mensual">Start Monthly</button>
       </div>
       <div class="pro-modal-plan secondary">
         <div class="pro-modal-save-badge" data-es="AHORRA $98">SAVE $98</div>
-        <div class="pro-modal-plan-label">ANNUAL</div>
+        <div class="pro-modal-plan-label" data-es="ANUAL">ANNUAL</div>
         <div class="pro-modal-plan-price">$490</div>
-        <div class="pro-modal-plan-period">/year</div>
-        <button onclick="closeProModal();handleUpgrade('annual')" style="width:100%;padding:11px 6px;background:transparent;border:1.5px solid var(--rim2);border-radius:9px;color:var(--white2);font-weight:600;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif">Go Annual</button>
+        <div class="pro-modal-plan-period" data-es="/año">/year</div>
+        <button onclick="closeProModal();handleUpgrade('annual')" style="width:100%;padding:11px 6px;background:transparent;border:1.5px solid var(--rim2);border-radius:9px;color:var(--white2);font-weight:600;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif" data-es="Elegir anual">Go Annual</button>
       </div>
     </div>
     <button id="pro-modal-datatrade" onclick="closeProModal();openDataTrade()" style="display:none;margin:4px auto 0;background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline" data-en="Or share one past job's cost for 1 more free estimate" data-es="O comparte el costo de un trabajo pasado por 1 estimado gratis más">Or share one past job's cost for 1 more free estimate</button>
@@ -6336,7 +6351,7 @@ async function submitDataTrade(){
     <!-- AI Insights -->
     <div id="dash-insights-wrap" style="display:none;margin-bottom:16px">
       <div style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-family:'DM Mono',monospace;margin-bottom:8px;display:flex;align-items:center;gap:6px">
-        <img src="assets/logo-hero.png" width="16" height="16" style="object-fit:contain;vertical-align:middle;opacity:.85"> EVEN INTELLIGENCE
+        <img src="assets/logo-hero.png" width="16" height="16" style="object-fit:contain;vertical-align:middle;opacity:.85"> <span data-es="INTELIGENCIA EVEN">EVEN INTELLIGENCE</span>
       </div>
       <div id="dash-insights"></div>
     </div>
@@ -6372,7 +6387,7 @@ async function submitDataTrade(){
           <div class="gc-body" style="padding:14px 12px">
             <div style="font-size:12px;color:var(--white2);line-height:1.5;margin-bottom:12px" data-es="Pon este enlace en tu sitio web, tu perfil de Google o tus redes. El cliente describe el trabajo y Even arma un borrador con tus propios números. Tú lo revisas y envías la propuesta. Al cliente no le llega nada automático, solo un aviso de que recibiste su solicitud.">Put this link on your website, Google profile or socials. The client describes the job and Even builds a draft with your own numbers. You review it and send the proposal. Nothing goes to the client automatically except a note that you got the request.</div>
             <label class="link-label" for="link-slug" data-es="Tu enlace">Your link</label>
-            <div class="link-slug-row"><span class="link-prefix">even-os.com/q/</span><input id="link-slug" class="finput" maxlength="40" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="your-company" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9-]/g,'')"></div>
+            <div class="link-slug-row"><span class="link-prefix">even-os.com/q/</span><input id="link-slug" class="finput" maxlength="40" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="your-company" data-placeholder-es="tu-empresa" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9-]/g,'')"></div>
             <label class="link-label" data-es="Tipos de trabajo que el cliente puede elegir">Work types the client can pick</label>
             <div id="link-trades" class="link-trades"></div>
             <label class="link-label" for="link-thanks" data-es="Tu mensaje de gracias (opcional)">Your thank-you message (optional)</label>
@@ -8522,13 +8537,13 @@ async function handleLogoUpload(input){
 <script>document.addEventListener("DOMContentLoaded",function(){if(window.lucide)lucide.createIcons();});</script>
 <div id="sq-modal" class="ml-modal" style="display:none" onclick="if(event.target===this)closeSupplierQuote()">
   <div class="ml-sheet sq-sheet">
-    <div class="ml-head"><b data-es="Cotización del proveedor">Supplier quote</b><button class="li-del" onclick="closeSupplierQuote()" aria-label="Close">×</button></div>
+    <div class="ml-head"><b data-es="Cotización del proveedor">Supplier quote</b><button class="li-del" onclick="closeSupplierQuote()" aria-label="Close" data-aria-label-es="Cerrar">×</button></div>
     <div id="sq-body"></div>
   </div>
 </div>
 <div id="matlist-modal" class="ml-modal" style="display:none" onclick="if(event.target===this)closeMaterialList()">
   <div class="ml-sheet">
-    <div class="ml-head"><b data-es="Lista de materiales">Material list</b><button class="li-del" onclick="closeMaterialList()" aria-label="Close">×</button></div>
+    <div class="ml-head"><b data-es="Lista de materiales">Material list</b><button class="li-del" onclick="closeMaterialList()" aria-label="Close" data-aria-label-es="Cerrar">×</button></div>
     <div id="matlist-body"></div>
   </div>
 </div>
