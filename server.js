@@ -1583,6 +1583,10 @@ app.post('/api/suppliers/qxo/finish', qxoRoute((id, req) => QXO.finish(id, (req.
 app.put('/api/suppliers/qxo/account', qxoRoute((id, req) => QXO.pickAccount(id, (req.body || {}).account_id)));
 app.post('/api/suppliers/qxo/prices', qxoRoute(async (id, req) => ({ prices: await QXO.prices(id, Array.isArray((req.body || {}).items) ? req.body.items.slice(0, 60) : []) })));
 app.get('/api/suppliers/qxo/search', qxoRoute(async (id, req) => ({ result: await QXO.search(id, clip(req.query.q, 100), req.query.page) })));
+app.post('/api/suppliers/qxo/match', qxoRoute(async (id, req) => {
+  const lines = (Array.isArray((req.body || {}).lines) ? req.body.lines : []).slice(0, 80).map(l => ({ description: clip(l && l.description, 200), qty: Number(l && l.qty) || 0, unit: clip(l && l.unit, 40) }));
+  return { lines: await require('./lib/qxo-map').matchLines(lines, items => QXO.prices(id, items)) };
+}));
 // Test mode only: one search per call, saved without prices to the private
 // crm_settings table so the item map comes from real QXO results.
 const { CHECK_TERMS, CHECK_PRICES, dropPrices } = require('./lib/qxo');

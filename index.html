@@ -985,6 +985,7 @@ body:has(#s-dashboard.active) .app{min-height:0}
 .ml-to{font-size:14px;color:var(--white);font-weight:700;margin-bottom:4px;overflow-wrap:anywhere}.ml-to span{color:var(--muted);font-weight:400}
 .ml-meta{font-size:11px;color:var(--muted);margin-bottom:10px;overflow-wrap:anywhere}
 .ml-rows{border-top:1px solid var(--rim)}
+.ml-qxo{display:block;color:var(--text-accent);font-size:12px;margin-top:3px;line-height:1.4}.ml-qxo:empty{display:none}
 .ml-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--rim);font-size:13px;color:var(--white2)}
 .ml-row span{overflow-wrap:anywhere;min-width:0}.ml-row b{white-space:nowrap;color:var(--white)}
 .ml-note{font-size:11px;color:var(--muted);line-height:1.45;margin:8px 0}
@@ -7183,7 +7184,8 @@ function openMaterialList(){
       ${M.shop?`<div class="ml-to"><span>${escapeHtml(L.to)}</span> ${escapeHtml(M.shop.name)}${M.shop.rep_name?` · ${escapeHtml(M.shop.rep_name)}`:''}</div>`
         :`<div class="ml-note">${es?'Sin casa de materiales principal: la lista sale sin destinatario. Agrégala en Ajustes, Dónde compro.':'No primary supply house: the list goes out unaddressed. Add one in Settings, Where I shop.'}</div>`}
       <div class="ml-meta">${escapeHtml([M.company,M.job,M.date,`${L.number} ${M.number}`].filter(Boolean).join(' · '))}</div>
-      <div class="ml-rows">${M.rows.map(r=>`<div class="ml-row"><span>${escapeHtml(r.description)}</span><b>${escapeHtml(String(r.qty))} ${escapeHtml(r.unit)}</b></div>`).join('')}</div>
+      <div class="ml-rows">${M.rows.map((r,i)=>`<div class="ml-row"><span>${escapeHtml(r.description)}<small class="ml-qxo" id="ml-qxo-${i}"></small></span><b>${escapeHtml(String(r.qty))} ${escapeHtml(r.unit)}</b></div>`).join('')}</div>
+      <div class="ml-note" id="ml-qxo-foot" aria-live="polite"></div>
       <div class="ml-note">${escapeHtml(L.waste)} ${escapeHtml(L.rfq)}</div>
       <div class="ml-actions">
         <button class="bid-btn primary" onclick="sendMaterialList()">${escapeHtml(sendLbl)}</button>
@@ -7192,6 +7194,29 @@ function openMaterialList(){
       </div>`;
   }
   document.getElementById('matlist-modal').style.display='flex';
+  if(M.rows.length) qxoOnList(M);
+}
+// The contractor's own live QXO prices under matching lines. On screen only: they
+// are never saved, never added to the bid, and never in the text, email or PDF.
+async function qxoOnList(M){
+  if(!currentUser) return;
+  const es=appLang==='es', foot=document.getElementById('ml-qxo-foot');
+  try{
+    if(!window._qxo) window._qxo=await qxoApi();
+    if(!window._qxo.connected||!window._qxo.account_id) return;
+    if(foot) foot.textContent=es?'Buscando tus precios de QXO…':'Getting your QXO prices…';
+    const src=(currentEstimate.lineItems||[]).filter(isMaterialLine);
+    const d=await qxoApi('/match','POST',{lines:M.rows.map((r,i)=>({description:r.description,qty:r.qty,unit:src[i]?.unit||'ea'}))});
+    if(window._lastMatList!==M) return;
+    const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const U={BDL:es?'paquete':'bundle',RL:es?'rollo':'roll',PC:es?'pieza':'piece',EA:es?'pieza':'each',CTN:es?'caja':'carton','5GL':es?'cubeta':'pail'};
+    let n=0;
+    (d.lines||[]).forEach((q,i)=>{
+      const el=document.getElementById('ml-qxo-'+i); if(!q||!el) return; n++;
+      el.textContent=`QXO: ${q.name}, ${money(q.price)} / ${U[q.uom]||q.uom}`+(q.total?` · ${q.qty} = ${money(q.total)}`:'')+(q.inStock?'':(es?' · no disponible':' · not available'));
+    });
+    if(foot) foot.textContent=(es?`Precio de QXO en ${n} de ${M.rows.length} materiales. Solo tú los ves; no van en la lista que envías. Revisa color y aprobación del producto antes de pedir.`:`QXO price on ${n} of ${M.rows.length} items. Only you see these; they aren't on the list you send. Check color and product approval before you order.`)+(window._qxo.test?(es?' Cuenta de prueba.':' Test account.'):'');
+  }catch(e){ if(foot) foot.textContent=e.code==='reconnect'?(es?'Vuelve a conectar QXO en Dónde compro.':'Reconnect QXO in Where I shop.'):(window._qxo&&window._qxo.connected?(es?'No pudimos traer tus precios de QXO ahora.':"Couldn't get your QXO prices right now."):''); }
 }
 function closeMaterialList(){ document.getElementById('matlist-modal').style.display='none'; }
 async function copyMaterialList(){

@@ -74,10 +74,25 @@ function rig(over={}){
     r.q.tokenDown=false; r.q.refreshDead=true; check('a sign-in QXO ended asks to reconnect', await code(r.Q.prices(A,[{item:'1'}]))==='reconnect'&&!r.db[A], ''); }
   { const r=rig(); await r.signIn(A); await r.Q.disconnect(A); check('disconnect deletes ours and revokes at QXO', !r.db[A]&&/\/revoke$/.test(r.log.at(-1).url), ''); }
   check('off without a client id', createQxo({redirectUri:'x',secret:'s'}).on===false, '');
+  console.log('\n=== matching our lines ===');
+  { const {matchLines,ruleFor}=require('../lib/qxo-map'); const P={859505:{BDL:{price:40,inStock:true}},586865:{RL:{price:91.44,inStock:true}},557536:{PC:{price:8,inStock:false}},859677:{BDL:{price:60,inStock:true}}}; let calls=0;
+    const m=async(d,q,u)=>(await matchLines([{description:d,qty:q,unit:u}],async()=>{calls++;return P;}))[0];
+    let r=await m('Architectural shingles',22,'per square'); check('22 squares of shingles = 66 bundles', r.item==='859505'&&r.qty===66&&r.total===2640, JSON.stringify(r));
+    r=await m('Architectural shingles',66,'bundle (33.33 sf, 3 bundles/square)'); check('bundles stay bundles', r.qty===66, JSON.stringify(r));
+    r=await m('Roof underlayment',3,'per roll'); check('roll size unknown: unit price, no made-up total', r.price===91.44&&r.total===undefined, JSON.stringify(r));
+    r=await m('Drip edge, color, 10 ft',20,'each'); check('10 ft drip edge converts, out of stock shown', r.qty===20&&r.total===160&&r.inStock===false, JSON.stringify(r));
+    r=await m('Ridge cap shingles',6,'per bundle'); check('ridge cap is not priced as field shingles', r.item==='859677', JSON.stringify(r));
+    check('a brand QXO did not list is no match, not a swap', ruleFor('Self-adhered underlayment, Polyglass IRXE (peel and stick)')===null&&ruleFor('GAF Timberline architectural shingles').items.every(i=>i.brand==='gaf'), '');
+    check('wrong kinds stay out', ['5/8" CDX plywood','Tile underlayment','#30 felt underlayment','3-tab shingles','PVC pipe 3 in','Tile floor'].every(d=>ruleFor(d)===null), '');
+    check('sq ft is never read as squares', (await m('Architectural shingles',2200,'sq ft')).total===undefined, '');
+    calls=0; await matchLines([{description:'Architectural shingles',qty:1,unit:'square'},{description:'Roof underlayment',qty:1,unit:'roll'}],async()=>{calls++;return P;}); check('whole list is one price request', calls===1, calls);
+    check('no price on the account = nothing shown', (await matchLines([{description:'Ridge vent',qty:40,unit:'lf'}],async()=>({})))[0]===null, '');
+  }
   console.log('\n=== wiring ===');
   const srv=fs.readFileSync(path.join(__dirname,'..','server.js'),'utf8'),html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
-  check('internal accounts only until QXO approves us', /u\.is_internal === true/.test(srv)&&(srv.match(/api\/suppliers\/qxo[^\n]*qxoRoute/g)||[]).length===7, (srv.match(/api\/suppliers\/qxo[^\n]*qxoRoute/g)||[]).length);
+  check('internal accounts only until QXO approves us', /u\.is_internal === true/.test(srv)&&(srv.match(/api\/suppliers\/qxo[^\n]*qxoRoute/g)||[]).length===8, (srv.match(/api\/suppliers\/qxo[^\n]*qxoRoute/g)||[]).length);
   check('the app finishes a sign-in on return, card hidden by default', /qxoReturn\(\);/.test(html)&&/id="qxo-card" hidden/.test(html), '');
+  check('QXO prices never go in the list that gets sent', !/qxo/i.test(html.slice(html.indexOf('function buildMaterialList('),html.indexOf('function openMaterialList('))), '');
   // Whole rolls and bundles on the list (founder's 12/22 run showed 2.2 rolls). QXO refuses fractions too.
   const wq=new Function(html.slice(html.indexOf('const WHOLE_UNITS='),html.indexOf('function buildMaterialList('))+';return wholeQty;')();
   check('counted items round up, measured ones keep their decimals', wq(2.2,'per roll')===3&&wq(5.5,'bundle (33.33 sf)')===6&&wq(66,'ea')===66&&wq(3.0000000001,'ea')===3&&wq(2.5,'cu yd')===2.5&&wq(120.4,'lf')===120.4&&wq(1.5,'gal')===1.5&&wq(2.5,'each/ft')===2.5, [wq(2.2,'per roll'),wq(5.5,'bundle (33.33 sf)'),wq(2.5,'cu yd'),wq(2.5,'each/ft')].join());
