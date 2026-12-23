@@ -946,6 +946,13 @@ body:has(#s-dashboard.active) .app{min-height:0}
 .link-slug-row{display:flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--rim);border-radius:8px;padding:0 0 0 10px}
 .link-prefix{font:500 12px 'DM Mono',monospace;color:var(--muted);white-space:nowrap}
 .link-slug-row .finput{border:0;background:transparent;min-width:0;flex:1;padding:10px 10px 10px 0}
+.link-photos,.req-photos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.link-photos .lp{position:relative;width:74px;height:74px}
+.link-photos img,.req-photos img{width:74px;height:74px;object-fit:cover;border-radius:10px;border:1px solid var(--rim);display:block}
+.link-photos button{position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;border:1px solid var(--rim);background:var(--bg);color:var(--white);font-size:16px;line-height:1;cursor:pointer}
+.link-photos label{width:74px;height:74px;border:1px dashed var(--text-accent);border-radius:10px;color:var(--text-accent);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.link-photos input{position:absolute;opacity:0;width:1px;height:1px}
+.link-photos label:focus-within{outline:2px solid var(--gold)}
 .link-trades{display:flex;flex-wrap:wrap;gap:6px}
 .link-trades label{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--white2);background:var(--bg);border:1px solid var(--rim);border-radius:16px;padding:5px 10px;cursor:pointer}
 .link-switch{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--white2);margin-top:12px;cursor:pointer}
@@ -5144,6 +5151,8 @@ function renderBidIntel(data,loMult,hiMult){
 // set, else the rounded midpoint, same rule as the proposal), the margin, the range.
 function renderPriceCard(){
   const d=currentEstimate; if(!d) return;
+  renderMargin();
+  const pcm=document.getElementById('pc-margin'), mp=document.getElementById('meter-pct'); if(pcm&&mp) pcm.style.color=mp.style.color;
   const es=appLang==='es';
   const ctx=window._ctx||{};
   const price=window._finalBid||Math.round(d.totalBid||0);
@@ -5256,15 +5265,37 @@ function renderLaborCard(data){
     <div class="d-info" id="info-labor" hidden>${escapeHtml(how)}</div></div>`;
 }
 
+// What the contractor keeps at the price the client sees. With their own price typed
+// in ("Set your own price") it is worked out from that price, not Even's (fixed 12/23:
+// it stayed on the old number). Same math as the profit setting: profit over cost.
+function profitAt(d,finalBid){
+  const amount=+(d&&d.profit&&d.profit.amount)||0, cost=(+(d&&d.totalBid)||0)-amount;
+  if(!(+finalBid>0)||cost<=0) return {pct:(d&&d.profit&&d.profit.pct)??22,amount};
+  return {pct:Math.round((+finalBid-cost)/cost*100),amount:+finalBid-cost};
+}
+function renderMargin(){
+  const d=currentEstimate, pctEl=document.getElementById('meter-pct'); if(!d||!pctEl) return;
+  const L=appLang, {pct,amount}=profitAt(d,window._finalBid);
+  const fill=document.getElementById('meter-fill'), verdict=document.getElementById('meter-verdict');
+  const row=document.getElementById('tot-profit');
+  if(row) row.innerHTML=`<span class="tot-lbl">${L==='en'?'Profit':'Ganancia'} (${pct}%)</span><span class="tot-val">${fmt(amount)}</span>`;
+  const color=pct>=22?'var(--green)':pct>=15?'var(--gold)':'var(--red)';
+  fill.style.width=Math.max(0,Math.min(pct*2.2,100))+'%'; fill.style.background=color;
+  pctEl.textContent=pct+'%'; pctEl.style.color=color; verdict.style.color=color;
+  verdict.textContent=pct<0?(L==='en'?'Below your cost':'Por debajo de tu costo')
+    :pct>=22?(L==='en'?'Strong — bid with confidence':'Fuerte — presenta con confianza')
+    :pct>=15?(L==='en'?'Acceptable — watch costs closely':'Aceptable — vigila los costos')
+    :(L==='en'?'Thin — consider adjusting margin':'Bajo — considera ajustar el margen');
+}
 function renderTotals(data){
   renderLaborCard(data);
-  const pct=data.profit?.pct||22;
   const L=appLang;
   document.getElementById('totals-body').innerHTML=`
     <div class="tot-row"><span class="tot-lbl">${L==='en'?'Direct Costs':'Costos Directos'}</span><span class="tot-val">${fmt(data.subtotal)}</span></div>
     <div class="tot-row"><span class="tot-lbl">${L==='en'?'Overhead':'Gastos'} (${data.overhead.pct}%)</span><span class="tot-val">${fmt(data.overhead.amount)}</span></div>
     <div class="tot-row pos"><span class="tot-lbl">${L==='en'?'Risk Cushion':'Colchón'} (${data.contingency.pct}%)</span><span class="tot-val">${fmt(data.contingency.amount)}</span></div>
-    <div class="tot-row pur"><span class="tot-lbl">${L==='en'?'Profit':'Ganancia'} (${data.profit.pct}%)</span><span class="tot-val">${fmt(data.profit.amount)}</span></div>`;
+    <div class="tot-row pur" id="tot-profit"></div>`;
+  renderMargin();
   document.getElementById('bid-val-display').textContent=fmt(data.totalBid);
   // Bid RANGE as primary — width now actually reflects confidence (tighter
   // when grounded in real local data, wider when it's general AI knowledge)
@@ -5277,17 +5308,7 @@ function renderTotals(data){
   window._rangeLow=rangeLow;window._rangeHigh=rangeHigh;
   updateBidHeadline();
   renderBidIntel(data,rangeLoMult,rangeHiMult);
-  const fill=document.getElementById('meter-fill');
-  const pctEl=document.getElementById('meter-pct');
-  const verdict=document.getElementById('meter-verdict');
-  const w=Math.min(pct*2.2,100);
-  fill.style.width=w+'%';
-  pctEl.textContent=pct+'%';
-  if(pct>=22){fill.style.background='var(--green)';pctEl.style.color='var(--green)';verdict.style.color='var(--green)';verdict.textContent=L==='en'?'Strong — bid with confidence':'Fuerte — presenta con confianza'}
-  else if(pct>=15){fill.style.background='var(--gold)';pctEl.style.color='var(--gold)';verdict.style.color='var(--gold)';verdict.textContent=L==='en'?'Acceptable — watch costs closely':'Aceptable — vigila los costos'}
-  else{fill.style.background='var(--red)';pctEl.style.color='var(--red)';verdict.style.color='var(--red)';verdict.textContent=L==='en'?'Thin — consider adjusting margin':'Bajo — considera ajustar el margen'}
   renderPriceCard();
-  const pm=document.getElementById('pc-margin'); if(pm) pm.style.color=pctEl.style.color;
 }
 
 // ══════════════════════════
@@ -5400,7 +5421,7 @@ function setBiz(field,val){
   const b=getBiz(); b[field]=String(val||'').slice(0,120);
   try{ localStorage.setItem('even_biz',JSON.stringify(b)); }catch(e){}
   if(typeof document!=='undefined'&&BIZ_FIELDS.includes(field)) ['biz-','sbiz-'].forEach(pre=>{ const el=document.getElementById(pre+field); if(el&&document.activeElement!==el) el.value=b[field]; });
-  clearTimeout(window._bizSaveT); window._bizSaveT=setTimeout(()=>{ if(currentUser){ savePrefs(); if(field==='company'||field==='phone') syncQuoteLinkBiz(); } },1200);
+  clearTimeout(window._bizSaveT); window._bizSaveT=setTimeout(()=>{ if(currentUser){ savePrefs(); if(['company','phone','license'].includes(field)) syncQuoteLinkBiz(); } },1200);
   liveProposalUpdate();
   renderBizPrompt();
 }
@@ -6392,6 +6413,9 @@ async function submitDataTrade(){
             <div id="link-trades" class="link-trades"></div>
             <label class="link-label" for="link-thanks" data-es="Tu mensaje de gracias (opcional)">Your thank-you message (optional)</label>
             <textarea id="link-thanks" class="finput" maxlength="300" rows="2" style="width:100%;resize:vertical" placeholder="We'll call you within 24 hours."></textarea>
+            <div class="link-label" data-es="Fotos de tus trabajos (hasta 6)">Photos of your work (up to 6)</div>
+            <div id="link-photos" class="link-photos"></div>
+            <div class="link-note" data-es="Tu cliente también ve tu logo, tu licencia y tu color de Tu negocio.">Your client also sees your logo, license and color from Your business.</div>
             <label class="link-switch"><input type="checkbox" id="link-active" checked> <span data-es="Enlace activo">Link is on</span></label>
             <div class="link-actions">
               <button class="link-btn primary" onclick="saveQuoteLink()" id="link-save-btn" data-es="GUARDAR">SAVE</button>
@@ -6721,6 +6745,7 @@ function renderAccentSwatches(){
 }
 function selectAccentColor(hex){
   window._accentColor=hex;
+  clearTimeout(window._accentT); window._accentT=setTimeout(syncQuoteLinkBiz,800);
   renderAccentSwatches();
   const status=document.getElementById('accent-save-status');
   if(status) status.textContent=appLang==='es'?'Guardando…':'Saving…';
@@ -7449,6 +7474,7 @@ function renderQuoteLinkCard(){
   const prev=tw.querySelectorAll('input').length?new Set([...tw.querySelectorAll('input:checked')].map(i=>i.value)):picked;
   tw.innerHTML=QL_TRADES.map(t=>`<label><input type="checkbox" value="${t}"${prev.has(t)?' checked':''}> ${escapeHtml(tradeLabel(t,appLang))}</label>`).join('');
   document.getElementById('link-active').checked=p?p.active!==false:true;
+  renderLinkPhotos();
   const th=document.getElementById('link-thanks'); if(th&&document.activeElement!==th) th.value=p?(p.thanks_msg||''):th.value;
   if(th) th.placeholder=es?'Te llamamos en menos de 24 horas.':"We'll call you within 24 hours.";
   const on=!!(p&&p.active!==false);
@@ -7460,6 +7486,47 @@ function renderQuoteLinkCard(){
     :(es?'Avisos por correo: todavía no. Las solicitudes nuevas aparecen arriba en Solicitudes, con un número en tu carpeta.':'Email alerts: not yet. New requests show up above in Requests, with a count on your folder icon.'))
     +' '+(isPro?'':(es?'Cada borrador cuenta como un estimado gratis de tu cuenta.':'Each draft counts as one of your free estimates.'));
 }
+function renderLinkPhotos(){
+  const box=document.getElementById('link-photos'); if(!box) return;
+  const es=appLang==='es', L=(window._myPage&&window._myPage.photos)||[];
+  box.innerHTML=L.map((u,i)=>`<div class="lp"><img src="${escapeHtml(u)}" alt=""><button type="button" onclick="removeLinkPhoto(${i})" aria-label="${es?'Quitar foto':'Remove photo'}">×</button></div>`).join('')
+    +(L.length<6?`<label>${es?'+ Agregar':'+ Add'}<input type="file" accept="image/*" multiple onchange="addLinkPhotos(this)"></label>`:'');
+}
+// Shrinks a photo on the phone before it is sent (and drops its location data).
+async function shrinkPhoto(file,max=1400){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((ok,no)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=no; i.src=url; });
+    const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)), c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(img.naturalWidth*k)); c.height=Math.max(1,Math.round(img.naturalHeight*k));
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    return c.toDataURL('image/jpeg',.82).split(',')[1];
+  }finally{ URL.revokeObjectURL(url); }
+}
+async function addLinkPhotos(input){
+  const es=appLang==='es', st=document.getElementById('link-status');
+  if(!window._myPage){ st.textContent=es?'Guarda tu enlace primero, luego agrega fotos.':'Save your link first, then add photos.'; input.value=''; return; }
+  const files=[...input.files].slice(0,6-(window._myPage.photos||[]).length);
+  st.textContent=es?'Subiendo…':'Uploading…';
+  let bad=0;
+  for(const f of files){
+    try{
+      const r=await fetch(`${API_ORIGIN}/api/my-page/photo`,{method:'POST',headers:await apiHeaders(),body:JSON.stringify({data:await shrinkPhoto(f)})});
+      if(!r.ok) throw new Error('http_'+r.status);
+      window._myPage.photos=(await r.json()).photos;
+    }catch(e){ bad++; }
+  }
+  renderLinkPhotos();
+  st.textContent=bad?(es?'Una foto no subió. Intenta de nuevo.':"A photo didn't upload. Try again."):(es?'Guardado.':'Saved.');
+}
+async function removeLinkPhoto(i){
+  const es=appLang==='es', st=document.getElementById('link-status'), url=(window._myPage?.photos||[])[i]; if(!url) return;
+  try{
+    const r=await fetch(`${API_ORIGIN}/api/my-page/photo/remove`,{method:'POST',headers:await apiHeaders(),body:JSON.stringify({url})});
+    if(!r.ok) throw new Error('http_'+r.status);
+    window._myPage.photos=(await r.json()).photos; renderLinkPhotos();
+  }catch(e){ st.textContent=es?'No se pudo quitar. Intenta de nuevo.':"Couldn't remove it. Try again."; }
+}
 async function saveQuoteLink(){
   const es=appLang==='es', st=document.getElementById('link-status'), btn=document.getElementById('link-save-btn');
   const slug=document.getElementById('link-slug').value.trim().toLowerCase();
@@ -7469,7 +7536,7 @@ async function saveQuoteLink(){
   if(!biz.company){ st.textContent=es?'Agrega el nombre de tu negocio en Tu negocio para que el cliente vea quién eres.':'Add your company name under Your business so the client sees who you are.'; }
   btn.disabled=true;
   try{
-    const r=await fetch(`${API_ORIGIN}/api/my-page`,{method:'PUT',headers:await apiHeaders(),body:JSON.stringify({slug,trades,active:document.getElementById('link-active').checked,company:biz.company||'',phone:biz.phone||'',thanks_msg:(document.getElementById('link-thanks')?.value||'').trim()})});
+    const r=await fetch(`${API_ORIGIN}/api/my-page`,{method:'PUT',headers:await apiHeaders(),body:JSON.stringify({slug,trades,active:document.getElementById('link-active').checked,company:biz.company||'',phone:biz.phone||'',license:biz.license||'',accent:window._accentColor,thanks_msg:(document.getElementById('link-thanks')?.value||'').trim()})});
     const d=await r.json().catch(()=>({}));
     if(!r.ok){ st.textContent=d.error?.code==='slug_taken'?(es?'Ese enlace ya está tomado. Prueba otro.':'That link is taken. Try another one.'):(es?'No se pudo guardar. Intenta de nuevo.':"Couldn't save. Try again."); return; }
     window._myPage=d.page; renderQuoteLinkCard();
@@ -7481,9 +7548,10 @@ async function saveQuoteLink(){
 // when the contractor edits their business info (no second Save needed).
 async function syncQuoteLinkBiz(){
   const p=window._myPage, b=getBiz(); if(!p||!currentUser) return;
-  if((p.company||'')===(b.company||'')&&(p.phone||'')===(b.phone||'')) return;
+  const ac=window._accentColor||'';
+  if((p.company||'')===(b.company||'')&&(p.phone||'')===(b.phone||'')&&(p.license||'')===(b.license||'')&&(p.accent||'').toLowerCase()===ac.toLowerCase()) return;
   try{
-    const r=await fetch(`${API_ORIGIN}/api/my-page`,{method:'PUT',headers:await apiHeaders(),body:JSON.stringify({slug:p.slug,trades:p.trades,active:p.active!==false,company:b.company||'',phone:b.phone||''})});
+    const r=await fetch(`${API_ORIGIN}/api/my-page`,{method:'PUT',headers:await apiHeaders(),body:JSON.stringify({slug:p.slug,trades:p.trades,active:p.active!==false,company:b.company||'',phone:b.phone||'',license:b.license||'',accent:ac})});
     if(r.ok){ const d=await r.json(); window._myPage=d.page; }
   }catch(e){}
 }
@@ -7510,7 +7578,7 @@ async function loadRequests(){
   if(!currentUser||!sbClient) return;
   try{
     const { data, error }=await sbClient.from('quote_requests')
-      .select('id,name,phone,email,address,city,zip,trade,description,lang,status,draft_status,draft,estimate_id,created_at')
+      .select('id,name,phone,email,address,city,zip,trade,description,photo_urls,lang,status,draft_status,draft,estimate_id,created_at')
       .eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(50);
     if(error) throw error;
     window._requests=data||[];
@@ -7556,6 +7624,7 @@ function renderRequests(){
         <div class="req-total">${total?`${total}<small>${es?'borrador':'draft'}</small>`:''}</div>
       </div>
       <div class="req-desc">${escapeHtml(r.description||'')}</div>
+      ${(r.photo_urls||[]).length?`<div id="rp-${r.id}" class="req-photos"><button class="req-btn" onclick="showRequestPhotos('${r.id}',this)">${es?`VER FOTOS (${r.photo_urls.length})`:`SEE PHOTOS (${r.photo_urls.length})`}</button></div>`:''}
       ${tel||mail?`<div class="req-contact">${tel}${mail}</div>`:''}
       <div class="req-actions">
         <span class="status-pill ${r.status==='new'?'status-sent':r.status==='sent'?'status-won':'status-draft'}">${es?st[1]:st[0]}</span>
@@ -7570,6 +7639,16 @@ function renderRequests(){
       ${draftNote&&!ready?`<div class="req-note">${draftNote}</div>`:''}
     </div>`;
   }).join('');
+}
+// Client photos are private: the server hands out short links to the contractor only.
+async function showRequestPhotos(id,btn){
+  const es=appLang==='es'; btn.disabled=true;
+  try{
+    const r=await fetch(`${API_ORIGIN}/api/quote-requests/${id}/photos`,{headers:await apiHeaders()});
+    if(!r.ok) throw new Error('http_'+r.status);
+    const L=(await r.json()).photos||[]; if(!L.length) throw new Error('none');
+    document.getElementById('rp-'+id).innerHTML=L.map(u=>`<a href="${escapeHtml(u)}" target="_blank" rel="noopener"><img src="${escapeHtml(u)}" alt="${es?'Foto del cliente':'Client photo'}"></a>`).join('');
+  }catch(e){ btn.disabled=false; showToast(es?'No se pudieron abrir las fotos. Intenta de nuevo.':"Couldn't open the photos. Try again.",3500); }
 }
 async function setRequestStatus(id,status){
   if(!sbClient) return;
@@ -7911,7 +7990,9 @@ async function loadDashboard(){
     const estimates = Object.entries(byJob).map(([rootId,rows])=>{
       const root=rows.find(r=>r.id===rootId)||rows[0];
       const latest=rows.reduce((a,b)=>(+b.bid_no||1)>(+a.bid_no||1)?b:a,rows[0]);
-      return {...latest,id:latest.id,rootId,status:root.status,notes:root.notes,sent_at:root.sent_at,lost_reason:root.lost_reason,
+      // The contractor's own price wins over Even's number everywhere on this screen.
+      const own=+latest.estimate_json?.finalBid||0;
+      return {...latest,...(own?{total_bid:own,margin_pct:profitAt(latest.estimate_json,own).pct}:{}),id:latest.id,rootId,status:root.status,notes:root.notes,sent_at:root.sent_at,lost_reason:root.lost_reason,
         client_name:root.client_name,project_label:root.project_label,created_at:root.created_at,bidCount:rows.length};
     }).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,50);
     const actuals = {};

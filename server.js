@@ -1189,9 +1189,29 @@ function quoteIpOk(ipHash) {
   if (quoteIpDay.size > 20000) quoteIpDay.delete(quoteIpDay.keys().next().value);
   return n <= LIMITS.QUOTE_PER_IP_PER_DAY;
 }
+// Photos on the quote link (founder 2026-12-23). Both sides send small JPEGs the page
+// already shrank. The contractor's own work photos are public (bucket page-photos); a
+// client's photos of their home are private (request-photos), opened only through
+// short links handed to the contractor who got the request.
+const PHOTO_MAX_BYTES = 2 * 1024 * 1024, PAGE_PHOTOS_MAX = 6, REQUEST_PHOTOS_MAX = 5;
+const PAGE_PHOTO_BASE = `${SUPABASE_URL}/storage/v1/object/public/page-photos/`;
+function jpegFrom(b64) {
+  if (typeof b64 !== 'string' || !b64 || b64.length > PHOTO_MAX_BYTES * 1.4) return null;
+  const buf = Buffer.from(b64, 'base64');
+  return buf.length > 100 && buf.length <= PHOTO_MAX_BYTES && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff ? buf : null;
+}
+async function putPhoto(bucket, userId, buf) {
+  const sk = process.env.SUPABASE_SERVICE_ROLE_KEY; if (!sk) return null;
+  const objPath = `${userId}/${crypto.randomUUID()}.jpg`;
+  try {
+    const r = await fetch(`${SUPABASE_URL}/storage/v1/object/${bucket}/${objPath}`, { method: 'POST', headers: { apikey: sk, Authorization: `Bearer ${sk}`, 'Content-Type': 'image/jpeg', 'x-upsert': 'false' }, body: buf });
+    if (!r.ok) { logError('photo', bucket + '_' + r.status, null); return null; }
+    return objPath;
+  } catch (e) { logError('photo', e.message, null); return null; }
+}
 async function pageBySlug(slug) {
   if (!SLUG_RE.test(slug)) return null;
-  const r = await sbRest('GET', `contractor_pages?slug=eq.${slug}&active=eq.true&select=user_id,slug,company,phone,logo_url,trades,thanks_msg`);
+  const r = await sbRest('GET', `contractor_pages?slug=eq.${slug}&active=eq.true&select=user_id,slug,company,phone,logo_url,trades,thanks_msg,license,accent,photos`);
   return (r.data || [])[0] || null;
 }
 
@@ -1201,7 +1221,7 @@ app.get('/api/q/:slug', async (req, res) => {
   if (!U.rateOk(ident.ipHash, 'page')) return res.status(429).json({ error: { code: 'rate_limited' } });
   const page = await pageBySlug(String(req.params.slug || '').toLowerCase());
   if (!page) return res.status(404).json({ error: { code: 'not_found' } });
-  res.json({ slug: page.slug, company: page.company || '', phone: page.phone || '', logo: page.logo_url || '', thanks: page.thanks_msg || '', trades: (page.trades || []).filter(t => QUOTE_TRADES.includes(t)) });
+  res.json({ slug: page.slug, company: page.company || '', phone: page.phone || '', logo: page.logo_url || '', thanks: page.thanks_msg || '', license: page.license || '', accent: page.accent || '', photos: page.photos || [], trades: (page.trades || []).filter(t => QUOTE_TRADES.includes(t)) });
 });
 
 app.post('/api/quote-request', async (req, res) => {
@@ -1232,10 +1252,13 @@ app.post('/api/quote-request', async (req, res) => {
   const since = new Date(Date.now() - 86400000).toISOString();
   const recent = await sbRest('GET', `quote_requests?user_id=eq.${page.user_id}&created_at=gt.${encodeURIComponent(since)}&select=id`);
   const overCap = (recent.data || []).length >= LIMITS.QUOTE_DRAFTS_PER_PAGE_PER_DAY;
+  const photos = (Array.isArray(b.photos) ? b.photos : []).slice(0, REQUEST_PHOTOS_MAX).map(jpegFrom).filter(Boolean);
+  const photoPaths = (await Promise.all(photos.map(x => putPhoto('request-photos', page.user_id, x)))).filter(Boolean);
+  if (photoPaths.length) row.photo_urls = photoPaths;
   const ins = await sbRest('POST', 'quote_requests', { ...row, user_id: page.user_id, status: 'new', draft_status: overCap ? 'capped' : 'pending' }, 'return=representation');
   if (!ins.ok || !ins.data?.[0]) { logError('quote_request', 'insert_failed_' + ins.status, null); return res.status(500).json({ error: { code: 'unavailable' } }); }
   const saved = ins.data[0];
-  res.json({ ok: true });
+  res.json({ ok: true, photos: photoPaths.length });
   // After the answer: the homeowner never waits on the AI.
   if (!overCap) buildQuoteDraft(saved).catch(() => {});
   const es = row.lang === 'es';
@@ -1260,7 +1283,7 @@ async function signedInUser(req, res) {
 }
 app.get('/api/my-page', async (req, res) => {
   const ident = await signedInUser(req, res); if (!ident) return;
-  const r = await sbRest('GET', `contractor_pages?user_id=eq.${ident.user.id}&select=slug,company,phone,logo_url,trades,active,thanks_msg`);
+  const r = await sbRest('GET', `contractor_pages?user_id=eq.${ident.user.id}&select=slug,company,phone,logo_url,trades,active,thanks_msg,license,accent,photos`);
   res.json({ page: (r.data || [])[0] || null, emailOn: quoteEmailOn() });
 });
 app.put('/api/my-page', async (req, res) => {
@@ -1278,6 +1301,9 @@ app.put('/api/my-page', async (req, res) => {
   // The contractor's own thank-you line (founder 12/16). Only sent by the settings card; the
   // background company/phone sync leaves it out so it is never wiped.
   if (b.thanks_msg !== undefined) row.thanks_msg = clipText(b.thanks_msg, 300) || null;
+  // Same rule for license and color: left out = left alone (an older open tab sends neither).
+  if (b.license !== undefined) row.license = clip(b.license, 60) || null;
+  if (b.accent !== undefined) row.accent = /^#[0-9a-f]{6}$/i.test(String(b.accent || '')) ? String(b.accent) : null;
   const r = await sbRest('POST', 'contractor_pages?on_conflict=user_id', row, 'resolution=merge-duplicates,return=representation');
   if (!r.ok) {
     if (r.status === 409 || /duplicate|unique/i.test(JSON.stringify(r.data || ''))) return res.status(409).json({ error: { code: 'slug_taken' } });
@@ -1285,7 +1311,58 @@ app.put('/api/my-page', async (req, res) => {
     return res.status(500).json({ error: { code: 'unavailable' } });
   }
   const p = r.data[0];
-  res.json({ page: { slug: p.slug, company: p.company, phone: p.phone, logo_url: p.logo_url, trades: p.trades, active: p.active, thanks_msg: p.thanks_msg || '' } });
+  res.json({ page: { slug: p.slug, company: p.company, phone: p.phone, logo_url: p.logo_url, trades: p.trades, active: p.active, thanks_msg: p.thanks_msg || '', license: p.license || '', accent: p.accent || '', photos: p.photos || [] } });
+});
+async function myPagePhotos(userId) {
+  const p = ((await sbRest('GET', `contractor_pages?user_id=eq.${userId}&select=photos`)).data || [])[0];
+  return p ? (p.photos || []) : null;
+}
+app.post('/api/my-page/photo', async (req, res) => {
+  const ident = await signedInUser(req, res); if (!ident) return;
+  if (!usage().rateOk(ident.ipHash, 'event')) return res.status(429).json({ error: { code: 'rate_limited' } });
+  const buf = jpegFrom(req.body && req.body.data);
+  if (!buf) return res.status(400).json({ error: { code: 'bad_photo' } });
+  const have = await myPagePhotos(ident.user.id);
+  if (!have) return res.status(404).json({ error: { code: 'no_page' } });
+  if (have.length >= PAGE_PHOTOS_MAX) return res.status(400).json({ error: { code: 'photo_limit' } });
+  const objPath = await putPhoto('page-photos', ident.user.id, buf);
+  if (!objPath) return res.status(500).json({ error: { code: 'unavailable' } });
+  const photos = [...have, PAGE_PHOTO_BASE + objPath];
+  const up = await sbRest('PATCH', `contractor_pages?user_id=eq.${ident.user.id}`, { photos }, 'return=minimal');
+  if (!up.ok) return res.status(500).json({ error: { code: 'unavailable' } });
+  res.json({ photos });
+});
+app.post('/api/my-page/photo/remove', async (req, res) => {
+  const ident = await signedInUser(req, res); if (!ident) return;
+  const url = String((req.body && req.body.url) || ''), have = await myPagePhotos(ident.user.id);
+  if (!have || !have.includes(url)) return res.status(404).json({ error: { code: 'not_found' } });
+  const photos = have.filter(x => x !== url);
+  const up = await sbRest('PATCH', `contractor_pages?user_id=eq.${ident.user.id}`, { photos }, 'return=minimal');
+  if (!up.ok) return res.status(500).json({ error: { code: 'unavailable' } });
+  const sk = process.env.SUPABASE_SERVICE_ROLE_KEY, objPath = url.slice(PAGE_PHOTO_BASE.length);
+  // Only ever a file in their own folder.
+  if (url.startsWith(PAGE_PHOTO_BASE) && new RegExp(`^${ident.user.id}/[0-9a-f-]{36}\\.jpg$`).test(objPath)) {
+    fetch(`${SUPABASE_URL}/storage/v1/object/page-photos/${objPath}`, { method: 'DELETE', headers: { apikey: sk, Authorization: `Bearer ${sk}` } }).catch(() => {});
+  }
+  res.json({ photos });
+});
+// One-hour links to a client's photos, for the contractor who got the request. The
+// path is checked against their own folder because they can edit their own rows.
+app.get('/api/quote-requests/:id/photos', async (req, res) => {
+  const ident = await signedInUser(req, res); if (!ident) return;
+  const id = String(req.params.id || '');
+  if (!/^[0-9a-f-]{36}$/.test(id)) return res.status(400).json({ error: { code: 'bad_id' } });
+  const row = ((await sbRest('GET', `quote_requests?id=eq.${id}&user_id=eq.${ident.user.id}&select=photo_urls`)).data || [])[0];
+  if (!row) return res.status(404).json({ error: { code: 'not_found' } });
+  const mine = new RegExp(`^${ident.user.id}/[0-9a-f-]{36}\\.jpg$`), sk = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const photos = (await Promise.all((row.photo_urls || []).filter(x => mine.test(x)).slice(0, REQUEST_PHOTOS_MAX).map(async x => {
+    try {
+      const r = await fetch(`${SUPABASE_URL}/storage/v1/object/sign/request-photos/${x}`, { method: 'POST', headers: { apikey: sk, Authorization: `Bearer ${sk}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ expiresIn: 3600 }) });
+      const j = await r.json(), u = j.signedURL || j.signedUrl;
+      return u ? `${SUPABASE_URL}/storage/v1${u}` : null;
+    } catch (e) { return null; }
+  }))).filter(Boolean);
+  res.json({ photos });
 });
 // Retry a draft that failed (server restart, limit since lifted). Own rows only.
 app.post('/api/quote-requests/:id/draft', async (req, res) => {

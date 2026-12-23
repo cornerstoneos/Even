@@ -119,6 +119,32 @@ const waitDraft=async(pred,ms=8000)=>{const t=Date.now();while(Date.now()-t<ms){
   check(`same number: draft $${e.totalBid} = typed by hand $${hand.totalBid}`, hand.totalBid===e.totalBid&&JSON.stringify(hand.lineItems)===JSON.stringify(e.lineItems), `${hand.totalBid} vs ${e.totalBid}`);
   check('re-running the same job did not count again', db().__users[FREE].estimate_count===1, db().__users[FREE].estimate_count);
 
+  console.log('\n=== photos, license and color (Option B, 12/23) ===');
+  const jpg=Buffer.concat([Buffer.from([0xff,0xd8,0xff,0xe0]),Buffer.alloc(400,7)]).toString('base64');
+  const F={authorization:'Bearer tok-free'}, PR={authorization:'Bearer tok-pro'};
+  r=await api('PUT','/api/my-page',{slug:'test-co',trades:['Plumbing','Electrical'],company:'Test Plumbing Co',phone:'(954) 555-0100',license:'CFC0000000',accent:'#1F5FA8'},undefined,F);
+  check('license and color save', r.body.page?.license==='CFC0000000'&&r.body.page?.accent==='#1F5FA8', JSON.stringify(r.body));
+  r=await api('PUT','/api/my-page',{slug:'test-co',trades:['Plumbing','Electrical'],company:'Test Plumbing Co',phone:'(954) 555-0100'},undefined,F);
+  check('an older open tab that sends neither does not wipe them', r.body.page?.license==='CFC0000000'&&r.body.page?.accent==='#1F5FA8', JSON.stringify(r.body));
+  r=await api('POST','/api/my-page/photo',{data:jpg}); check('signed out: no photo upload', r.status===401);
+  r=await api('POST','/api/my-page/photo',{data:Buffer.from('<svg onload=alert(1)>'.repeat(20)).toString('base64')},undefined,F); check('only real JPEGs are taken', r.status===400, JSON.stringify(r));
+  for(let i=0;i<6;i++) r=await api('POST','/api/my-page/photo',{data:jpg},undefined,F);
+  check('six work photos', r.status===200&&r.body.photos.length===6, JSON.stringify(r.body));
+  r=await api('POST','/api/my-page/photo',{data:jpg},undefined,F); check('a seventh is refused', r.status===400&&r.body.error?.code==='photo_limit');
+  r=await api('GET','/api/q/test-co'); check('the client page gets license, color and photos', r.body.photos.length===6&&r.body.license==='CFC0000000'&&r.body.accent==='#1F5FA8', JSON.stringify(r.body).slice(0,200));
+  const firstPic=r.body.photos[0];
+  r=await api('POST','/api/my-page/photo/remove',{url:firstPic},undefined,PR); check("another contractor cannot remove it", r.status===404);
+  r=await api('POST','/api/my-page/photo/remove',{url:firstPic},undefined,F); check('the owner can', r.body.photos?.length===5&&!r.body.photos.includes(firstPic));
+  await sleep(150); check('and the file itself is deleted', !Object.keys(db().__storage||{}).some(k=>firstPic.endsWith(k.split('/').pop()))&&Object.keys(db().__storage).length===5, Object.keys(db().__storage||{}).length);
+  r=await api('POST','/api/quote-request',{...job,name:'Photo Client',photos:[jpg,'not-a-photo',jpg,jpg,jpg,jpg,jpg]},'198.51.100.21');
+  check('client photos: five at most, junk dropped, request still goes through', r.status===200&&r.body.photos===4, JSON.stringify(r.body));
+  const ph=await waitDraft(x=>x.name==='Photo Client');
+  check("stored under the contractor's own private folder", ph.photo_urls.length===4&&ph.photo_urls.every(x=>x.startsWith(FREE+'/')), JSON.stringify(ph.photo_urls));
+  r=await api('GET',`/api/quote-requests/${ph.id}/photos`,null,undefined,PR); check("another contractor cannot open them", r.status===404);
+  r=await api('GET',`/api/quote-requests/${ph.id}/photos`,null,undefined,F); check('the contractor gets short links', r.body.photos?.length===4, JSON.stringify(r.body));
+  { const x=db(); x.__quote_requests.find(q=>q.id===ph.id).photo_urls=[PRO+'/11111111-1111-1111-1111-111111111111.jpg','../x.jpg']; x.__users[FREE].estimate_count=1; fs.writeFileSync(DB,JSON.stringify(x)); }
+  r=await api('GET',`/api/quote-requests/${ph.id}/photos`,null,undefined,F); check("editing his own row cannot open somebody else's photos", r.status===200&&r.body.photos.length===0, JSON.stringify(r.body));
+
   console.log('\n=== language, free limit, Pro ===');
   r=await api('POST','/api/quote-request',{...job,slug:'pro-co',name:'Luis',description:'Cambiar el calentador de agua de 40 galones en el garaje.',lang:'es'},'198.51.100.4');
   const proRow=await waitDraft(x=>x.name==='Luis');
@@ -151,6 +177,13 @@ const waitDraft=async(pred,ms=8000)=>{const t=Date.now();while(Date.now()-t<ms){
   const sjs=fs.readFileSync(path.join(root,'server.js'),'utf8');
   check("client's request email replies to the contractor, never to Even's founder address (12/16)", /async function sendEmail\(to, subject, text, replyTo = 'founder'\)/.test(sjs)&&/will be in touch soon\.[^`]*`, owner\?\.email \|\| null\)/.test(sjs));
   check('no dangling colon in the client subject when there is no company name', /page\.company \? `We got your request: \$\{page\.company\}` : 'We got your request'/.test(sjs));
+  { // Margin follows the contractor's own price (bug found 12/23).
+    const f=html.match(/function profitAt[\s\S]*?\n}\n/)[0], profitAt=new Function(f+';return profitAt;')();
+    const est={totalBid:26292.45,profit:{pct:22,amount:4741.21}};
+    check('margin: Even\'s price keeps the set profit', profitAt(est,null).pct===22&&profitAt(est,26292).pct===22);
+    check('margin: a higher price raises it, a lower one cuts it, below cost goes negative', profitAt(est,27500).pct===28&&profitAt(est,24000).pct===11&&profitAt(est,20000).pct<0, [27500,24000,20000].map(x=>profitAt(est,x).pct).join());
+    check('margin: 0% profit stays 0%', profitAt({totalBid:100,profit:{pct:0,amount:0}},null).pct===0);
+  }
   const qh=fs.readFileSync(path.join(root,'q.html'),'utf8');
   check("contractor's own thank-you message: saved from settings, shown on the Got it page and in the client email (12/16)", /id="link-thanks"/.test(html)&&/thanks_msg:\(document\.getElementById\('link-thanks'\)/.test(html)&&/if\(page\.thanks\)\{ \$\('done-msg'\)\.textContent=page\.thanks/.test(qh)&&/page\.thanks_msg \? '\\n\\n' \+ page\.thanks_msg : ''/.test(sjs));
   check('the background company/phone sync never wipes the message (only sent when present)', /if \(b\.thanks_msg !== undefined\) row\.thanks_msg = clipText\(b\.thanks_msg, 300\)/.test(sjs));

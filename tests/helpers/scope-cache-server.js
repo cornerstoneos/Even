@@ -73,6 +73,7 @@ globalThis.fetch = async (url, opts = {}) => {
     const p0 = decodeURI(url.split('/storage/v1/object/')[1]);
     const ok = (opts.headers || {}).apikey === 'svc-test-key';
     if (!ok) return json({ error: 'unauthorized' }, 401);
+    if (opts.method === 'DELETE') { delete st[p0]; save(d0); return json({ message: 'ok' }); }
     st[p0] = { size: Buffer.from(opts.body).length, type: (opts.headers || {})['Content-Type'] }; save(d0);
     return json({ Key: p0 });
   }

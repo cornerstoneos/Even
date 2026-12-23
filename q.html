@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex">
 <title>Request an estimate</title>
 <link rel="icon" type="image/png" href="/assets/favicon-64.png">
-<meta name="theme-color" content="#F6F3EC">
+<meta name="theme-color" content="#FAF7F2">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap');
-:root{--bg:#F6F3EC;--card:#FFFFFF;--ink:#17150F;--ink2:#4A463D;--muted:#857F72;--rim:rgba(0,0,0,0.09);--gold:#C8920A;--goldbg:#FFB300;--red:#C0392B;--green:#1E8E4E;--field:#FBFAF7}
+:root{--ac:#FFB300;--on:#17150F;--bg:#FAF7F2;--card:#FFFFFF;--ink:#17150F;--ink2:#4A463D;--muted:#857F72;--rim:rgba(0,0,0,0.09);--gold:#C8920A;--goldbg:#FFB300;--red:#C0392B;--green:#1E8E4E;--field:#FBFAF7}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
 .wrap{max-width:560px;margin:0 auto;padding:18px 16px 40px}
@@ -19,34 +19,35 @@ body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-
 .lang button.on{background:var(--ink);color:#fff}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .logo{width:56px;height:56px;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.12);background:var(--ink);color:var(--goldbg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;overflow:hidden;flex-shrink:0}
-.logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.logo img{width:100%;height:100%;object-fit:contain;background:#fff;padding:4px}
+.logo.pic{background:#fff;border:1px solid var(--rim)}
 .co{font-weight:700;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
 .co-sub{font-size:13px;color:var(--muted)}
 .co-sub a{color:var(--ink2)}
 .card{background:var(--card);border:1px solid var(--rim);border-radius:18px;padding:18px 16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
 .sec{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;margin-bottom:12px}
-.sec i{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--goldbg);font:700 13px 'DM Sans',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .16s,color .16s}
+.sec i{width:26px;height:26px;border-radius:50%;background:var(--ac);color:var(--on);font:700 13px 'DM Sans',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .16s,color .16s}
 .sec.ok i{background:var(--green);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{border:1px solid var(--rim);background:var(--field);color:var(--ink2);border-radius:999px;padding:11px 15px;min-height:44px;font:500 14px 'DM Sans',system-ui,sans-serif;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:700}
 .bad{border-color:var(--red)!important}
-:focus-visible{outline:2px solid var(--goldbg);outline-offset:2px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 h1{font-size:27px;line-height:1.15;letter-spacing:-.4px;margin-bottom:8px;text-wrap:balance}
 .lead{color:var(--ink2);font-size:15px;margin-bottom:18px}
 label{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin:12px 0 5px}
 label .opt{font-weight:400;color:var(--muted)}
 input,select,textarea{width:100%;border:1px solid var(--rim);border-radius:10px;padding:11px 12px;font:16px 'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--field)}
-textarea{min-height:130px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--goldbg);outline-offset:0;border-color:transparent}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:0;border-color:transparent}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.row3{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:2fr 1fr;gap:10px;align-items:end}
 @media(max-width:380px){.row{grid-template-columns:1fr}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .hint{font-size:12px;color:var(--muted);margin-top:5px}
 .err{color:var(--red);font-size:14px;font-weight:500;margin:0 0 12px;display:none}
-button.send{width:100%;margin-top:4px;border:0;border-radius:14px;padding:17px;background:var(--goldbg);color:var(--ink);font:700 16px 'DM Sans',system-ui,sans-serif;cursor:pointer}
+button.send{width:100%;margin-top:4px;border:0;border-radius:14px;padding:17px;background:var(--ac);color:var(--on);font:700 17px 'DM Sans',system-ui,sans-serif;cursor:pointer}
 button.send:disabled{opacity:.55;cursor:default}
 .note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
 .done{text-align:center;padding:26px 8px}
@@ -54,14 +55,33 @@ button.send:disabled{opacity:.55;cursor:default}
 .foot{text-align:center;font:500 11px 'DM Mono',monospace;color:var(--muted);margin-top:22px;letter-spacing:.4px}
 .foot a{color:var(--muted)}
 .missing{text-align:center;padding:40px 10px;color:var(--ink2)}
+[hidden]{display:none!important}
+.strip{height:5px;background:var(--ac)}
+.lic{font-size:13px;color:var(--ink2);margin-top:1px}
+.work{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:16px;margin:0 -16px 18px;padding:0 16px;scrollbar-width:none}
+.work::-webkit-scrollbar{display:none}
+.work button{flex:0 0 44%;height:92px;border:0;padding:0;border-radius:14px;overflow:hidden;background:#e9e5db;cursor:pointer;scroll-snap-align:start}
+.work img{width:100%;height:100%;object-fit:cover;display:block}
+.add{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:14px;border:1.5px dashed rgba(23,21,15,.35);border-radius:12px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;background:var(--field)}
+.add:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.add input{position:absolute;opacity:0;width:1px;height:1px}
+.mine{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mine div{position:relative;width:66px;height:66px}.mine img{width:66px;height:66px;object-fit:cover;border-radius:10px;display:block}
+.mine button{position:absolute;top:-8px;right:-8px;width:30px;height:30px;border-radius:50%;border:1px solid var(--rim);background:#fff;font-size:17px;line-height:1;cursor:pointer}
+dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh}
+dialog img{width:100%;height:100%;object-fit:contain;display:block}
+dialog button{position:absolute;border:0;background:rgba(255,255,255,.92);color:#17150F;min-width:48px;height:48px;border-radius:24px;padding:0 16px;font:700 15px 'DM Sans',system-ui,sans-serif;cursor:pointer}
+#pv-x{top:max(14px,env(safe-area-inset-top));right:14px}#pv-p{left:14px;bottom:22px}#pv-n{right:14px;bottom:22px}
+.chips.bad{outline:2px solid var(--red);outline-offset:5px;border-radius:14px}
 </style>
 </head>
 <body>
+<div class="strip"></div>
 <div class="wrap">
   <div class="top">
     <div class="brand" id="brand" hidden>
       <div class="logo" id="logo"></div>
-      <div style="min-width:0"><div class="co" id="co"></div><div class="co-sub" id="co-sub"></div></div>
+      <div style="min-width:0"><div class="co" id="co"></div><div class="co-sub" id="co-sub"></div><div class="lic" id="lic" hidden></div></div>
     </div>
     <div class="lang"><button id="l-en" class="on" onclick="setLang('en')">EN</button><button id="l-es" onclick="setLang('es')">ES</button></div>
   </div>
@@ -73,6 +93,7 @@ button.send:disabled{opacity:.55;cursor:default}
     <form id="qf" novalidate onsubmit="send(event)">
       <h1 data-t="title"></h1>
       <div class="lead" data-t="lead"></div>
+      <div class="work" id="work" hidden></div>
 
       <div class="card">
         <div class="sec" id="s1"><i>1</i><span data-t="sec1"></span></div>
@@ -80,19 +101,33 @@ button.send:disabled{opacity:.55;cursor:default}
           <label id="l-trade" data-t="trade" style="margin-top:0"></label>
           <div class="chips" id="trade-chips" role="group" aria-labelledby="l-trade"></div>
         </div>
-        <label for="f-desc" data-t="desc"></label>
-        <textarea id="f-desc" maxlength="4000" required></textarea>
-        <div class="hint" data-t="descHint"></div>
+        <label id="l-task" data-t="task"></label>
+        <div class="chips" id="task-chips" role="group" aria-labelledby="l-task"></div>
+        <div id="mat-wrap" hidden>
+          <label id="l-mat" data-t="mat"></label>
+          <div class="chips" id="mat-chips" role="group" aria-labelledby="l-mat"></div>
+        </div>
+        <div id="size-wrap" hidden>
+          <label for="f-size"><span data-t="size"></span> <span class="opt" data-t="sizeOpt"></span></label>
+          <input id="f-size" maxlength="12" inputmode="numeric" placeholder="2,000">
+        </div>
+        <label id="l-when" data-t="when"></label>
+        <div class="chips" id="when-chips" role="group" aria-labelledby="l-when"></div>
+        <label for="f-desc"><span data-t="desc"></span> <span class="opt" id="desc-opt" data-t="optional"></span></label>
+        <textarea id="f-desc" maxlength="3500"></textarea>
+        <label class="add"><span data-t="addPhotos"></span><input id="f-photos" type="file" accept="image/*" multiple onchange="addPhotos(this)"></label>
+        <div class="hint" id="photo-hint" data-t="photoHint"></div>
+        <div class="mine" id="mine"></div>
       </div>
 
       <div class="card">
         <div class="sec" id="s2"><i>2</i><span data-t="sec2"></span></div>
-        <label for="f-address" style="margin-top:0"><span data-t="address"></span> <span class="opt" data-t="optional"></span></label>
-        <input id="f-address" maxlength="200" autocomplete="street-address">
         <div class="row3">
-          <div><label for="f-city" data-t="city"></label><input id="f-city" maxlength="80" autocomplete="address-level2" required></div>
-          <div><label for="f-zip"><span data-t="zip"></span> <span class="opt" data-t="optional"></span></label><input id="f-zip" maxlength="5" inputmode="numeric" autocomplete="postal-code"></div>
+          <div><label for="f-city" data-t="city" style="margin-top:0"></label><input id="f-city" maxlength="80" autocomplete="address-level2" required></div>
+          <div><label for="f-zip" style="margin-top:0"><span data-t="zip"></span> <span class="opt" data-t="optional"></span></label><input id="f-zip" maxlength="5" inputmode="numeric" autocomplete="postal-code"></div>
         </div>
+        <label for="f-address"><span data-t="address"></span> <span class="opt" data-t="optional"></span></label>
+        <input id="f-address" maxlength="200" autocomplete="street-address">
       </div>
 
       <div class="card">
@@ -120,6 +155,7 @@ button.send:disabled{opacity:.55;cursor:default}
     </div>
   </div>
 
+  <dialog id="pv" onclick="if(event.target.tagName==='IMG')this.close()"><img id="pv-img" alt=""><button id="pv-x" type="button" onclick="$('pv').close()" data-t="close"></button><button id="pv-p" type="button" onclick="showPic(-1)" data-t="prev"></button><button id="pv-n" type="button" onclick="showPic(1)" data-t="next"></button></dialog>
   <div class="foot"><span data-t="powered"></span> <a href="https://even-os.com" target="_blank" rel="noopener">Even</a></div>
 </div>
 <script>
@@ -128,26 +164,53 @@ button.send:disabled{opacity:.55;cursor:default}
 const API_ORIGIN='https://even-production.up.railway.app';
 const TEXT={
   en:{loading:'Loading…',missing:'This estimate link is not active. Check the link with your contractor.',
-    title:'Request an estimate',lead:'Tell us about the job. We will review it and get back to you with a proposal.',
-    desc:'What do you need done?',descHint:'Sizes, materials, what is there now, anything you know helps.',
+    title:'Request an estimate',lead:'A few taps and we can start on your price.',
+    task:'What do you need?',other:'Something else',mat:'What kind of roof is it now?',size:'Size of the home in sq ft',sizeOpt:'(if you know it)',when:'How soon?',desc:'Anything else we should know?',
+    addPhotos:'+ Add photos of the job',photoHint:'Up to 5. Take them from the ground. Please stay off the roof and ladders.',noPhoto:'One photo could not be read. Try another one.',remove:'Remove photo',seePhoto:'See work photo',close:'Close',prev:'Back',next:'Next',license:'License',
+    parts:{mat:'Roof now',size:'Home size',sqft:'sq ft',when:'When'},
     sec1:'The job',sec2:'Where it is',sec3:'How to reach you',trade:'Type of work',address:'Street address',optional:'(optional)',city:'City',zip:'ZIP',
     name:'Your name',phone:'Phone',email:'Email',contactHint:'A phone or an email, so we can reach you.',
     send:'Send request',sending:'Sending…',note:'You will not be charged anything. This is a request, not an order.',
     doneTitle:'Got it',doneText:c=>`${c||'Your contractor'} has your request and will be in touch soon.`,
     powered:'Powered by',
-    errors:{name:'Add your name.',contact:'Add a phone or an email.',email:'Check the email address.',phone:'Check the phone number.',city:'Add the city.',zip:'ZIP should be 5 digits.',description:'Tell us a bit more about the job.',rate_limited:'Too many requests from this connection. Try again later.',not_found:'This estimate link is not active.',other:'Something went wrong. Try again in a minute.'}},
+    errors:{name:'Add your name.',contact:'Add a phone or an email.',email:'Check the email address.',phone:'Check the phone number.',city:'Add the city.',zip:'ZIP should be 5 digits.',description:'Pick what you need, or tell us in a few words.',rate_limited:'Too many requests from this connection. Try again later.',not_found:'This estimate link is not active.',other:'Something went wrong. Try again in a minute.'}},
   es:{loading:'Cargando…',missing:'Este enlace de estimados no está activo. Confirma el enlace con tu contratista.',
-    title:'Pide un estimado',lead:'Cuéntanos sobre el trabajo. Lo revisamos y te enviamos una propuesta.',
-    desc:'¿Qué necesitas hacer?',descHint:'Medidas, materiales, lo que hay ahora, todo lo que sepas ayuda.',
+    title:'Pide un estimado',lead:'Unos toques y empezamos con tu precio.',
+    task:'¿Qué necesitas?',other:'Otra cosa',mat:'¿Qué tipo de techo tienes ahora?',size:'Tamaño de la casa en pies²',sizeOpt:'(si lo sabes)',when:'¿Para cuándo?',desc:'¿Algo más que debamos saber?',
+    addPhotos:'+ Agrega fotos del trabajo',photoHint:'Hasta 5. Tómalas desde el suelo. No subas al techo ni a una escalera.',noPhoto:'No se pudo leer una foto. Prueba con otra.',remove:'Quitar foto',seePhoto:'Ver foto de trabajo',close:'Cerrar',prev:'Atrás',next:'Siguiente',license:'Licencia',
+    parts:{mat:'Techo actual',size:'Tamaño de la casa',sqft:'pies²',when:'Para cuándo'},
     sec1:'El trabajo',sec2:'Dónde es',sec3:'Cómo contactarte',trade:'Tipo de trabajo',address:'Dirección',optional:'(opcional)',city:'Ciudad',zip:'Código postal',
     name:'Tu nombre',phone:'Teléfono',email:'Correo',contactHint:'Un teléfono o un correo para poder contactarte.',
     send:'Enviar solicitud',sending:'Enviando…',note:'No se te cobra nada. Esto es una solicitud, no una orden.',
     doneTitle:'Recibido',doneText:c=>`${c||'Tu contratista'} recibió tu solicitud y te contactará pronto.`,
     powered:'Funciona con',
-    errors:{name:'Agrega tu nombre.',contact:'Agrega un teléfono o un correo.',email:'Revisa el correo.',phone:'Revisa el teléfono.',city:'Agrega la ciudad.',zip:'El código postal debe tener 5 dígitos.',description:'Cuéntanos un poco más sobre el trabajo.',rate_limited:'Demasiadas solicitudes desde esta conexión. Intenta más tarde.',not_found:'Este enlace de estimados no está activo.',other:'Algo salió mal. Intenta de nuevo en un minuto.'}}
+    errors:{name:'Agrega tu nombre.',contact:'Agrega un teléfono o un correo.',email:'Revisa el correo.',phone:'Revisa el teléfono.',city:'Agrega la ciudad.',zip:'El código postal debe tener 5 dígitos.',description:'Elige lo que necesitas o cuéntanos en pocas palabras.',rate_limited:'Demasiadas solicitudes desde esta conexión. Intenta más tarde.',not_found:'Este enlace de estimados no está activo.',other:'Algo salió mal. Intenta de nuevo en un minuto.'}}
 };
 const TRADE_ES={'General Contractor':'Contratista general','Roofing':'Techado','Electrical':'Eléctrico','Plumbing':'Plomería','HVAC':'Aire acondicionado','Remodeling':'Remodelación','Framing':'Estructura','Painting':'Pintura','Flooring':'Pisos','Concrete':'Concreto','Siding':'Revestimiento','Decks':'Terrazas','Landscaping':'Paisajismo','Pools':'Piscinas','Fence':'Cercas'};
-let trade='';
+// One tap per job, by trade: [English, Spanish]. The taps are written out as plain
+// words, so the contractor reads them and the draft is priced from them.
+const TASKS={
+  'Roofing':[['New roof','Techo nuevo'],['Repair or leak','Reparación o gotera'],['Inspection','Inspección']],
+  'Electrical':[['New panel','Panel nuevo'],['Outlets or lights','Enchufes o luces'],['Car charger','Cargador de auto'],['Something stopped working','Algo dejó de funcionar']],
+  'Plumbing':[['Water heater','Calentador de agua'],['Leak or clog','Fuga o tapón'],['New fixtures','Accesorios nuevos'],['New pipes','Tubería nueva']],
+  'HVAC':[['New AC system','Sistema de aire nuevo'],['AC repair','Reparar el aire'],['Mini split','Mini split'],['Ducts','Ductos']],
+  'Remodeling':[['Kitchen','Cocina'],['Bathroom','Baño'],['Addition','Ampliación'],['Whole home','Toda la casa']],
+  'General Contractor':[['Remodel','Remodelación'],['Addition','Ampliación'],['New build','Construcción nueva'],['Repair','Reparación']],
+  'Framing':[['New walls','Paredes nuevas'],['Addition','Ampliación'],['Repair','Reparación']],
+  'Painting':[['Inside','Interior'],['Outside','Exterior'],['Inside and outside','Interior y exterior'],['Cabinets','Gabinetes']],
+  'Flooring':[['Tile','Azulejo'],['Wood or vinyl','Madera o vinilo'],['Repair','Reparación']],
+  'Concrete':[['Driveway','Entrada de autos'],['Patio or slab','Patio o losa'],['Sidewalk','Acera'],['Repair','Reparación']],
+  'Siding':[['New siding','Revestimiento nuevo'],['Stucco','Estuco'],['Repair','Reparación']],
+  'Decks':[['New deck','Terraza nueva'],['Replace boards','Cambiar tablas'],['Repair','Reparación']],
+  'Landscaping':[['New landscaping','Paisajismo nuevo'],['Pavers','Adoquines'],['Sprinklers','Riego'],['Cleanup','Limpieza']],
+  'Pools':[['New pool','Piscina nueva'],['Resurface','Renovar la superficie'],['Equipment','Equipo'],['Repair','Reparación']],
+  'Fence':[['New fence','Cerca nueva'],['Replace a fence','Cambiar una cerca'],['Repair','Reparación']]
+};
+const MATS=[['Shingle','Teja asfáltica'],['Tile','Teja de barro o concreto'],['Metal','Metal'],['Flat','Plano'],['Not sure','No sé']];
+const WHENS=[['Right away','Lo antes posible'],['In the next month','En el próximo mes'],['Just planning','Solo estoy planeando']];
+const SIZED=['Roofing','Painting','Flooring','HVAC','Remodeling','General Contractor','Siding'];
+let trade='', pick={task:null,mat:null,when:null}, photos=[], pvAt=0;
+const word=(row,l)=>row[(l||lang)==='es'?1:0];
 let lang=/^es\b/i.test(navigator.language||'')?'es':'en', page=null;
 const slug=(location.pathname.match(/\/q\/([a-z0-9-]+)/i)||[])[1]||new URLSearchParams(location.search).get('s')||'';
 const $=id=>document.getElementById(id);
@@ -156,7 +219,7 @@ function setLang(l){
   $('l-en').classList.toggle('on',l==='en'); $('l-es').classList.toggle('on',l==='es');
   document.querySelectorAll('[data-t]').forEach(el=>{const v=TEXT[l][el.dataset.t]; if(typeof v==='string') el.textContent=v;});
   document.title=TEXT[l].title+(page&&page.company?' · '+page.company:'');
-  renderTrades();
+  renderTrades(); renderPicks(); renderBrand(); renderMine();
   if(page) $('done-text').textContent=TEXT[l].doneText(page.company);
 }
 function renderTrades(){
@@ -164,9 +227,68 @@ function renderTrades(){
   if(!page.trades.includes(trade)) trade=page.trades[0];
   $('trade-chips').replaceChildren(...page.trades.map(t=>{
     const b=document.createElement('button'); b.type='button'; b.textContent=lang==='es'?(TRADE_ES[t]||t):t;
-    b.setAttribute('aria-pressed',String(t===trade)); b.onclick=()=>{ trade=t; $('trade-chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); };
+    b.setAttribute('aria-pressed',String(t===trade)); b.onclick=()=>{ if(trade!==t){ trade=t; pick.task=null; pick.mat=null; } renderTrades(); renderPicks(); progress(); };
     return b; }));
   $('trade-wrap').hidden=page.trades.length<2;
+}
+function chips(box,rows,key,extra){
+  const all=rows.map((r,i)=>[i,word(r)]).concat(extra?[['other',extra]]:[]);
+  $(box).replaceChildren(...all.map(([v,t])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t;
+    b.setAttribute('aria-pressed',String(pick[key]===v)); b.onclick=()=>{ pick[key]=pick[key]===v?null:v; $(box).classList.remove('bad'); renderPicks(); clearBad(); progress(); }; return b; }));
+}
+function renderPicks(){
+  if(!page) return;
+  const T=TEXT[lang];
+  chips('task-chips',TASKS[trade]||[],'task',T.other); chips('mat-chips',MATS,'mat'); chips('when-chips',WHENS,'when');
+  $('mat-wrap').hidden=trade!=='Roofing'; $('size-wrap').hidden=!SIZED.includes(trade);
+  $('desc-opt').hidden=pick.task==='other';
+}
+// The taps and the note as plain words, in the client's language.
+function jobText(){
+  const P=TEXT[lang].parts, name=lang==='es'?(TRADE_ES[trade]||trade):trade, note=$('f-desc').value.trim(), out=[];
+  if(pick.task!==null&&pick.task!=='other') out.push(name+': '+word(TASKS[trade][pick.task])+'.');
+  if(trade==='Roofing'&&pick.mat!==null) out.push(P.mat+': '+word(MATS[pick.mat])+'.');
+  const size=$('f-size').value.replace(/[^\d]/g,'');
+  if(SIZED.includes(trade)&&size) out.push(P.size+': '+Number(size).toLocaleString('en-US')+' '+P.sqft+'.');
+  if(pick.when!==null) out.push(P.when+': '+word(WHENS[pick.when])+'.');
+  return [out.join(' '),note].filter(Boolean).join('\n');
+}
+const jobOk=()=>(pick.task!==null&&pick.task!=='other')||$('f-desc').value.trim().length>=10;
+// His color goes on the strip, the numbers and the buttons only. The words on it turn
+// dark or white by themselves; a color too pale to see becomes black.
+function setAccent(hex){
+  if(!/^#[0-9a-f]{6}$/i.test(hex||'')) return;
+  const L=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4), lum=.2126*L[0]+.7152*L[1]+.0722*L[2];
+  const pale=lum>.8;
+  document.documentElement.style.setProperty('--ac',pale?'#17150F':hex);
+  document.documentElement.style.setProperty('--on',pale||1.05/(lum+.05)>=(lum+.05)/.0573?'#FFFFFF':'#17150F');
+}
+function renderBrand(){
+  if(!page) return;
+  $('lic').hidden=!page.license; $('lic').textContent=page.license?TEXT[lang].license+' '+page.license:'';
+  const P=(page.photos||[]).filter(u=>/^https:\/\//.test(u));
+  $('work').hidden=!P.length;
+  $('work').replaceChildren(...P.map((u,i)=>{ const b=document.createElement('button'), im=document.createElement('img'); b.type='button'; b.setAttribute('aria-label',TEXT[lang].seePhoto+' '+(i+1)); im.src=u; im.alt=''; im.onerror=()=>{ page.photos=page.photos.filter(x=>x!==u); renderBrand(); }; b.appendChild(im); b.onclick=()=>{ pvAt=i; showPic(0); $('pv').showModal(); }; return b; }));
+}
+function showPic(d){ const P=page.photos; pvAt=(pvAt+d+P.length)%P.length; $('pv-img').src=P[pvAt]; $('pv-p').hidden=$('pv-n').hidden=P.length<2; }
+// Photos are shrunk on the phone before sending, which also drops their location data.
+async function addPhotos(input){
+  const files=[...input.files].slice(0,5-photos.length); input.value=''; $('photo-hint').textContent=TEXT[lang].photoHint;
+  for(const f of files){
+    const url=URL.createObjectURL(f);
+    try{
+      const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url;});
+      const k=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)), c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(im.naturalWidth*k)); c.height=Math.max(1,Math.round(im.naturalHeight*k)); c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      photos.push(c.toDataURL('image/jpeg',.8));
+    }catch(e){ $('photo-hint').textContent=TEXT[lang].noPhoto; }
+    URL.revokeObjectURL(url);
+  }
+  renderMine();
+}
+function renderMine(){
+  $('mine').replaceChildren(...photos.map((p,i)=>{ const d=document.createElement('div'), im=document.createElement('img'), b=document.createElement('button'); im.src=p; im.alt=''; b.type='button'; b.textContent='×'; b.setAttribute('aria-label',TEXT[lang].remove); b.onclick=()=>{ photos.splice(i,1); renderMine(); }; d.append(im,b); return d; }));
+  document.querySelector('.add').hidden=photos.length>=5;
 }
 function initials(n){return String(n||'').split(/\s+/).filter(w=>/^[A-Za-z0-9]/.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'E';}
 async function load(){
@@ -178,9 +300,10 @@ async function load(){
     page=await r.json();
   }catch(e){ $('loading').hidden=true; $('missing').hidden=false; return; }
   $('loading').hidden=true;
+  setAccent(page.accent);
   $('co').textContent=page.company||'';
   if(page.phone){ const a=document.createElement('a'); a.href='tel:'+page.phone.replace(/[^\d+]/g,''); a.textContent=page.phone; $('co-sub').appendChild(a); }
-  if(page.logo&&/^https:\/\//.test(page.logo)){ const img=document.createElement('img'); img.src=page.logo; img.alt=''; img.onerror=()=>{img.remove();$('logo').textContent=initials(page.company);}; $('logo').appendChild(img); }
+  if(page.logo&&/^https:\/\//.test(page.logo)){ const img=document.createElement('img'); img.src=page.logo; img.alt=''; img.onerror=()=>{img.remove();$('logo').classList.remove('pic');$('logo').textContent=initials(page.company);}; $('logo').appendChild(img); $('logo').classList.add('pic'); }
   else $('logo').textContent=initials(page.company);
   $('brand').hidden=!page.company&&!page.logo;
   if(!page.trades||!page.trades.length) page.trades=['General Contractor'];
@@ -188,13 +311,15 @@ async function load(){
   setLang(lang);
 }
 // Which box each problem belongs to, so the client lands right on it.
-const FIELD={description:['f-desc'],city:['f-city'],zip:['f-zip'],name:['f-name'],contact:['f-phone','f-email'],email:['f-email'],phone:['f-phone']};
+const FIELD={description:['task-chips','f-desc'],city:['f-city'],zip:['f-zip'],name:['f-name'],contact:['f-phone','f-email'],email:['f-email'],phone:['f-phone']};
 // A section's number turns green once it has what we need.
 function progress(){
   const v=id=>$(id).value.trim();
-  $('s1').classList.toggle('ok',v('f-desc').length>=10); $('s2').classList.toggle('ok',!!v('f-city')); $('s3').classList.toggle('ok',!!(v('f-name')&&(v('f-phone')||v('f-email'))));
+  $('s1').classList.toggle('ok',jobOk()); $('s2').classList.toggle('ok',!!v('f-city')); $('s3').classList.toggle('ok',!!(v('f-name')&&(v('f-phone')||v('f-email'))));
 }
+function clearBad(){ $('f-desc').classList.remove('bad'); if(!document.querySelector('.bad')) $('err').style.display='none'; }
 $('qf').addEventListener('input',e=>{
+  if(e.target.id==='f-desc') $('task-chips').classList.remove('bad');
   e.target.classList.remove('bad'); if(e.target.id==='f-phone'||e.target.id==='f-email'){ $('f-phone').classList.remove('bad'); $('f-email').classList.remove('bad'); }
   if(!document.querySelector('.bad')) $('err').style.display='none';
   progress();
@@ -202,6 +327,7 @@ $('qf').addEventListener('input',e=>{
 function showErr(codes){
   const ids=(Array.isArray(codes)?codes:[codes]).flatMap(c=>FIELD[c]||[]);
   document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad')); ids.forEach(id=>$(id).classList.add('bad'));
+  if(ids[0]==='task-chips'){ $('s1').scrollIntoView({block:'start'}); ids[0]=null; }
   if(ids[0]) $(ids[0]).focus();
   const E=TEXT[lang].errors;
   const msg=(Array.isArray(codes)?codes:[codes]).map(c=>E[c]||E.other).join(' ');
@@ -211,10 +337,10 @@ async function send(ev){
   ev.preventDefault();
   $('err').style.display='none';
   const v=id=>$(id).value.trim();
-  const body={slug:slug.toLowerCase(),description:v('f-desc'),trade:trade||page.trades[0],address:v('f-address'),city:v('f-city'),zip:v('f-zip'),
-    name:v('f-name'),phone:v('f-phone'),email:v('f-email'),website:v('f-website'),lang};
+  const body={slug:slug.toLowerCase(),description:jobText(),trade:trade||page.trades[0],address:v('f-address'),city:v('f-city'),zip:v('f-zip'),
+    name:v('f-name'),phone:v('f-phone'),email:v('f-email'),website:v('f-website'),lang,photos:photos.map(p=>p.split(',')[1])};
   const bad=[];
-  if(body.description.length<10) bad.push('description');
+  if(!jobOk()) bad.push('description');
   if(!body.city) bad.push('city');
   if(body.zip&&!/^\d{5}$/.test(body.zip)) bad.push('zip');
   if(!body.name) bad.push('name');
