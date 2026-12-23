@@ -7224,13 +7224,13 @@ async function qxoOnList(M){
     const d=await qxoApi('/match','POST',{lines:M.rows.map((r,i)=>({description:r.description,qty:r.qty,unit:src[i]?.unit||'ea'}))});
     if(window._lastMatList!==M) return;
     const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-    const U={BDL:es?'paquete':'bundle',RL:es?'rollo':'roll',PC:es?'pieza':'piece',EA:es?'pieza':'each',CTN:es?'caja':'carton','5GL':es?'cubeta':'pail'};
+    const U={BDL:es?'paquete':'bundle',RL:es?'rollo':'roll',PC:es?'pieza':'piece',EA:es?'pieza':'each',CTN:es?'caja':'carton',KIT:'kit','5GL':es?'cubeta':'pail'};
     let n=0;
     (d.lines||[]).forEach((q,i)=>{
       const el=document.getElementById('ml-qxo-'+i); if(!q||!el) return; n++;
-      el.textContent=`QXO: ${q.name}, ${money(q.price)} / ${U[q.uom]||q.uom}`+(q.total?` · ${q.qty} = ${money(q.total)}`:'')+(q.inStock?'':(es?' · no disponible':' · not available'));
+      el.textContent=`QXO: ${q.name}, ${money(q.price)} / ${U[q.uom]||q.uom}`+(q.total?` · ${q.qty} = ${money(q.total)}`:'')+(q.md?(es?' · QXO indica aprobación Miami-Dade':' · QXO lists Miami-Dade approval'):'')+(q.inStock?'':(es?' · no disponible':' · not available'));
     });
-    if(foot) foot.textContent=(es?`Precio de QXO en ${n} de ${M.rows.length} materiales. Solo tú los ves; no van en la lista que envías. Revisa color y aprobación del producto antes de pedir.`:`QXO price on ${n} of ${M.rows.length} items. Only you see these; they aren't on the list you send. Check color and product approval before you order.`)+(window._qxo.test?(es?' Cuenta de prueba.':' Test account.'):'');
+    if(foot) foot.textContent=(es?`Precio de QXO en ${n} de ${M.rows.length} materiales. Solo tú los ves; no van en la lista que envías. Revisa color y aprobación del producto (NOA en el sur de Florida) antes de pedir.`:`QXO price on ${n} of ${M.rows.length} items. Only you see these; they aren't on the list you send. Check color and product approval (NOA in South Florida) before you order.`)+(window._qxo.test?(es?' Cuenta de prueba.':' Test account.'):'');
   }catch(e){ if(foot) foot.textContent=e.code==='reconnect'?(es?'Vuelve a conectar QXO en Dónde compro.':'Reconnect QXO in Where I shop.'):(window._qxo&&window._qxo.connected?(es?'No pudimos traer tus precios de QXO ahora.':"Couldn't get your QXO prices right now."):''); }
 }
 function closeMaterialList(){ document.getElementById('matlist-modal').style.display='none'; }

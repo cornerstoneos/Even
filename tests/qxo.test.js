@@ -82,9 +82,13 @@ function rig(over={}){
     r=await m('Roof underlayment',3,'per roll'); check('roll size unknown: unit price, no made-up total', r.price===91.44&&r.total===undefined, JSON.stringify(r));
     r=await m('Drip edge, color, 10 ft',20,'each'); check('10 ft drip edge converts, out of stock shown', r.qty===20&&r.total===160&&r.inStock===false, JSON.stringify(r));
     r=await m('Ridge cap shingles',6,'per bundle'); check('ridge cap is not priced as field shingles', r.item==='859677', JSON.stringify(r));
-    check('a brand QXO did not list is no match, not a swap', ruleFor('Self-adhered underlayment, Polyglass IRXE (peel and stick)')===null&&ruleFor('GAF Timberline architectural shingles').items.every(i=>i.brand==='gaf'), '');
-    check('wrong kinds stay out', ['5/8" CDX plywood','Tile underlayment','#30 felt underlayment','3-tab shingles','PVC pipe 3 in','Tile floor'].every(d=>ruleFor(d)===null), '');
+    check('a brand with no match is not swapped for another', ruleFor('Self-adhered underlayment, IKO GoldShield (peel and stick)')===null&&ruleFor('GAF Timberline architectural shingles').items.every(i=>i.brand==='gaf'), '');
+    check('wrong kinds stay out', ['3/4" CDX plywood','Fire treated plywood','#15 felt underlayment','Ceramic tile adhesive','3-tab shingles','PVC pipe 3 in','Tile floor'].every(d=>ruleFor(d)===null), '');
     check('sq ft is never read as squares', (await m('Architectural shingles',2200,'sq ft')).total===undefined, '');
+    check('our own peel and stick lines find their exact product', ruleFor('Self-adhered underlayment, Polyglass IRXE (peel and stick)').items[0].item==='351259'&&ruleFor('Self-adhered underlayment, APOC SB1 (peel and stick)').items.every(i=>i.item==='537266'), '');
+    { const both=async()=>({859505:{BDL:{price:40,inStock:true}},756597:{BDL:{price:44,inStock:true}}}); const x=(await matchLines([{description:'Architectural shingles',qty:1,unit:'square'}],both))[0]; check('the South Florida item wins over the other-region one, approval noted', x.item==='756597'&&x.md===true&&x.total===132, JSON.stringify(x)); }
+    { const x=(await matchLines([{description:'Ridge cap shingles',qty:60,unit:'lf'}],async()=>({652341:{BDL:{price:50,inStock:true}}})))[0]; check('ridge cap by the foot uses that bundle\'s own length', x.qty===3&&x.total===150, JSON.stringify(x)); }
+    check('every item number is unique and well formed', (()=>{const src=fs.readFileSync(path.join(__dirname,'..','lib','qxo-map.js'),'utf8'); const n=[...src.matchAll(/I\('(\w+)', '(\w+)'/g)].map(m=>m[1]); return n.length>35&&new Set(n).size===n.length&&n.every(x=>/^\d{4,6}$/.test(x));})(), '');
     calls=0; await matchLines([{description:'Architectural shingles',qty:1,unit:'square'},{description:'Roof underlayment',qty:1,unit:'roll'}],async()=>{calls++;return P;}); check('whole list is one price request', calls===1, calls);
     check('no price on the account = nothing shown', (await matchLines([{description:'Ridge vent',qty:40,unit:'lf'}],async()=>({})))[0]===null, '');
   }
