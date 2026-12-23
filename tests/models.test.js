@@ -36,6 +36,9 @@ check('flip on Railway: EVEN_LIGHT_MODEL takes effect, old Haiku keeps its defau
 process.env.EVEN_MAIN_MODEL='claude-opus-5-5'; const back=G().buildRequest(scope('panel'));
 check('going back to Opus 5.5 is one Railway setting, fallback kept', back.body.model==='claude-opus-5-5'&&back.body.fallbacks==='default', back.body.model);
 delete process.env.EVEN_MAIN_MODEL; delete process.env.EVEN_LIGHT_MODEL;
+process.env.EVEN_LIGHT_MODEL='claude-opus-5-6'; const lo=G().buildRequest(beautify); delete process.env.EVEN_LIGHT_MODEL;
+check('thinking off is only ever sent to Haiku (Opus rejects it)', !lo.body.thinking&&/haiku-5\/\.test\(light\) \? \{ thinking: \{ type: 'disabled' \} \}/.test(fs.readFileSync(path.join(__dirname,'..','server.js'),'utf8')), JSON.stringify(lo.body.thinking));
+check('main jobs always name their effort', ['scope','scope_fix','estimate'].every(k=>!!G().KINDS[k].effort));
 check('the browser no longer names a model', !/model:'claude-|model: 'claude-/.test(html));
 
 console.log('\n=== Through the real server (Anthropic mocked) ===');

@@ -1313,7 +1313,10 @@ app.post('/api/admin/lead-from-photo', async (req, res) => {
   const images = leadPhoto.cleanImages(req.body && req.body.images);
   if (!images.length) return res.status(400).json({ error: { code: 'no_image' } });
   try {
-    const out = await anthropicCall({ model: guardModels.LIGHT(), max_tokens: 700, messages: [{ role: 'user', content: [
+    const light = guardModels.LIGHT();
+    // Haiku 5 thinks by default and that would eat the small cap. Only Haiku takes
+    // "disabled"; the current Opus rejects it, so it is never sent to anything else.
+    const out = await anthropicCall({ model: light, max_tokens: 700, ...(/haiku-5/.test(light) ? { thinking: { type: 'disabled' } } : {}), messages: [{ role: 'user', content: [
       ...images.map(i => ({ type: 'image', source: { type: 'base64', media_type: i.media_type, data: i.data } })),
       { type: 'text', text: leadPhoto.PROMPT }] }] });
     const lead = leadPhoto.parseLead(out.text);
