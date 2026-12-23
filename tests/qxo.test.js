@@ -97,6 +97,11 @@ function rig(over={}){
   check('internal accounts only until QXO approves us', /u\.is_internal === true/.test(srv)&&(srv.match(/api\/suppliers\/qxo[^\n]*qxoRoute/g)||[]).length===8, (srv.match(/api\/suppliers\/qxo[^\n]*qxoRoute/g)||[]).length);
   check('the app finishes a sign-in on return, card hidden by default', /qxoReturn\(\);/.test(html)&&/id="qxo-card" hidden/.test(html), '');
   check('QXO prices never go in the list that gets sent', !/qxo/i.test(html.slice(html.indexOf('function buildMaterialList('),html.indexOf('function openMaterialList('))), '');
+  { const cut=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));
+    const lu=new Function('unitLabel',cut('function listUnit(','function buildMaterialList(')+';return listUnit;')((u,l)=>l==='es'?({roll:'rollo',bundle:'paquete',box:'caja'}[u]||u):u);
+    check('the sent list reads the way a counter talks', [lu('per roll',3,'en'),lu('bundle (33.33 sf, 3 bundles/square)',66,'en'),lu('per box',2,'en'),lu('per bundle',1,'en'),lu('ea',4,'en'),lu('per roll',3,'es'),lu('per 10 ft stud',5,'en')].join()==='rolls,bundles,boxes,bundle,ea,rollos,per 10 ft stud', [lu('per roll',3,'en'),lu('bundle (33.33 sf)',66,'en'),lu('per roll',3,'es')].join());
+    const im=new Function('catRoot',cut('const MATLIST_SERVICE_CATS=','window._myShops=')+';return isMaterialLine;')(c=>String(c||'').split(' - ')[0]);
+    check('dumpsters and site costs stay off the supply house list', !im({qty:1,unit:'week (7-day)',category:'Equipment Rental',priced:'catalog'})&&!im({qty:1,unit:'haul',category:'General Conditions - Dumpster',priced:'catalog'})&&im({qty:3,unit:'per roll',category:'Roofing',priced:'catalog'}), ''); }
   // Whole rolls and bundles on the list (founder's 12/22 run showed 2.2 rolls). QXO refuses fractions too.
   const wq=new Function(html.slice(html.indexOf('const WHOLE_UNITS='),html.indexOf('function buildMaterialList('))+';return wholeQty;')();
   check('counted items round up, measured ones keep their decimals', wq(2.2,'per roll')===3&&wq(5.5,'bundle (33.33 sf)')===6&&wq(66,'ea')===66&&wq(3.0000000001,'ea')===3&&wq(2.5,'cu yd')===2.5&&wq(120.4,'lf')===120.4&&wq(1.5,'gal')===1.5&&wq(2.5,'each/ft')===2.5, [wq(2.2,'per roll'),wq(5.5,'bundle (33.33 sf)'),wq(2.5,'cu yd'),wq(2.5,'each/ft')].join());

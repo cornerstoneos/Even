@@ -7149,6 +7149,8 @@ function setSliderVal(key,val,min,max){
 const MATLIST_SERVICE_CATS=new Set(['Labor','Permits','Subcontractor','Disposal','Delivery','Cleanup','Supervision','Utility','Inspection','Protection','Other']);
 function isMaterialLine(l){
   if(!l||l.removed||!(+l.qty>0)) return false;
+  // A supply house doesn't rent dumpsters or clean sites (founder's list, 12/22).
+  if(/^(Equipment Rental|General Conditions)\b/.test(l.category||'')) return false;
   if(['catalog','your supplier','partner'].includes(l.priced)) return true;
   const c=catRoot(l.category);
   if(MATLIST_SERVICE_CATS.has(c)||/^Equipment Rental/.test(l.category||'')) return false;
@@ -7161,11 +7163,22 @@ function primaryShop(){ const s=(window._myShops||[]).filter(x=>x&&x.name); retu
 // (ft, sq ft, gal, cu yd) keep their decimals. The cost sheet is not touched.
 const WHOLE_UNITS=/^(ea|each|pc|pcs|piece|pieces|roll|rolls|rl|bundle|bundles|bdl|box|boxes|bag|bags|sheet|sheets|case|cases|pack|packs|tube|tubes|can|cans|pail|pails|bucket|buckets|set|sets|pair|pairs|kit|kits|unit|units|stick|sticks|board|boards|panel|panels|pallet|pallets)(?=$|\s|\()/i;
 function wholeQty(q,unit){ return WHOLE_UNITS.test(String(unit||'ea').trim().replace(/^per\s+/i,''))?Math.ceil(q-1e-6):q; }
+// "66 bundles", "3 rolls": how a counter says it, not "6 per bundle".
+function listUnit(unit,qty,lang){
+  let u=String(unit||'ea').trim();
+  if(/^per\s+[a-z]/i.test(u)) u=u.replace(/^per\s+/i,'');
+  if(/^bundles?\b/i.test(u)) u=u.replace(/\s*\(.*$/,'');
+  const w=unitLabel(u,lang);
+  if(!(qty>1)) return w;
+  if(lang==='es') return /^[a-záéíóúñ]{4,}[aeo]$/i.test(w)?w+'s':w;
+  if(/^box$/i.test(w)) return w+'es';
+  return /^(bundle|roll|bag|sheet|piece|square|panel|pack|gallon|spool|coil|kit|carton|pail|tube|can|bucket|case)$/i.test(w)?w+'s':w;
+}
 function buildMaterialList(data,lang){
   const es=lang==='es', biz=getBiz(), shop=primaryShop();
   const rows=(data.lineItems||[]).filter(isMaterialLine).map(l=>({
     description:String(l.description||'').replace(/\s*\(incl\. \d+% (waste|de desperdicio)\)/i,'').trim(),
-    qty:wholeQty(+l.qty,l.unit), unit:unitLabel(l.unit||'ea',lang)}));
+    qty:wholeQty(+l.qty,l.unit), unit:listUnit(l.unit,wholeQty(+l.qty,l.unit),lang)}));
   const L=es?{title:'Lista de materiales',sub:'Solicitud de cotización',to:'Para',from:'De',job:'Trabajo',date:'Fecha',number:'Estimado n.º',item:'Material',qty:'Cant.',unit:'Unidad',
       waste:'Las cantidades ya incluyen el desperdicio.',rfq:'Solicitud de cotización, no es una orden de compra.',please:'Por favor cotiza estos materiales.',prepared:'Preparado con Even',none:'Este estimado no tiene materiales. No hay nada que enviar al proveedor.',lic:'Lic.'}
     :{title:'Material list',sub:'Request for quote',to:'To',from:'From',job:'Job',date:'Date',number:'Estimate #',item:'Material',qty:'Qty',unit:'Unit',
