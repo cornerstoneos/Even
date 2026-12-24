@@ -2015,6 +2015,7 @@ async function loadUserData(){
     if(data){
       isPro = data.is_pro || false;
       window._userLogoUrl = data.logo_url || null;
+      window._stripeCustomer = data.stripe_customer_id || null;
       if(data.prefs) applyPrefs(data.prefs);
     }
     window._prefsLoaded=true;
@@ -2294,7 +2295,7 @@ function resumeAfterAuth(){
 
 async function handleSignOut(){
   if(sbClient) await sbClient.auth.signOut();
-  currentUser=null; isPro=false;
+  currentUser=null; isPro=false; window._stripeCustomer=null;
   await refreshUsage();
   closeAuthPanel();
   updateUserBadge();
@@ -2305,6 +2306,28 @@ async function handleSignOut(){
 // so these links work the same as the $49 ones.
 const FOUNDERS_LINK = 'https://buy.stripe.com/bJedR8aeV0Up5wj9AWgEg04';
 const FOUNDERS_ANNUAL_LINK = 'https://buy.stripe.com/00wfZgevb9qV2k76oKgEg03';
+// Stripe's own page where a customer cancels, changes the card or sees receipts
+// (founder 12/24: canceling has to be as easy as signing up). Stripe emails them a
+// sign-in link, so this page never handles billing. Empty = the button writes to us.
+const PORTAL_LINK = '';
+function openBilling(){
+  const es=appLang==='es';
+  if(PORTAL_LINK){ window.open(PORTAL_LINK+'?prefilled_email='+encodeURIComponent(currentUser?.email||''),'_blank','noopener'); return; }
+  window.location.href='mailto:hello@even-os.com?subject='+encodeURIComponent(es?'Cancelar mi plan':'Cancel my plan')+'&body='+encodeURIComponent((es?'Quiero cancelar o cambiar mi plan de Even. Mi cuenta: ':'I want to cancel or change my Even plan. My account: ')+(currentUser?.email||''));
+}
+function renderPlan(){
+  const es=appLang==='es', sum=document.getElementById('plan-sum'), box=document.getElementById('plan-body'); if(!sum||!box) return;
+  const pays=isPro&&!!window._stripeCustomer;
+  sum.textContent=!isPro?(es?'Gratis':'Free'):pays?(es?'Even Pro. Cambiar o cancelar':'Even Pro. Change or cancel'):'Even Pro';
+  const note=t=>`<div style="font-size:13px;color:var(--white2);line-height:1.5;margin-bottom:12px">${t}</div>`;
+  box.innerHTML=!isPro?note(es?'Tienes la cuenta gratis. No se te cobra nada.':"You're on the free account. You aren't being charged.")+`<button class="link-btn primary" onclick="goPro()">${es?'VER PLANES':'SEE PLANS'}</button>`
+    :!pays?note(es?'Tu cuenta tiene Even Pro sin cobro.':'Your account has Even Pro with no billing.')
+    :note(PORTAL_LINK
+      ?(es?'Cancela, cambia tu tarjeta o mira tus recibos en la página segura de Stripe. Escribe el correo con el que pagaste y Stripe te manda un enlace para entrar.':'Cancel, change your card or see receipts on Stripe\'s secure page. Enter the email you paid with and Stripe sends you a link to get in.')
+      :(es?'Escríbenos para cancelar o cambiar tu plan.':'Write to us to cancel or change your plan.'))
+      +note(es?'Si cancelas, conservas Pro hasta que termine el tiempo que ya pagaste.':'If you cancel, you keep Pro until the end of the time you already paid for.')
+      +`<button class="link-btn primary" onclick="openBilling()">${es?'CAMBIAR O CANCELAR':'CHANGE OR CANCEL'}</button>`;
+}
 function handleUpgrade(plan){
   const MONTHLY_LINK = 'https://buy.stripe.com/dRm4gy1IpgTnbUH00mgEg02';
   const ANNUAL_LINK  = 'https://buy.stripe.com/14A9AS3QxauZ1g328ugEg01';
@@ -2419,7 +2442,7 @@ function setLang(lang,btn){
   const _asb=document.getElementById('auth-submit-btn'); if(_asb&&!_asb.disabled) _asb.textContent=authSubmitLabel(authMode);
   if(typeof renderAuthCopy==='function') renderAuthCopy(authMode);
   const _mab=document.querySelector('.market-adj-opt.active'); if(_mab&&typeof setMarketAdj==='function') setMarketAdj(_mab,marketAdj);
-  if(typeof renderQuoteLinkCard==='function'&&document.getElementById('s-dashboard')?.classList.contains('active')){ renderQuoteLinkCard(); renderRequests(); }
+  if(typeof renderQuoteLinkCard==='function'&&document.getElementById('s-dashboard')?.classList.contains('active')){ renderQuoteLinkCard(); renderRequests(); renderPlan(); }
 }
 // The wordmark hides when the header's buttons leave it no room (it never sits
 // under a button). Runs after anything that changes the header's buttons.
@@ -6510,6 +6533,8 @@ async function submitDataTrade(){
         </div>
       </div>
     </div></div>
+        <button class="d-row-link d-fold" id="plan-btn" onclick="toggleFold('set-plan',this);renderPlan()"><span><span data-es="Tu plan">Your plan</span><span class="d-fold-sum" id="plan-sum"></span></span><span class="d-chev">›</span></button>
+        <div id="set-plan" class="d-fold-body" hidden><div class="gc" style="margin-top:10px"><div class="gc-body" style="padding:14px 12px" id="plan-body"></div></div></div>
         <button class="d-row-link d-fold" onclick="toggleFold('set-subs',this)"><span><span data-es="Mis subcontratistas">My subs</span><span class="d-fold-sum" data-es="Tus subcontratistas y sus tarifas">Your subs and their rates</span></span><span class="d-chev">›</span></button>
         <div id="set-subs" class="d-fold-body" hidden><div style="margin-top:10px">
       <div class="gc">
@@ -7947,7 +7972,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 
 async function loadDashboard(){
   if(!currentUser||!sbClient) return;
-  loadQuoteLink(); loadRequests();
+  loadQuoteLink(); loadRequests(); renderPlan();
   // Free accounts: the estimate link and Requests work; saved jobs are Pro.
   const _proOnly=['dash-pro-tag','dash-metrics','dash-filter','dash-job-count'];
   _proOnly.forEach(id=>{ const el=document.getElementById(id); if(el) el.style.display=isPro?'':'none'; });
