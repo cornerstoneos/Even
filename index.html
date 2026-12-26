@@ -2309,7 +2309,7 @@ const FOUNDERS_ANNUAL_LINK = 'https://buy.stripe.com/00wfZgevb9qV2k76oKgEg03';
 // Stripe's own page where a customer cancels, changes the card or sees receipts
 // (founder 12/24: canceling has to be as easy as signing up). Stripe emails them a
 // sign-in link, so this page never handles billing. Empty = the button writes to us.
-const PORTAL_LINK = '';
+const PORTAL_LINK = 'https://billing.stripe.com/p/login/5kQ00iaeVauZ1g33cygEg00';
 function openBilling(){
   const es=appLang==='es';
   if(PORTAL_LINK){ window.open(PORTAL_LINK+'?prefilled_email='+encodeURIComponent(currentUser?.email||''),'_blank','noopener'); return; }
