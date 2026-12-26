@@ -1776,6 +1776,8 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
       <div class="pdf-grid d-dl" id="est-pdf-grid">
             <button class="d-btn gold" onclick="showEmailGate('proposal')"><span class="d-dl-ic">⤓</span><b data-es="Propuesta<br>al Cliente">Client<br>Proposal</b><small data-es="Para tu cliente">For your client</small></button>
             <button class="d-btn dark" onclick="showEmailGate('internal')"><span class="d-dl-ic">⤓</span><b data-es="Hoja de<br>Costos">Cost<br>Sheet</b><small data-es="Tus números">Your numbers</small></button>
+            <button class="matlist-btn" onclick="sendForApproval(this)" id="appr-btn"><span data-es="Enviar para aprobar">Send for approval</span><small data-es="Tu cliente toca Aprobar y te avisamos por correo.">Your client taps Approve and we email you.</small></button>
+            <div id="appr-box" class="ml-note" style="grid-column:1/-1" hidden></div>
             <button class="matlist-btn" onclick="openMaterialList()"><span data-es="Lista de materiales para el proveedor">Material list for supplier</span><small data-es="Cantidades, sin precios. Para pedir cotización.">Quantities, no prices. Ask for a quote.</small></button>
             <button class="matlist-btn" id="sq-btn" hidden onclick="openSupplierQuote()"><span data-es="Agregar cotización del proveedor">Add supplier quote</span><small data-es="Sus precios de hoy para este trabajo. Crea una oferta nueva.">Their prices for this job. Makes a new bid.</small></button>
           </div>
@@ -2001,6 +2003,7 @@ async function checkSession(){
   }
   restoreDraft();
   restoreAfterOAuth();
+  startClaim();
 }
 
 async function loadUserData(){
@@ -2291,6 +2294,8 @@ window.addEventListener('pageshow',e=>{
 function resumeAfterAuth(){
   const next=window._afterAuth; window._afterAuth=null;
   if(next==='pdf_internal'||next==='pdf_proposal'){ if(currentEstimate){ navigate('estimate'); showEmailGate(next==='pdf_proposal'?'proposal':'internal'); } }
+  else if(next==='approve'){ if(currentEstimate){ navigate('estimate'); sendForApproval(document.getElementById('appr-btn')); } }
+  else if(next==='claim'){ finishClaim(); }
   else if(next==='estimate'){ showToast(appLang==='es'?'Listo. Ya puedes correr tu estimado.':'All set. You can run your estimate now.',4000); }
 }
 
@@ -5340,6 +5345,51 @@ function renderTotals(data){
 // ══════════════════════════
 // PDFs need a free account (decided 2026-10-03). The on-screen estimate stays
 // open to everyone; the downloads are the reason to sign up.
+// One link the client opens to read the proposal and approve it (founder 12/26). The
+// server keeps the proposal exactly as it was sent.
+async function sendForApproval(btn){
+  const es=appLang==='es'; if(!currentEstimate) return;
+  if(!currentUser){ window._afterAuth='approve'; openSignupPanel(es?'Crea una cuenta gratis para enviar tu propuesta.':'Create a free account to send your proposal.'); return; }
+  currentEstimate.paymentTerms=selectedPaySched;
+  const P=buildClientProposal(currentEstimate,window._ctx,appLang);
+  if(P.companyMissing){ showToast(es?'Agrega el nombre de tu negocio primero.':'Add your business name first.',4000); document.getElementById('proposal-edit-card')?.scrollIntoView({behavior:'smooth'}); return; }
+  const box=document.getElementById('appr-box'); btn.disabled=true; box.hidden=false; box.textContent=es?'Creando el enlace…':'Making the link…';
+  try{
+    if(isPro&&window._currentEstimateId) await persistCurrentBid();
+    const r=await fetch(`${API_ORIGIN}/api/proposals`,{method:'POST',headers:await apiHeaders(),body:JSON.stringify({estimate_id:window._currentEstimateId||null,proposal:{...P,job:proposalJobLine(P),accent:window._accentColor}})});
+    const d=await r.json().catch(()=>({})); if(!r.ok||!d.url) throw new Error('http_'+r.status);
+    window._apprUrl=d.url;
+    box.innerHTML=`<div style="overflow-wrap:anywhere;margin-bottom:10px;color:var(--white2)">${escapeHtml(d.url)}</div><button class="bid-btn primary" onclick="shareApproval()">${es?'ENVIAR AL CLIENTE':'SEND TO CLIENT'}</button> <button class="bid-btn" onclick="window.open(window._apprUrl,'_blank','noopener')">${es?'VER':'LOOK AT IT'}</button><div style="margin-top:8px">${es?'Guarda la propuesta como está ahora. Si cambias el precio, envía un enlace nuevo.':'It keeps the proposal as it is now. If you change the price, send a new link.'}</div>`;
+  }catch(e){ box.textContent=es?'No se pudo crear el enlace. Intenta de nuevo.':"Couldn't make the link. Try again."; }
+  btn.disabled=false;
+}
+async function shareApproval(){
+  const es=appLang==='es', u=window._apprUrl, c=getBiz().company||'';
+  const text=es?`Aquí está tu propuesta${c?' de '+c:''}. Léela y apruébala aquí:`:`Here's your proposal${c?' from '+c:''}. You can read it and approve it here:`;
+  if(navigator.share){ try{ await navigator.share({text,url:u}); return; }catch(e){ if(e.name==='AbortError') return; } }
+  try{ await navigator.clipboard.writeText(text+' '+u); showToast(es?'Copiado. Pégalo en un mensaje para tu cliente.':'Copied. Paste it in a message to your client.',4000); }catch(e){ prompt(es?'Copia el enlace:':'Copy the link:',u); }
+}
+// A contractor tapped "Make this mine" on the preview page we sent him.
+function claimToken(){ try{ return localStorage.getItem('even_claim')||''; }catch(e){ return ''; } }
+function startClaim(){
+  const m=/[?&]claim=([a-z0-9-]{8,60})\b/i.exec(location.search);
+  if(m){ try{ localStorage.setItem('even_claim',m[1].toLowerCase()); }catch(e){} history.replaceState(null,'',location.pathname); }
+  if(!claimToken()) return;
+  if(currentUser){ finishClaim(); return; }
+  if(m){ window._afterAuth='claim'; openSignupPanel(appLang==='es'?'Crea tu cuenta gratis y tu página queda activa.':'Create your free account and your page goes live.'); }
+}
+async function finishClaim(){
+  const es=appLang==='es', t=claimToken(); if(!t||window._claiming) return; window._claiming=true;
+  try{
+    const r=await fetch(`${API_ORIGIN}/api/preview/${t}/claim`,{method:'POST',headers:await apiHeaders()}), d=await r.json().catch(()=>({}));
+    if(r.ok||[404,409].includes(r.status)) try{ localStorage.removeItem('even_claim'); }catch(e){}
+    if(!r.ok) throw new Error('http_'+r.status);
+    window._myPage=d.page; if(!getBiz().company&&d.page.company) setBiz('company',d.page.company);
+    navigate('dashboard');
+    showToast(d.existing?(es?'Ya tienes una página activa. Está en Tu enlace de estimados.':'You already have a page. It is under Your estimate link.'):(es?'Tu página ya está activa. Agrega tu teléfono, logo y fotos.':'Your page is live. Add your phone, logo and photos.'),6000);
+  }catch(e){ showToast(es?'No se pudo activar la página. Intenta otra vez.':"Couldn't turn on the page. Try again.",5000); }
+  window._claiming=false;
+}
 function showEmailGate(type){
   pdfTarget=type;
   if(!currentUser){
@@ -6444,6 +6494,7 @@ async function submitDataTrade(){
             <div class="link-actions">
               <button class="link-btn primary" onclick="saveQuoteLink()" id="link-save-btn" data-es="GUARDAR">SAVE</button>
               <button class="link-btn" onclick="copyQuoteLink()" id="link-copy-btn" disabled data-es="COPIAR ENLACE">COPY LINK</button>
+              <button class="link-btn" onclick="downloadQr(this)" id="link-qr-btn" disabled data-es="CÓDIGO QR">QR CODE</button>
               <button class="link-btn" onclick="previewQuoteLink()" id="link-preview-btn" disabled data-es="VER">PREVIEW</button>
             </div>
             <div id="link-status" class="link-status"></div>
@@ -7506,7 +7557,7 @@ function renderQuoteLinkCard(){
   const on=!!(p&&p.active!==false);
   document.getElementById('link-state-tag').textContent=p?(on?(es?'Activo':'On'):(es?'Apagado':'Off')):(es?'Sin configurar':'Not set up');
   document.getElementById('link-sum').textContent=p?`even-os.com/q/${p.slug}${on?'':(es?' (apagado)':' (off)')}`:(es?'El cliente pide un estimado, tú recibes un borrador':'Clients request a quote, you get a draft');
-  document.getElementById('link-copy-btn').disabled=!p; document.getElementById('link-preview-btn').disabled=!p;
+  document.getElementById('link-copy-btn').disabled=!p; document.getElementById('link-preview-btn').disabled=!p; document.getElementById('link-qr-btn').disabled=!p;
   document.getElementById('link-note').textContent=(window._quoteEmailOn
     ?(es?'Te avisamos por correo cuando llega una solicitud.':'We email you when a request comes in.')
     :(es?'Avisos por correo: todavía no. Las solicitudes nuevas aparecen arriba en Solicitudes, con un número en tu carpeta.':'Email alerts: not yet. New requests show up above in Requests, with a count on your folder icon.'))
@@ -7586,6 +7637,25 @@ async function copyQuoteLink(){
   const u=quoteLinkUrl(); if(!u) return;
   try{ await navigator.clipboard.writeText(u); showToast(appLang==='es'?'Enlace copiado.':'Link copied.'); }
   catch(e){ prompt(appLang==='es'?'Copia tu enlace:':'Copy your link:',u); }
+}
+// His quote link as a picture for the truck, cards and yard signs. Black on white with a
+// wide border, because colors and tight edges are what make codes fail to scan.
+async function downloadQr(btn){
+  const es=appLang==='es', url=quoteLinkUrl(), st=document.getElementById('link-status'); if(!url) return;
+  btn.disabled=true;
+  try{
+    await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js');
+    const q=qrcode(0,'Q'); q.addData(url); q.make();
+    const n=q.getModuleCount(), px=Math.floor(1000/(n+8)), size=px*(n+8), name=getBiz().company||'', c=document.createElement('canvas'), x=c.getContext('2d');
+    c.width=size; c.height=size+Math.round(size*.13); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.fillStyle='#000';
+    for(let r=0;r<n;r++) for(let k=0;k<n;k++) if(q.isDark(r,k)) x.fillRect((k+4)*px,(r+4)*px,px,px);
+    let f=Math.round(size*.055); x.textAlign='center'; const say=name||(es?'Pide un estimado':'Request an estimate');
+    do{ x.font=`700 ${f}px "DM Sans",Arial,sans-serif`; }while(x.measureText(say).width>size*.9&&--f>14);
+    x.fillText(say,size/2,size+Math.round(size*.045));
+    const a=document.createElement('a'); a.download='qr-'+window._myPage.slug+'.png'; a.href=c.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
+    st.textContent=es?'Código guardado. Si cambias tu enlace, descarga uno nuevo.':'QR code saved. If you change your link, download a new one.';
+  }catch(e){ st.textContent=es?'No se pudo crear el código. Intenta de nuevo.':"Couldn't make the code. Try again."; }
+  btn.disabled=false;
 }
 function previewQuoteLink(){ const u=quoteLinkUrl(); if(u) window.open(u,'_blank','noopener'); }
 

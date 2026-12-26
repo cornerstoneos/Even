@@ -63,7 +63,7 @@ const waitDraft=async(pred,ms=8000)=>{const t=Date.now();while(Date.now()-t<ms){
   check('homeowner page: every trade is one tap, and a problem marks its own box (12/22)', /id="trade-chips"/.test(q)&&/trade:trade\|\|page\.trades\[0\]/.test(q)&&['description','city','zip','name','contact','email','phone'].every(k=>new RegExp('[{,]'+k+':\\[').test(q.slice(q.indexOf('const FIELD=')))), '');
   check('homeowner page has no em dashes', !q.includes('—'), (q.match(/.{30}—.{30}/)||[])[0]);
   check('homeowner page has the honeypot field', /id="f-website"/.test(q)&&/website:v\('f-website'\)/.test(q));
-  check('homeowner page fits a phone (viewport, 16px inputs, no fixed widths)', /width=device-width/.test(q)&&/font:16px/.test(q)&&!/width:\s*[4-9]\d\dpx/.test(q.replace(/max-width:560px/,'')));
+  check('homeowner page fits a phone (viewport, 16px inputs, no fixed widths)', /width=device-width/.test(q)&&/font:16px/.test(q)&&!/width:\s*[4-9]\d\dpx/.test(q.replace(/max-width:560px/g,'')));
   const qs=[...q.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
   const tmp=path.join(dir,'q.js');fs.writeFileSync(tmp,qs);
   let syntaxOk=true;try{execFileSync(process.execPath,['--check',tmp]);}catch(e){syntaxOk=false;}

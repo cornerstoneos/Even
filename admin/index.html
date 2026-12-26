@@ -292,6 +292,7 @@ async function loadAll() {
   Object.assign(S, { leads, sh, touches, objections, expenses });
   S.settings = Object.fromEntries(settings.map(r => [r.key, r.value]));
   try { const { data: me } = await sb.from('crm_members').select('role').maybeSingle(); S.role = (me && me.role) || 'rep'; } catch (e) { S.role = 'rep'; }
+  try { S.previews = await all('quote_previews', 'created_at'); } catch (e) { S.previews = []; }
   try { S.coverage = (await (await fetch('/data/city_coverage.json', { cache: 'no-store' })).json()).cities || []; } catch (e) { S.coverage = []; }
 }
 
@@ -473,6 +474,20 @@ async function checkAi(fresh) {
   paintAi();
 }
 
+// The preview quote page we send a contractor: made once per lead, opens are counted.
+const pageNote = l => { const p = (S.previews || []).find(x => x.lead_id === l.id && !x.removed); return p ? `<div class="muted" style="margin-top:4px">Quote page: ${p.claimed_at ? '<b style="color:#3ecf8e">turned on</b>' : p.views ? `<b style="color:var(--gold)">opened ${p.views}x</b>` : 'not opened yet'} · <a href="https://even-os.com/p/${esc(p.token)}?mine=1" target="_blank" rel="noopener" style="color:#4aa3ff">look</a></div>` : ''; };
+async function makePage(id, btn) {
+  btn.disabled = true;
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    const r = await fetch(API_ORIGIN + '/api/admin/preview', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (session && session.access_token) }, body: JSON.stringify({ lead_id: id }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error({ no_name: 'Add the company name first', do_not_contact: 'Marked do not contact' }[j.error && j.error.code] || 'Could not make the page');
+    if (!(S.previews || []).some(p => p.token === j.preview.token)) S.previews = [...(S.previews || []), j.preview];
+    try { await navigator.clipboard.writeText(j.url); toast('Link copied. Paste it in your message.'); } catch (e) { prompt('Copy the link:', j.url); }
+  } catch (e) { toast(e.message); }
+  btn.disabled = false;
+}
 function leadHead(l) {
   const soc = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener" style="color:#4aa3ff">${esc(t)}</a>`;
   const web = (h, base) => /^https?:\/\//i.test(h) ? h : base + String(h).replace(/^@/, '');
@@ -481,7 +496,7 @@ function leadHead(l) {
   return `<div class="row"><span class="nm grow">${esc(l.business)} <span class="muted">${esc(l.id)}</span></span><span class="pill">${CRM.isTruck(l) ? 'Truck' : 'List'}</span><span class="pill g">${esc(l.stage)}</span></div>
     <div class="muted">${esc([l.trade, l.city, l.county].filter(Boolean).join(' · '))}${handles ? ' · ' + handles : ''}</div>
     <div class="row" style="margin-top:4px">${tel ? `<a class="b sm${l.do_not_contact ? '' : ' gold'}" href="tel:${tel[0].replace(/\D/g, '')}"${l.do_not_contact ? '' : ` data-script="${esc(l.id)}"`}>Call ${esc(tel[0])}</a>` : '<span class="muted">No phone</span>'}
-    ${l.do_not_contact ? '<span class="pill" style="color:var(--red)">Do not contact</span>' : `<button class="b sm" data-script="${esc(l.id)}">Script</button>`}</div>`;
+    ${l.do_not_contact ? '<span class="pill" style="color:var(--red)">Do not contact</span>' : `<button class="b sm" data-script="${esc(l.id)}">Script</button><button class="b sm" data-page="${esc(l.id)}">Quote page</button>`}</div>${pageNote(l)}`;
 }
 
 // Compact card for the day's lists: Call (also opens the script for this lead) + Script. Logging happens on the Script tab.
@@ -690,6 +705,7 @@ function goTab(name) {
   window.scrollTo(0, 0);
 }
 document.addEventListener('click', async e => {
+  const pg = e.target.closest('[data-page]'); if (pg) { makePage(pg.dataset.page, pg); return; }
   const b = e.target.closest('[data-script]');
   if (b) { S.scriptKind = 'contractor'; S.callLead = b.dataset.script; renderScript(); goTab('script'); return; }
   const sb2 = e.target.closest('[data-shscript]');

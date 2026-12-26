@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Proposal</title>
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<meta name="theme-color" content="#FAF7F2">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&display=swap');
+:root{--ac:#FFB300;--on:#17150F;--ink:#17150F;--soft:#4A463D;--rim:rgba(0,0,0,.1)}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{background:#FAF7F2;color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.strip{height:6px;background:var(--ac)}.w{max-width:640px;margin:0 auto;padding:22px 16px 60px}
+.top{display:flex;gap:14px;align-items:center;margin-bottom:22px}.top img{width:60px;height:60px;object-fit:contain;background:#fff;border:1px solid var(--rim);border-radius:14px;padding:4px}.top b{font-size:21px;line-height:1.2;display:block;overflow-wrap:anywhere}.top span{font-size:14px;color:var(--soft);display:block}
+.price{background:#17150F;color:#fff;border-radius:18px;padding:20px;margin-bottom:12px}.price small{display:block;font-size:15px;color:#d9d3c4}.price strong{font-size:clamp(34px,11vw,46px);line-height:1.1;letter-spacing:-.02em}.price p{font-size:15px;color:#d9d3c4;margin-top:6px}
+.card{background:#fff;border:1px solid var(--rim);border-radius:18px;padding:18px 16px;margin-bottom:12px}.card h2{font-size:19px;margin-bottom:8px}.card h3{font-size:15px;margin:14px 0 4px}.card li{margin:5px 0 5px 1.1em;color:var(--soft);overflow-wrap:anywhere}.card p{color:var(--soft)}
+.ok{border:2px solid #1E8E4E}.ok h2{color:#1E8E4E}
+label{display:block;font-weight:600;margin:14px 0 6px}input{width:100%;font:17px 'DM Sans',system-ui,sans-serif;padding:13px;border:1px solid var(--rim);border-radius:12px;background:#FBFAF7}
+button{width:100%;margin-top:14px;border:0;border-radius:14px;padding:17px;min-height:56px;background:var(--ac);color:var(--on);font:800 18px 'DM Sans',system-ui,sans-serif;cursor:pointer}button:disabled{opacity:.55}
+.fine{font-size:14px;color:var(--soft);margin-top:10px}.err{color:#C0392B;font-weight:600;margin-top:10px}.msg{text-align:center;padding:60px 10px;color:var(--soft)}
+:focus-visible{outline:3px solid #17150F;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="strip"></div>
+<main class="w"><div id="msg" class="msg">...</div><div id="doc" hidden>
+<div class="top"><img id="logo" alt="" hidden><div><b id="co"></b><span id="co2"></span></div></div>
+<div class="card ok" id="done" role="status" hidden><h2 id="done-h"></h2><p id="done-p"></p></div>
+<div class="price"><small id="job"></small><strong id="price"></strong><p id="valid"></p></div>
+<div class="card" id="note" hidden></div>
+<div class="card" id="scope"></div>
+<div class="card" id="not" hidden></div>
+<div class="card" id="cond" hidden></div>
+<div class="card" id="pay" hidden></div>
+<form class="card" id="f" novalidate><h2 id="f-h"></h2><p id="f-p"></p><label for="name" id="f-l"></label><input id="name" maxlength="100" autocomplete="name"><div class="err" id="err" role="alert" hidden></div><button id="go" type="submit"></button><p class="fine" id="fine"></p></form>
+</div></main>
+<script>
+// A contractor's client reads the proposal here and approves it (founder 12/26). The
+// proposal is the copy saved when the link was made. Only the contractor's name shows.
+const API='https://even-production.up.railway.app', $=i=>document.getElementById(i);
+const token=(location.pathname.match(/\/a\/([a-f0-9]{32})/)||[])[1]||'';
+const T={en:{pre:'Proposal for',scope:"What's included",not:'Not included',cond:'Good to know',pay:'How you pay',lic:'License',h:'Ready to go?',p:c=>`Type your name and tap Approve. We'll let ${c} know right away.`,l:'Your name',go:'Approve this proposal',fine:(c,p)=>`By tapping Approve you accept this proposal and its price of ${p}. Nothing is charged here. ${c} will contact you about the next step.`,busy:'Sending...',ah:'Approved',ap:(n,d)=>`${n} approved this proposal on ${d}.`,rep:c=>`This proposal was updated. Ask ${c} for the new link.`,exp:c=>`This price has expired. Ask ${c} for a new one.`,miss:'This link is not active. Check it with your contractor.',name:'Type your name first.',bad:"That didn't go through. Try again in a minute."},
+es:{pre:'Propuesta para',scope:'Qué incluye',not:'No incluye',cond:'Bueno saber',pay:'Cómo se paga',lic:'Licencia',h:'¿Todo listo?',p:c=>`Escribe tu nombre y toca Aprobar. Le avisamos a ${c} enseguida.`,l:'Tu nombre',go:'Aprobar esta propuesta',fine:(c,p)=>`Al tocar Aprobar aceptas esta propuesta y su precio de ${p}. Aquí no se te cobra nada. ${c} te contactará para el siguiente paso.`,busy:'Enviando...',ah:'Aprobada',ap:(n,d)=>`${n} aprobó esta propuesta el ${d}.`,rep:c=>`Esta propuesta se actualizó. Pídele a ${c} el enlace nuevo.`,exp:c=>`Este precio ya venció. Pídele a ${c} uno nuevo.`,miss:'Este enlace no está activo. Confírmalo con tu contratista.',name:'Escribe tu nombre primero.',bad:'No se pudo enviar. Intenta de nuevo en un minuto.'}};
+let P=null, L=T[/^es/i.test(navigator.language||'')?'es':'en'];
+const el=(t,x)=>{const e=document.createElement(t); if(x!=null) e.textContent=x; return e;};
+const box=(id,title,items)=>{ $(id).hidden=!items.length; $(id).replaceChildren(el('h2',title),...items); };
+const ul=a=>{const u=el('ul'); a.forEach(x=>u.appendChild(el('li',x))); return u;};
+function approved(n,at){ $('f').hidden=true; $('done').hidden=false; $('done-h').textContent=L.ah; $('done-p').textContent=L.ap(n,new Date(at||Date.now()).toLocaleDateString(P.lang==='es'?'es-US':'en-US',{month:'long',day:'numeric',year:'numeric'})); }
+function accent(h){ const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4), l=.2126*c[0]+.7152*c[1]+.0722*c[2]; document.documentElement.style.setProperty('--ac',l>.8?'#17150F':h); document.documentElement.style.setProperty('--on',l>.8||1.05/(l+.05)>=(l+.05)/.0573?'#fff':'#17150F'); }
+async function load(){
+  let d; try{ if(!token) throw 0; const r=await fetch(`${API}/api/proposals/${token}`); if(!r.ok) throw 0; d=await r.json(); }catch(e){ $('msg').textContent=L.miss; return; }
+  P=d.proposal; L=T[P.lang]; document.documentElement.lang=P.lang; document.title=P.company; accent(P.accent);
+  $('msg').hidden=true; $('doc').hidden=false; $('co').textContent=P.company; $('co2').textContent=[P.phone,P.license&&L.lic+' '+P.license].filter(Boolean).join(' · ');
+  if(P.logo){ $('logo').src=P.logo; $('logo').hidden=false; $('logo').onerror=()=>{$('logo').hidden=true;}; }
+  $('job').textContent=[P.client&&L.pre+' '+P.client,P.job].filter(Boolean).join(' · '); $('price').textContent=P.priceText.replace(/\.00$/,''); $('valid').textContent=P.validity;
+  $('note').hidden=!P.note; $('note').replaceChildren(el('p',P.note));
+  box('scope',L.scope,P.lumpText?[el('p',P.lumpText)]:P.scopeRows.flatMap(r=>[el('h3',r.category),ul(r.items)]));
+  box('not',L.not,P.exclusions.length?[ul(P.exclusions)]:[]); box('cond',L.cond,P.assumptions.length?[ul(P.assumptions)]:[]); box('pay',L.pay,P.payment?[el('p',P.payment)]:[]);
+  $('f-h').textContent=L.h; $('f-p').textContent=L.p(P.company); $('f-l').textContent=L.l; $('go').textContent=L.go; $('fine').textContent=L.fine(P.company,$('price').textContent); $('name').value=P.client||'';
+  if(d.state==='approved') approved(d.approvedName,d.approvedAt);
+  else if(d.state!=='open') $('f').replaceChildren(el('p',(d.state==='expired'?L.exp:L.rep)(P.company)));
+}
+$('f').onsubmit=async e=>{ e.preventDefault(); const n=$('name').value.trim(), er=m=>{ $('err').textContent=m; $('err').hidden=!m; }; er(''); if(n.length<2){ er(L.name); $('name').focus(); return; }
+  $('go').disabled=true; $('go').textContent=L.busy;
+  try{ const r=await fetch(`${API}/api/proposals/${token}/approve`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n})}); const d=await r.json().catch(()=>({})); if(r.status===409){ location.reload(); return; } if(!r.ok) throw 0; approved(d.approvedName,d.approvedAt); scrollTo({top:0}); }
+  catch(x){ er(L.bad); $('go').disabled=false; $('go').textContent=L.go; } };
+load();
+</script>
+</body>
+</html>

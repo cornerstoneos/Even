@@ -960,7 +960,7 @@ app.post('/api/data-trade-credit', async (req, res) => {
 // updates only their own. Homeowner contact data stays in Supabase, never logs.
 const PIPE = (() => { try { return require('./lib/pipeline').loadPipeline(); } catch (e) { console.error('pipeline load failed:', e.message); return null; } })();
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/;
-const RESERVED_SLUGS = new Set(['admin', 'api', 'app', 'even', 'help', 'login', 'pro', 'q', 'signup', 'suppliers', 'support', 'test', 'www']);
+const RESERVED_SLUGS = new Set(['sample', 'admin', 'api', 'app', 'even', 'help', 'login', 'pro', 'q', 'signup', 'suppliers', 'support', 'test', 'www']);
 const QUOTE_TRADES = ['General Contractor', 'Roofing', 'Electrical', 'Plumbing', 'HVAC', 'Remodeling', 'Framing', 'Painting', 'Flooring', 'Concrete', 'Siding', 'Decks', 'Landscaping', 'Pools', 'Fence'];
 const svc = extra => ({ 'Content-Type': 'application/json', apikey: process.env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`, ...(extra || {}) });
 async function sbRest(method, pathQ, body, prefer) {
@@ -1391,6 +1391,116 @@ app.post('/api/quote-requests/:id/draft', async (req, res) => {
   if (row.draft_status === 'ready') return res.json({ ok: true, draft_status: 'ready' });
   const out = await buildQuoteDraft(row);
   res.json({ ok: out.ok, draft_status: out.ok ? 'ready' : out.code });
+});
+
+// ─── Preview quote pages (/p/<token>) and proposal approval (/a/<token>) ─────
+const links = require('./lib/links');
+const PV_RE = /^[a-z0-9-]{8,60}$/, PL_RE = /^[a-f0-9]{32}$/;
+async function crmMember(ident) { return ((await sbRest('GET', `crm_members?user_id=eq.${ident.user.id}&select=role`)).data || [])[0] || null; }
+// Admin only: makes (or finds) the page for one lead. Nobody else can put a company's name on one.
+app.post('/api/admin/preview', async (req, res) => {
+  const ident = await signedInUser(req, res); if (!ident) return;
+  if (!await crmMember(ident)) return res.status(403).json({ error: { code: 'not_admin' } });
+  const id = String((req.body || {}).lead_id || '');
+  if (!/^L\d{3,6}$/.test(id)) return res.status(400).json({ error: { code: 'bad_id' } });
+  const lead = ((await sbRest('GET', `crm_leads?id=eq.${id}&select=id,business,trade,city,do_not_contact`)).data || [])[0];
+  if (!lead) return res.status(404).json({ error: { code: 'not_found' } });
+  if (lead.do_not_contact) return res.status(400).json({ error: { code: 'do_not_contact' } });
+  const company = clip(lead.business, 120);
+  if (!company || /unknown/i.test(company)) return res.status(400).json({ error: { code: 'no_name' } });
+  const had = ((await sbRest('GET', `quote_previews?lead_id=eq.${id}&removed=eq.false&select=*`)).data || [])[0];
+  if (had) return res.json({ preview: had, url: `${APP_URL}/p/${had.token}` });
+  const token = `${links.slugify(company) || 'page'}-${crypto.randomBytes(3).toString('hex')}`;
+  const ins = await sbRest('POST', 'quote_previews', { token, removed: false, views: 0, lead_id: id, company, trades: links.tradesFrom(lead.trade), city: clip(lead.city, 80) || null }, 'return=representation');
+  if (!ins.ok || !ins.data?.[0]) { logError('preview', 'insert_' + ins.status, null); return res.status(500).json({ error: { code: 'unavailable' } }); }
+  res.json({ preview: ins.data[0], url: `${APP_URL}/p/${token}` });
+});
+async function previewBy(token) { return PV_RE.test(token) ? ((await sbRest('GET', `quote_previews?token=eq.${token}&removed=eq.false&select=*`)).data || [])[0] || null : null; }
+app.get('/api/preview/:token', async (req, res) => {
+  const U = usage(); const ident = await U.identify(req);
+  if (!U.rateOk(ident.ipHash, 'page')) return res.status(429).json({ error: { code: 'rate_limited' } });
+  const pv = await previewBy(String(req.params.token || '').toLowerCase());
+  if (!pv) return res.status(404).json({ error: { code: 'not_found' } });
+  const now = new Date().toISOString();
+  // Our own look at it doesn't count as the contractor opening it.
+  const mine = ident.user && await crmMember(ident);
+  if (!mine && req.query.mine !== '1') sbRest('PATCH', `quote_previews?token=eq.${pv.token}`, { views: (pv.views || 0) + 1, first_viewed_at: pv.first_viewed_at || now, last_viewed_at: now }, 'return=minimal').catch(() => {});
+  res.json({ preview: true, claimed: !!pv.claimed_at, company: pv.company, city: pv.city || '', phone: '', logo: '', trades: pv.trades });
+});
+// "Make this mine": the signed-in contractor gets a real page with that name.
+app.post('/api/preview/:token/claim', async (req, res) => {
+  const ident = await signedInUser(req, res); if (!ident) return;
+  if (!usage().rateOk(ident.ipHash, 'event')) return res.status(429).json({ error: { code: 'rate_limited' } });
+  const pv = await previewBy(String(req.params.token || '').toLowerCase());
+  if (!pv) return res.status(404).json({ error: { code: 'not_found' } });
+  const have = ((await sbRest('GET', `contractor_pages?user_id=eq.${ident.user.id}&select=slug,company,phone,logo_url,trades,active,thanks_msg,license,accent,photos`)).data || [])[0];
+  if (have) return res.json({ page: have, existing: true });
+  if (pv.claimed_at && pv.claimed_by !== ident.user.id) return res.status(409).json({ error: { code: 'claimed' } });
+  const base = links.slugify(pv.company) || 'page';
+  for (let i = 1; i <= 9; i++) {
+    const slug = i === 1 ? base : `${base}-${i}`;
+    if (RESERVED_SLUGS.has(slug)) continue;
+    const r = await sbRest('POST', 'contractor_pages', { user_id: ident.user.id, slug, company: pv.company, phone: '', trades: pv.trades, active: true }, 'return=representation');
+    if (r.ok && r.data?.[0]) {
+      await sbRest('PATCH', `quote_previews?token=eq.${pv.token}`, { claimed_at: new Date().toISOString(), claimed_by: ident.user.id }, 'return=minimal');
+      return res.json({ page: r.data[0] });
+    }
+    if (r.status !== 409) break;
+  }
+  logError('preview', 'claim_failed', null);
+  res.status(500).json({ error: { code: 'unavailable' } });
+});
+
+// The contractor sends one link; the client reads the proposal and approves it. What the
+// client saw is saved as it was, so later edits never change an approved proposal. A new
+// link for the same job retires the older unanswered ones.
+app.post('/api/proposals', async (req, res) => {
+  const ident = await signedInUser(req, res); if (!ident) return;
+  if (!usage().rateOk(ident.ipHash, 'event')) return res.status(429).json({ error: { code: 'rate_limited' } });
+  const proposal = links.cleanProposal((req.body || {}).proposal);
+  if (!proposal) return res.status(400).json({ error: { code: 'invalid' } });
+  let job = null; const est = String((req.body || {}).estimate_id || '');
+  if (/^[0-9a-f-]{36}$/.test(est)) {
+    const row = ((await sbRest('GET', `estimates?id=eq.${est}&user_id=eq.${ident.user.id}&select=id,job_id`)).data || [])[0];
+    if (row) job = row.job_id || row.id;
+  }
+  const u = ((await sbRest('GET', `users?id=eq.${ident.user.id}&select=logo_url`)).data || [])[0] || {};
+  proposal.logo = /^https:\/\//.test(u.logo_url || '') ? u.logo_url : '';
+  if (job) await sbRest('PATCH', `proposal_links?user_id=eq.${ident.user.id}&job_id=eq.${job}&status=eq.open`, { status: 'replaced' }, 'return=minimal');
+  const token = crypto.randomBytes(16).toString('hex');
+  const ins = await sbRest('POST', 'proposal_links', { token, user_id: ident.user.id, job_id: job, proposal, status: 'open', expires_at: new Date(Date.now() + 30 * 86400000).toISOString() }, 'return=representation');
+  if (!ins.ok) { logError('proposal_link', 'insert_' + ins.status, null); return res.status(500).json({ error: { code: 'unavailable' } }); }
+  res.json({ url: `${APP_URL}/a/${token}` });
+});
+const proposalState = r => r.status === 'open' && Date.parse(r.expires_at) < Date.now() ? 'expired' : r.status;
+app.get('/api/proposals/:token', async (req, res) => {
+  const U = usage(); const ident = await U.identify(req);
+  if (!U.rateOk(ident.ipHash, 'page')) return res.status(429).json({ error: { code: 'rate_limited' } });
+  const t = String(req.params.token || '');
+  const row = PL_RE.test(t) ? ((await sbRest('GET', `proposal_links?token=eq.${t}&select=*`)).data || [])[0] : null;
+  if (!row) return res.status(404).json({ error: { code: 'not_found' } });
+  if (!row.viewed_at) sbRest('PATCH', `proposal_links?token=eq.${t}`, { viewed_at: new Date().toISOString() }, 'return=minimal').catch(() => {});
+  res.json({ proposal: row.proposal, state: proposalState(row), approvedName: row.approved_name || '', approvedAt: row.approved_at || null });
+});
+app.post('/api/proposals/:token/approve', async (req, res) => {
+  if (!appOnly(req, res)) return;
+  const U = usage(); const ident = await U.identify(req);
+  if (!U.rateOk(ident.ipHash, 'quote')) return res.status(429).json({ error: { code: 'rate_limited' } });
+  const t = String(req.params.token || ''), name = clip((req.body || {}).name, 100);
+  if (name.length < 2) return res.status(400).json({ error: { code: 'name' } });
+  const row = PL_RE.test(t) ? ((await sbRest('GET', `proposal_links?token=eq.${t}&select=*`)).data || [])[0] : null;
+  if (!row) return res.status(404).json({ error: { code: 'not_found' } });
+  const st = proposalState(row);
+  if (st === 'approved') return res.json({ ok: true, approvedName: row.approved_name, approvedAt: row.approved_at });
+  if (st !== 'open') return res.status(409).json({ error: { code: st } });
+  const at = new Date().toISOString();
+  const up = await sbRest('PATCH', `proposal_links?token=eq.${t}&status=eq.open`, { status: 'approved', approved_name: name, approved_at: at }, 'return=minimal');
+  if (!up.ok) { logError('proposal_link', 'approve_' + up.status, null); return res.status(500).json({ error: { code: 'unavailable' } }); }
+  res.json({ ok: true, approvedName: name, approvedAt: at });
+  if (row.job_id) await sbRest('PATCH', `estimates?user_id=eq.${row.user_id}&or=(id.eq.${row.job_id},job_id.eq.${row.job_id})`, { status: 'won', lost_reason: null }, 'return=minimal').catch(e => logError('proposal_link', 'won_' + e.message, null));
+  const u = ((await sbRest('GET', `users?id=eq.${row.user_id}&select=email,prefs`)).data || [])[0]; if (!u) return;
+  const es = (u.prefs || {}).lang === 'es', p = row.proposal, job = [p.job, p.priceText].filter(Boolean).join(', ');
+  sendEmail(u.email, es ? `Aprobado: ${name}` : `Approved: ${name}`, es ? `${name} aprobó tu propuesta.\n${job}\n\n${row.job_id ? 'El trabajo ya está marcado como Ganado en Even.\n' : ''}Verla: ${APP_URL}/a/${t}\n` : `${name} approved your proposal.\n${job}\n\n${row.job_id ? 'The job is marked Won in Even.\n' : ''}See it: ${APP_URL}/a/${t}\n`);
 });
 
 // ─── Admin: lead from a photo (founder 2026-12-06) ───────────────────────────

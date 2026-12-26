@@ -13,6 +13,18 @@
   to = "/q.html"
   status = 200
 
+# Preview quote page made for one contractor: same page, clearly marked, takes no requests.
+[[redirects]]
+  from = "/p/*"
+  to = "/q.html"
+  status = 200
+
+# A client reads and approves a proposal.
+[[redirects]]
+  from = "/a/*"
+  to = "/a.html"
+  status = 200
+
 # Supplier signup: even-os.com/suppliers (permanent: the leave-behind QR points here).
 [[redirects]]
   from = "/suppliers"
