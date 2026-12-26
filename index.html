@@ -1907,6 +1907,7 @@ function trackVisit(){
 setTimeout(trackVisit,2500);
 // The server said no to a new estimate. Say why, and offer the next step.
 function showLimitReached(code){
+  if(code==='ai_down'){ showToast(appLang==='es'?'Tenemos un problema de nuestro lado. Tu trabajo está guardado. Inténtalo otra vez en un rato.':'We have a problem on our side. Your job is saved. Try again in a little while.',7000); return; }
   const es=appLang==='es';
   if(code==='signup_required'){
     window._afterAuth='estimate';
@@ -3511,7 +3512,7 @@ async function startEstimate(){
     document.getElementById('gen-btn').disabled=false;
   }catch(e){
     stopStatus();
-    if(e.noRetry&&['signup_required','pro_required','limit_reached','daily_cap','rate_limited','unavailable'].includes(e.code)){
+    if(e.noRetry&&['signup_required','pro_required','limit_reached','daily_cap','rate_limited','unavailable','ai_down'].includes(e.code)){
       document.getElementById('gen-btn').disabled=false;
       navigate('input');
       showLimitReached(e.code);

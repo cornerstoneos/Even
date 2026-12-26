@@ -645,6 +645,18 @@ function jobStats(body, fallbackLang) {
   } catch (e) { return {}; }
 }
 
+// ─── Is the AI working and paid for? (admin Home, founder 12/26) ─────────────
+// There is no way to read the dollar balance from here, only whether calls go through.
+// Out of money comes back as 400 with "credit balance" in the message, or 402.
+const AI_HEALTH = { state: 'unknown', at: null, outAt: null };
+const aiOutOfMoney = (status, data) => status === 402 || /credit balance|billing_error/i.test(JSON.stringify((data && data.error) || ''));
+function aiNote(state) {
+  const now = new Date().toISOString();
+  if (state === 'out' && AI_HEALTH.state !== 'out') { AI_HEALTH.outAt = now; logError('ai_credits', 'out_of_credits', null); }
+  AI_HEALTH.state = state; AI_HEALTH.at = now;
+}
+const aiDownBody = es => ({ error: { code: 'ai_down', message: es ? 'Tenemos un problema de nuestro lado. Tu trabajo está guardado. Inténtalo otra vez en un rato.' : 'We have a problem on our side. Your job is saved. Try again in a little while.' } });
+
 // ─── Anthropic proxy ──────────────────────────────────────────────────────────
 // ── Big plan sets (founder 2026-11-17) ──
 // A plan set over the app's 15 MB inline limit that the browser couldn't trim to
@@ -817,9 +829,11 @@ app.post('/api/estimate', async (req, res) => {
         console.error(`Anthropic ${response.status} for model=${built.body.model}:`, JSON.stringify(data));
         if (response.status >= 500 || response.status === 429) logError('anthropic_proxy', `HTTP ${response.status}: ${JSON.stringify(data).slice(0, 500)}`, { model: built.body.model });
         bgEnd(false, null, 'ai_http_' + response.status);
+        if (aiOutOfMoney(response.status, data)) { aiNote('out'); return res.status(402).json(aiDownBody(ident.lang === 'es')); }
         return res.status(response.status).json(data);
       }
 
+      aiNote('ok');
       if (wantStream) {
         // Pipe the Anthropic SSE stream straight to the browser. Once bytes start
         // flowing we're committed — no retry mid-stream — so the retry loop only
@@ -971,7 +985,9 @@ async function anthropicCall(body) {
           'anthropic-beta': ['prompt-caching-2024-07-31', body.fallbacks ? 'server-side-fallback-2026-07-01' : null].filter(Boolean).join(',') },
         body: JSON.stringify(body)
       });
-      if (!r.ok) { const e = new Error('anthropic_http_' + r.status); e.code = r.status >= 500 || r.status === 429 ? 'retry' : 'ai_error'; throw e; }
+      if (!r.ok) { const errBody = await r.json().catch(() => null); if (aiOutOfMoney(r.status, errBody)) { aiNote('out'); const o = new Error('out_of_credits'); o.code = 'ai_error'; throw o; }
+        const e = new Error('anthropic_http_' + r.status); e.code = r.status >= 500 || r.status === 429 ? 'retry' : 'ai_error'; throw e; }
+      aiNote('ok');
       if (!body.stream) { const d = await r.json(); return { text: (d.content || []).map(b => b.text || '').join(''), stop: d.stop_reason }; }
       const reader = r.body.getReader(), dec = new TextDecoder();
       let buf = '', text = '', stop = null;
@@ -1403,6 +1419,23 @@ app.post('/api/admin/lead-from-photo', async (req, res) => {
     logError('lead_photo', e.message || String(e), {});
     res.status(502).json({ error: { code: 'ai_error' } });
   }
+});
+
+// Admin Home check: one tiny real call (a fraction of a cent), so "Working" means it
+// works right now. Remembered for 5 minutes so opening Home over and over costs nothing.
+let aiChecking = null;
+app.get('/api/admin/ai-status', async (req, res) => {
+  const ident = await signedInUser(req, res); if (!ident) return;
+  const m = await sbRest('GET', `crm_members?user_id=eq.${ident.user.id}&select=role`);
+  if (!(m.data || [])[0]) return res.status(403).json({ error: { code: 'not_admin' } });
+  if (!usage().rateOk(ident.ipHash, 'event')) return res.status(429).json({ error: { code: 'rate_limited' } });
+  if (!AI_HEALTH.at || Date.now() - Date.parse(AI_HEALTH.at) > 5 * 60000 || (AI_HEALTH.state !== 'ok' && req.query.fresh === '1')) {
+    const light = guardModels.LIGHT();
+    aiChecking = aiChecking || anthropicCall({ model: light, max_tokens: 1, ...(/haiku-5/.test(light) ? { thinking: { type: 'disabled' } } : {}), messages: [{ role: 'user', content: 'ok' }] })
+      .catch(e => { if (e.message !== 'out_of_credits') aiNote('error'); }).finally(() => { aiChecking = null; });
+    await aiChecking;
+  }
+  res.json({ state: AI_HEALTH.state, checkedAt: AI_HEALTH.at, outAt: AI_HEALTH.outAt });
 });
 
 // ─── Build it and walk away (founder spec 2026-10-31) ─────────────────────────

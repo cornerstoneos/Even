@@ -444,12 +444,33 @@ function renderHome() {
       <div class="prog"><i style="width:${fill}%"></i>${mk.map((m, i) => `<span class="mk${customers >= m ? ' hit' : i === nextI ? ' next' : ''}" style="left:${i * seg}%"><b>${m.toLocaleString()}</b></span>`).join('')}</div>
       <div class="kpis"><button class="chip b" data-go="today" style="text-align:left"><div class="muted">Calls today</div><b>${callsToday}</b>${callTarget ? `<span class="muted"> / ${callTarget}</span>` : ''}</button>
         <button class="chip b" data-go="today" style="text-align:left"><div class="muted">Today's target</div><b>${pct == null ? 'Off' : pct + '%'}</b></button></div></div>
+    ${owner ? '<div id="ai-card" class="card"></div>' : ''}
     ${owner ? listCard('Your tasks', 'tasks', h.tasks, '#FFB300') + listCard('Tonight, at the computer', 'tonight', h.tonight, '#4aa3ff') + decideCard(h.decide) : ''}
     ${(h.sales_funnel || []).length ? `<h2>Sales funnel</h2>${funnelHtml(h.sales_funnel, FUNNEL_C)}<div class="back" style="text-align:center">&#8634; Referrals go back to the top</div>` : ''}
     ${(h.supply_funnel || []).length ? `<h2>Supply houses</h2>${funnelHtml(h.supply_funnel, ['#4aa3ff', '#5fb0ff', '#7fc0ff', '#3ecf8e'])}` : ''}
     ${owner ? `<h2>Content today</h2><div class="card">${c.theme ? `<div><b style="color:#b48cff">Theme of the week:</b> ${esc(c.theme)}</div>` : ''}${(c.today || []).length ? c.today.map(x => `<div class="br">&bull; ${esc(x)}</div>`).join('') : `<div class="muted">${esc(c.note || 'Nothing set.')}</div>`}</div>` : ''}
     ${mapHtml()}
     ${(h.flywheel || []).length ? `<h2>The flywheel: everything feeds the next thing</h2>${wheelHtml(h.flywheel)}` : ''}`;
+  if (owner) { paintAi(); if (!S.ai || Date.now() - S.ai.t > 300000) checkAi(); }
+}
+// Morning and night check (founder 12/26): is the app's AI working and paid for? The dollar
+// balance can't be read from here, so the button opens it where it lives.
+function paintAi() {
+  const box = $('ai-card'); if (!box) return;
+  const a = S.ai || {}, L = { ok: ['#3ecf8e', 'Working', 'Contractors can run jobs right now.'], out: ['#ff6b6b', 'Out of money', 'Nobody can run a job until you add credits.'], error: ['#FFB300', 'Not answering', 'Try the check again in a minute.'] }[a.state] || ['#8a8a8a', a.busy === false ? "Couldn't check" : 'Checking...', ''];
+  box.innerHTML = `<div class="hd"><span class="muted">Morning and night: Even's AI</span><b style="color:${L[0]}">${L[1]}</b></div>
+    <div class="muted" style="margin:4px 0 10px">${L[2]}${a.at ? ` Checked ${new Date(a.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}.` : ''}</div>
+    <div class="row"><a class="b sm gold" href="https://console.anthropic.com/settings/billing" target="_blank" rel="noopener">See balance</a><button class="b sm" id="ai-again">Check again</button></div>`;
+  $('ai-again').onclick = () => { S.ai = null; paintAi(); checkAi(true); };
+}
+async function checkAi(fresh) {
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    const r = await fetch(API_ORIGIN + '/api/admin/ai-status' + (fresh ? '?fresh=1' : ''), { headers: { Authorization: 'Bearer ' + (session && session.access_token) } });
+    const j = await r.json(); if (!r.ok) throw new Error('HTTP ' + r.status);
+    S.ai = { state: j.state, at: j.checkedAt, t: Date.now() };
+  } catch (e) { S.ai = { busy: false, t: Date.now() }; }
+  paintAi();
 }
 
 function leadHead(l) {
