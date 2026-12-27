@@ -1,6 +1,6 @@
 {
  "_about": "Agency fee rules for Even OS site fee stacks (Broward, Miami-Dade, Palm Beach). Every number read from its source document; status \"verify\" = reading question open. Built by even-data/engineering/stage1/bundle_site_fees.py. Planning estimates for PE review, not sealed or signed.",
- "built": "2026-12-05",
+ "built": "2026-12-27",
  "rules": [
   {
    "id": "SFWMD-ERP-IND",
@@ -488,6 +488,9 @@
    "tiers": null,
    "notes": "",
    "status": "filed",
+   "when": [
+    "newBuilding"
+   ],
    "scope": {
     "county": "broward",
     "kind": "county"
@@ -1406,54 +1409,6 @@
     "county": "broward",
     "kind": "city",
     "name": "Pembroke Pines"
-   }
-  },
-  {
-   "id": "FTL-SEWER-CEF",
-   "fee_name": "Wastewater plant and collection system capital expansion fee (Sec. 28-255)",
-   "method": "per_erc",
-   "rate": 1888,
-   "trigger": "building permit for new/expanded use needing sewer capacity; ERC = 175 gpd ($10.79 per gallon)",
-   "page_or_section": "Section 1",
-   "notes": "Values read as the underlined (new) amounts in the ordinance text. City ERC guide E-ENG-56 Rev 5 (10/2026) and the capital expansion fee page block us (403): current amounts may differ (indexing not checked). Verify before use.",
-   "agency": "City of Fort Lauderdale",
-   "jurisdiction": "Fort Lauderdale",
-   "source_url": "https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/10787/983860/pdf",
-   "doc_title": "Ordinance No. C-19-29 (passed second reading 9/17/2019), amending Secs. 28-255 and 28-256",
-   "effective_date": "2019-09-17",
-   "status": "verify",
-   "last_verified": "2026-12-05",
-   "min": null,
-   "max": null,
-   "tiers": null,
-   "scope": {
-    "county": "broward",
-    "kind": "city",
-    "name": "Fort Lauderdale"
-   }
-  },
-  {
-   "id": "FTL-WATER-CEF",
-   "fee_name": "Potable water plant and distribution capital expansion fee (Sec. 28-256)",
-   "method": "per_erc",
-   "rate": 1977,
-   "trigger": "building permit for new/expanded use needing water capacity; $6.59 per gallon, ERC per Table A",
-   "page_or_section": "Section 2",
-   "notes": "Same caveat as FTL-SEWER-CEF. ERC gallons for water read as 300 gpd in the struck/underlined text: verify.",
-   "agency": "City of Fort Lauderdale",
-   "jurisdiction": "Fort Lauderdale",
-   "source_url": "https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/10787/983860/pdf",
-   "doc_title": "Ordinance No. C-19-29 (passed second reading 9/17/2019), amending Secs. 28-255 and 28-256",
-   "effective_date": "2019-09-17",
-   "status": "verify",
-   "last_verified": "2026-12-05",
-   "min": null,
-   "max": null,
-   "tiers": null,
-   "scope": {
-    "county": "broward",
-    "kind": "city",
-    "name": "Fort Lauderdale"
    }
   },
   {
@@ -15567,6 +15522,1046 @@
     "county": "palm-beach",
     "kind": "city",
     "name": "Royal Palm Beach"
+   }
+  },
+  {
+   "id": "FTL-WATER-CEF",
+   "fee_name": "Water capital expansion fee",
+   "method": "per_erc",
+   "rate": 2303,
+   "trigger": "new connection to city water; per ERC",
+   "page_or_section": "Fee table",
+   "notes": "Permits submitted before September 15, 2026 use $1,977 per ERC. ERCs from guide E-ENG-56 Table A: house, duplex, triplex or townhome 1.000 each; condo or apartment 0.805 each; per 1,000 sq ft: office 0.636, merchandising 0.550, restaurant 2.495, fast food 3.455, bar 1.236, vehicle repair 0.473, warehouse mixed-use 0.368, bulk warehouse 0.177, self storage 0.068, child care 0.632; hotel room 0.868 with restaurant or meeting rooms, 0.255 without; school 0.042 per student. Mixed use: add each use. Non-residential is never less than 1 ERC. Sites with water use history may be figured from that history.",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/Government/Departments/Development-Services/Permitting-Services/Engineering-Permits-Services/Capital-Expansion-Fees",
+   "doc_title": "Capital Expansion Fees page (Ord. C-26-42) and ERC guide E-ENG-56 Rev 5",
+   "effective_date": "2026-09-15",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding",
+    "connects"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-SEWER-CEF",
+   "fee_name": "Sanitary sewer capital expansion fee",
+   "method": "per_erc",
+   "rate": 1888,
+   "trigger": "new connection to city sewer; per ERC",
+   "page_or_section": "Fee table",
+   "notes": "ERCs from guide E-ENG-56 Table A: house, duplex, triplex or townhome 1.000 each; condo or apartment 0.805 each; per 1,000 sq ft: office 0.636, merchandising 0.550, restaurant 2.495, fast food 3.455, bar 1.236, vehicle repair 0.473, warehouse mixed-use 0.368, bulk warehouse 0.177, self storage 0.068, child care 0.632; hotel room 0.868 with restaurant or meeting rooms, 0.255 without; school 0.042 per student. Mixed use: add each use. Non-residential is never less than 1 ERC. Sites with water use history may be figured from that history.",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/Government/Departments/Development-Services/Permitting-Services/Engineering-Permits-Services/Capital-Expansion-Fees",
+   "doc_title": "Capital Expansion Fees page (Ord. C-26-42) and ERC guide E-ENG-56 Rev 5",
+   "effective_date": "2026-09-15",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding",
+    "connects"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-PARK",
+   "fee_name": "Park impact fee, new dwelling units",
+   "method": "per_unit_lookup",
+   "rate": null,
+   "trigger": "each new dwelling unit, by unit size; at building permit",
+   "page_or_section": "Calculator",
+   "notes": "Pick the row for your unit size. If the project has several unit sizes, each size has its own rate: this line prices one size at a time. The page shows no effective date. Affordable unit relief not checked.",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/Government/Departments/Development-Services/DSD-Fee-Schedules/Park-Impact-Fee-Calculator",
+   "doc_title": "Park Impact Fee Calculator (Ord. C-06-14, ULDR Sec. 47-38)",
+   "effective_date": null,
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "Less than 500 sq ft",
+     "fee": 1650
+    },
+    {
+     "label": "501 to 1,000 sq ft",
+     "fee": 1875
+    },
+    {
+     "label": "1,001 to 1,500 sq ft",
+     "fee": 2175
+    },
+    {
+     "label": "1,501 to 2,000 sq ft",
+     "fee": 2375
+    },
+    {
+     "label": "2,001 to 2,500 sq ft",
+     "fee": 2525
+    },
+    {
+     "label": "2,501 to 3,000 sq ft",
+     "fee": 2625
+    },
+    {
+     "label": "3,001 to 3,500 sq ft",
+     "fee": 2725
+    },
+    {
+     "label": "3,501 to 4,000 sq ft",
+     "fee": 2825
+    },
+    {
+     "label": "More than 4,000 sq ft",
+     "fee": 2900
+    }
+   ],
+   "when": [
+    "newBuilding"
+   ],
+   "types": [
+    "residential",
+    "mixed"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-PARK-HOTEL",
+   "fee_name": "Park impact fee, hotel or motel rooms",
+   "method": "per_unit",
+   "rate": 1250,
+   "trigger": "each new hotel or motel room (enter the room count)",
+   "page_or_section": "Calculator",
+   "notes": "",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/Government/Departments/Development-Services/DSD-Fee-Schedules/Park-Impact-Fee-Calculator",
+   "doc_title": "Park Impact Fee Calculator (Ord. C-06-14, ULDR Sec. 47-38)",
+   "effective_date": null,
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-PRE-DRC",
+   "fee_name": "Preliminary DRC review",
+   "method": "flat",
+   "rate": 1431,
+   "trigger": "preliminary meeting before the application",
+   "page_or_section": "Row 1",
+   "notes": "Each extra preliminary meeting is $954 (row 2).",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/2/development-services/documents/fee-schedules/udp-fee-schedule-2026.pdf",
+   "doc_title": "Urban Design and Planning Division Fee Schedule (adopted September 2023; posted as the 2026 schedule)",
+   "effective_date": "2023-09-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-SITEPLAN",
+   "fee_name": "Site plan review",
+   "method": "tiered",
+   "rate": null,
+   "trigger": "site plan application; the level comes from the city code (ULDR)",
+   "page_or_section": "Rows 3-8, 15",
+   "notes": "Total column, all steps. Includes Engineering Division review. A Level II plan that also needs City Commission approval has no row of its own outside a Regional Activity Center: ask the city which total applies.",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/2/development-services/documents/fee-schedules/udp-fee-schedule-2026.pdf",
+   "doc_title": "Urban Design and Planning Division Fee Schedule (adopted September 2023; posted as the 2026 schedule)",
+   "effective_date": "2023-09-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "Level I, administrative",
+     "fee": 1590
+    },
+    {
+     "label": "Level II, DRC",
+     "fee": 7102
+    },
+    {
+     "label": "Level III, Planning and Zoning Board",
+     "fee": 13886
+    },
+    {
+     "label": "Level IV, City Commission",
+     "fee": 15052
+    },
+    {
+     "label": "Level II in a Regional Activity Center",
+     "fee": 14416
+    },
+    {
+     "label": "Level III in a Regional Activity Center",
+     "fee": 18232
+    },
+    {
+     "label": "Level IV in a Regional Activity Center",
+     "fee": 19822
+    },
+    {
+     "label": "PDD or PUD",
+     "fee": 43884
+    }
+   ],
+   "when": [
+    "sitePlan"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-SITEPLAN-AMEND",
+   "fee_name": "Amended plan review",
+   "method": "tiered",
+   "rate": null,
+   "trigger": "change to an approved plan",
+   "page_or_section": "Rows 17-20",
+   "notes": "",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/2/development-services/documents/fee-schedules/udp-fee-schedule-2026.pdf",
+   "doc_title": "Urban Design and Planning Division Fee Schedule (adopted September 2023; posted as the 2026 schedule)",
+   "effective_date": "2023-09-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "Level II, administrative",
+     "fee": 1908
+    },
+    {
+     "label": "Level III or IV, under 5%",
+     "fee": 2650
+    },
+    {
+     "label": "Over 5%, Planning and Zoning Board",
+     "fee": 3763
+    },
+    {
+     "label": "Over 5%, City Commission",
+     "fee": 3975
+    }
+   ],
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-PLAT",
+   "fee_name": "Plat review",
+   "method": "flat",
+   "rate": 4293,
+   "trigger": "city plat application",
+   "page_or_section": "Row 12",
+   "notes": "",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/2/development-services/documents/fee-schedules/udp-fee-schedule-2026.pdf",
+   "doc_title": "Urban Design and Planning Division Fee Schedule (adopted September 2023; posted as the 2026 schedule)",
+   "effective_date": "2023-09-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "plat"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-PLATNOTE",
+   "fee_name": "Plat note amendment",
+   "method": "flat",
+   "rate": 636,
+   "trigger": "change to a plat note",
+   "page_or_section": "Row 16",
+   "notes": "",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/2/development-services/documents/fee-schedules/udp-fee-schedule-2026.pdf",
+   "doc_title": "Urban Design and Planning Division Fee Schedule (adopted September 2023; posted as the 2026 schedule)",
+   "effective_date": "2023-09-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-VAC-EASEMENT",
+   "fee_name": "Easement vacation",
+   "method": "flat",
+   "rate": 3498,
+   "trigger": "vacating an easement",
+   "page_or_section": "Row 10",
+   "notes": "",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/2/development-services/documents/fee-schedules/udp-fee-schedule-2026.pdf",
+   "doc_title": "Urban Design and Planning Division Fee Schedule (adopted September 2023; posted as the 2026 schedule)",
+   "effective_date": "2023-09-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-VAC-ROW",
+   "fee_name": "Right-of-way vacation",
+   "method": "flat",
+   "rate": 5100,
+   "trigger": "vacating right-of-way",
+   "page_or_section": "Row 11",
+   "notes": "",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/2/development-services/documents/fee-schedules/udp-fee-schedule-2026.pdf",
+   "doc_title": "Urban Design and Planning Division Fee Schedule (adopted September 2023; posted as the 2026 schedule)",
+   "effective_date": "2023-09-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-REZONE",
+   "fee_name": "Rezoning",
+   "method": "tiered",
+   "rate": null,
+   "trigger": "rezoning application",
+   "page_or_section": "Rows 13, 22",
+   "notes": "",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/2/development-services/documents/fee-schedules/udp-fee-schedule-2026.pdf",
+   "doc_title": "Urban Design and Planning Division Fee Schedule (adopted September 2023; posted as the 2026 schedule)",
+   "effective_date": "2023-09-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "Rezoning",
+     "fee": 4452
+    },
+    {
+     "label": "Rezoning with flex allocation",
+     "fee": 689
+    }
+   ],
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-LUPA",
+   "fee_name": "Land use plan amendment",
+   "method": "flat",
+   "rate": 13621,
+   "trigger": "land use plan amendment",
+   "page_or_section": "Row 23",
+   "notes": "",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/2/development-services/documents/fee-schedules/udp-fee-schedule-2026.pdf",
+   "doc_title": "Urban Design and Planning Division Fee Schedule (adopted September 2023; posted as the 2026 schedule)",
+   "effective_date": "2023-09-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-PARKING-RED",
+   "fee_name": "Parking reduction",
+   "method": "tiered",
+   "rate": null,
+   "trigger": "parking reduction request",
+   "page_or_section": "Row 25",
+   "notes": "Printed as $1,378 - $2,332; the split is read from the step columns ($1,219 + $159, plus $954 for the Board).",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/2/development-services/documents/fee-schedules/udp-fee-schedule-2026.pdf",
+   "doc_title": "Urban Design and Planning Division Fee Schedule (adopted September 2023; posted as the 2026 schedule)",
+   "effective_date": "2023-09-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "Without Planning and Zoning Board",
+     "fee": 1378
+    },
+    {
+     "label": "With Planning and Zoning Board",
+     "fee": 2332
+    }
+   ],
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-ZONING-NEW",
+   "fee_name": "Zoning review of the building permit, new building",
+   "method": "flat",
+   "rate": 530,
+   "trigger": "new residential or commercial building",
+   "page_or_section": "Permit application review fees",
+   "notes": "Commercial New and Residential New are both $530.",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/2/development-services/documents/fee-schedules/zoning_landscaping-fee-schedule-2026.pdf",
+   "doc_title": "Zoning and Landscaping Fee Schedule (adopted September 2023; posted as the 2026 schedule)",
+   "effective_date": "2023-09-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-ENG-NEW",
+   "fee_name": "Engineering review of the building permit, new building",
+   "method": "tiered",
+   "rate": null,
+   "trigger": "new building; by type and parking spaces",
+   "page_or_section": "Page 1",
+   "notes": "Covers three review cycles. Re-review $127 an hour.",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/4/development-services/documents/engineering-row/engineering_fee_schedules.pdf",
+   "doc_title": "Engineering Fee Schedules E-ENG-08, Rev 6",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "Single family home",
+     "fee": 292
+    },
+    {
+     "label": "Duplex or triplex",
+     "fee": 1442
+    },
+    {
+     "label": "Other, 10 parking spaces or less",
+     "fee": 1442
+    },
+    {
+     "label": "Other, more than 10 parking spaces",
+     "fee": 3960
+    }
+   ],
+   "when": [
+    "newBuilding"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-ENG-SURVEY",
+   "fee_name": "Engineering final survey (CO, TCO, PCO)",
+   "method": "tiered",
+   "rate": null,
+   "trigger": "final survey for the certificate of occupancy",
+   "page_or_section": "Page 1-2",
+   "notes": "",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/4/development-services/documents/engineering-row/engineering_fee_schedules.pdf",
+   "doc_title": "Engineering Fee Schedules E-ENG-08, Rev 6",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "Single family home",
+     "fee": 244
+    },
+    {
+     "label": "Duplex or triplex",
+     "fee": 498
+    },
+    {
+     "label": "Other, 10 parking spaces or less",
+     "fee": 498
+    },
+    {
+     "label": "Other, more than 10 parking spaces",
+     "fee": 1134
+    }
+   ],
+   "when": [
+    "newBuilding"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-ENG-PHASE",
+   "fee_name": "Phase permit (foundation and shell)",
+   "method": "tiered",
+   "rate": null,
+   "trigger": "only if you phase the permit",
+   "page_or_section": "Page 1-2",
+   "notes": "",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/4/development-services/documents/engineering-row/engineering_fee_schedules.pdf",
+   "doc_title": "Engineering Fee Schedules E-ENG-08, Rev 6",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "10 parking spaces or less, duplex, triplex",
+     "fee": 721
+    },
+    {
+     "label": "More than 10 parking spaces",
+     "fee": 1230
+    }
+   ],
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-ENG-EARLY",
+   "fee_name": "Early start (clearing, grading, site work)",
+   "method": "tiered",
+   "rate": null,
+   "trigger": "site work before the first inspection",
+   "page_or_section": "Page 1-2",
+   "notes": "",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/4/development-services/documents/engineering-row/engineering_fee_schedules.pdf",
+   "doc_title": "Engineering Fee Schedules E-ENG-08, Rev 6",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "10 parking spaces or less, duplex, triplex",
+     "fee": 122
+    },
+    {
+     "label": "More than 10 parking spaces",
+     "fee": 254
+    }
+   ],
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-CAP-LETTER",
+   "fee_name": "Water and sewer capacity allocation letter",
+   "method": "tiered",
+   "rate": null,
+   "trigger": "capacity request before service",
+   "page_or_section": "Page 4",
+   "notes": "The schedule does not define small and large: ask the city.",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/4/development-services/documents/engineering-row/engineering_fee_schedules.pdf",
+   "doc_title": "Engineering Fee Schedules E-ENG-08, Rev 6",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "Small project",
+     "fee": 1018
+    },
+    {
+     "label": "Large project",
+     "fee": 2544
+    }
+   ],
+   "when": [
+    "newBuilding",
+    "connects"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-FDEP-PROC",
+   "fee_name": "City processing of FDEP and Broward water and sewer permits",
+   "method": "tiered",
+   "rate": null,
+   "trigger": "project needs an FDEP or county water or sewer permit",
+   "page_or_section": "Page 4",
+   "notes": "The schedule does not define small and large: ask the city. The FDEP and county fees are separate.",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/4/development-services/documents/engineering-row/engineering_fee_schedules.pdf",
+   "doc_title": "Engineering Fee Schedules E-ENG-08, Rev 6",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "Small project",
+     "fee": 360
+    },
+    {
+     "label": "Large project",
+     "fee": 726
+    }
+   ],
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-ROW-CIVIL",
+   "fee_name": "Right-of-way permit: sidewalk, paving, stormwater",
+   "method": "percent",
+   "rate": 2,
+   "trigger": "work inside the right-of-way; 2% of its construction value",
+   "page_or_section": "Pages 3-4",
+   "notes": "Minimum $127.",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/4/development-services/documents/engineering-row/engineering_fee_schedules.pdf",
+   "doc_title": "Engineering Fee Schedules E-ENG-08, Rev 6",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": 127,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "row_civil_cost"
+   ],
+   "input": "row_civil_cost",
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-ROW-UTIL",
+   "fee_name": "Right-of-way permit: water and sewer",
+   "method": "percent",
+   "rate": 3,
+   "trigger": "water and sewer work inside the right-of-way; 3% of its construction value",
+   "page_or_section": "Pages 3-4",
+   "notes": "Minimum $127.",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/4/development-services/documents/engineering-row/engineering_fee_schedules.pdf",
+   "doc_title": "Engineering Fee Schedules E-ENG-08, Rev 6",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": 127,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "row_utility_cost"
+   ],
+   "input": "row_utility_cost",
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-LATERAL",
+   "fee_name": "Right-of-way sanitary sewer lateral permit",
+   "method": "flat",
+   "rate": 769,
+   "trigger": "sewer lateral in the right-of-way",
+   "page_or_section": "Page 4",
+   "notes": "",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/4/development-services/documents/engineering-row/engineering_fee_schedules.pdf",
+   "doc_title": "Engineering Fee Schedules E-ENG-08, Rev 6",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-WATER-SVC",
+   "fee_name": "Water service application",
+   "method": "flat",
+   "rate": 286,
+   "trigger": "hydrant, fire service 2 inch or larger, domestic or irrigation 4 inch or larger",
+   "page_or_section": "Page 4",
+   "notes": "",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/4/development-services/documents/engineering-row/engineering_fee_schedules.pdf",
+   "doc_title": "Engineering Fee Schedules E-ENG-08, Rev 6",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-BOND",
+   "fee_name": "Bond processing",
+   "method": "tiered",
+   "rate": null,
+   "trigger": "bond posted with the city",
+   "page_or_section": "Page 4",
+   "notes": "",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/4/development-services/documents/engineering-row/engineering_fee_schedules.pdf",
+   "doc_title": "Engineering Fee Schedules E-ENG-08, Rev 6",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "Construction value $40,000 or less",
+     "fee": 111
+    },
+    {
+     "label": "Construction value more than $40,000",
+     "fee": 392
+    }
+   ],
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-EASE-DED",
+   "fee_name": "Easement dedication",
+   "method": "flat",
+   "rate": 694,
+   "trigger": "dedicating an easement to the city",
+   "page_or_section": "Page 4",
+   "notes": "",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/4/development-services/documents/engineering-row/engineering_fee_schedules.pdf",
+   "doc_title": "Engineering Fee Schedules E-ENG-08, Rev 6",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-MAINT-DEC",
+   "fee_name": "Maintenance declaration",
+   "method": "flat",
+   "rate": 721,
+   "trigger": "private improvements in the right-of-way",
+   "page_or_section": "Page 4",
+   "notes": "",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/4/development-services/documents/engineering-row/engineering_fee_schedules.pdf",
+   "doc_title": "Engineering Fee Schedules E-ENG-08, Rev 6",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-SITEPREP",
+   "fee_name": "Site preparation and erosion control permit",
+   "method": "base_plus_per_unit",
+   "rate": 32,
+   "trigger": "clearing and erosion control (enter working days authorized)",
+   "page_or_section": "Page 5",
+   "notes": "Fixed amount plus $32 a day, working days only.",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/4/development-services/documents/engineering-row/engineering_fee_schedules.pdf",
+   "doc_title": "Engineering Fee Schedules E-ENG-08, Rev 6",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": 175,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-DEWATER",
+   "fee_name": "Dewatering permit",
+   "method": "base_plus_per_unit",
+   "rate": 32,
+   "trigger": "dewatering (enter working days authorized)",
+   "page_or_section": "Page 5",
+   "notes": "Fixed amount plus $32 a day, working days only.",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/4/development-services/documents/engineering-row/engineering_fee_schedules.pdf",
+   "doc_title": "Engineering Fee Schedules E-ENG-08, Rev 6",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": 199,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-MOT",
+   "fee_name": "Temporary traffic control (MOT) permit",
+   "method": "base_plus_per_unit",
+   "rate": 32,
+   "trigger": "lane or sidewalk closures (enter working days authorized)",
+   "page_or_section": "Page 5",
+   "notes": "Fixed amount plus $32 a day, working days only.",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/4/development-services/documents/engineering-row/engineering_fee_schedules.pdf",
+   "doc_title": "Engineering Fee Schedules E-ENG-08, Rev 6",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": 223,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-CRANE",
+   "fee_name": "Right-of-way crane permit",
+   "method": "base_plus_per_unit",
+   "rate": 32,
+   "trigger": "crane in the right-of-way (enter working days authorized)",
+   "page_or_section": "Page 5",
+   "notes": "Fixed amount plus $32 a day, working days only.",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/4/development-services/documents/engineering-row/engineering_fee_schedules.pdf",
+   "doc_title": "Engineering Fee Schedules E-ENG-08, Rev 6",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": 1018,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTL-REVOCABLE",
+   "fee_name": "Revocable license",
+   "method": "base_plus_per_unit",
+   "rate": 32,
+   "trigger": "closing or using the right-of-way during construction (enter working days authorized)",
+   "page_or_section": "Page 5",
+   "notes": "Fixed amount plus $32 a day, working days only.",
+   "agency": "City of Fort Lauderdale",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/files/assets/public/v/4/development-services/documents/engineering-row/engineering_fee_schedules.pdf",
+   "doc_title": "Engineering Fee Schedules E-ENG-08, Rev 6",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-27",
+   "min": 4452,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
    }
   }
  ]

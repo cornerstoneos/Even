@@ -5386,9 +5386,23 @@ async function finishClaim(){
     if(!r.ok) throw new Error('http_'+r.status);
     window._myPage=d.page; if(!getBiz().company&&d.page.company) setBiz('company',d.page.company);
     navigate('dashboard');
-    showToast(d.existing?(es?'Ya tienes una página activa. Está en Tu enlace de estimados.':'You already have a page. It is under Your estimate link.'):(es?'Tu página ya está activa. Agrega tu teléfono, logo y fotos.':'Your page is live. Add your phone, logo and photos.'),6000);
+    if(!d.existing) showTwoPaths();
+    else showToast(es?'Ya tienes una página activa. Está en Tu enlace de estimados.':'You already have a page. It is under Your estimate link.',6000);
   }catch(e){ showToast(es?'No se pudo activar la página. Intenta otra vez.':"Couldn't turn on the page. Try again.",5000); }
   window._claiming=false;
+}
+// Right after "Make this mine": the two ways a job gets into Even.
+function showTwoPaths(){
+  const es=appLang==='es', old=document.getElementById('two-paths'); if(old) old.remove();
+  const d=document.createElement('dialog'); d.id='two-paths'; d.setAttribute('aria-labelledby','tp-h');
+  d.style.cssText='margin:auto;border:1px solid #2d2d32;border-radius:18px;background:#141416;color:#f6f3ea;padding:22px;width:min(420px,calc(100vw - 32px));box-sizing:border-box';
+  const b='display:block;width:100%;min-height:64px;margin-top:12px;border-radius:14px;padding:12px 16px;text-align:left;font:inherit;cursor:pointer;';
+  d.innerHTML=`<h2 id="tp-h" style="margin:0 0 4px;font-size:24px">${es?'Tu página ya está activa.':'Your page is live.'}</h2><div style="color:#c9c5b9">${es?'¿De dónde viene el próximo trabajo?':"Where's the next job coming from?"}</div>
+    <button type="button" data-tp="price" style="${b}background:#FFB300;color:#111;border:0"><b style="display:block;font-size:17px">${es?'Ya tengo un trabajo':'I have a job to price'}</b>${es?'Escríbelo o sube fotos o planos':'Type it in, or add photos or plans'}</button>
+    <button type="button" data-tp="link" style="${b}background:#1d1d20;color:#f6f3ea;border:1px solid #3a3a40"><b style="display:block;font-size:17px">${es?'Que me lo mande el cliente':'A customer will send it'}</b>${es?'Prepara tu enlace para compartirlo':'Set up your link and share it'}</button>`;
+  d.addEventListener('click',e=>{ const t=e.target.closest('[data-tp]'); if(!t) return; d.close(); if(t.dataset.tp==='price') navigate('input'); });
+  d.addEventListener('close',()=>d.remove());
+  document.body.appendChild(d); d.showModal();
 }
 function showEmailGate(type){
   pdfTarget=type;

@@ -10,6 +10,7 @@
      Fee rules: /data/site_fees/rules.json (public agency documents, each rule cites its source). -->
 <script src="engine.js"></script>
 <script src="lookup.js"></script>
+<script src="parcels.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <style>
 :root{--bg:#0b0b0b;--panel:#151515;--l2:#1d1d1d;--rim:#2a2a2a;--gold:#FFB300;--white:#f4f4f4;--muted:#9a9a9a;--green:#3ecf8e;--red:#ff6b6b}
@@ -34,6 +35,7 @@ select,input{background:var(--l2);color:var(--white);border:1px solid var(--rim)
 .line{display:grid;grid-template-columns:26px 1fr 140px;gap:10px;padding:10px 0;border-top:1px solid var(--rim)}
 .line:first-of-type{border-top:0}
 .line.off .nm,.line.off .amt{opacity:.5}
+.line>div{min-width:0;overflow-wrap:anywhere}
 .nm{font-weight:600}.amt{text-align:right;font-weight:700}
 .amt.open{color:var(--muted);font-weight:500;font-size:13px}
 .tag{font-size:11px;border:1px solid var(--rim);border-radius:20px;padding:1px 7px;margin-left:6px;color:var(--muted);white-space:nowrap}
@@ -42,6 +44,11 @@ select,input{background:var(--l2);color:var(--white);border:1px solid var(--rim)
 .src{font-size:12.5px;color:var(--muted);margin-top:4px}.src a{color:var(--muted)}
 details summary{cursor:pointer;color:var(--muted);font-size:12.5px}
 .warn{border-color:#5a4500}
+table.pt{border-collapse:collapse;width:100%;font-size:13.5px}
+.pt th{text-align:left;color:var(--muted);font-weight:500;font-size:12px;padding:6px;border-bottom:1px solid var(--rim)}
+.pt td{padding:4px 6px;border-bottom:1px solid var(--rim)}.pt .n{text-align:right;font-variant-numeric:tabular-nums}
+.pt input{padding:6px;font-size:14px;min-width:96px}.pt tr.t td{font-weight:700;color:var(--gold)}
+.scroll{overflow-x:auto}.bad{color:var(--red)}.good{color:var(--green)}
 @media(max-width:640px){.line{grid-template-columns:26px 1fr}.amt{grid-column:2;text-align:left}}
 @media print{
   :root{--bg:#fff;--panel:#fff;--l2:#fff;--rim:#ccc;--white:#000;--muted:#444;--gold:#000}
@@ -88,7 +95,22 @@ details summary{cursor:pointer;color:var(--muted);font-size:12.5px}
   </details>
   </div>
 
-  <h2>3. Fee stack <span id="where" class="muted" style="text-transform:none;letter-spacing:0"></span></h2>
+  <h2>3. Parcel table</h2>
+  <div class="card noprint">
+    <div class="muted" style="margin-bottom:8px">One line per parcel. Leave pervious blank and it's figured for you, or type it and the table checks that it ties out. The totals fill in site acres and new impervious above.</div>
+    <div class="scroll"><table class="pt" id="ptin"></table></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <button class="b" type="button" id="padd">Add parcel</button>
+      <button class="b" type="button" id="psave">Save table</button>
+      <button class="b" type="button" id="popen">Open a saved table</button>
+      <button class="b" type="button" id="pcmp">Compare to an earlier one</button>
+      <input type="file" id="pfile" accept=".csv,text/csv" hidden>
+    </div>
+    <div class="muted" id="pmsg" style="margin-top:6px">Save puts a file on your computer. This page keeps nothing, so save before you close it.</div>
+  </div>
+  <div id="pout"></div>
+
+  <h2>4. Fee stack <span id="where" class="muted" style="text-transform:none;letter-spacing:0"></span></h2>
   <div class="total">
     <div><div class="muted">Total of priced fees you checked</div><div class="big" id="total">$0.00</div></div>
     <div class="muted" id="counts"></div>
@@ -106,11 +128,11 @@ const E = window.SiteFees;
 let RULES = [], picks = {};
 // Known gaps per county (schedules not in our data yet), from the Stage 1 data pass 2026-12-05.
 const GAPS = {
-  broward: 'Not in our data yet: Broward school impact fees, Broward County WWS capacity fees, Fort Lauderdale (current capacity guide), Pompano Beach capacity fees, Coral Springs, Davie, Plantation, Miramar.',
+  broward: 'Not in our data yet: Broward school impact fees, Broward County WWS capacity fees, building department permit fees, Pompano Beach capacity fees, Coral Springs, Davie, Plantation, Miramar.',
   'miami-dade': 'Not in our data yet: City of Miami and Doral city fees. WASD charges need gallons per day: enter it under More numbers (DERM: 1 ERU = 350 gpd; the County Code 24-43.1(5) use table is not loaded yet).',
   'palm-beach': 'Not in our data yet: Jupiter water fees; West Palm Beach and Delray Beach are partial. PBCWUD service-area map is not public: pick the provider yourself.',
 };
-const MORE = ['disturbed_acres', 'new_impervious_sqft', 'site_work_cost', 'utility_cost', 'construction_cost', 'daily_trips', 'wetland_acres', 'boat_slips', 'gpd', 'ercs', 'linear_ft'];
+const MORE = ['disturbed_acres', 'new_impervious_sqft', 'site_work_cost', 'utility_cost', 'construction_cost', 'daily_trips', 'wetland_acres', 'boat_slips', 'gpd', 'ercs', 'linear_ft', 'row_civil_cost', 'row_utility_cost'];
 $('more').innerHTML = MORE.map(k => `<label class="f">${esc(E.INPUTS[k])}<input id="${k}" type="number" min="0" step="any" placeholder="I don't know yet"></label>`).join('');
 
 function fillPlaces() {
@@ -202,6 +224,51 @@ $('find').onclick = async () => {
   } catch (e) { msg.textContent = 'The public maps did not answer. Pick the county and city yourself.'; }
   finally { $('find').disabled = false; }
 };
+// ---- parcel table (lives in this tab only) ----
+const P = window.SiteParcels, newRow = () => Object.fromEntries(P.FIELDS.map(f => [f, '']));
+let parcels = [newRow()], earlier = null, filled = {};
+const n0 = v => v == null ? '-' : Math.round(v).toLocaleString('en-US'), n2 = v => v == null ? '-' : v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), pc = v => v == null ? '-' : v.toFixed(1) + '%';
+function drawInputs() {
+  $('ptin').innerHTML = '<tr>' + P.FIELDS.map(f => `<th>${esc(P.LABELS[f])}</th>`).join('') + '<th></th></tr>' + parcels.map((r, i) => '<tr>' + P.FIELDS.map(f =>
+    `<td><input data-p="${i}" data-f="${f}" value="${esc(r[f])}" aria-label="${esc(P.LABELS[f])}, row ${i + 1}"${f === 'name' || f === 'use' ? '' : ' inputmode="decimal"'}></td>`).join('') + `<td><button class="b" type="button" data-del="${i}" aria-label="Remove row ${i + 1}">&times;</button></td></tr>`).join('');
+}
+function fill(id, v) {   // the table owns the field while it has a number; clearing the table gives it back
+  if (v != null) { $(id).value = String(E.round2(v)); $(id).readOnly = true; $(id).title = 'From the parcel table'; filled[id] = 1; }
+  else if (filled[id]) { $(id).value = ''; $(id).readOnly = false; $(id).title = ''; delete filled[id]; }
+}
+function drawParcels() {
+  const c = P.calc(parcels), t = c.total;
+  fill('site_acres', t.acres); fill('new_impervious_sqft', c.newImp);
+  if (!c.rows.length) { $('pout').innerHTML = ''; return; }
+  const line = (cells, cls) => `<tr${cls ? ` class="${cls}"` : ''}>${cells.map((v, i) => `<td${i > 1 ? ' class="n"' : ''}>${esc(v)}</td>`).join('')}</tr>`;
+  const ch = earlier ? P.diff(earlier.rows, parcels) : null;
+  $('pout').innerHTML = `<div class="card"><div class="scroll"><table class="pt"><tr><th>Parcel</th><th>Land use</th><th class="n">Acres</th><th class="n">Sq ft</th><th class="n">Existing impervious</th><th class="n">Proposed impervious</th><th class="n">Proposed pervious</th><th class="n">Impervious</th></tr>`
+    + c.rows.map(r => line([r.name, r.use, n2(r.acres), n0(r.area), n0(r.ex), n0(r.imp), n0(r.perv), pc(r.pct)])).join('')
+    + line(['Total', '', n2(t.acres), n0(t.area), n0(t.ex), n0(t.imp), n0(t.perv), pc(t.pct)], 't') + '</table></div>'
+    + (c.uses.length > 1 ? `<div class="scroll" style="margin-top:12px"><table class="pt"><tr><th>Land use</th><th>Parcels</th><th class="n">Acres</th><th class="n">Share of site</th><th class="n">Proposed impervious</th><th class="n">Proposed pervious</th></tr>${c.uses.map(u => line([u.use, u.parcels, n2(u.acres), pc(u.share), n0(u.imp), n0(u.perv)])).join('')}</table></div>` : '')
+    + `<div style="margin-top:10px;font-size:14px">${c.issues.length ? c.issues.map(x => `<div class="bad">${esc(x)}</div>`).join('') : '<span class="good">Everything ties out.</span>'}${c.newImp != null ? ` <span class="muted">New impervious: ${n0(c.newImp)} sf.</span>` : ''}</div>`
+    + (ch ? `<div style="margin-top:10px;font-size:14px"><b>Changed since ${esc(earlier.file)}</b>${ch.length ? ch.map(x => `<div>${esc(x.name)}: ${x.kind === 'changed' ? esc(x.field + ' ' + x.from + ' \u2192 ' + x.to) : x.kind}</div>`).join('') : '<div class="muted">Nothing changed.</div>'}</div>` : '') + '</div>';
+}
+document.addEventListener('input', e => { const d = e.target.dataset; if (d.p == null) return; parcels[+d.p][d.f] = e.target.value; drawParcels(); render(); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; parcels.splice(+b.dataset.del, 1); if (!parcels.length) parcels = [newRow()]; drawInputs(); drawParcels(); render(); });
+$('padd').onclick = () => { parcels.push(newRow()); drawInputs(); };
+$('psave').onclick = () => {
+  if (parcels.every(P.blank)) { $('pmsg').textContent = 'Nothing to save yet.'; return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + P.toCsv(parcels)], { type: 'text/csv' }));
+  a.download = 'parcel-table-' + new Date().toLocaleDateString('en-CA') + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+let fileFor = 'open';
+$('popen').onclick = () => { fileFor = 'open'; $('pfile').click(); };
+$('pcmp').onclick = () => { fileFor = 'compare'; $('pfile').click(); };
+$('pfile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const rows = P.fromCsv(await f.text());
+  if (!rows || !rows.length) { $('pmsg').textContent = 'That file is not a table saved from here.'; return; }
+  if (fileFor === 'open') { parcels = rows; drawInputs(); $('pmsg').textContent = 'Opened ' + f.name + '.'; } else { earlier = { file: f.name, rows }; $('pmsg').textContent = 'Comparing to ' + f.name + '.'; }
+  drawParcels(); render();
+};
+drawInputs();
+
 $('pdf').onclick = () => window.print();
 $('xlsx').onclick = () => {
   if (!window.XLSX) return alert('Excel export is still loading, try again in a second.');
@@ -214,6 +281,15 @@ $('xlsx').onclick = () => {
   XLSX.utils.sheet_add_aoa(ws, [['', 'Total of priced fees', { f: `SUM(C${first}:C${lastRow})` }]], { origin: 'A' + tr });
   ws['!cols'] = [{ wch: 32 }, { wch: 46 }, { wch: 14 }, { wch: 50 }, { wch: 16 }, { wch: 50 }, { wch: 16 }, { wch: 12 }, { wch: 40 }];
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Fee stack');
+  const pc1 = P.calc(parcels), k = pc1.rows.length;
+  if (k) {
+    const T = pc1.total, F = (c, v) => v == null ? null : { f: `SUM(${c}5:${c}${k + 4})` },   // no total while a parcel is missing its number
+      pw = XLSX.utils.aoa_to_sheet([['Parcel table: planning estimate for PE review. Not sealed or signed.'], [pc1.issues.length ? 'Check: ' + pc1.issues.join('; ') : 'Everything ties out.'], [],
+      ['Parcel', 'Land use', 'Acres', 'Sq ft', 'Existing impervious (sf)', 'Proposed impervious (sf)', 'Proposed pervious (sf)', 'Impervious %']]
+      .concat(pc1.rows.map((r, i) => [r.name, r.use, r.acres, r.acres == null ? null : { f: `C${i + 5}*43560` }, r.ex, r.imp, r.typed || r.perv == null ? r.perv : { f: `D${i + 5}-F${i + 5}` }, r.pct == null ? null : { f: `F${i + 5}/D${i + 5}*100` }]))
+      .concat([['Total', '', F('C', T.acres), F('D', T.area), F('E', T.ex), F('F', T.imp), F('G', T.perv), T.pct == null ? null : { f: `IF(D${k + 5}=0,0,F${k + 5}/D${k + 5}*100)` }]]));
+    pw['!cols'] = [22, 24, 10, 14, 22, 22, 22, 14].map(wch => ({ wch })); XLSX.utils.book_append_sheet(wb, pw, 'Parcel table');
+  }
   XLSX.writeFile(wb, 'even-os-fee-stack.xlsx');
 };
 

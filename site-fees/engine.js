@@ -9,6 +9,7 @@
     new_impervious_sqft: 'New impervious sq ft', site_work_cost: 'Site work cost ($)', utility_cost: 'Water/sewer facilities cost ($)',
     construction_cost: 'Construction / development cost ($)', daily_trips: 'Daily trips', wetland_acres: 'Wetland works acres',
     boat_slips: 'New boat slips', gpd: 'Gallons per day', ercs: 'ERCs / ERUs', linear_ft: 'Linear feet (ROW work)', count: 'Count',
+    row_civil_cost: 'Paving, sidewalk, drainage in the right-of-way ($)', row_utility_cost: 'Water/sewer in the right-of-way ($)',
   };
   const num = v => (v === '' || v == null || isNaN(+v)) ? null : +v;
   const round2 = n => Math.round(n * 100) / 100;
@@ -36,6 +37,7 @@
 
   // ---- which project number a rule is charged on ----
   function qtyKey(rule) {
+    if (rule.input) return rule.input;
     const t = (rule.trigger + ' ' + rule.fee_name).toLowerCase(), m = rule.method;
     if (m === 'per_acre' || m === 'base_plus_per_acre') return 'site_acres';
     if (m === 'per_1000_sqft' || m === 'base_plus_per_1000_sqft') return /paving|parking|pavement/.test(t) ? 'new_impervious_sqft' : 'bldg_sqft';
@@ -210,6 +212,8 @@
 
   // ---- default "applies" suggestion from the starter answers ----
   function suggest(rule, f) {
+    // Rules that say when they apply ("when": project answers that must be yes or above zero; [] = never on its own).
+    if (Array.isArray(rule.when)) return rule.when.length > 0 && (!rule.types || !f.type || rule.types.includes(f.type)) && rule.when.every(k => f[k] === true || num(f[k]) > 0);
     const t = (rule.fee_name + ' ' + rule.trigger).toLowerCase();
     const res = /\bresidential\b/.test(t) && !/non-?residential|commercial|mixed/.test(t);
     const nonres = /non-?residential|commercial/.test(t) && !/\bresidential\b(?! .*non)/.test(t.replace(/non-?residential/g, ''));

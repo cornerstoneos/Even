@@ -52,6 +52,6 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   check('preview and sample never send a request',q.indexOf('if(page.preview||page.sample){')>0&&q.indexOf('if(page.preview||page.sample){')<q.indexOf('/api/quote-request`'));
   check('EN and ES, no em dashes',/Make this mine/.test(q)&&/Quiero esta página/.test(q)&&/Approve this proposal/.test(a)&&/Aprobar esta propuesta/.test(a)&&!a.includes('—')&&!q.includes('—'));
   check('approval page never says Even',!/\bEven\b/.test(a.replace(/<script>[\s\S]*<\/script>/,'')));
-  check('app: approval, claim and QR are wired',/sendForApproval\(this\)/.test(h)&&/startClaim\(\);/.test(h)&&/downloadQr\(this\)/.test(h));
+  check('app: approval, claim and QR are wired',/sendForApproval\(this\)/.test(h)&&/startClaim\(\);/.test(h)&&/if\(!d\.existing\) showTwoPaths\(\)/.test(h)&&/downloadQr\(this\)/.test(h));
   console.log(`\n${pass} passed, ${fail} failed`);process.exit(fail?1:0);
 })().catch(e=>{console.error(e);process.exit(1);});

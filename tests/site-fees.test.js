@@ -39,6 +39,46 @@ check('Coral Gables parks impact, 1,401-2,500 sq ft unit x 10 units = $57,740', 
 check('North Miami 2" turbine water impact, 1 meter = $84,565', amt('NM-WATER-IMPACT', {}, { tier: 5, qty: 1 }) === 84565);
 check('new cities appear in the city picker', ['Hialeah', 'Coral Gables', 'North Miami'].every(c => E.citiesFor(R, 'miami-dade').includes(c)) && ['Palm Beach Gardens', 'Lake Worth Beach', 'Royal Palm Beach'].every(c => E.citiesFor(R, 'palm-beach').includes(c)));
 
+console.log('\n=== Fort Lauderdale (read 2026-12-27) + real project hand checks ===');
+{
+  const ftl = (project, picks) => E.buildStack(R, { site: { county: 'broward', city: 'Fort Lauderdale', utilities: [] }, project, picks: picks || {} });
+  const sumFtl = s => E.round2(s.lines.filter(l => l.on && l.rule.id.startsWith('FTL-') && l.price.amount != null).reduce((a, l) => a + l.price.amount, 0));
+  // Galt East, UDP-S26037: 230 apartments + 4,000 sq ft commercial. ERCs 230 x 0.805 + 4 x 0.550 = 187.35.
+  const galt = ftl({ type: 'mixed', units: 230, bldg_sqft: 4000, ercs: 187.35, sitePlan: true, newBuilding: true, connects: true },
+    { 'FTL-SITEPLAN': { tier: 1 }, 'FTL-PARK': { tier: 1 }, 'FTL-ENG-NEW': { tier: 3 }, 'FTL-ENG-SURVEY': { tier: 3 }, 'FTL-CAP-LETTER': { tier: 1 } });
+  // water 431,467.05 + sewer 353,716.80 + park 230 x 1,875 = 431,250 + 7,102 + 530 + 3,960 + 1,134 + 2,544
+  check('Galt East city fees by hand = $1,231,703.85', sumFtl(galt) === 1231703.85, String(sumFtl(galt)));
+  // 3110 SW 8 Ave: 15,980 sq ft maintenance building. Vehicle repair 0.473 x 15.98 = 7.55854 ERCs.
+  const sw8 = ftl({ type: 'nonresidential', bldg_sqft: 15980, site_acres: 4.99, ercs: 7.55854, sitePlan: true, newBuilding: true, connects: true },
+    { 'FTL-SITEPLAN': { tier: 1 }, 'FTL-ENG-NEW': { tier: 3 }, 'FTL-ENG-SURVEY': { tier: 3 }, 'FTL-CAP-LETTER': { tier: 0 } });
+  check('SW 8 Ave city fees by hand: 17,407.32 + 14,270.52 + 7,102 + 530 + 3,960 + 1,134 + 1,018 = $45,421.84', sumFtl(sw8) === 45421.84, String(sumFtl(sw8)));
+  check('park fee is not suggested on a non-residential job', !sw8.lines.find(l => l.rule.id === 'FTL-PARK').on);
+  check('site plan level is the engineer\'s pick, never guessed', ftl({ sitePlan: true }).lines.find(l => l.rule.id === 'FTL-SITEPLAN').price.status === 'pick');
+  check('right-of-way permit prices only the right-of-way work, minimum $127', amt('FTL-ROW-CIVIL', { site_work_cost: 900000 }) === null && amt('FTL-ROW-CIVIL', { row_civil_cost: 100000 }) === 2000 && amt('FTL-ROW-UTIL', { row_utility_cost: 1000 }) === 127);
+  check('dewatering 20 working days = $199 + 20 x $32 = $839', amt('FTL-DEWATER', {}, { qty: 20 }) === 839);
+  // Pompano, 3305 SE 5 St: 8 townhomes on 0.48 acres.
+  const pom = E.buildStack(R, { site: { county: 'broward', city: 'Pompano Beach', utilities: [] }, project: { type: 'residential', units: 8, site_acres: 0.48, sitePlan: true, newBuilding: true }, picks: {} });
+  check('Pompano townhomes: 0.48 ac lands on the smallest site plan row ($10,315) and county environmental review is 8 x $55 = $440', pom.lines.find(l => l.rule.id === 'PB-MAJOR-SP').price.amount === 10315 && pom.lines.find(l => l.rule.id === 'BC-ENVREV-27-66' && l.on).price.amount === 440);
+}
+
+console.log('\n=== Parcel table ===');
+{
+  const T = require('../site-fees/parcels.js');
+  const rows = [{ name: 'A', use: 'Commercial', acres: '1.00', ex_imp: '10,000', pr_imp: '30,000', pr_perv: '' }, { name: 'B', use: 'Open space', acres: '0.50', ex_imp: '0', pr_imp: '1780', pr_perv: '20000' }];
+  const c = T.calc(rows);
+  check('1.00 + 0.50 ac = 65,340 sf, impervious 31,780, pervious 13,560 + 20,000', c.total.area === 65340 && c.total.imp === 31780 && c.total.perv === 33560 && !c.issues.length, JSON.stringify(c.issues));
+  check('new impervious = proposed less existing = 21,780', c.newImp === 21780);
+  check('land use shares add to 100%', Math.abs(c.uses.reduce((a, u) => a + u.share, 0) - 100) < 1e-9);
+  check('pervious + impervious that misses the parcel area is flagged', T.calc([{ ...rows[1], pr_perv: '15000' }]).issues.some(x => /16,780 sf, the parcel is 21,780/.test(x)));
+  check('a missing number leaves the total blank, never a partial sum', T.calc([rows[0], { name: 'C', use: 'Road', acres: '' }]).total.area === null);
+  check('save then open gives the same table back', JSON.stringify(T.fromCsv(T.toCsv(rows))) === JSON.stringify(rows));
+  check('text that looks like a formula is saved as text', /'=HYPER/.test(T.toCsv([{ ...rows[0], name: '=HYPERLINK("x")' }])));
+  const d = T.diff(rows, [{ ...rows[0], pr_imp: '32000' }, { name: 'C', use: 'Road', acres: '1' }]);
+  check('compare shows what changed, was added and was removed', d.length === 3 && d[0].from === '30,000' && d[0].to === '32000' && d[1].kind === 'added' && d[2].kind === 'removed');
+  check('30,000 and 30000 are the same number', T.diff(rows, [{ ...rows[0], pr_imp: '30000' }, rows[1]]).length === 0);
+  check('parcel table stores and sends nothing', !/fetch\(|localStorage|sessionStorage|POST/.test(root('site-fees/parcels.js')));
+}
+
 console.log('\n=== Never a guess ===');
 check('unknown number = "needs input", no amount', E.priceRule(rule('PB-ENG-PERMIT'), {}, {}).amount === null && E.priceRule(rule('PB-ENG-PERMIT'), {}, {}).status === 'needs-input');
 check('rate table not loaded = "see source", no amount', E.priceRule(rule('MDC-IMPACT-FIRE'), P, {}).status === 'see-source');
