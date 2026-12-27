@@ -79,6 +79,35 @@ console.log('\n=== Parcel table ===');
   check('parcel table stores and sends nothing', !/fetch\(|localStorage|sessionStorage|POST/.test(root('site-fees/parcels.js')));
 }
 
+console.log('\n=== Construction cost + fee proposal ===');
+{
+  const K = require('../site-fees/cost.js'), F = require('../site-fees/proposal.js'), U = JSON.parse(root('data/site_fees/unit_prices.json'));
+  const est = (l, c, set) => K.estimate(l, U.items, c || 'broward', U.areas, set);
+  check('every price carries how many contracts it came from', U.items.every(i => !i.prices || Object.values(i.prices).every(p => p.state.contracts > 0 && p.state.price > 0 && (p.use !== 'area' || p.area.contracts >= 3))));
+  check('Broward sidewalk uses the local average ($84.73), Miami-Dade its own ($66.91)', est([{ id: 'F0522-1', qty: '100' }]).total > 0 && est([{ id: 'F0522-1', qty: '100' }]).sub === 8473 && est([{ id: 'F0522-1', qty: '100' }], 'miami-dade').sub === 6691);
+  const far = est([{ id: 'F0110-1-1', qty: '2' }], 'miami-dade');
+  check('Miami-Dade clearing: local $241,840 and state $52,554 are far apart, so the engineer picks', far.open.length === 1 && far.rows[0].from === 'pick' && est([{ id: 'F0110-1-1', qty: '2', use: 'area' }], 'miami-dade').sub === 483680.48);
+  check('no published price = open line, never a number', est([{ id: 'O-lift-station', qty: '1' }]).rows[0].amount === null);
+  const job = est([{ id: 'F0522-1', qty: '100' }, { id: 'O-lift-station', qty: '1', price: '350,000' }], 'broward', { stage: 'siteplan', mobilization: '10', bond: '110' });
+  // 8,473 + 350,000 = 358,473; mob 35,847.30; contingency 15% of 394,320.30 = 59,148.05 (rounded); total 453,468.35 (59,148.045 rounds up)
+  check('by hand: 358,473 + 10% + 15% = $453,468.35, bond 110% = $498,815.19', job.sub === 358473 && job.mob === 35847.3 && job.contingency === 59148.05 && job.total === 453468.35 && job.bond === 498815.19, JSON.stringify([job.contingency, job.total, job.bond]));
+  check('contingency starts at 25 / 15 / 10 by stage, the firm can type over it', est([], 'broward', { stage: 'concept' }).contPct === 25 && est([], 'broward', { stage: 'final' }).contPct === 10 && est([], 'broward', { stage: 'final', contingency: '12' }).contPct === 12);
+  check('water and sewer cost only counts once every line is priced', job.utility === 350000 && est([{ id: 'O-lift-station', qty: '1' }]).utility === null);
+  check('quantity math: 1,200*1.5*110/2000 = 99', K.qty('1,200*1.5*110/2000') === 99 && K.qty('(10+2)*3') === 36);
+  check('quantity refuses anything that is not math', ['alert(1)', '5x', '1/0', '-4', '(2', ''].every(x => K.qty(x) === null));
+  const d = K.diff(est([{ id: 'F0522-1', qty: '100' }, { id: 'F0570-1-2', qty: '10' }]), est([{ id: 'F0522-1', qty: '120' }]));
+  check('compare: sidewalk +20 SY = +$1,694.60, sod removed', d.lines[0].delta === 1694.6 && d.lines[1].kind === 'removed');
+  const p = F.starter(); p.roles[1].rate = '180'; p.roles[3].rate = '110'; p.tasks = p.tasks.slice(0, 2);
+  p.tasks[0].hours = ['', '6', '', '10', '']; p.tasks[1].hours = ['', '20', '', '60', '']; p.tasks[1].sub = '3000'; p.markup = '10'; p.roundTo = '100';
+  // 6x180 + 10x110 = 2,180 -> 2,200; 20x180 + 60x110 + 3,300 = 13,500
+  let r = F.price(p); check('proposal by hand: $2,200 + $13,500 = $15,700', r.tasks[0].fee === 2200 && r.tasks[1].fee === 13500 && r.total === 15700, JSON.stringify(r));
+  p.tasks[0].hours[0] = '2'; r = F.price(p); check('hours with no rate = no total, never a partial fee', r.total === null && r.issues[0] === 'Add a rate for Principal');
+  check('rates and hours start blank', F.starter().roles.every(x => x.rate === '') && F.starter().tasks.every(t => t.hours.every(h => h === '')));
+  const w = root('site-fees/work.js'), doc = w.slice(w.indexOf("$('propdoc').innerHTML"), w.indexOf("document.addEventListener('input'", w.indexOf("$('propdoc').innerHTML")));
+  check('the client copy never shows hours, rates or our cost', !/\.hours|\.rate|\.labor|\.cost\b|\.sub\b/.test(doc));
+  check('new tabs store and send nothing', !/method:\s*'POST'|localStorage|sessionStorage|supabase/i.test(w + root('site-fees/cost.js') + root('site-fees/proposal.js')) && !/\beval\(|Function\(/.test(root('site-fees/cost.js')));
+}
+
 console.log('\n=== Never a guess ===');
 check('unknown number = "needs input", no amount', E.priceRule(rule('PB-ENG-PERMIT'), {}, {}).amount === null && E.priceRule(rule('PB-ENG-PERMIT'), {}, {}).status === 'needs-input');
 check('rate table not loaded = "see source", no amount', E.priceRule(rule('MDC-IMPACT-FIRE'), P, {}).status === 'see-source');

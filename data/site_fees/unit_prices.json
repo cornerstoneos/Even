@@ -1,0 +1,2220 @@
+{
+ "_about": "Site-work unit prices for Even OS cost estimates: awarded prices on state highway contracts, weighted by quantity. Planning use; the engineer sets every final price. Items with no price are not in the FDOT reports in a usable form: the engineer types one.",
+ "source": "FDOT Historical Item Average Cost Reports, contracts let 11/01/2025 to 10/31/2026 (run 11/23/2026)",
+ "source_url": "https://www.fdot.gov/fpo/fpc/reports/historicalitemaveragecost",
+ "areas": {
+  "broward": "12",
+  "palm-beach": "12",
+  "miami-dade": "13"
+ },
+ "items": [
+  {
+   "id": "F0110-1-1",
+   "group": "Site prep and erosion control",
+   "name": "Clearing and grubbing",
+   "code": "0110 1 1",
+   "unit": "AC",
+   "fdot": "CLEARING & GRUBBING",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 90080.64,
+      "contracts": 23
+     },
+     "state": {
+      "price": 52554.01,
+      "contracts": 231
+     }
+    },
+    "13": {
+     "use": "pick",
+     "area": {
+      "price": 241840.24,
+      "contracts": 15
+     },
+     "state": {
+      "price": 52554.01,
+      "contracts": 231
+     }
+    }
+   }
+  },
+  {
+   "id": "F0110-2-2",
+   "group": "Site prep and erosion control",
+   "name": "Selective clearing, trees stay",
+   "code": "0110 2 2",
+   "unit": "AC",
+   "fdot": "SELECTIVE CLEARING AND GRUBBING, AREAS WITH TREES TO REMAIN",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 13965.89,
+      "contracts": 6
+     },
+     "state": {
+      "price": 14713.5,
+      "contracts": 21
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 80000,
+      "contracts": 1
+     },
+     "state": {
+      "price": 14713.5,
+      "contracts": 21
+     }
+    }
+   }
+  },
+  {
+   "id": "F0110-23",
+   "group": "Site prep and erosion control",
+   "name": "Tree removal",
+   "code": "0110 23",
+   "unit": "EA",
+   "fdot": "TREE REMOVAL",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 175.61,
+      "contracts": 3
+     },
+     "state": {
+      "price": 303.42,
+      "contracts": 12
+     }
+    },
+    "13": {
+     "use": "pick",
+     "area": {
+      "price": 1192.11,
+      "contracts": 3
+     },
+     "state": {
+      "price": 303.42,
+      "contracts": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "F0110-21",
+   "group": "Site prep and erosion control",
+   "name": "Tree protection barrier",
+   "code": "0110 21",
+   "unit": "LF",
+   "fdot": "TREE PROTECTION BARRIER",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 5.07,
+      "contracts": 11
+     },
+     "state": {
+      "price": 4.87,
+      "contracts": 47
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 8.33,
+      "contracts": 11
+     },
+     "state": {
+      "price": 4.87,
+      "contracts": 47
+     }
+    }
+   }
+  },
+  {
+   "id": "F0110-4-10",
+   "group": "Site prep and erosion control",
+   "name": "Remove existing concrete",
+   "code": "0110 4 10",
+   "unit": "SY",
+   "fdot": "REMOVAL OF EXISTING CONCRETE",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 40.9,
+      "contracts": 23
+     },
+     "state": {
+      "price": 34.86,
+      "contracts": 194
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 46.57,
+      "contracts": 15
+     },
+     "state": {
+      "price": 34.86,
+      "contracts": 194
+     }
+    }
+   }
+  },
+  {
+   "id": "F0110-3",
+   "group": "Site prep and erosion control",
+   "name": "Demolish existing structures",
+   "code": "0110 3",
+   "unit": "SF",
+   "fdot": "REMOVAL OF EXISTING STRUCTURES/BRIDGES",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 70.74,
+      "contracts": 6
+     },
+     "state": {
+      "price": 58.97,
+      "contracts": 36
+     }
+    },
+    "13": {
+     "use": "pick",
+     "area": {
+      "price": 399,
+      "contracts": 3
+     },
+     "state": {
+      "price": 58.97,
+      "contracts": 36
+     }
+    }
+   }
+  },
+  {
+   "id": "F0104-10-3",
+   "group": "Site prep and erosion control",
+   "name": "Silt fence (sediment barrier)",
+   "code": "0104 10 3",
+   "unit": "LF",
+   "fdot": "SEDIMENT BARRIER",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 1.72,
+      "contracts": 15
+     },
+     "state": {
+      "price": 2.17,
+      "contracts": 197
+     }
+    },
+    "13": {
+     "use": "pick",
+     "area": {
+      "price": 0.88,
+      "contracts": 3
+     },
+     "state": {
+      "price": 2.17,
+      "contracts": 197
+     }
+    }
+   }
+  },
+  {
+   "id": "F0104-12",
+   "group": "Site prep and erosion control",
+   "name": "Turbidity barrier",
+   "code": "0104 12",
+   "unit": "LF",
+   "fdot": "STAKED TURBIDITY BARRIER- NYLON REINFORCED PVC",
+   "prices": {
+    "12": {
+     "use": "pick",
+     "area": {
+      "price": 21.78,
+      "contracts": 3
+     },
+     "state": {
+      "price": 8.74,
+      "contracts": 49
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 38,
+      "contracts": 1
+     },
+     "state": {
+      "price": 8.74,
+      "contracts": 49
+     }
+    }
+   }
+  },
+  {
+   "id": "F0104-15",
+   "group": "Site prep and erosion control",
+   "name": "Construction entrance (soil tracking)",
+   "code": "0104 15",
+   "unit": "EA",
+   "fdot": "SOIL TRACKING PREVENTION DEVICE",
+   "prices": {
+    "12": {
+     "use": "pick",
+     "area": {
+      "price": 1059.26,
+      "contracts": 4
+     },
+     "state": {
+      "price": 3814.24,
+      "contracts": 65
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 100,
+      "contracts": 1
+     },
+     "state": {
+      "price": 3814.24,
+      "contracts": 65
+     }
+    }
+   }
+  },
+  {
+   "id": "F0104-18",
+   "group": "Site prep and erosion control",
+   "name": "Inlet protection",
+   "code": "0104 18",
+   "unit": "EA",
+   "fdot": "INLET PROTECTION SYSTEM",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 231.44,
+      "contracts": 20
+     },
+     "state": {
+      "price": 170.49,
+      "contracts": 204
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 183.07,
+      "contracts": 13
+     },
+     "state": {
+      "price": 170.49,
+      "contracts": 204
+     }
+    }
+   }
+  },
+  {
+   "id": "F0102-1",
+   "group": "Site prep and erosion control",
+   "name": "Maintenance of traffic, per day",
+   "code": "0102 1",
+   "unit": "DA",
+   "fdot": "MAINTENANCE OF TRAFFIC",
+   "prices": {
+    "12": {
+     "use": "pick",
+     "area": {
+      "price": 2573.04,
+      "contracts": 27
+     },
+     "state": {
+      "price": 1069.75,
+      "contracts": 266
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 1301.86,
+      "contracts": 15
+     },
+     "state": {
+      "price": 1069.75,
+      "contracts": 266
+     }
+    }
+   }
+  },
+  {
+   "id": "F0120-1",
+   "group": "Earthwork",
+   "name": "Regular excavation",
+   "code": "0120 1",
+   "unit": "CY",
+   "fdot": "REGULAR EXCAVATION",
+   "prices": {
+    "12": {
+     "use": "pick",
+     "area": {
+      "price": 14.48,
+      "contracts": 12
+     },
+     "state": {
+      "price": 7.2,
+      "contracts": 142
+     }
+    },
+    "13": {
+     "use": "pick",
+     "area": {
+      "price": 33.04,
+      "contracts": 5
+     },
+     "state": {
+      "price": 7.2,
+      "contracts": 142
+     }
+    }
+   }
+  },
+  {
+   "id": "F0120-4",
+   "group": "Earthwork",
+   "name": "Muck or unsuitable soil removal (subsoil excavation)",
+   "code": "0120 4",
+   "unit": "CY",
+   "fdot": "SUBSOIL EXCAVATION",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 14.36,
+      "contracts": 6
+     },
+     "state": {
+      "price": 12.74,
+      "contracts": 35
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 25,
+      "contracts": 1
+     },
+     "state": {
+      "price": 12.74,
+      "contracts": 35
+     }
+    }
+   }
+  },
+  {
+   "id": "F0120-2-2",
+   "group": "Earthwork",
+   "name": "Imported fill, truck measure",
+   "code": "0120 2 2",
+   "unit": "CY",
+   "fdot": "BORROW EXCAVATION, TRUCK MEASURE",
+   "prices": {
+    "12": {
+     "use": "pick",
+     "area": {
+      "price": 87.5,
+      "contracts": 5
+     },
+     "state": {
+      "price": 40.45,
+      "contracts": 55
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 31.62,
+      "contracts": 6
+     },
+     "state": {
+      "price": 40.45,
+      "contracts": 55
+     }
+    }
+   }
+  },
+  {
+   "id": "F0120-6",
+   "group": "Earthwork",
+   "name": "Embankment, in place",
+   "code": "0120 6",
+   "unit": "CY",
+   "fdot": "EMBANKMENT",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 11.17,
+      "contracts": 9
+     },
+     "state": {
+      "price": 10.46,
+      "contracts": 127
+     }
+    },
+    "13": {
+     "use": "pick",
+     "area": {
+      "price": 55.61,
+      "contracts": 5
+     },
+     "state": {
+      "price": 10.46,
+      "contracts": 127
+     }
+    }
+   }
+  },
+  {
+   "id": "F0160-4",
+   "group": "Paving",
+   "name": "Stabilized subgrade (Type B)",
+   "code": "0160 4",
+   "unit": "SY",
+   "fdot": "TYPE B STABILIZATION",
+   "prices": {
+    "12": {
+     "use": "pick",
+     "area": {
+      "price": 0.24,
+      "contracts": 11
+     },
+     "state": {
+      "price": 5.11,
+      "contracts": 135
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 7.37,
+      "contracts": 11
+     },
+     "state": {
+      "price": 5.11,
+      "contracts": 135
+     }
+    }
+   }
+  },
+  {
+   "id": "F0285701",
+   "group": "Paving",
+   "name": "Base, optional, group 01",
+   "code": "0285701",
+   "unit": "SY",
+   "fdot": "OPTIONAL BASE, BASE GROUP 01",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 19.28,
+      "contracts": 6
+     },
+     "state": {
+      "price": 18.54,
+      "contracts": 82
+     }
+    },
+    "13": {
+     "use": "pick",
+     "area": {
+      "price": 59.58,
+      "contracts": 3
+     },
+     "state": {
+      "price": 18.54,
+      "contracts": 82
+     }
+    }
+   }
+  },
+  {
+   "id": "F0285704",
+   "group": "Paving",
+   "name": "Base, optional, group 04",
+   "code": "0285704",
+   "unit": "SY",
+   "fdot": "OPTIONAL BASE, BASE GROUP 04",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": null,
+     "state": {
+      "price": 20.09,
+      "contracts": 22
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": null,
+     "state": {
+      "price": 20.09,
+      "contracts": 22
+     }
+    }
+   }
+  },
+  {
+   "id": "F0285706",
+   "group": "Paving",
+   "name": "Base, optional, group 06",
+   "code": "0285706",
+   "unit": "SY",
+   "fdot": "OPTIONAL BASE, BASE GROUP 06",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 12.16,
+      "contracts": 3
+     },
+     "state": {
+      "price": 19.91,
+      "contracts": 46
+     }
+    },
+    "13": {
+     "use": "pick",
+     "area": {
+      "price": 40.83,
+      "contracts": 4
+     },
+     "state": {
+      "price": 19.91,
+      "contracts": 46
+     }
+    }
+   }
+  },
+  {
+   "id": "F0285709",
+   "group": "Paving",
+   "name": "Base, optional, group 09",
+   "code": "0285709",
+   "unit": "SY",
+   "fdot": "OPTIONAL BASE, BASE GROUP 09",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 24.92,
+      "contracts": 6
+     },
+     "state": {
+      "price": 25.01,
+      "contracts": 62
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 38.51,
+      "contracts": 4
+     },
+     "state": {
+      "price": 25.01,
+      "contracts": 62
+     }
+    }
+   }
+  },
+  {
+   "id": "F0334-1-12",
+   "group": "Paving",
+   "name": "Asphalt, Superpave, Traffic B",
+   "code": "0334 1 12",
+   "unit": "TN",
+   "fdot": "SUPERPAVE ASPHALTIC CONC, TRAFFIC B",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 145.85,
+      "contracts": 6
+     },
+     "state": {
+      "price": 151.6,
+      "contracts": 45
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 159.34,
+      "contracts": 5
+     },
+     "state": {
+      "price": 151.6,
+      "contracts": 45
+     }
+    }
+   }
+  },
+  {
+   "id": "F0334-1-13",
+   "group": "Paving",
+   "name": "Asphalt, Superpave, Traffic C",
+   "code": "0334 1 13",
+   "unit": "TN",
+   "fdot": "SUPERPAVE ASPHALTIC CONC, TRAFFIC C",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 180.88,
+      "contracts": 14
+     },
+     "state": {
+      "price": 133.82,
+      "contracts": 84
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 134.87,
+      "contracts": 10
+     },
+     "state": {
+      "price": 133.82,
+      "contracts": 84
+     }
+    }
+   }
+  },
+  {
+   "id": "F0327-70-6",
+   "group": "Paving",
+   "name": "Milling, 1 1/2 inch",
+   "code": "0327 70 6",
+   "unit": "SY",
+   "fdot": "MILLING EXISTING ASPHALT PAVEMENT, 1 1/2\" AVG DEPTH",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 3.41,
+      "contracts": 15
+     },
+     "state": {
+      "price": 2.79,
+      "contracts": 173
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 3.36,
+      "contracts": 9
+     },
+     "state": {
+      "price": 2.79,
+      "contracts": 173
+     }
+    }
+   }
+  },
+  {
+   "id": "F0327-70-5",
+   "group": "Paving",
+   "name": "Milling, 2 inch",
+   "code": "0327 70 5",
+   "unit": "SY",
+   "fdot": "MILLING EXISTING ASPHALT PAVEMENT, 2\" AVG DEPTH",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": {
+      "price": 5.7,
+      "contracts": 1
+     },
+     "state": {
+      "price": 1.9,
+      "contracts": 52
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 4.77,
+      "contracts": 2
+     },
+     "state": {
+      "price": 1.9,
+      "contracts": 52
+     }
+    }
+   }
+  },
+  {
+   "id": "F0520-1-10",
+   "group": "Concrete",
+   "name": "Curb and gutter, Type F",
+   "code": "0520 1 10",
+   "unit": "LF",
+   "fdot": "CONCRETE CURB & GUTTER, TYPE F",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 35.96,
+      "contracts": 16
+     },
+     "state": {
+      "price": 40.38,
+      "contracts": 148
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 51.01,
+      "contracts": 15
+     },
+     "state": {
+      "price": 40.38,
+      "contracts": 148
+     }
+    }
+   }
+  },
+  {
+   "id": "F0520-1-7",
+   "group": "Concrete",
+   "name": "Curb and gutter, Type E",
+   "code": "0520 1 7",
+   "unit": "LF",
+   "fdot": "CONCRETE CURB & GUTTER, TYPE E",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": {
+      "price": 36.5,
+      "contracts": 1
+     },
+     "state": {
+      "price": 36.29,
+      "contracts": 70
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 48.41,
+      "contracts": 4
+     },
+     "state": {
+      "price": 36.29,
+      "contracts": 70
+     }
+    }
+   }
+  },
+  {
+   "id": "F0520-2-4",
+   "group": "Concrete",
+   "name": "Curb, Type D",
+   "code": "0520 2 4",
+   "unit": "LF",
+   "fdot": "CONCRETE CURB, TYPE D",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 37.31,
+      "contracts": 4
+     },
+     "state": {
+      "price": 36.96,
+      "contracts": 50
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 41.79,
+      "contracts": 11
+     },
+     "state": {
+      "price": 36.96,
+      "contracts": 50
+     }
+    }
+   }
+  },
+  {
+   "id": "F0520-2-1",
+   "group": "Concrete",
+   "name": "Curb, Type A",
+   "code": "0520 2 1",
+   "unit": "LF",
+   "fdot": "CONCRETE CURB, TYPE A",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": null,
+     "state": {
+      "price": 26.52,
+      "contracts": 9
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 23,
+      "contracts": 1
+     },
+     "state": {
+      "price": 26.52,
+      "contracts": 9
+     }
+    }
+   }
+  },
+  {
+   "id": "F0522-1",
+   "group": "Concrete",
+   "name": "Sidewalk, 4 inch",
+   "code": "0522 1",
+   "unit": "SY",
+   "fdot": "CONCRETE SIDEWALK AND DRIVEWAYS, 4\" THICK",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 84.73,
+      "contracts": 19
+     },
+     "state": {
+      "price": 66.35,
+      "contracts": 126
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 66.91,
+      "contracts": 14
+     },
+     "state": {
+      "price": 66.35,
+      "contracts": 126
+     }
+    }
+   }
+  },
+  {
+   "id": "F0522-2",
+   "group": "Concrete",
+   "name": "Sidewalk or driveway, 6 inch",
+   "code": "0522 2",
+   "unit": "SY",
+   "fdot": "CONCRETE SIDEWALK AND DRIVEWAYS, 6\" THICK",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 103.56,
+      "contracts": 17
+     },
+     "state": {
+      "price": 95.64,
+      "contracts": 168
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 95.52,
+      "contracts": 15
+     },
+     "state": {
+      "price": 95.64,
+      "contracts": 168
+     }
+    }
+   }
+  },
+  {
+   "id": "F0527-2",
+   "group": "Concrete",
+   "name": "Detectable warnings",
+   "code": "0527 2",
+   "unit": "SF",
+   "fdot": "DETECTABLE WARNINGS",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 45.94,
+      "contracts": 14
+     },
+     "state": {
+      "price": 36.26,
+      "contracts": 154
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 38.16,
+      "contracts": 14
+     },
+     "state": {
+      "price": 36.26,
+      "contracts": 154
+     }
+    }
+   }
+  },
+  {
+   "id": "F0526-1-2",
+   "group": "Concrete",
+   "name": "Sidewalk pavers",
+   "code": "0526 1 2",
+   "unit": "SY",
+   "fdot": "PAVERS, ARCHITECTURAL, SIDEWALK",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": {
+      "price": 143.99,
+      "contracts": 2
+     },
+     "state": {
+      "price": 148.03,
+      "contracts": 10
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 150.57,
+      "contracts": 3
+     },
+     "state": {
+      "price": 148.03,
+      "contracts": 10
+     }
+    }
+   }
+  },
+  {
+   "id": "F0425-1521",
+   "group": "Drainage",
+   "name": "Inlet, ditch bottom, Type C",
+   "code": "0425 1521",
+   "unit": "EA",
+   "fdot": "INLETS, DT BOT, TYPE C,<10'",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 6857.86,
+      "contracts": 5
+     },
+     "state": {
+      "price": 6260.63,
+      "contracts": 38
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 7000,
+      "contracts": 1
+     },
+     "state": {
+      "price": 6260.63,
+      "contracts": 38
+     }
+    }
+   }
+  },
+  {
+   "id": "F0425-1541",
+   "group": "Drainage",
+   "name": "Inlet, ditch bottom, Type D",
+   "code": "0425 1541",
+   "unit": "EA",
+   "fdot": "INLETS, DT BOT, TYPE D, <10'",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 7442.11,
+      "contracts": 5
+     },
+     "state": {
+      "price": 7311.31,
+      "contracts": 35
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": null,
+     "state": {
+      "price": 7311.31,
+      "contracts": 35
+     }
+    }
+   }
+  },
+  {
+   "id": "F0425-1551",
+   "group": "Drainage",
+   "name": "Inlet, ditch bottom, Type E",
+   "code": "0425 1551",
+   "unit": "EA",
+   "fdot": "INLETS, DT BOT, TYPE E, <10'",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": {
+      "price": 8053.22,
+      "contracts": 2
+     },
+     "state": {
+      "price": 6472.7,
+      "contracts": 12
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": null,
+     "state": {
+      "price": 6472.7,
+      "contracts": 12
+     }
+    }
+   }
+  },
+  {
+   "id": "F0425-1351",
+   "group": "Drainage",
+   "name": "Curb inlet, Type P-5",
+   "code": "0425 1351",
+   "unit": "EA",
+   "fdot": "INLETS, CURB, TYPE P-5, <10'",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 9929.59,
+      "contracts": 5
+     },
+     "state": {
+      "price": 9463.26,
+      "contracts": 38
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 8448.83,
+      "contracts": 4
+     },
+     "state": {
+      "price": 9463.26,
+      "contracts": 38
+     }
+    }
+   }
+  },
+  {
+   "id": "F0425-1361",
+   "group": "Drainage",
+   "name": "Curb inlet, Type P-6",
+   "code": "0425 1361",
+   "unit": "EA",
+   "fdot": "INLETS, CURB, TYPE P-6, <10'",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 10540.69,
+      "contracts": 5
+     },
+     "state": {
+      "price": 9992.18,
+      "contracts": 25
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 10711.48,
+      "contracts": 3
+     },
+     "state": {
+      "price": 9992.18,
+      "contracts": 25
+     }
+    }
+   }
+  },
+  {
+   "id": "F0425-2-41",
+   "group": "Drainage",
+   "name": "Drainage manhole, P-7",
+   "code": "0425 2 41",
+   "unit": "EA",
+   "fdot": "MANHOLES, P-7, <10'",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 8274.83,
+      "contracts": 6
+     },
+     "state": {
+      "price": 7512.23,
+      "contracts": 33
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 3500.01,
+      "contracts": 2
+     },
+     "state": {
+      "price": 7512.23,
+      "contracts": 33
+     }
+    }
+   }
+  },
+  {
+   "id": "F0425-2-61",
+   "group": "Drainage",
+   "name": "Drainage manhole, P-8",
+   "code": "0425 2 61",
+   "unit": "EA",
+   "fdot": "MANHOLES, P-8, <10'",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 9619.61,
+      "contracts": 5
+     },
+     "state": {
+      "price": 7273.9,
+      "contracts": 35
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 7000,
+      "contracts": 1
+     },
+     "state": {
+      "price": 7273.9,
+      "contracts": 35
+     }
+    }
+   }
+  },
+  {
+   "id": "F0430175115",
+   "group": "Drainage",
+   "name": "Drainage pipe, 15 inch",
+   "code": "0430175115",
+   "unit": "LF",
+   "fdot": "PIPE CULVERT,OPTIONAL MATERIAL,ROUND, 15\"S/CD",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 232.95,
+      "contracts": 5
+     },
+     "state": {
+      "price": 222.36,
+      "contracts": 32
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 290.39,
+      "contracts": 3
+     },
+     "state": {
+      "price": 222.36,
+      "contracts": 32
+     }
+    }
+   }
+  },
+  {
+   "id": "F0430175118",
+   "group": "Drainage",
+   "name": "Drainage pipe, 18 inch",
+   "code": "0430175118",
+   "unit": "LF",
+   "fdot": "PIPE CULVERT,OPTIONAL MATERIAL,ROUND, 18\"S/CD",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 111.31,
+      "contracts": 10
+     },
+     "state": {
+      "price": 127.04,
+      "contracts": 95
+     }
+    },
+    "13": {
+     "use": "pick",
+     "area": {
+      "price": 254.42,
+      "contracts": 7
+     },
+     "state": {
+      "price": 127.04,
+      "contracts": 95
+     }
+    }
+   }
+  },
+  {
+   "id": "F0430175124",
+   "group": "Drainage",
+   "name": "Drainage pipe, 24 inch",
+   "code": "0430175124",
+   "unit": "LF",
+   "fdot": "PIPE CULVERT,OPTIONAL MATERIAL,ROUND, 24\"S/CD",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 135.94,
+      "contracts": 9
+     },
+     "state": {
+      "price": 137.75,
+      "contracts": 62
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 297.29,
+      "contracts": 2
+     },
+     "state": {
+      "price": 137.75,
+      "contracts": 62
+     }
+    }
+   }
+  },
+  {
+   "id": "F0430175130",
+   "group": "Drainage",
+   "name": "Drainage pipe, 30 inch",
+   "code": "0430175130",
+   "unit": "LF",
+   "fdot": "PIPE CULVERT, OPT MATERIAL, ROUND, 30\"S/CD",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 186.84,
+      "contracts": 5
+     },
+     "state": {
+      "price": 228.86,
+      "contracts": 33
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 1988,
+      "contracts": 1
+     },
+     "state": {
+      "price": 228.86,
+      "contracts": 33
+     }
+    }
+   }
+  },
+  {
+   "id": "F0430175136",
+   "group": "Drainage",
+   "name": "Drainage pipe, 36 inch",
+   "code": "0430175136",
+   "unit": "LF",
+   "fdot": "PIPE CULVERT, OPT MATERIAL, ROUND, 36\"S/CD",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 231.91,
+      "contracts": 6
+     },
+     "state": {
+      "price": 209.42,
+      "contracts": 37
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 466.06,
+      "contracts": 2
+     },
+     "state": {
+      "price": 209.42,
+      "contracts": 37
+     }
+    }
+   }
+  },
+  {
+   "id": "F0443-70-4",
+   "group": "Drainage",
+   "name": "French drain (exfiltration), 24 inch",
+   "code": "0443 70 4",
+   "unit": "LF",
+   "fdot": "FRENCH DRAIN, 24\"",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": {
+      "price": 399,
+      "contracts": 1
+     },
+     "state": {
+      "price": 357.83,
+      "contracts": 6
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 571.8,
+      "contracts": 3
+     },
+     "state": {
+      "price": 357.83,
+      "contracts": 6
+     }
+    }
+   }
+  },
+  {
+   "id": "F0430984125",
+   "group": "Drainage",
+   "name": "Mitered end, 18 inch",
+   "code": "0430984125",
+   "unit": "EA",
+   "fdot": "MITERED END SECTION, OPTIONAL ROUND, 18\" SD",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": {
+      "price": 2675,
+      "contracts": 1
+     },
+     "state": {
+      "price": 2480.73,
+      "contracts": 30
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": null,
+     "state": {
+      "price": 2480.73,
+      "contracts": 30
+     }
+    }
+   }
+  },
+  {
+   "id": "F0436-1-1",
+   "group": "Drainage",
+   "name": "Trench drain",
+   "code": "0436 1 1",
+   "unit": "LF",
+   "fdot": "TRENCH DRAIN, STANDARD",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": null,
+     "state": {
+      "price": 411.19,
+      "contracts": 8
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 794.09,
+      "contracts": 2
+     },
+     "state": {
+      "price": 411.19,
+      "contracts": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "F1050-31206",
+   "group": "Water",
+   "name": "Water main, PVC, 6 inch",
+   "code": "1050 31206",
+   "unit": "LF",
+   "fdot": "UTILITY PIPE- POLY VINYL CHLORIDE, FURNISH & INSTALL, WATER/SEWER, 6\"",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": null,
+     "state": {
+      "price": 244.9,
+      "contracts": 9
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 241,
+      "contracts": 1
+     },
+     "state": {
+      "price": 244.9,
+      "contracts": 9
+     }
+    }
+   }
+  },
+  {
+   "id": "F1050-31208",
+   "group": "Water",
+   "name": "Water main, PVC, 8 inch",
+   "code": "1050 31208",
+   "unit": "LF",
+   "fdot": "UTILITY PIPE- POLY VINYL CHLORIDE, FURNISH & INSTALL, WATER/SEWER, 8\"",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": null,
+     "state": {
+      "price": 147.43,
+      "contracts": 8
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 244.5,
+      "contracts": 1
+     },
+     "state": {
+      "price": 147.43,
+      "contracts": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "F1050-31212",
+   "group": "Water",
+   "name": "Water main, PVC, 12 inch",
+   "code": "1050 31212",
+   "unit": "LF",
+   "fdot": "UTILITY PIPE- POLY VINYL CHLORIDE, FURNISH & INSTALL, WATER/SEWER, 12\"",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": null,
+     "state": {
+      "price": 150.71,
+      "contracts": 5
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 239.5,
+      "contracts": 1
+     },
+     "state": {
+      "price": 150.71,
+      "contracts": 5
+     }
+    }
+   }
+  },
+  {
+   "id": "F1050-51206",
+   "group": "Water",
+   "name": "Water main, ductile iron, 6 inch",
+   "code": "1050 51206",
+   "unit": "LF",
+   "fdot": "UTILITY PIPE- DUCTILE IRON/CAST IRON, FURNISH & INSTALL, WATER/SEWER, 6\"",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": {
+      "price": 187.84,
+      "contracts": 2
+     },
+     "state": {
+      "price": 237.71,
+      "contracts": 7
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 268,
+      "contracts": 1
+     },
+     "state": {
+      "price": 237.71,
+      "contracts": 7
+     }
+    }
+   }
+  },
+  {
+   "id": "F1050-51208",
+   "group": "Water",
+   "name": "Water main, ductile iron, 8 inch",
+   "code": "1050 51208",
+   "unit": "LF",
+   "fdot": "UTILITY PIPE- DUCTILE IRON/CAST IRON, FURNISH & INSTALL, WATER/SEWER, 8\"",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": {
+      "price": 157.36,
+      "contracts": 1
+     },
+     "state": {
+      "price": 177.53,
+      "contracts": 5
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 284,
+      "contracts": 1
+     },
+     "state": {
+      "price": 177.53,
+      "contracts": 5
+     }
+    }
+   }
+  },
+  {
+   "id": "F1050-51212",
+   "group": "Water",
+   "name": "Water main, ductile iron, 12 inch",
+   "code": "1050 51212",
+   "unit": "LF",
+   "fdot": "UTILITY PIPE- DUCTILE IRON/CAST IRON, FURNISH & INSTALL, WATER/SEWER, 12\"",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": {
+      "price": 192.6,
+      "contracts": 1
+     },
+     "state": {
+      "price": 182.23,
+      "contracts": 5
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 326,
+      "contracts": 1
+     },
+     "state": {
+      "price": 182.23,
+      "contracts": 5
+     }
+    }
+   }
+  },
+  {
+   "id": "F1055-51108",
+   "group": "Water",
+   "name": "Ductile iron elbow, 8 inch",
+   "code": "1055 51108",
+   "unit": "EA",
+   "fdot": "UTILITY FITTINGS, DUCTILE IRON/CAST IRON, FURNISH & INSTALL ELBOW, 8\"",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": {
+      "price": 1319.8,
+      "contracts": 1
+     },
+     "state": {
+      "price": 1475.23,
+      "contracts": 5
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 1397,
+      "contracts": 1
+     },
+     "state": {
+      "price": 1475.23,
+      "contracts": 5
+     }
+    }
+   }
+  },
+  {
+   "id": "F1055-51208",
+   "group": "Water",
+   "name": "Ductile iron tee, 8 inch",
+   "code": "1055 51208",
+   "unit": "EA",
+   "fdot": "UTILITY FITTINGS, DUCTILE IRON/CAST IRON, FURNISH & INSTALL TEE, 8\"",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": {
+      "price": 1776.65,
+      "contracts": 1
+     },
+     "state": {
+      "price": 1627.52,
+      "contracts": 5
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 2196,
+      "contracts": 1
+     },
+     "state": {
+      "price": 1627.52,
+      "contracts": 5
+     }
+    }
+   }
+  },
+  {
+   "id": "F1080-24106",
+   "group": "Water",
+   "name": "Gate valve assembly, 6 inch",
+   "code": "1080 24106",
+   "unit": "EA",
+   "fdot": "UTILITY FIXTURE, VALVE ASSEMBLY, FURNISH AND INSTALL, 6\"",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": {
+      "price": 2675,
+      "contracts": 1
+     },
+     "state": {
+      "price": 4300.7,
+      "contracts": 9
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 3881.75,
+      "contracts": 1
+     },
+     "state": {
+      "price": 4300.7,
+      "contracts": 9
+     }
+    }
+   }
+  },
+  {
+   "id": "F1080-24108",
+   "group": "Water",
+   "name": "Gate valve assembly, 8 inch",
+   "code": "1080 24108",
+   "unit": "EA",
+   "fdot": "UTILITY FIXTURE, VALVE ASSEMBLY, FURNISH AND INSTALL, 8\"",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": {
+      "price": 4670.05,
+      "contracts": 1
+     },
+     "state": {
+      "price": 4532.52,
+      "contracts": 6
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 5167.75,
+      "contracts": 1
+     },
+     "state": {
+      "price": 4532.52,
+      "contracts": 6
+     }
+    }
+   }
+  },
+  {
+   "id": "F1080-24112",
+   "group": "Water",
+   "name": "Gate valve assembly, 12 inch",
+   "code": "1080 24112",
+   "unit": "EA",
+   "fdot": "UTILITY FIXTURE, VALVE ASSEMBLY, FURNISH AND INSTALL, 12\"",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": {
+      "price": 6634,
+      "contracts": 1
+     },
+     "state": {
+      "price": 10367.35,
+      "contracts": 6
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 8648.75,
+      "contracts": 1
+     },
+     "state": {
+      "price": 10367.35,
+      "contracts": 6
+     }
+    }
+   }
+  },
+  {
+   "id": "O-fire-hydrant-assembly",
+   "group": "Water",
+   "name": "Fire hydrant assembly",
+   "code": null,
+   "unit": "EA",
+   "prices": null
+  },
+  {
+   "id": "O-water-service-and-meter",
+   "group": "Water",
+   "name": "Water service and meter",
+   "code": null,
+   "unit": "EA",
+   "prices": null
+  },
+  {
+   "id": "O-backflow-preventer",
+   "group": "Water",
+   "name": "Backflow preventer",
+   "code": null,
+   "unit": "EA",
+   "prices": null
+  },
+  {
+   "id": "F1050-31208-S",
+   "group": "Sewer",
+   "name": "Gravity sewer, PVC, 8 inch",
+   "code": "1050 31208",
+   "unit": "LF",
+   "fdot": "UTILITY PIPE- POLY VINYL CHLORIDE, FURNISH & INSTALL, WATER/SEWER, 8\"",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": null,
+     "state": {
+      "price": 147.43,
+      "contracts": 8
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 244.5,
+      "contracts": 1
+     },
+     "state": {
+      "price": 147.43,
+      "contracts": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "O-sanitary-manhole",
+   "group": "Sewer",
+   "name": "Sanitary manhole",
+   "code": null,
+   "unit": "EA",
+   "prices": null
+  },
+  {
+   "id": "O-sewer-lateral",
+   "group": "Sewer",
+   "name": "Sewer lateral",
+   "code": null,
+   "unit": "EA",
+   "prices": null
+  },
+  {
+   "id": "O-lift-station",
+   "group": "Sewer",
+   "name": "Lift station",
+   "code": null,
+   "unit": "LS",
+   "prices": null
+  },
+  {
+   "id": "O-force-main",
+   "group": "Sewer",
+   "name": "Force main",
+   "code": null,
+   "unit": "LF",
+   "prices": null
+  },
+  {
+   "id": "F0711-11121",
+   "group": "Striping, lighting, landscape",
+   "name": "Parking stall striping, 6 inch thermoplastic",
+   "code": "0711 11121",
+   "unit": "LF",
+   "fdot": "THERMOPLASTIC, STANDARD, WHITE, SOLID, 6\" FOR PARKING SPACES",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": null,
+     "state": {
+      "price": 2.9,
+      "contracts": 7
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": null,
+     "state": {
+      "price": 2.9,
+      "contracts": 7
+     }
+    }
+   }
+  },
+  {
+   "id": "F0711-11125",
+   "group": "Striping, lighting, landscape",
+   "name": "Stop bar, 24 inch thermoplastic",
+   "code": "0711 11125",
+   "unit": "LF",
+   "fdot": "THERMOPLASTIC, STANDARD, WHITE, SOLID, 24\" FOR STOP LINE AND CROSSWALK",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 5.78,
+      "contracts": 14
+     },
+     "state": {
+      "price": 7,
+      "contracts": 188
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 5.25,
+      "contracts": 14
+     },
+     "state": {
+      "price": 7,
+      "contracts": 188
+     }
+    }
+   }
+  },
+  {
+   "id": "F0711-11123",
+   "group": "Striping, lighting, landscape",
+   "name": "Crosswalk, 12 inch thermoplastic",
+   "code": "0711 11123",
+   "unit": "LF",
+   "fdot": "THERMOPLASTIC, STANDARD, WHITE, SOLID, 12\" FOR CROSSWALK AND ROUNDABOUT",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 2.83,
+      "contracts": 12
+     },
+     "state": {
+      "price": 3.76,
+      "contracts": 158
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 3.19,
+      "contracts": 15
+     },
+     "state": {
+      "price": 3.76,
+      "contracts": 158
+     }
+    }
+   }
+  },
+  {
+   "id": "F0711-11170",
+   "group": "Striping, lighting, landscape",
+   "name": "Pavement arrow",
+   "code": "0711 11170",
+   "unit": "EA",
+   "fdot": "THERMOPLASTIC, STANDARD, WHITE, ARROW",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 80.49,
+      "contracts": 14
+     },
+     "state": {
+      "price": 86.63,
+      "contracts": 181
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 85.42,
+      "contracts": 15
+     },
+     "state": {
+      "price": 86.63,
+      "contracts": 181
+     }
+    }
+   }
+  },
+  {
+   "id": "F0711-11160",
+   "group": "Striping, lighting, landscape",
+   "name": "Pavement message or symbol",
+   "code": "0711 11160",
+   "unit": "EA",
+   "fdot": "THERMOPLASTIC, STANDARD, WHITE, MESSAGE OR SYMBOL",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 133.09,
+      "contracts": 13
+     },
+     "state": {
+      "price": 177.8,
+      "contracts": 149
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 168.49,
+      "contracts": 13
+     },
+     "state": {
+      "price": 177.8,
+      "contracts": 149
+     }
+    }
+   }
+  },
+  {
+   "id": "F0519-78",
+   "group": "Striping, lighting, landscape",
+   "name": "Bollard",
+   "code": "0519 78",
+   "unit": "EA",
+   "fdot": "BOLLARDS",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": null,
+     "state": {
+      "price": 2384.54,
+      "contracts": 13
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": {
+      "price": 1500,
+      "contracts": 1
+     },
+     "state": {
+      "price": 2384.54,
+      "contracts": 13
+     }
+    }
+   }
+  },
+  {
+   "id": "F0715-61111",
+   "group": "Striping, lighting, landscape",
+   "name": "Light pole, 30 ft, standard foundation",
+   "code": "0715 61111",
+   "unit": "EA",
+   "fdot": "LIGHT POLE COMPLETE, F&I, STANDARD POLE STANDARD FOUNDATION, 30' MOUNTING HEIGHT, 8' ARM LENGTH",
+   "prices": {
+    "12": {
+     "use": "state",
+     "area": {
+      "price": 8976.65,
+      "contracts": 1
+     },
+     "state": {
+      "price": 11070.17,
+      "contracts": 10
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": null,
+     "state": {
+      "price": 11070.17,
+      "contracts": 10
+     }
+    }
+   }
+  },
+  {
+   "id": "F0550-10220",
+   "group": "Striping, lighting, landscape",
+   "name": "Chain link fence, 5 to 6 ft (Type B)",
+   "code": "0550 10220",
+   "unit": "LF",
+   "fdot": "FENCING, TYPE B, 5.1-6.0', STANDARD",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 20.88,
+      "contracts": 4
+     },
+     "state": {
+      "price": 22.55,
+      "contracts": 14
+     }
+    },
+    "13": {
+     "use": "state",
+     "area": null,
+     "state": {
+      "price": 22.55,
+      "contracts": 14
+     }
+    }
+   }
+  },
+  {
+   "id": "F0570-1-2",
+   "group": "Striping, lighting, landscape",
+   "name": "Sod",
+   "code": "0570 1 2",
+   "unit": "SY",
+   "fdot": "PERFORMANCE TURF, SOD",
+   "prices": {
+    "12": {
+     "use": "area",
+     "area": {
+      "price": 4.46,
+      "contracts": 19
+     },
+     "state": {
+      "price": 4.31,
+      "contracts": 230
+     }
+    },
+    "13": {
+     "use": "area",
+     "area": {
+      "price": 7.47,
+      "contracts": 13
+     },
+     "state": {
+      "price": 4.31,
+      "contracts": 230
+     }
+    }
+   }
+  },
+  {
+   "id": "O-landscaping",
+   "group": "Striping, lighting, landscape",
+   "name": "Landscaping",
+   "code": null,
+   "unit": "LS",
+   "prices": null
+  },
+  {
+   "id": "O-irrigation",
+   "group": "Striping, lighting, landscape",
+   "name": "Irrigation",
+   "code": null,
+   "unit": "LS",
+   "prices": null
+  },
+  {
+   "id": "O-signs",
+   "group": "Striping, lighting, landscape",
+   "name": "Signs",
+   "code": null,
+   "unit": "EA",
+   "prices": null
+  }
+ ]
+}

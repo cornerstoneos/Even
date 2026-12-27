@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Even OS · Site fee stack</title>
+<title>Even OS · Site development</title>
 <!-- Even OS for site development: the agency fee stack for one site (Broward, Miami-Dade, Palm Beach).
      Unlisted preview. Nothing typed here is sent or stored anywhere: the page runs in the browser only.
      Fee rules: /data/site_fees/rules.json (public agency documents, each rule cites its source). -->
 <script src="engine.js"></script>
 <script src="lookup.js"></script>
 <script src="parcels.js"></script>
+<script src="cost.js"></script>
+<script src="proposal.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <style>
 :root{--bg:#0b0b0b;--panel:#151515;--l2:#1d1d1d;--rim:#2a2a2a;--gold:#FFB300;--white:#f4f4f4;--muted:#9a9a9a;--green:#3ecf8e;--red:#ff6b6b}
@@ -48,22 +50,38 @@ table.pt{border-collapse:collapse;width:100%;font-size:13.5px}
 .pt th{text-align:left;color:var(--muted);font-weight:500;font-size:12px;padding:6px;border-bottom:1px solid var(--rim)}
 .pt td{padding:4px 6px;border-bottom:1px solid var(--rim)}.pt .n{text-align:right;font-variant-numeric:tabular-nums}
 .pt input{padding:6px;font-size:14px;min-width:96px}.pt tr.t td{font-weight:700;color:var(--gold)}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px}.tabs button{background:none;border:1px solid var(--rim);color:var(--muted);border-radius:999px;padding:10px 16px;font:inherit;font-weight:600;white-space:nowrap;cursor:pointer}.tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#000}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:10px}.ghead>.nm{color:var(--gold)}.ghead b{margin-left:auto;white-space:nowrap}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) 170px 120px 130px 42px;gap:12px;align-items:center;border-top:1px solid var(--rim);padding:10px 0;margin-top:8px}.cl>*{min-width:0}.cl label{font-size:12px;color:var(--muted)}.cl select{margin-top:6px;font-size:13px}
+.u{display:flex;gap:6px;align-items:center}.u i{font-style:normal;color:var(--muted);white-space:nowrap}.x{padding:8px 12px}.dim{opacity:.55}
+textarea{width:100%;background:var(--l2);color:var(--white);border:1px solid var(--rim);border-radius:8px;padding:8px;font:inherit;font-size:14px;margin:10px 0;resize:vertical}
+.hrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;align-items:end}
+.doc{background:#fff;color:#111;border-radius:12px;padding:28px;margin-top:10px;font-size:15px}.doc h2{color:#111;font-size:24px;letter-spacing:0;text-transform:none;margin:0 0 16px}.dh{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:16px}.dh small{display:block;color:#666;font-size:12.5px}.doc table{width:100%;border-collapse:collapse}.doc td{padding:12px 0;border-top:1px solid #ddd;vertical-align:top}.doc td div{color:#444;font-size:14px;max-width:62ch}.doc .n{text-align:right;font-weight:700;padding-left:16px;font-variant-numeric:tabular-nums}.doc .tt td{border-top:2px solid #111;font-weight:800;font-size:18px}.doc ul{padding-left:18px;color:#444;font-size:14px}
+.ponly{display:none}
 .scroll{overflow-x:auto}.bad{color:var(--red)}.good{color:var(--green)}
+@media(max-width:760px){.cl{grid-template-columns:1fr 1fr 42px}.cl>div:first-child{grid-column:1/-1}.cl>.amt{grid-column:1/3;text-align:left}.cl>.x{grid-column:3;grid-row:2;align-self:end}}
 @media(max-width:640px){.line{grid-template-columns:26px 1fr}.amt{grid-column:2;text-align:left}}
 @media print{
   :root{--bg:#fff;--panel:#fff;--l2:#fff;--rim:#ccc;--white:#000;--muted:#444;--gold:#000}
   .noprint,.ctl,details,.line.off{display:none!important}
-  .total{position:static}
+  .total{position:static}.ponly{display:block}.doc{padding:0}
+  body[data-now=proposal] header,body[data-now=proposal] .foot{display:none}
   body{font-size:12px}
 }
 </style>
 </head>
 <body>
 <header>
-  <div><b>Even OS</b> · Site fee stack <span class="muted">· preview</span></div>
+  <div><b>Even OS</b> · Site development <span class="muted">· preview</span></div>
   <div class="stamp">Planning estimate for PE review. Not sealed or signed.</div>
 </header>
 <div class="wrap">
+  <div class="noprint" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+    <div class="tabs" role="tablist"><button type="button" role="tab" data-go="fees">Site and fees</button><button type="button" role="tab" data-go="parcels">Parcels</button><button type="button" role="tab" data-go="cost">Construction cost</button><button type="button" role="tab" data-go="proposal">Fee proposal</button></div>
+    <div style="display:flex;gap:8px"><button class="b" type="button" id="jsave">Save project</button><button class="b" type="button" id="jopen">Open project</button><input type="file" id="jfile" accept=".json,application/json" hidden></div>
+  </div>
+  <section data-tab="fees">
   <div class="card noprint">
     <div class="muted">Every fee below comes from the agency's own published document: amount, rule, date and link on each line. Code does the math; you confirm which fees apply. Even saves nothing you type. "Find from address" sends only the address to the U.S. Census geocoder and the county's public map to look up the site.</div>
   </div>
@@ -95,9 +113,20 @@ table.pt{border-collapse:collapse;width:100%;font-size:13.5px}
   </details>
   </div>
 
-  <h2>3. Parcel table</h2>
+  <h2>3. Fee stack <span id="where" class="muted" style="text-transform:none;letter-spacing:0"></span></h2>
+  <div class="total">
+    <div><div class="muted">Total of priced fees you checked</div><div class="big" id="total">$0.00</div></div>
+    <div class="muted" id="counts"></div>
+    <div class="noprint" style="margin-left:auto;display:flex;gap:8px"><button class="b" id="pdf">PDF</button><button class="b gold" id="xlsx">Excel</button></div>
+  </div>
+  <div id="gaps"></div>
+  <div id="stack"></div>
+  </section>
+
+  <section data-tab="parcels" hidden>
+  <h2>Parcel table</h2>
   <div class="card noprint">
-    <div class="muted" style="margin-bottom:8px">One line per parcel. Leave pervious blank and it's figured for you, or type it and the table checks that it ties out. The totals fill in site acres and new impervious above.</div>
+    <div class="muted" style="margin-bottom:8px">One line per parcel. Leave pervious blank and it's figured for you, or type it and the table checks that it ties out. The totals fill in site acres and new impervious on the first tab.</div>
     <div class="scroll"><table class="pt" id="ptin"></table></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
       <button class="b" type="button" id="padd">Add parcel</button>
@@ -109,16 +138,47 @@ table.pt{border-collapse:collapse;width:100%;font-size:13.5px}
     <div class="muted" id="pmsg" style="margin-top:6px">Save puts a file on your computer. This page keeps nothing, so save before you close it.</div>
   </div>
   <div id="pout"></div>
+  </section>
 
-  <h2>4. Fee stack <span id="where" class="muted" style="text-transform:none;letter-spacing:0"></span></h2>
-  <div class="total">
-    <div><div class="muted">Total of priced fees you checked</div><div class="big" id="total">$0.00</div></div>
-    <div class="muted" id="counts"></div>
-    <div class="noprint" style="margin-left:auto;display:flex;gap:8px"><button class="b" id="pdf">PDF</button><button class="b gold" id="xlsx">Excel</button></div>
+  <section data-tab="cost" hidden>
+  <h2>Construction cost</h2>
+  <div class="card noprint"><div style="display:flex;gap:10px;flex-wrap:wrap"><select id="cpick" aria-label="Add an item" style="flex:1 1 220px;width:auto;min-width:0;max-width:100%"></select><button class="b" type="button" id="cusual">Add the usual items</button></div>
+    <div class="muted" style="margin-top:8px">Quantity takes simple math, like 1200*1.5*110/2000. Type over any price. These are state highway prices, so small sites often run higher.</div></div>
+  <div class="noprint" id="clines"></div>
+  <div class="card grid noprint">
+    <label class="f">Plan stage<select id="c_stage"><option value="concept">Concept</option><option value="siteplan">Site plan</option><option value="final">Final plans</option></select></label>
+    <label class="f">Contingency %<input id="c_contingency" inputmode="decimal"></label>
+    <label class="f">Mobilization %<input id="c_mobilization" inputmode="decimal" placeholder="Your percent"></label>
+    <label class="f">Bond amount, % of cost<input id="c_bond" inputmode="decimal" placeholder="If a bond is required"></label>
   </div>
-  <div id="gaps"></div>
-  <div id="stack"></div>
-  <div class="card muted" style="margin-top:18px">Planning estimate for PE review. Not sealed or signed. Fees are taken from each agency's published schedule on the date shown; agencies change them, confirm before you file. Lines marked VERIFY have an open reading question noted on the line. Unchecked lines are not in the total.</div>
+  <div class="ponly" id="cprint"></div>
+  <div class="total"><div><div class="muted">Opinion of probable cost</div><div class="big" id="ctotal">$0.00</div></div><div class="muted" id="copen"></div>
+    <div class="noprint" style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;min-width:0"><button class="b" type="button" id="ccmp">Compare to an earlier save</button><button class="b" type="button" id="cpdf">PDF</button><button class="b gold" type="button" id="cxlsx">Excel</button></div></div>
+  <div class="card" id="csum"></div>
+  <div id="cdiff"></div>
+  <div class="muted">Prices: <a id="csrc" href="#" target="_blank" rel="noopener" style="color:inherit"></a>. Once every line has a number, the cost before contingency fills in the percent-of-cost agency fees.</div>
+  </section>
+
+  <section data-tab="proposal" hidden>
+  <div class="noprint">
+  <h2>Your rates</h2>
+  <div class="card grid" id="prates"></div>
+  <h2>Tasks</h2>
+  <div id="ptasks"></div>
+  <button class="b" type="button" id="ptask">Add a task</button>
+  <h2>Terms</h2>
+  <div class="card grid">
+    <label class="f">Your firm<input id="p_firm"></label><label class="f">Client<input id="p_client"></label>
+    <label class="f">Rounds of agency comments included<input id="p_rounds" inputmode="numeric"></label><label class="f">Hourly rate past that, $<input id="p_extra" inputmode="decimal"></label>
+    <label class="f">Markup on outside consultants, %<input id="p_markup" inputmode="decimal"></label><label class="f">Round each fee up to the next, $<input id="p_roundTo" inputmode="decimal" placeholder="For example 100"></label>
+  </div>
+  <div class="total"><div><div class="muted">Total fee</div><div class="big" id="prtotal">-</div></div><div class="muted"><div id="pinside"></div><div id="pissues" style="color:var(--gold)"></div></div>
+    <div style="margin-left:auto;display:flex;gap:8px"><button class="b gold" type="button" id="ppdf">Client PDF</button><button class="b" type="button" id="pxlsx">Inside Excel</button></div></div>
+  <h2>What the client sees</h2>
+  </div>
+  <div id="propdoc"></div>
+  </section>
+  <div class="card muted foot" style="margin-top:18px">Planning estimate for PE review. Not sealed or signed. Fees are taken from each agency's published schedule on the date shown; agencies change them, confirm before you file. Lines marked VERIFY have an open reading question noted on the line. Unchecked lines are not in the total.</div>
 </div>
 
 <script>
@@ -290,11 +350,13 @@ $('xlsx').onclick = () => {
       .concat([['Total', '', F('C', T.acres), F('D', T.area), F('E', T.ex), F('F', T.imp), F('G', T.perv), T.pct == null ? null : { f: `IF(D${k + 5}=0,0,F${k + 5}/D${k + 5}*100)` }]]));
     pw['!cols'] = [22, 24, 10, 14, 22, 22, 22, 14].map(wch => ({ wch })); XLSX.utils.book_append_sheet(wb, pw, 'Parcel table');
   }
-  XLSX.writeFile(wb, 'even-os-fee-stack.xlsx');
+  workSheets(wb);
+  XLSX.writeFile(wb, 'even-os-site.xlsx');
 };
 
 fetch('/data/site_fees/rules.json', { cache: 'no-store' }).then(r => r.json()).then(d => { RULES = d.rules; fillPlaces(); render(); })
   .catch(() => { $('stack').innerHTML = '<div class="card">Could not load the fee rules. Refresh the page.</div>'; });
 </script>
+<script src="work.js"></script>
 </body>
 </html>
