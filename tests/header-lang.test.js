@@ -33,5 +33,6 @@ check('phones: theme and folder icons leave the header, theme is in the menu',
   check('guide page: every clip and picture it names is there', files.length>=18&&files.every(f=>fs.existsSync(path.join(__dirname,'..','guide',f))), files.length+'');
   check('guide is in the app menu', /id="menu-guide" onclick="location\.href='\/guide'"/.test(s));
 }
+check('no made-up results on any page (founder rule: no guess as fact)', !/\d+% (faster|m[aá]s r[aá]pido)|close bids \d|trusted by [\d,]+/i.test(s));
 console.log(`\n──────────────\n${pass} passed, ${fail} failed\n`);
 process.exit(fail?1:0);
