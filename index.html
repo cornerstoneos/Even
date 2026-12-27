@@ -716,13 +716,14 @@ body:has(#s-dashboard.active) .app{min-height:0}
 .d-auth-sub{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.45}
 .d-gbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:50px;background:#fff;border:none;border-radius:12px;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:'DM Sans',sans-serif}
 .d-auth-or{text-align:center;font-size:11px;color:var(--muted);margin:2px 0}
-#auth-email,#auth-password{padding:13px 14px!important;font-size:15px!important;border-radius:10px!important}
+#auth-email,#auth-password,#auth-phone{padding:13px 14px!important;font-size:15px!important;border-radius:10px!important}
 .d-auth-submit{height:50px;border:none;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;background:linear-gradient(#ffcd45,#ffb300);color:#000;box-shadow:0 5px 0 #b37d00;font-family:'DM Sans',sans-serif}
 .d-auth-submit:active{transform:translateY(3px);box-shadow:0 2px 0 #b37d00}
 .d-auth-switch{text-align:center;font-size:12.5px;color:var(--muted)}.d-auth-switch a{color:var(--text-accent);font-weight:700;text-decoration:none}
 .d-fc{border:1px solid var(--gold-border);border-radius:16px;padding:16px;margin:4px 0 12px;background:linear-gradient(160deg,rgba(255,179,0,.12),var(--panel) 60%);text-align:left}
 .d-fc-k{font:700 10.5px 'DM Mono',monospace;letter-spacing:1px;color:var(--text-accent);text-transform:uppercase}
 .d-fc-amt{font-size:30px;font-weight:800;color:var(--white);margin-top:4px}.d-fc-amt span{font-size:14px;color:var(--muted);font-weight:500}
+.d-offer-mo{display:block;width:100%;min-height:46px;margin-top:4px;background:none;border:0;color:var(--white2);font:600 15px 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .d-fc-feat{font-size:13px;color:var(--white2);line-height:1.7;margin-top:6px}
 /* ── Loading (polish round 4) ── */
 .d-load-card{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--rim);border-radius:18px;padding:20px}
@@ -872,19 +873,6 @@ body:has(#s-dashboard.active) .app{min-height:0}
 .pro-modal-icon{font-size:38px;margin-bottom:12px}
 .pro-modal-title{font-size:22px;font-weight:700;color:var(--white);margin-bottom:6px;line-height:1.2}
 .pro-modal-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:6px}
-.pro-modal-tag{font-size:11px;color:var(--text-accent);font-family:'DM Mono',monospace;letter-spacing:.3px;margin-bottom:18px;opacity:.85;display:block}
-.pro-modal-features{text-align:left;background:var(--l2);border:1px solid var(--rim);border-radius:12px;padding:14px 16px;margin-bottom:20px}
-.pro-modal-features div{font-size:12px;color:var(--white2);line-height:2}
-.pro-modal-pricing{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.pro-modal-plan{border-radius:14px;padding:16px 12px;position:relative}
-.pro-modal-plan.hero{background:var(--l2);border:2px solid var(--gold)}
-.pro-modal-plan.secondary{background:var(--l2);border:1px solid var(--rim2)}
-.pro-modal-plan-label{font-size:9px;font-weight:700;letter-spacing:1.5px;margin-bottom:5px;font-family:'DM Mono',monospace}
-.pro-modal-plan.hero .pro-modal-plan-label{color:var(--text-accent)}
-.pro-modal-plan.secondary .pro-modal-plan-label{color:var(--muted)}
-.pro-modal-plan-price{font-size:30px;font-weight:700;color:var(--white);line-height:1}
-.pro-modal-plan-period{font-size:10px;color:var(--muted);margin-bottom:12px}
-.pro-modal-save-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;font-size:8px;font-weight:700;letter-spacing:1px;padding:2px 10px;border-radius:20px;white-space:nowrap;font-family:'DM Mono',monospace}
 .pro-modal-close{background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline;margin-top:6px;display:block;width:100%}
 .supplier-card{background:var(--bg);border:1px solid var(--rim);border-radius:10px;margin-bottom:8px;overflow:hidden}
 .supplier-card-top{display:grid;grid-template-columns:1fr auto 28px;gap:8px;align-items:center;padding:10px 12px;cursor:pointer}
@@ -1114,50 +1102,6 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
 
 
 <!-- ════════════════════════════════════
-     PAYWALL SCREEN  
-════════════════════════════════════ -->
-<div id="screen-paywall" class="screen" style="min-height:100vh;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;background:var(--bg)">
-  <div style="width:100%;max-width:400px;text-align:center">
-    <div class="brand-lockup" style="margin-bottom:14px">
-      <img src="assets/logo-hero.png" alt="Even" style="width:46px;height:46px;object-fit:contain;display:block">
-      <div class="brand-lockup-word" style="font-size:20px">even<b>.</b></div>
-    </div>
-    <h2 style="color:var(--white);margin-bottom:6px;font-size:22px" data-es="Ya usaste tus 3 estimados gratis">You've used your 3 free estimates</h2>
-    <p style="color:var(--muted);font-size:13px;line-height:1.5;margin-bottom:8px" data-es="Hazte Even Pro: estimados ilimitados, los dos PDF y soporte bilingüe.">Upgrade to Even Pro — unlimited estimates, both PDFs, bilingual support.</p>
-
-    <!-- Feature list -->
-    <div style="text-align:left;background:var(--panel);border-radius:12px;padding:14px 18px;margin-bottom:20px">
-      <div style="font-size:12px;color:var(--white2);line-height:2" data-es="✓ Estimados ilimitados &nbsp;·&nbsp; ✓ Sube fotos y planos<br>✓ Hoja de costos interna + propuesta al cliente<br>✓ Inglés y español &nbsp;·&nbsp; ✓ Precios del mercado regional">✓ Unlimited estimates &nbsp;·&nbsp; ✓ Photo &amp; plan upload<br>✓ Internal cost sheet + client proposal<br>✓ English &amp; Spanish &nbsp;·&nbsp; ✓ Regional market pricing</div>
-    </div>
-
-    <!-- Side by side pricing -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
-      <!-- Monthly — HERO -->
-      <div style="background:var(--panel);border:1px solid var(--rim);border-radius:14px;padding:18px 14px;position:relative">
-        <div style="font-size:9px;color:var(--muted);font-weight:700;letter-spacing:1.5px;margin-bottom:6px;font-family:'DM Mono',monospace" data-es="MENSUAL">MONTHLY</div>
-        <div style="font-size:32px;font-weight:500;color:var(--white);line-height:1;font-family:'DM Mono',monospace;letter-spacing:-.5px">$49</div>
-        <div style="font-size:10px;color:var(--muted);margin-bottom:14px" data-es="/mes">/month</div>
-        <button onclick="handleUpgrade('monthly')" style="width:100%;padding:11px 6px;background:var(--gold);border:none;border-radius:9px;color:#000;font-weight:700;font-size:12px;cursor:pointer" data-es="Empezar mensual">Start Monthly</button>
-      </div>
-      <!-- Annual -->
-      <div style="background:var(--panel);border:1px solid var(--rim2);border-radius:14px;padding:18px 14px;position:relative">
-        <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;font-size:8px;font-weight:700;letter-spacing:1px;padding:2px 10px;border-radius:20px;white-space:nowrap;font-family:'DM Mono',monospace;" data-es="AHORRA $98">SAVE $98</div>
-        <div style="font-size:9px;color:var(--muted);font-weight:700;letter-spacing:1.5px;margin-bottom:6px;font-family:'DM Mono',monospace" data-es="ANUAL">ANNUAL</div>
-        <div style="font-size:32px;font-weight:500;color:var(--white);line-height:1;font-family:'DM Mono',monospace;letter-spacing:-.5px">$490</div>
-        <div style="font-size:10px;color:var(--muted);margin-bottom:14px" data-es="/año">/year</div>
-        <button onclick="handleUpgrade('annual')" style="width:100%;padding:11px 6px;background:transparent;border:1.5px solid var(--rim2);border-radius:9px;color:var(--white2);font-weight:600;font-size:12px;cursor:pointer" data-es="Elegir anual">Go Annual</button>
-      </div>
-    </div>
-
-    <button onclick="openDataTrade()" style="background:var(--panel);border:1px solid var(--rim);color:var(--white2);padding:13px;border-radius:10px;font-size:13px;cursor:pointer;width:100%;margin-bottom:8px;font-weight:600"><i data-lucide="building-2" style="width:14px;height:14px;stroke:currentColor;vertical-align:middle;margin-right:5px"></i><span data-es="Comparte el costo de un trabajo y recibe 1 estimado gratis">Share a job cost, get 1 free estimate</span></button>
-    <button onclick="navigate('input')" style="background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline" data-es="Quizás después">Maybe later</button>
-    <div style="margin-top:14px">
-      <button onclick="handleSignOut()" style="background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer" data-es="Cerrar sesión">Sign out</button>
-    </div>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════
      MAIN APP
 ════════════════════════════════════ -->
 <div class="app" id="main-app">
@@ -1227,6 +1171,10 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
       <div class="d-auth-or" data-es="o con tu correo">or with email</div>
       <input id="auth-email" type="email" placeholder="Email" style="padding:10px 12px;background:var(--bg);border:1px solid var(--rim);border-radius:8px;color:var(--white);font-size:13px;outline:none;width:100%;box-sizing:border-box" data-placeholder-es="Correo"/>
       <input id="auth-password" type="password" placeholder="Password" data-placeholder-es="Contraseña" style="padding:10px 12px;background:var(--bg);border:1px solid var(--rim);border-radius:8px;color:var(--white);font-size:13px;outline:none;width:100%;box-sizing:border-box"/>
+      <div id="auth-phone-row" hidden>
+        <input id="auth-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Phone (optional)" data-placeholder-es="Teléfono (opcional)" style="padding:10px 12px;background:var(--bg);border:1px solid var(--rim);border-radius:8px;color:var(--white);font-size:13px;outline:none;width:100%;box-sizing:border-box"/>
+        <div style="font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4" data-es="Para que una persona te llame si te trabas. Sin mensajes de texto.">So a person can call you if you get stuck. No texts.</div>
+      </div>
       <button id="auth-submit-btn" class="d-auth-submit" onclick="handleAuth()">Sign In</button>
       <div id="auth-error" style="color:#ff6b6b;font-size:11px;text-align:center;min-height:14px"></div>
       <div class="d-auth-switch" id="auth-switch"></div>
@@ -1915,7 +1863,7 @@ function showLimitReached(code){
     window._afterAuth='estimate';
     openSignupPanel(es?`Usaste tus ${window._usage?.limits?.anon||3} estimados gratis. Crea una cuenta gratis para 2 más y descargas en PDF.`:`You've used your ${window._usage?.limits?.anon||3} free estimates. Create a free account for 2 more and PDF downloads.`);
   }else if(code==='pro_required'||code==='limit_reached'){
-    openProModal(es?'Usaste tus estimados gratis':"You've used your free estimates", es?'Pasa a Even Pro para estimados ilimitados.':'Go Pro for unlimited estimates.', true);
+    openProModal(...limitWords(), true);
   }else if(code==='daily_cap'){
     showToast(es?'Se alcanzó el límite diario de esta red. Inicia sesión o vuelve mañana.':'Daily limit for this network reached. Sign in or try again tomorrow.',6000);
   }else if(code==='rate_limited'){
@@ -2024,6 +1972,9 @@ async function loadUserData(){
       if(data.prefs) applyPrefs(data.prefs);
     }
     window._prefsLoaded=true;
+    // The number typed at sign-up waits here until the account is open (email confirmed).
+    try{ const w=JSON.parse(localStorage.getItem('even_phone')||'null'); if(w){ localStorage.removeItem('even_phone'); if(w.e===String(currentUser.email||'').toLowerCase()&&!window._contactPhone){ window._contactPhone=w.p; savePrefs(); } } }catch(e){}
+    if(!isPro&&pricedTally().n>(window._pricedSaved?.n||0)) queuePrefsSave();
     updateUserBadge();
     refreshRequestBadge();
     loadBuilds(); refreshPushSubscription();
@@ -2178,6 +2129,7 @@ function renderAuthCopy(mode,title){
   const lim=window._usage?.limits||{anon:3,freeAccount:5};
   const more=Math.max(0,(lim.freeAccount||5)-(lim.anon||3));
   const t=document.getElementById('auth-title'), sb=document.getElementById('auth-sub'), sw=document.getElementById('auth-switch');
+  { const r=document.getElementById('auth-phone-row'); if(r) r.hidden=mode!=='signup'; }
   if(t) t.textContent=title||(mode==='signup'?(es?'Crea tu cuenta gratis':'Create your free account'):(es?'Inicia sesión':'Sign in'));
   if(sb) sb.textContent=mode==='signup'?(es?`Cuenta gratis: ${more} estimados más y descargas en PDF.`:`Free account: ${more} more estimates and PDF downloads.`):(es?'Tus estimados y configuración, en todos tus dispositivos.':'Your estimates and settings, on every device.');
   if(sw) sw.innerHTML=mode==='signup'
@@ -2202,15 +2154,17 @@ async function handleAuth(){
   if(!email || !password){ errEl.textContent=es?'Escribe tu correo y contraseña.':'Please enter email and password.'; return; }
   if(password.length < 6){ errEl.textContent=es?'La contraseña debe tener al menos 6 caracteres.':'Password must be at least 6 characters.'; return; }
   if(!sbClient){ errEl.textContent=es?'El inicio de sesión no cargó. Actualiza la página.':"Sign-in didn't load. Refresh the page and try again."; return; }
+  const mode=authMode, phone=mode==='signup'?(document.getElementById('auth-phone')?.value||'').trim():'';
+  if(phone&&![10,11].includes(phone.replace(/\D/g,'').length)){ errEl.textContent=es?'Revisa el teléfono, o déjalo vacío.':'Check the phone number, or leave it blank.'; return; }
   btn.textContent='...'; btn.disabled=true;
   errEl.textContent='';
-  const mode=authMode;
   try {
     const result = mode==='login'
       ? await withTimeout(sbClient.auth.signInWithPassword({ email, password }),AUTH_TIMEOUT_MS)
       // Without emailRedirectTo, the confirmation link falls back to Supabase's
       // Site URL. Send people back to the site they actually signed up on.
       : await withTimeout(sbClient.auth.signUp({ email, password, options:{ emailRedirectTo: window.location.origin } }),AUTH_TIMEOUT_MS);
+    if(!result.error&&phone) try{ localStorage.setItem('even_phone',JSON.stringify({e:email.toLowerCase(),p:phone})); }catch(e){}
     if(result.error){
       errEl.textContent = result.error.message;
     } else if(mode === 'signup' && !result.data.session){
@@ -2302,7 +2256,8 @@ function resumeAfterAuth(){
 
 async function handleSignOut(){
   if(sbClient) await sbClient.auth.signOut();
-  currentUser=null; isPro=false; window._stripeCustomer=null;
+  currentUser=null; isPro=false; window._stripeCustomer=null; window._contactPhone=''; window._pricedSaved=null;
+  try{ localStorage.removeItem('even_priced'); }catch(e){}   // the next person on this device starts their own count
   await refreshUsage();
   closeAuthPanel();
   updateUserBadge();
@@ -4764,7 +4719,7 @@ async function _calculateEstimate(btn,jobAtStart){
     data.scopeKey=window._lastScopeKey||null;
     data.confidenceTier=confidenceTier;
     if(limitedTrade(ctx.trade)) data.limitedTrade=ctx.trade;
-    currentEstimate=data;
+    currentEstimate=data; notePriced(data);
 
     // Animate to real total
     const counter=document.getElementById('loading-counter');
@@ -5027,12 +4982,46 @@ function delLine(idx){
   recompute();
 }
 
+// One offer at a time, the year first (founder 2026-12-27). While the Founder's Club
+// is open they see only that; empty its links and the regular plan takes its place.
+function renderOffer(){
+  const el=document.getElementById('pro-modal-offer'); if(!el) return;
+  const es=appLang==='es', club=!!(FOUNDERS_LINK&&FOUNDERS_ANNUAL_LINK);
+  const o=club
+    ?{k:es?'Club de Fundadores · cupos limitados':"Founder's Club · limited seats",amt:'$300',per:es?'/año de por vida':'/year for life',sub:es?'Son $25 al mes. 2 meses gratis.':"That's $25 a month. 2 months free.",year:'founders_annual',month:'founders',m:'$30',
+      f:es?['Estimados ilimitados','Tu propio enlace para que tus clientes te pidan estimados','Un mes gratis por cada referido']:['Unlimited estimates','Your own link for clients to request estimates','A free month for every referral']}
+    :{k:'Even Pro',amt:'$490',per:es?'/año':'/year',sub:es?'Son como $41 al mes. 2 meses gratis.':"That's about $41 a month. 2 months free.",year:'annual',month:'monthly',m:'$49',
+      f:es?['Estimados ilimitados','Tu propio enlace para que tus clientes te pidan estimados','Mira lo que ganaste de verdad en cada trabajo']:['Unlimited estimates','Your own link for clients to request estimates','See what you really made on each job']};
+  el.innerHTML=`<div class="d-fc-k">${o.k}</div><div class="d-fc-amt">${o.amt}<span>${o.per}</span></div><div class="d-fc-feat" style="margin-top:2px">${o.sub}</div><div class="d-fc-feat">${o.f.map(x=>'✓ '+x).join('<br>')}</div>
+    <button class="cta d-big-btn" style="height:54px;font-size:16px;margin:12px 0 0" onclick="closeProModal();handleUpgrade('${o.year}')">${es?'Únete por el año':'Join for the year'} · ${o.amt}</button>
+    <button class="d-offer-mo" onclick="closeProModal();handleUpgrade('${o.month}')">${es?`o ${o.m} al mes`:`or ${o.m} a month`}</button>`;
+}
+// What they've priced so far, kept on their own device and in their settings: the
+// limit window shows them their own number. Same job run again counts once.
+function pricedList(){ try{ const o=JSON.parse(localStorage.getItem('even_priced')||'{}'); return o&&typeof o==='object'?o:{}; }catch(e){ return {}; } }
+function notePriced(data){
+  const t=Math.round(+data?.totalBid||0); if(!(t>0)) return;
+  const o=pricedList(); o[String(data.scopeKey||data.projectName||t).slice(0,24)]={t,at:Date.now()};
+  const keep=Object.entries(o).sort((a,b)=>b[1].at-a[1].at).slice(0,40);
+  try{ localStorage.setItem('even_priced',JSON.stringify(Object.fromEntries(keep))); }catch(e){}
+  queuePrefsSave();
+}
+function pricedTally(){
+  const L=Object.values(pricedList()), here={n:L.length,total:L.reduce((s,x)=>s+(+x.t||0),0)}, saved=window._pricedSaved;
+  return saved&&saved.n>here.n?saved:here;
+}
+function limitWords(){
+  const es=appLang==='es', p=pricedTally();
+  if(!(p.n>0&&p.total>0)) return [es?'Usaste tus estimados gratis':"You've used your free estimates",es?'Sigue todo el año.':'Keep going for the year.'];
+  const m='$'+Math.round(p.total).toLocaleString('en-US');
+  return [es?`Ya le pusiste precio a ${p.n} trabajo${p.n===1?'':'s'} en Even. ${p.n===1?'Es':'Suman'} ${m}.`:`You've priced ${p.n} job${p.n===1?'':'s'} in Even, ${m} in work.`,es?'Sigue todo el año.':'Keep going for the year.'];
+}
 function openProModal(title, desc, limitReached){
   document.getElementById('pro-modal-title').textContent = title || 'Pro Feature';
   document.getElementById('pro-modal-desc').textContent = desc || 'Upgrade to Even Pro to unlock this.';
   const dt=document.getElementById('pro-modal-datatrade');
   if(dt) dt.style.display=limitReached?'block':'none';
-  const fc=document.getElementById('pro-modal-fc'); if(fc) fc.hidden=!FOUNDERS_LINK;
+  renderOffer();
   document.getElementById('pro-feature-modal').classList.add('open');
   trackEvent('pro_modal_shown');
 }
@@ -6378,33 +6367,7 @@ async function submitDataTrade(){
     <div class="pro-modal-icon"><img src="assets/logo-hero.png" width="38" height="38" alt="" style="object-fit:contain;"></div>
     <div class="pro-modal-title" id="pro-modal-title" data-es="Función Pro">Pro Feature</div>
     <div class="pro-modal-desc" id="pro-modal-desc" data-es="Hazte Even Pro para desbloquear esto.">Upgrade to Even Pro to unlock this.</div>
-    <div class="pro-modal-features">
-      <div data-es="✓ Estimados ilimitados &nbsp;·&nbsp; ✓ Sube fotos y planos<br>✓ Agrega y edita partidas<br>✓ Registro de costos reales<br>✓ Inglés y español &nbsp;·&nbsp; ✓ Precios del mercado regional">✓ Unlimited estimates &nbsp;·&nbsp; ✓ Photo &amp; plan upload<br>✓ Add &amp; edit line items<br>✓ Actual cost tracker<br>✓ English &amp; Spanish &nbsp;·&nbsp; ✓ Regional market pricing</div>
-    </div>
-    <!-- Founder's Club (first 10, $30/mo or $300/yr for life). Shown only once FOUNDERS_LINK is filled in. -->
-    <div class="d-fc" id="pro-modal-fc" hidden>
-      <div class="d-fc-k" data-es="Club de Fundadores · cupos limitados">Founder's Club · limited seats</div>
-      <div class="d-fc-amt">$300<span data-es="/año de por vida">/year for life</span></div>
-      <div class="d-fc-feat" style="margin-top:2px" data-es="2 meses gratis · o $30/mes">2 months free · or $30/mo</div>
-      <div class="d-fc-feat" data-es="✓ Estimados ilimitados<br>✓ Tu propio enlace para que tus clientes te pidan estimados<br>✓ Un mes gratis por cada referido">✓ Unlimited estimates<br>✓ Your own link for clients to request estimates<br>✓ A free month for every referral</div>
-      <button class="cta d-big-btn" style="height:52px;font-size:16px;margin:10px 0 0" onclick="closeProModal();handleUpgrade('founders_annual')" data-es="Únete por el año · $300/año">Join for the year · $300/yr</button>
-      <button class="cta d-big-btn" style="height:44px;font-size:15px;margin:8px 0 0;background:transparent;border:1px solid currentColor" onclick="closeProModal();handleUpgrade('founders')" data-es="O mensual · $30/mes">Or monthly · $30/mo</button>
-    </div>
-    <div class="pro-modal-pricing">
-      <div class="pro-modal-plan hero">
-        <div class="pro-modal-plan-label" data-es="MENSUAL">MONTHLY</div>
-        <div class="pro-modal-plan-price">$49</div>
-        <div class="pro-modal-plan-period" data-es="/mes">/month</div>
-        <button onclick="closeProModal();handleUpgrade('monthly')" style="width:100%;padding:11px 6px;background:var(--gold);border:none;border-radius:9px;color:#000;font-weight:700;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif" data-es="Empezar mensual">Start Monthly</button>
-      </div>
-      <div class="pro-modal-plan secondary">
-        <div class="pro-modal-save-badge" data-es="AHORRA $98">SAVE $98</div>
-        <div class="pro-modal-plan-label" data-es="ANUAL">ANNUAL</div>
-        <div class="pro-modal-plan-price">$490</div>
-        <div class="pro-modal-plan-period" data-es="/año">/year</div>
-        <button onclick="closeProModal();handleUpgrade('annual')" style="width:100%;padding:11px 6px;background:transparent;border:1.5px solid var(--rim2);border-radius:9px;color:var(--white2);font-weight:600;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif" data-es="Elegir anual">Go Annual</button>
-      </div>
-    </div>
+    <div class="d-fc" id="pro-modal-offer"></div>
     <button id="pro-modal-datatrade" onclick="closeProModal();openDataTrade()" style="display:none;margin:4px auto 0;background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline" data-en="Or share one past job's cost for 1 more free estimate" data-es="O comparte el costo de un trabajo pasado por 1 estimado gratis más">Or share one past job's cost for 1 more free estimate</button>
     <button class="pro-modal-close" onclick="closeProModal()" data-es="Quizás después">Maybe later</button>
   </div>
@@ -6833,6 +6796,8 @@ function savePrefs(){
     marketAdj: marketAdj||'standard',
     lang: appLang,
     shops: (window._myShops||[]).slice(0,20),
+    phone: window._contactPhone||'',   // optional, given at sign-up so a person can call; never texted
+    priced: pricedTally(),
     biz: getBiz()
   };
   sbClient.from('users').update({prefs}).eq('id',currentUser.id)
@@ -7242,6 +7207,8 @@ function applyPrefs(prefs){
     window._mySuppliers = prefs.suppliers;
     renderSupplierList();
   }
+  if(typeof prefs.phone==='string'&&prefs.phone) window._contactPhone=prefs.phone.slice(0,20);
+  if(prefs.priced&&+prefs.priced.n>0) window._pricedSaved={n:+prefs.priced.n,total:+prefs.priced.total||0};
   if(prefs.accentColor){
     window._accentColor = prefs.accentColor;
     renderAccentSwatches();
@@ -8008,7 +7975,7 @@ async function openBuild(id){
   window._ctx=m.ctx||null; window._scopeData=m.scopeData||null; window._marketMeta=m.marketMeta||null;
   window._allQuestions=m.questions||[]; window._qAnswers=m.answers||{};
   const data=JSON.parse(JSON.stringify(b.result));
-  currentEstimate=data;
+  currentEstimate=data; notePriced(data);
   navigate('estimate');
   renderEstimate(data);
   const psEl=document.getElementById('pay-sched-section'); if(psEl) psEl.style.display='block';

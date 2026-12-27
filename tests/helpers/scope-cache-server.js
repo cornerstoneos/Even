@@ -140,6 +140,10 @@ globalThis.fetch = async (url, opts = {}) => {
     if (k === 'or') return v.slice(1, -1).split(',').some(c => { const [f, , ...x] = c.split('.'); return String(row[f]) === x.join('.'); });
     if (v === 'is.null') return row[k] == null;
     if (v.startsWith('in.(')) return v.slice(4, -1).split(',').includes(String(row[k]));
+    if (/^i?like\./.test(v)) { // PostgREST: * is any text, backslash escapes
+      const pat = v.slice(v.indexOf('.') + 1).replace(/\\(.)|\*|[.+?^${}()|[\]\\]/g, (m0, esc) => esc ? '\\' + esc.replace(/\w/, '') + (/\w/.test(esc) ? esc : '') : m0 === '*' ? '.*' : '\\' + m0);
+      return new RegExp('^' + pat.replace(/\\(?=_)/g, '') + '$', v[0] === 'i' ? 'i' : '').test(String(row[k] == null ? '' : row[k]));
+    }
     return true;
   });
   if (url.includes('/rest/v1/market_data')) {
@@ -168,7 +172,7 @@ globalThis.fetch = async (url, opts = {}) => {
     if (m === 'PATCH') { const b = JSON.parse(opts.body); t.filter(matches).forEach(r => Object.assign(r, b)); save(d); return new Response(null, { status: 204 }); }
     if (m === 'DELETE') { d['__' + name] = t.filter(r => !matches(r)); save(d); return new Response(null, { status: 204 }); }
   }
-  for (const name of ['contractor_pages', 'quote_requests', 'suppliers', 'partner_prices', 'supplier_signups', 'crm_members', 'crm_leads', 'quote_previews', 'proposal_links', 'estimates']) {
+  for (const name of ['contractor_pages', 'quote_requests', 'suppliers', 'partner_prices', 'supplier_signups', 'crm_members', 'crm_leads', 'crm_touches', 'quote_previews', 'proposal_links', 'estimates']) {
     if (!url.includes('/rest/v1/' + name)) continue;
     const t = rows(name);
     log(`db ${name} ${m} ${svc}`);

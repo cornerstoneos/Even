@@ -445,6 +445,7 @@ function renderHome() {
       <div class="prog"><i style="width:${fill}%"></i>${mk.map((m, i) => `<span class="mk${customers >= m ? ' hit' : i === nextI ? ' next' : ''}" style="left:${i * seg}%"><b>${m.toLocaleString()}</b></span>`).join('')}</div>
       <div class="kpis"><button class="chip b" data-go="today" style="text-align:left"><div class="muted">Calls today</div><b>${callsToday}</b>${callTarget ? `<span class="muted"> / ${callTarget}</span>` : ''}</button>
         <button class="chip b" data-go="today" style="text-align:left"><div class="muted">Today's target</div><b>${pct == null ? 'Off' : pct + '%'}</b></button></div></div>
+    <div id="using"></div>
     ${owner ? '<div id="ai-card" class="card"></div>' : ''}
     ${owner ? listCard('Your tasks', 'tasks', h.tasks, '#FFB300') + listCard('Tonight, at the computer', 'tonight', h.tonight, '#4aa3ff') + decideCard(h.decide) : ''}
     ${(h.sales_funnel || []).length ? `<h2>Sales funnel</h2>${funnelHtml(h.sales_funnel, FUNNEL_C)}<div class="back" style="text-align:center">&#8634; Referrals go back to the top</div>` : ''}
@@ -452,8 +453,42 @@ function renderHome() {
     ${owner ? `<h2>Content today</h2><div class="card">${c.theme ? `<div><b style="color:#b48cff">Theme of the week:</b> ${esc(c.theme)}</div>` : ''}${(c.today || []).length ? c.today.map(x => `<div class="br">&bull; ${esc(x)}</div>`).join('') : `<div class="muted">${esc(c.note || 'Nothing set.')}</div>`}</div>` : ''}
     ${mapHtml()}
     ${(h.flywheel || []).length ? `<h2>The flywheel: everything feeds the next thing</h2>${wheelHtml(h.flywheel)}` : ''}`;
+  paintUsing(); if (!S.using || Date.now() - S.using.t > 300000) loadUsing();
   if (owner) { paintAi(); if (!S.ai || Date.now() - S.ai.t > 300000) checkAi(); }
 }
+// Who hit the free limit, and which call is due: day 0, 2 and 7 (founder 12/27).
+function paintUsing() {
+  const box = $('using'); if (!box) return;
+  const u = S.using || {}, L = u.people || [], limit = L.filter(p => p.atLimit), free = L.filter(p => !p.atLimit && p.used > 0), day = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  const who = p => (p.lead && p.lead.business) || p.company || p.email, money = p => p.priced ? `${p.priced.n} job${p.priced.n === 1 ? '' : 's'}, $${p.priced.total.toLocaleString()} in work` : `${p.used} job${p.used === 1 ? '' : 's'}`;
+  const when = p => p.lead && p.lead.do_not_contact ? '<b style="color:var(--red)">Do not contact</b>' : p.plan.due ? `<b style="color:#3ecf8e">Call ${p.plan.done + 1} of 3 is due</b>` : p.plan.next ? `Next call ${day(p.plan.next)}` : `3 calls done. Claim email ${day(p.plan.claim)}`;
+  const tel = p => String(p.phone || '').replace(/\D/g, '');
+  const act = p => p.lead && p.lead.do_not_contact ? '' : `<div class="row" style="margin-top:8px">${tel(p) ? `<a class="b sm${p.plan && p.plan.due ? ' gold' : ''}" href="tel:${tel(p)}"${p.lead ? ` data-script="${esc(p.lead.id)}"` : ''}>Call ${esc(p.phone)}</a>` : `<a class="b sm" href="mailto:${esc(encodeURIComponent(p.email))}">Email them</a>`}${p.lead ? `<button class="b sm" data-script="${esc(p.lead.id)}">Script and log</button>` : `<button class="b sm" data-uselead="${esc(p.user_id)}">Add to leads</button>`}</div>`;
+  const row = p => `<div class="lead"><div class="row"><span class="nm grow">${esc(who(p))}${p.lead ? ` <span class="muted">${esc(p.lead.id)}</span>` : ''}</span>${p.lang === 'es' ? '<span class="pill">ES</span>' : ''}${p.claimed ? '<span class="pill g">Came back</span>' : ''}</div>
+    <div>${esc(money(p))}${p.trades.length ? ' · ' + esc(p.trades.join(', ')) : ''}</div><div class="muted">${p.atLimit ? when(p) : `${p.used} of ${p.limit} free used`} · last job ${day(String(p.lastRun).slice(0, 10))}</div>${p.atLimit ? act(p) : ''}</div>`;
+  box.innerHTML = `<div class="card"><div class="hd"><span class="nm">Hit the free limit</span><b style="color:${limit.some(p => p.plan.due) ? '#3ecf8e' : 'var(--muted)'}">${limit.length || ''}</b></div>
+    ${u.busy ? '<div class="muted">Checking...</div>' : u.err ? '<div class="muted">Could not load this. Refresh to try again.</div>' : limit.length ? limit.map(row).join('') : '<div class="muted">Nobody yet. When a contractor uses all their free jobs, they show up here to call.</div>'}
+    ${free.length ? `<details style="margin-top:10px"><summary class="muted">Still on free jobs (${free.length})</summary>${free.map(row).join('')}</details>` : ''}</div>`;
+}
+async function loadUsing() {
+  if (!S.using) S.using = { busy: true, t: Date.now() }; paintUsing();
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    const r = await fetch(API_ORIGIN + '/api/admin/using-even', { headers: { Authorization: 'Bearer ' + (session && session.access_token) } });
+    const j = await r.json(); if (!r.ok) throw new Error('HTTP ' + r.status);
+    S.using = { people: j.people, t: Date.now() };
+  } catch (e) { S.using = { err: true, t: Date.now() }; }
+  paintUsing();
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-uselead]'); if (!b) return;
+  const p = ((S.using || {}).people || []).find(x => x.user_id === b.dataset.uselead); if (!p) return;
+  b.disabled = true;
+  const row = { id: CRM.nextId('L', S.leads), business: p.company || p.email, email: p.email, phone: p.phone, trade: p.trades[0] || null, city: p.cities[0] || null, source: 'app', stage: 'Contacted', app_user_id: p.user_id, date_added: today(), notes: 'Signed up in the app on their own.' };
+  const { data, error } = await sb.from('crm_leads').insert(row).select().single();
+  if (error) { b.disabled = false; return fail(error); }
+  S.leads.push(data); p.lead = { id: data.id, business: data.business, do_not_contact: false }; toast('Added ' + data.id); paintUsing();
+});
 // Morning and night check (founder 12/26): is the app's AI working and paid for? The dollar
 // balance can't be read from here, so the button opens it where it lives.
 function paintAi() {

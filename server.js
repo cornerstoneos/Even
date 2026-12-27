@@ -1726,6 +1726,43 @@ app.post('/api/winback', async (req, res) => {
   }
   res.json({ dryRun: false, sent, failed, ...summary });
 });
+// ─── Who's using Even, matched to the lead list (founder 2026-12-27) ──────────
+const accounts = require('./lib/accounts');
+// The lead behind an account: already linked, same email, or same phone. The link is saved
+// once found. Two leads sharing an email or phone = no guess.
+async function leadFor(u) {
+  const cols = 'select=id,business,phone,stage,do_not_contact,app_user_id&limit=2';
+  let l = (await sbRest('GET', `crm_leads?app_user_id=eq.${u.id}&${cols}`)).data || [];
+  if (l.length) return l[0];
+  const email = String(u.email || '').trim().toLowerCase(), d = accounts.last10((u.prefs || {}).phone);
+  if (email) l = (await sbRest('GET', `crm_leads?email=ilike.${encodeURIComponent(email.replace(/[\\%_*]/g, '\\$&'))}&${cols}`)).data || [];
+  if (!l.length && d) l = (await sbRest('GET', `crm_leads?phone=like.${encodeURIComponent(`*${d.slice(0, 3)}*${d.slice(3, 6)}*${d.slice(6)}*`)}&${cols}`)).data || [];
+  if (l.length !== 1 || (l[0].app_user_id && l[0].app_user_id !== u.id)) return null;
+  await sbRest('PATCH', `crm_leads?id=eq.${l[0].id}&app_user_id=is.null`, { app_user_id: u.id }, 'return=minimal');
+  return l[0];
+}
+// Admin Home: who hit the free limit and which call is due, then who is still on free jobs.
+app.get('/api/admin/using-even', async (req, res) => {
+  const ident = await signedInUser(req, res); if (!ident) return;
+  if (!await crmMember(ident)) return res.status(403).json({ error: { code: 'not_admin' } });
+  const ur = await sbRest('GET', 'users?is_pro=eq.false&email=not.is.null&select=id,email,estimate_count,bonus_estimates,prefs,created_at,is_internal,is_pro&order=created_at.desc&limit=1000');
+  if (!ur.ok) return res.status(502).json({ error: { code: 'db_unavailable' } });
+  const people = (ur.data || []).filter(u => !winback.isInternal(u)).slice(0, 200), now = Date.now();
+  const credits = new Set(((await sbRest('GET', 'app_usage?key=like.credit:user:*&select=key&limit=1000')).data || []).map(r => String(r.key).slice(12)));
+  const rows = await Promise.all(people.map(async u => {
+    const lead = await leadFor(u);
+    const runs = (await sbRest('GET', `app_events?event=eq.estimate_run&user_id=in.(${u.id})&select=user_id,created_at,trade,city&order=created_at.desc&limit=20`)).data || [];
+    const lastRun = runs[0] ? runs[0].created_at : u.created_at;
+    const used = u.estimate_count || 0, limit = LIMITS.FREE_ACCOUNT_ESTIMATES + (u.bonus_estimates || 0) + (credits.has(u.id) ? LIMITS.DATA_TRADE_CREDIT : 0);
+    const calls = lead ? ((await sbRest('GET', `crm_touches?lead_id=eq.${lead.id}&channel=eq.call&select=touch_date&limit=100`)).data || []).map(t => t.touch_date) : [];
+    const p = u.prefs || {};
+    return { user_id: u.id, email: u.email, company: clip((p.biz || {}).company, 120) || null, phone: accounts.showPhone(p.phone) || (lead && lead.phone) || null, lang: p.lang === 'es' ? 'es' : 'en',
+      used, limit, atLimit: used >= limit, priced: accounts.priced(p), trades: [...new Set(runs.map(r => r.trade).filter(Boolean))].slice(0, 3), cities: [...new Set(runs.map(r => r.city).filter(Boolean))].slice(0, 2), lastRun,
+      claimed: (u.bonus_estimates || 0) > 0, lead: lead ? { id: lead.id, business: lead.business, do_not_contact: !!lead.do_not_contact } : null, plan: used >= limit ? accounts.callPlan({ lastRun, callDates: calls, now }) : null };
+  }));
+  rows.sort((a, b) => (b.atLimit - a.atLimit) || ((b.plan?.due ? 1 : 0) - (a.plan?.due ? 1 : 0)) || (a.lastRun < b.lastRun ? 1 : -1));
+  res.json({ people: rows });
+});
 // They tapped "Claim my 3 free": add them now, and tell the founder who to call.
 // The app sends this after the page opens, so an email scanner opening the link claims nothing.
 const giftTold = new Set();
@@ -1735,7 +1772,7 @@ app.post('/api/winback/claim', async (req, res) => {
   if (!U.rateOk(ident.ipHash, 'event')) return res.status(429).json({ error: { code: 'rate_limited' } });
   const c = winback.readClaim((req.body || {}).code);
   if (!c) return res.status(400).json({ error: { code: 'invalid' } });
-  const r = await sbRest('GET', `users?id=eq.${c.userId}&select=id,email,is_pro,is_internal,estimate_count,bonus_estimates`);
+  const r = await sbRest('GET', `users?id=eq.${c.userId}&select=id,email,is_pro,is_internal,estimate_count,bonus_estimates,prefs`);
   const u = (r.data || [])[0];
   if (!r.ok) return res.status(502).json({ error: { code: 'db_unavailable' } });
   if (!u) return res.status(404).json({ error: { code: 'not_found' } });
@@ -1747,9 +1784,9 @@ app.post('/api/winback/claim', async (req, res) => {
   res.json({ ok: true, remaining: Math.max(0, LIMITS.FREE_ACCOUNT_ESTIMATES + Math.max(u.bonus_estimates || 0, c.bonus) - (u.estimate_count || 0)) });
   if (winback.isInternal(u) || giftTold.has(req.body.code)) return;
   giftTold.add(req.body.code);
-  const lead = ((await sbRest('GET', `crm_leads?email=eq.${encodeURIComponent(u.email)}&select=id,business,phone,do_not_contact`)).data || [])[0];
+  const lead = await leadFor({ ...u, id: c.userId }), phone = accounts.showPhone((u.prefs || {}).phone) || (lead && lead.phone);
   await emailFounder('Call today: they claimed their 3 free estimates', [`${u.email} just claimed 3 more free estimates.`, `They've run ${u.estimate_count || 0} so far.`, '',
-    lead ? (lead.do_not_contact ? `${lead.id} ${lead.business}: marked do not contact. Don't call.` : `${lead.id} ${lead.business}: ${lead.phone || 'no phone on file'}`) : 'Not matched to a lead, so no phone on file. Reply by email.'].join('\n'));
+    lead ? (lead.do_not_contact ? `${lead.id} ${lead.business}: marked do not contact. Don't call.` : `${lead.id} ${lead.business}: ${phone || 'no phone on file'}`) : phone ? `Phone from sign-up: ${phone}` : 'No phone on file. Reach them by email.'].join('\n'));
 });
 // The unsubscribe link in every win-back email (GET from the email, POST from one-click mail apps).
 async function unsubscribe(req, res) {

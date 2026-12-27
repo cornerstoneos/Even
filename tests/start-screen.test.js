@@ -53,8 +53,19 @@ check('plain words about the free account (EN/ES)', /Free account: \$\{more\} mo
 check('"Create free account" button', /'Create free account'/.test(html)&&/'Crear cuenta gratis'/.test(html));
 // Founder 2026-12-16: Founder's Club is live, first 10, $30/mo or $300/yr. The card still hides itself if the link is ever emptied.
 check('canceling is in the app: Your plan opens Stripe, or writes to us until that link is set (12/24)', /id="plan-btn"/.test(html)&&/const PORTAL_LINK = '(https:\/\/billing\.stripe\.com\/p\/login\/[^']+)?'/.test(html)&&/CHANGE OR CANCEL/.test(html)&&/CAMBIAR O CANCELAR/.test(html)&&/mailto:hello@even-os\.com\?subject=/.test(html));
-check("Founder's Club card hides itself when its Stripe link is empty", /fc\.hidden=!FOUNDERS_LINK/.test(html));
-check("Founder's Club live: annual first, monthly second, no seat count shown (EN/ES)", /const FOUNDERS_LINK = 'https:\/\/buy\.stripe\.com\//.test(html)&&/const FOUNDERS_ANNUAL_LINK = 'https:\/\/buy\.stripe\.com\//.test(html)&&/handleUpgrade\('founders'\)/.test(html)&&/handleUpgrade\('founders_annual'\)/.test(html)&&/Founder's Club · limited seats/.test(html)&&/cupos limitados/.test(html)&&!/first (10|30) contractors/.test(html));
+{ // One offer at a time, the year first (founder 12/27)
+  const src=html.slice(html.indexOf('function renderOffer(){'),html.indexOf('\n}',html.indexOf('function renderOffer(){'))+2);
+  const offer=(lang,open)=>{const el={innerHTML:''};new Function('document','appLang','FOUNDERS_LINK','FOUNDERS_ANNUAL_LINK',src+';renderOffer();')({getElementById:()=>el},lang,open?'x':'',open?'y':'');return el.innerHTML;};
+  const club=offer('en',true), reg=offer('en',false), clubEs=offer('es',true);
+  check("Founder's Club open: $300 a year is the button, $30 a month is the small line, no $49 or $490", /handleUpgrade\('founders_annual'\)[^]*Join for the year · \$300/.test(club)&&/d-offer-mo[^]*handleUpgrade\('founders'\)[^]*or \$30 a month/.test(club)&&!/\$49/.test(club), club);
+  check("Founder's Club closed (links emptied): $490 a year first, $49 small, no Founder's words", /handleUpgrade\('annual'\)[^]*\$490/.test(reg)&&/d-offer-mo[^]*handleUpgrade\('monthly'\)[^]*or \$49 a month/.test(reg)&&!/Founder|\$300|\$30 /.test(reg), reg);
+  check('no seat count shown; Spanish offer is all Spanish', /limited seats/.test(club)&&/cupos limitados/.test(clubEs)&&/Únete por el año/.test(clubEs)&&!/Join|month|Unlimited/.test(clubEs));
+  check('both links are live', /const FOUNDERS_LINK = 'https:\/\/buy\.stripe\.com\//.test(html)&&/const FOUNDERS_ANNUAL_LINK = 'https:\/\/buy\.stripe\.com\//.test(html));
+  const pick=(n)=>{const i=html.indexOf('function '+n+'(');return html.slice(i,html.indexOf('\n}',i)+2);};
+  const words=(list,lang,saved)=>new Function('localStorage','window','appLang',html.match(/function pricedList\(\)\{.*\}\n/)[0]+pick('pricedTally')+pick('limitWords')+';return limitWords();')({getItem:()=>JSON.stringify(list)},{_pricedSaved:saved},lang);
+  check('the limit window shows their own total', words({a:{t:26292},b:{t:57908}},'en')[0]==="You've priced 2 jobs in Even, $84,200 in work."&&/2 trabajos en Even\. Suman \$84,200\./.test(words({a:{t:26292},b:{t:57908}},'es')[0]));
+  check('no total on file: plain words, never a made-up number', words({},'en')[0]==="You've used your free estimates");
+}
 check("GO PRO buttons open the Pro window (Founder's Club first), not the $49 link", /function goPro\(\)\{[\s\S]{0,200}openProModal\(/.test(html)&&/id="gopro-topbar-btn" onclick="goPro\(\)"/.test(html)&&(html.match(/onclick="goPro\(\)"/g)||[]).length>=5);
 console.log('\n=== Dashboard (polish round 7) ===');
 const dash=html.slice(html.indexOf('<div class="screen" id="s-dashboard">'),html.indexOf('<div class="screen" id="s-dashboard">')+40000);
