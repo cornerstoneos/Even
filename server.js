@@ -1711,11 +1711,11 @@ app.post('/api/winback', async (req, res) => {
     const u = d.u, n = u.winback_count || 0;
     // Claim first (only if nothing changed since the read), so two runs can't both send.
     const claim = await sbRest('PATCH', `users?id=eq.${u.id}&winback_count=eq.${n}&email_unsub=eq.false`,
-      { winback_count: n + 1, winback_last_at: new Date().toISOString(), bonus_estimates: winback.topUpBonus(u, free) }, 'return=representation');
+      { winback_count: n + 1, winback_last_at: new Date().toISOString() }, 'return=representation');
     if (!claim.ok || !(claim.data || []).length) continue;
     const lang = (u.prefs || {}).lang === 'es' ? 'es' : 'en';
     const unsubUrl = `${API_PUBLIC()}/api/unsubscribe?u=${u.id}&t=${winback.unsubToken(u.id)}&l=${lang}`;
-    const m = winback.email(lang, { appUrl: 'https://even-os.com/', unsubUrl });
+    const m = winback.email(lang, { appUrl: `https://even-os.com/?${lang === 'es' ? 'lang=es&' : ''}gift=${winback.claimCode(u.id, winback.topUpBonus(u, free))}`, unsubUrl });
     try {
       const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.RESEND_API_KEY}` },
         body: JSON.stringify({ from: process.env.WELCOME_FROM_EMAIL, to: [u.email], subject: m.subject, text: m.text, html: m.html,
@@ -1725,6 +1725,31 @@ app.post('/api/winback', async (req, res) => {
     } catch (e) { failed++; logError('winback', e.message, { user: u.id }); }
   }
   res.json({ dryRun: false, sent, failed, ...summary });
+});
+// They tapped "Claim my 3 free": add them now, and tell the founder who to call.
+// The app sends this after the page opens, so an email scanner opening the link claims nothing.
+const giftTold = new Set();
+app.post('/api/winback/claim', async (req, res) => {
+  if (!appOnly(req, res)) return;
+  const U = usage(), ident = await U.identify(req);
+  if (!U.rateOk(ident.ipHash, 'event')) return res.status(429).json({ error: { code: 'rate_limited' } });
+  const c = winback.readClaim((req.body || {}).code);
+  if (!c) return res.status(400).json({ error: { code: 'invalid' } });
+  const r = await sbRest('GET', `users?id=eq.${c.userId}&select=id,email,is_pro,is_internal,estimate_count,bonus_estimates`);
+  const u = (r.data || [])[0];
+  if (!r.ok) return res.status(502).json({ error: { code: 'db_unavailable' } });
+  if (!u) return res.status(404).json({ error: { code: 'not_found' } });
+  if (u.is_pro) return res.json({ ok: true, pro: true });
+  if ((u.bonus_estimates || 0) < c.bonus) {
+    const w = await sbRest('PATCH', `users?id=eq.${c.userId}`, { bonus_estimates: c.bonus }, 'return=minimal');
+    if (!w.ok) return res.status(502).json({ error: { code: 'db_unavailable' } });
+  }
+  res.json({ ok: true, remaining: Math.max(0, LIMITS.FREE_ACCOUNT_ESTIMATES + Math.max(u.bonus_estimates || 0, c.bonus) - (u.estimate_count || 0)) });
+  if (winback.isInternal(u) || giftTold.has(req.body.code)) return;
+  giftTold.add(req.body.code);
+  const lead = ((await sbRest('GET', `crm_leads?email=eq.${encodeURIComponent(u.email)}&select=id,business,phone,do_not_contact`)).data || [])[0];
+  await emailFounder('Call today: they claimed their 3 free estimates', [`${u.email} just claimed 3 more free estimates.`, `They've run ${u.estimate_count || 0} so far.`, '',
+    lead ? (lead.do_not_contact ? `${lead.id} ${lead.business}: marked do not contact. Don't call.` : `${lead.id} ${lead.business}: ${lead.phone || 'no phone on file'}`) : 'Not matched to a lead, so no phone on file. Reply by email.'].join('\n'));
 });
 // The unsubscribe link in every win-back email (GET from the email, POST from one-click mail apps).
 async function unsubscribe(req, res) {

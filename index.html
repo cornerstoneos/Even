@@ -2004,6 +2004,7 @@ async function checkSession(){
   restoreDraft();
   restoreAfterOAuth();
   startClaim();
+  claimGift();
 }
 
 async function loadUserData(){
@@ -5371,6 +5372,20 @@ async function shareApproval(){
   try{ await navigator.clipboard.writeText(text+' '+u); showToast(es?'Copiado. Pégalo en un mensaje para tu cliente.':'Copied. Paste it in a message to your client.',4000); }catch(e){ prompt(es?'Copia el enlace:':'Copy the link:',u); }
 }
 // A contractor tapped "Make this mine" on the preview page we sent him.
+// "Claim my 3 free" from the win-back email (founder 2026-12-27).
+async function claimGift(){
+  const m=/[?&]gift=([0-9a-f-]{36}\.\d{1,4}\.[0-9a-f]{32})\b/i.exec(location.search); if(!m) return;
+  history.replaceState(null,'',location.pathname);
+  const es=appLang==='es';
+  try{
+    const r=await fetch(`${API_ORIGIN}/api/winback/claim`,{method:'POST',headers:await apiHeaders(),body:JSON.stringify({code:m[1].toLowerCase()})}), d=await r.json().catch(()=>({}));
+    if(!r.ok) throw new Error('http_'+r.status);
+    if(d.pro){ showToast(es?'Ya tienes estimados ilimitados.':'You already have unlimited estimates.',5000); return; }
+    const n=d.remaining, msg=es?`Listo. Tienes ${n} estimado${n===1?'':'s'} gratis.`:`Done. You have ${n} free estimate${n===1?'':'s'}.`;
+    if(currentUser){ await refreshUsage(); navigate('input'); showToast(msg,6000); }
+    else{ openSignupPanel(); switchAuthTab('login'); renderAuthCopy('login',msg+(es?' Inicia sesión para usarlos.':' Sign in to use them.')); }
+  }catch(e){ showToast(es?'No se pudieron activar. Vuelve a abrir el enlace del correo.':"Couldn't claim them. Open the link in the email again.",6000); }
+}
 function claimToken(){ try{ return localStorage.getItem('even_claim')||''; }catch(e){ return ''; } }
 function startClaim(){
   const m=/[?&]claim=([a-z0-9-]{8,60})\b/i.exec(location.search);

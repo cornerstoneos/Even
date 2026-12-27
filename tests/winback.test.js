@@ -70,13 +70,24 @@ const run=async(body,secret='wb-secret-test-123')=>{const r=await fetch(`http://
   const M=mails();
   check('two emails sent', r.body.sent===2&&M.length===2, JSON.stringify(r.body));
   const en=M.find(m=>m.to[0]==='usedall@gmail.com'), es=M.find(m=>m.to[0]==='idle@gmail.com');
-  check("EN subject 'Your 3 free estimates are back', from the welcome sender", en&&en.subject==='Your 3 free estimates are back'&&en.from==='Lenny <lenny@test.example>');
-  check("ES subject 'Tus 3 estimados gratis están de vuelta' (their language)", es&&es.subject==='Tus 3 estimados gratis están de vuelta');
-  check("body: one line on what Even does, 'Clarity before you bid.', one button, unsubscribe link", en&&/Even builds the full estimate/.test(en.text)&&en.text.includes('Clarity before you bid.')&&en.text.includes('Run an estimate: https://even-os.com/')&&/Unsubscribe: https:\/\/api\.test\.example\/api\/unsubscribe\?u=/.test(en.text));
-  check("ES body: 'Claridad antes de cotizar.' and 'Haz un estimado'", es&&es.text.includes('Claridad antes de cotizar.')&&es.text.includes('Haz un estimado: https://even-os.com/'));
+  check("EN subject 'You have 3 more free estimates', from the welcome sender", en&&en.subject==='You have 3 more free estimates'&&en.from==='Lenny <lenny@test.example>');
+  check("ES subject 'Tienes 3 estimados gratis más' (their language)", es&&es.subject==='Tienes 3 estimados gratis más');
+  check("body: one line on what Even does, 'Clarity before you bid.', one button, unsubscribe link", en&&/Even builds the full estimate/.test(en.text)&&en.text.includes('Clarity before you bid.')&&en.text.includes('Claim my 3 free: https://even-os.com/?gift=')&&/Unsubscribe: https:\/\/api\.test\.example\/api\/unsubscribe\?u=/.test(en.text));
+  check("ES body: 'Claridad antes de cotizar.' and the claim button, opening in Spanish", es&&es.text.includes('Claridad antes de cotizar.')&&es.text.includes('Activa mis 3 gratis: https://even-os.com/?lang=es&gift='));
   check('no em dashes in either email', !M.some(m=>(m.subject+m.text).includes('—')));
   const u1=db().__users[id(1)], u2=db().__users[id(2)];
-  check('used-all account: topped up so 3 are free (5 used, bonus 3)', u1.bonus_estimates===3&&u1.winback_count===1&&!!u1.winback_last_at, JSON.stringify(u1));
+  check('sending the email adds nothing: they have to claim', !u1.bonus_estimates&&u1.winback_count===1&&!!u1.winback_last_at, JSON.stringify(u1));
+  { const post=(code,origin='https://even-os.com')=>fetch(`http://localhost:${port}/api/winback/claim`,{method:'POST',headers:{'content-type':'application/json',origin,'x-even-device':'dev-winback-000000000001'},body:JSON.stringify({code})}).then(async r=>({s:r.status,b:await r.json().catch(()=>({}))}));
+    const code=en.text.match(/gift=(\S+)/)[1], n0=mails().length;
+    check('a changed code is refused (worth more, or another account)', (await post(code.replace('.3.','.9.'))).s===400&&(await post(code.replace(id(1),id(3)))).s===400&&!db().__users[id(1)].bonus_estimates);
+    check('only our app can claim', (await post(code,'https://evil.example')).s===403);
+    let c=await post(code);
+    check('claiming gives exactly 3 (5 used, bonus 3)', c.s===200&&c.b.remaining===3&&db().__users[id(1)].bonus_estimates===3, JSON.stringify([c,db().__users[id(1)]]));
+    c=await post(code); await new Promise(r=>setTimeout(r,400));
+    check('claiming twice never stacks', c.b.remaining===3&&db().__users[id(1)].bonus_estimates===3);
+    const alerts=mails().slice(n0);
+    check('the founder gets one alert to call, not two', alerts.length===1&&alerts[0].to[0]==='founder@even-test.dev'&&/Call today/.test(alerts[0].subject)&&alerts[0].text.includes('usedall@gmail.com'), JSON.stringify(alerts.map(a=>a.subject)));
+    fs.writeFileSync(LOG,fs.readFileSync(LOG,'utf8').split('\n').filter(l=>!/Call today/.test(l)).join('\n')); }
   check('idle account with 4 left: bonus never lowers it, still counted once', (u2.bonus_estimates||0)===0&&u2.winback_count===1, JSON.stringify(u2));
   // The free limit really goes back up: the usage endpoint for that account.
   { const d0=db(); d0.__users[FREE]={...d0.__users[FREE],estimate_count:5,bonus_estimates:3}; fs.writeFileSync(DB,JSON.stringify(d0));
