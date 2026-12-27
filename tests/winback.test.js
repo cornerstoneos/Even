@@ -13,7 +13,8 @@ const D=86400000, ago=d=>new Date(Date.now()-d*D).toISOString();
 const id=n=>`00000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
 const FREE='11111111-1111-1111-1111-111111111111';
 const users={
-  [id(1)]:{email:'usedall@gmail.com',estimate_count:5,is_pro:false,created_at:ago(3),prefs:{lang:'en'}},          // used all 5: yes
+  [id(1)]:{email:'usedall@gmail.com',estimate_count:5,is_pro:false,created_at:ago(30),prefs:{lang:'en'}},         // hit the limit 15 days ago: yes
+  [id(12)]:{email:'justhit@gmail.com',estimate_count:5,is_pro:false,created_at:ago(40),prefs:{lang:'en'}},     // hit the limit 13 days ago: not yet, calls first (founder 12/27)
   [id(2)]:{email:'idle@gmail.com',estimate_count:1,is_pro:false,created_at:ago(40),prefs:{lang:'es'}},          // ran 1, 20 days ago: yes (ES)
   [id(3)]:{email:'active@gmail.com',estimate_count:2,is_pro:false,created_at:ago(30),prefs:{}},                  // ran one 2 days ago: no
   [id(4)]:{email:'pro@gmail.com',estimate_count:9,is_pro:true,created_at:ago(60),prefs:{}},                      // Pro: no
@@ -26,7 +27,7 @@ const users={
   [id(11)]:{email:'listed@gmail.com',estimate_count:5,is_pro:false,created_at:ago(60),prefs:{}},                 // WINBACK_EXCLUDE: no
   [FREE]:{email:'free@example.com',estimate_count:5,is_pro:false,created_at:ago(60),prefs:{}}                    // test account
 };
-fs.writeFileSync(DB,JSON.stringify({__users:users,__events:[{event:'estimate_run',user_id:id(2),created_at:ago(20)},{event:'estimate_run',user_id:id(3),created_at:ago(2)}]}));
+fs.writeFileSync(DB,JSON.stringify({__users:users,__events:[{event:'estimate_run',user_id:id(1),created_at:ago(15)},{event:'estimate_run',user_id:id(12),created_at:ago(13)},{event:'estimate_run',user_id:id(2),created_at:ago(20)},{event:'estimate_run',user_id:id(3),created_at:ago(2)}]}));
 const base={...process.env,FAKE_DB:DB,FAKE_LOG:LOG,WINBACK_SECRET:'wb-secret-test-123',FOUNDER_EMAIL:'founder@even-test.dev',WINBACK_EXCLUDE:'listed@gmail.com, other@x.com',
   RESEND_API_KEY:'re_test',WELCOME_FROM_EMAIL:'Lenny <lenny@test.example>',PUBLIC_API_ORIGIN:'https://api.test.example',USAGE_HASH_SECRET:'hash-secret'};
 let port=42100+Math.floor(Math.random()*300);
@@ -48,9 +49,10 @@ const run=async(body,secret='wb-secret-test-123')=>{const r=await fetch(`http://
   let r=await run({});
   const ids=(r.body.list||[]).map(x=>x.id).sort();
   check('dry run is the default and sends nothing', r.body.dryRun===true&&mails().length===0);
-  check('lists exactly: used all their free estimates, and idle 14+ days', JSON.stringify(ids)===JSON.stringify([id(1),id(2)].sort()), JSON.stringify(r.body.list));
+  check('lists exactly: at the limit 14+ days, and idle 14+ days', JSON.stringify(ids)===JSON.stringify([id(1),id(2)].sort()), JSON.stringify(r.body.list));
   check('reasons are right', r.body.list.find(x=>x.id===id(1)).why==='used_all'&&r.body.list.find(x=>x.id===id(2)).why==='idle_14_days');
   const sk=r.body.skipped;
+  check('hit the limit under 14 days ago: held back so we can call first', sk.at_limit_call_first===1&&!ids.includes(id(12)), JSON.stringify(sk));
   check('excludes internal accounts (founder address, list, flag, test addresses)', sk.internal===5&&!ids.includes(FREE), JSON.stringify(sk));
   check('excludes active, Pro is never even read, unsubscribed never read, 3-times and 30-day limits', sk.active===1&&sk.max_times===1&&sk.sent_recently===1&&!ids.includes(id(4))&&!ids.includes(id(8)), JSON.stringify(sk));
   check('the answer never carries a full email address (Action logs are public)', !JSON.stringify(r.body).includes('@gmail.com')&&r.body.list[0].email.includes('***'), JSON.stringify(r.body.list));
