@@ -1196,6 +1196,7 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
       <button class="sb-signed-in" onclick="sbGo('jobs')"><i data-lucide="folder" style="width:16px;height:16px"></i><span data-es="Trabajos">Jobs</span></button>
       <button class="sb-signed-in" onclick="sbGo('requests')"><i data-lucide="inbox" style="width:16px;height:16px"></i><span data-es="Solicitudes">Requests</span><span id="sb-req-count" class="req-count" hidden></span></button>
       <button class="sb-signed-in" onclick="sbGo('settings')"><i data-lucide="settings" style="width:16px;height:16px"></i><span data-es="Configuración">Settings</span></button>
+      <button id="menu-guide" onclick="location.href='/guide'"><i data-lucide="book-open" style="width:16px;height:16px"></i><span>User guide</span></button>
       <button onclick="toggleTheme()"><i data-lucide="moon" style="width:16px;height:16px"></i><span data-es="Modo claro / oscuro">Light / dark mode</span></button>
     </nav>
     <div class="sb-signed-out">
@@ -2412,6 +2413,7 @@ const T={
 };
 function setLang(lang,btn){
   appLang=lang;
+  { const g=document.getElementById('menu-guide'); if(g) g.style.display=lang==='es'?'none':''; }   // until the Spanish guide is live
   try{ localStorage.setItem('even_lang',lang); }catch(e){}
   document.documentElement.lang=lang;
   document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
@@ -2460,12 +2462,12 @@ function fitTopbar(){
 }
 window.addEventListener('resize',()=>fitTopbar());
 // Spanish link (founder 2026-11-05): even-os.com/?lang=es opens in Spanish.
-// The link wins; otherwise the visitor's last EN/ES choice; otherwise English.
+// The link wins; otherwise the visitor's last EN/ES choice; otherwise the phone's language.
 function initialLang(){
   const q=new URLSearchParams(location.search).get('lang');
   if(q==='es'||q==='en') return q;
   try{ const v=localStorage.getItem('even_lang'); if(v==='es'||v==='en') return v; }catch(e){}
-  return 'en';
+  return /^es\b/i.test((typeof navigator!=='undefined'&&navigator.language)||'')?'es':'en';   // first visit: the phone's language (founder 12/27)
 }
 document.addEventListener('DOMContentLoaded',()=>{
   const l=initialLang(), btns=document.querySelectorAll('.lang-btn');
@@ -5089,7 +5091,7 @@ function renderMarginAlerts(data){
   const laborTotal=laborItems.reduce((s,i)=>s+i.total,0);
   const laborPct=data.subtotal>0?(laborTotal/data.subtotal)*100:0;
   if(laborPct>0&&laborPct<22) alerts.push({t:'warn',m:es?`La mano de obra es ${Math.round(laborPct)}% de los costos directos. Revisa que las horas cubran todo el alcance.`:`Labor is ${Math.round(laborPct)}% of direct costs — verify crew hours match the full scope.`});
-  const hasDemo=items.some(i=>/(demo|demolition|remove|tear|demol|retir)/i.test(i.category+' '+i.description));
+  const hasDemo=items.some(i=>/(demo|demolition|remove|tear|demol|retir|quit(ar|e|o)\b|arranc|desmont|desmantel)/i.test(i.category+' '+i.description));
   const isRemodel=/(remodel|renovation|reno|replace|gut|redo|update|remodela|renova|reemplaz|cambi)/i.test(data.projectName||'');
   if(isRemodel&&!hasDemo) alerts.push({t:'warn',m:es?'No hay partida de demolición. Confirma si el retiro está en el alcance o lo hace el cliente.':'No demo line item detected — confirm if removal is in scope or client-supplied.'});
   if((data.contingency?.pct||0)<5) alerts.push({t:'warn',m:es?`Colchón de ${data.contingency?.pct||0}%. Considera 8 a 10% en trabajos con condiciones desconocidas.`:`Contingency at ${data.contingency?.pct||0}% — consider 8–10% for jobs with unknown conditions.`});
@@ -8163,7 +8165,7 @@ async function loadDashboard(){
     if(listEl) listEl.innerHTML=calBanner+estimates.map(est=>{
       const sk=est.status||'draft';
       const label=est.project_label||est.location||(appLang==='es'?'Trabajo sin nombre':'Untitled Job');
-      const date=new Date(est.created_at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+      const date=new Date(est.created_at).toLocaleDateString(appLang==='es'?'es-US':'en-US',{month:'short',day:'numeric',year:'numeric'});
       const actualTotal=actuals[est.id]||0;
       let varHtml='';
       const finalBid=est.estimate_json?.finalBid;
@@ -8198,7 +8200,7 @@ async function loadDashboard(){
           <div class="job-card-main">
             <div class="job-card-label">${escapeHtml(label)}</div>
             ${est.client_name?`<div style="font-size:11px;color:var(--muted);margin-top:1px">${escapeHtml(est.client_name)}</div>`:''}
-            <div class="job-card-meta">${escapeHtml([est.trade,date].filter(Boolean).join(' · '))}${est.bidCount>1?` <span class="bid-tag">${appLang==='es'?'Oferta':'Bid'} ${est.bid_no}</span>`:''}</div>
+            <div class="job-card-meta">${escapeHtml([tradeLabel(est.trade),date].filter(Boolean).join(' · '))}${est.bidCount>1?` <span class="bid-tag">${appLang==='es'?'Oferta':'Bid'} ${est.bid_no}</span>`:''}</div>
           </div>
           <div class="job-card-right">
             <div class="job-card-total">${fmtK(est.total_bid)}</div>
