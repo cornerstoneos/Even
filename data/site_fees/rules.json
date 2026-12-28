@@ -16766,6 +16766,86 @@
    }
   },
   {
+   "id": "BC-SCHOOL",
+   "fee_name": "School impact fee, homes",
+   "method": "per_unit_lookup",
+   "rate": null,
+   "trigger": "each new dwelling unit anywhere in Broward, by type and bedrooms",
+   "page_or_section": "Pages 4-5, column effective 1/1/22",
+   "notes": "Several unit types pay different rates: this line prices one type at a time. The 2024 ordinance kept the January 1, 2022 amounts. Age-restricted communities may qualify for a waiver: not checked.",
+   "agency": "School Board of Broward County",
+   "jurisdiction": "Broward County",
+   "source_url": "https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/10288/1314942/pdf",
+   "doc_title": "Broward County Ordinance 2024-35, Code Sec. 5-182.9",
+   "effective_date": "2022-01-01",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "Single family, 3 bedrooms or fewer",
+     "fee": 8809
+    },
+    {
+     "label": "Single family, 4 or more",
+     "fee": 11070
+    },
+    {
+     "label": "Townhouse, duplex, villa, 2 or fewer",
+     "fee": 4918
+    },
+    {
+     "label": "Townhouse, duplex, villa, 3 or more",
+     "fee": 7377
+    },
+    {
+     "label": "Garden apartment, 1 or fewer",
+     "fee": 480
+    },
+    {
+     "label": "Garden apartment, 2",
+     "fee": 4918
+    },
+    {
+     "label": "Garden apartment, 3 or more",
+     "fee": 5901
+    },
+    {
+     "label": "Mid-rise, 1 or fewer",
+     "fee": 375
+    },
+    {
+     "label": "Mid-rise, 2 or more",
+     "fee": 1475
+    },
+    {
+     "label": "High-rise, all",
+     "fee": 461
+    },
+    {
+     "label": "Mobile home, 2 or fewer",
+     "fee": 3688
+    },
+    {
+     "label": "Mobile home, 3 or more",
+     "fee": 8016
+    }
+   ],
+   "when": [
+    "newBuilding"
+   ],
+   "types": [
+    "residential",
+    "mixed"
+   ],
+   "input": "units",
+   "scope": {
+    "county": "broward",
+    "kind": "county"
+   }
+  },
+  {
    "id": "POM-WATER-CRF",
    "fee_name": "Water capital recovery fee, by meter size",
    "method": "per_unit_lookup",
@@ -16904,7 +16984,7 @@
    "rate": 100,
    "trigger": "site plan application",
    "page_or_section": "Page 6, line 25a",
-   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus deposits: $1,000 legal and $8,000 consultant. Fourth submittal $2,575.",
+   "notes": "The city adopted a fiscal 2027 schedule on September 14, 2026 (R26-213) but the file was not found on its site, so these are the fiscal 2026 amounts. The schedule says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus deposits: $1,000 legal and $8,000 consultant. Fourth submittal $2,575.",
    "agency": "City of Miramar",
    "jurisdiction": "Miramar",
    "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
@@ -16935,7 +17015,7 @@
    "rate": 100,
    "trigger": "site plan application",
    "page_or_section": "Page 6, line 25b",
-   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus deposits: $1,000 legal and $8,000 consultant. Fourth submittal $3,090.",
+   "notes": "The city adopted a fiscal 2027 schedule on September 14, 2026 (R26-213) but the file was not found on its site, so these are the fiscal 2026 amounts. The schedule says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus deposits: $1,000 legal and $8,000 consultant. Fourth submittal $3,090.",
    "agency": "City of Miramar",
    "jurisdiction": "Miramar",
    "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
@@ -16966,7 +17046,7 @@
    "rate": null,
    "trigger": "site plan application",
    "page_or_section": "Page 6, line 25c",
-   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. ",
+   "notes": "The city adopted a fiscal 2027 schedule on September 14, 2026 (R26-213) but the file was not found on its site, so these are the fiscal 2026 amounts. The schedule says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. ",
    "agency": "City of Miramar",
    "jurisdiction": "Miramar",
    "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
@@ -17012,7 +17092,7 @@
    "rate": 2060,
    "trigger": "change to an approved site plan",
    "page_or_section": "Page 6, line 26",
-   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus $100 per dwelling unit and per 1,000 sq ft. Deposits $500 legal, $3,000 consultant.",
+   "notes": "The city adopted a fiscal 2027 schedule on September 14, 2026 (R26-213) but the file was not found on its site, so these are the fiscal 2026 amounts. The schedule says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus $100 per dwelling unit and per 1,000 sq ft. Deposits $500 legal, $3,000 consultant.",
    "agency": "City of Miramar",
    "jurisdiction": "Miramar",
    "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
@@ -17037,7 +17117,7 @@
    "rate": null,
    "trigger": "plat application",
    "page_or_section": "Page 6, line 20",
-   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus deposits: $1,000 legal and $3,500 consultant.",
+   "notes": "The city adopted a fiscal 2027 schedule on September 14, 2026 (R26-213) but the file was not found on its site, so these are the fiscal 2026 amounts. The schedule says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus deposits: $1,000 legal and $3,500 consultant.",
    "agency": "City of Miramar",
    "jurisdiction": "Miramar",
    "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
@@ -17073,7 +17153,7 @@
    "rate": 1545,
    "trigger": "new building goes to the board",
    "page_or_section": "Page 6, line 10",
-   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus deposits: $500 legal and $1,000 consultant.",
+   "notes": "The city adopted a fiscal 2027 schedule on September 14, 2026 (R26-213) but the file was not found on its site, so these are the fiscal 2026 amounts. The schedule says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus deposits: $500 legal and $1,000 consultant.",
    "agency": "City of Miramar",
    "jurisdiction": "Miramar",
    "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
@@ -17101,7 +17181,7 @@
    "rate": 7500,
    "trigger": "rezoning application",
    "page_or_section": "Page 6, line 24",
-   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus deposits: $1,000 legal and $4,000 consultant.",
+   "notes": "The city adopted a fiscal 2027 schedule on September 14, 2026 (R26-213) but the file was not found on its site, so these are the fiscal 2026 amounts. The schedule says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus deposits: $1,000 legal and $4,000 consultant.",
    "agency": "City of Miramar",
    "jurisdiction": "Miramar",
    "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
@@ -17126,7 +17206,7 @@
    "rate": 7000,
    "trigger": "conditional use application",
    "page_or_section": "Page 6, line 13",
-   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus deposits: $1,000 legal and $1,500 consultant.",
+   "notes": "The city adopted a fiscal 2027 schedule on September 14, 2026 (R26-213) but the file was not found on its site, so these are the fiscal 2026 amounts. The schedule says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus deposits: $1,000 legal and $1,500 consultant.",
    "agency": "City of Miramar",
    "jurisdiction": "Miramar",
    "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
@@ -17151,7 +17231,7 @@
    "rate": null,
    "trigger": "site plan or plat; by site acres",
    "page_or_section": "Page 12, V.A",
-   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Over 10 acres is printed as $1,500 \"plus a per acre charge of $100\": read as $100 for every acre.",
+   "notes": "The city adopted a fiscal 2027 schedule on September 14, 2026 (R26-213) but the file was not found on its site, so these are the fiscal 2026 amounts. The schedule says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. The city's October 2024 engineering sheet spells it out: $100 for every acre over 10.",
    "agency": "City of Miramar",
    "jurisdiction": "Miramar",
    "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
@@ -17175,7 +17255,7 @@
      "base": 1500,
      "rate": 100,
      "per": 1,
-     "over": 0
+     "over": 10
     }
    ],
    "when": [
@@ -17195,7 +17275,7 @@
    "rate": null,
    "trigger": "engineering plans; by the engineer's cost estimate",
    "page_or_section": "Page 12, V.B",
-   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. More than three submittals: $1,000 each.",
+   "notes": "The city adopted a fiscal 2027 schedule on September 14, 2026 (R26-213) but the file was not found on its site, so these are the fiscal 2026 amounts. The schedule says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. More than three submittals: $1,000 each.",
    "agency": "City of Miramar",
    "jurisdiction": "Miramar",
    "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
@@ -17239,7 +17319,7 @@
    "rate": 7,
    "trigger": "site work; 7% of the contractor's bid",
    "page_or_section": "Page 12, V.C",
-   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. ",
+   "notes": "The city adopted a fiscal 2027 schedule on September 14, 2026 (R26-213) but the file was not found on its site, so these are the fiscal 2026 amounts. The schedule says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. ",
    "agency": "City of Miramar",
    "jurisdiction": "Miramar",
    "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
@@ -17355,7 +17435,7 @@
    "rate": 736,
    "trigger": "each new dwelling unit",
    "page_or_section": "Page 50, C.1",
-   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. ",
+   "notes": "The city adopted a fiscal 2027 schedule on September 14, 2026 (R26-213) but the file was not found on its site, so these are the fiscal 2026 amounts. The schedule says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. ",
    "agency": "City of Miramar",
    "jurisdiction": "Miramar",
    "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
@@ -17387,7 +17467,7 @@
    "rate": 0.58,
    "trigger": "new non-residential building sq ft",
    "page_or_section": "Page 50, C.1",
-   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. ",
+   "notes": "The city adopted a fiscal 2027 schedule on September 14, 2026 (R26-213) but the file was not found on its site, so these are the fiscal 2026 amounts. The schedule says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. ",
    "agency": "City of Miramar",
    "jurisdiction": "Miramar",
    "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
@@ -17419,7 +17499,7 @@
    "rate": 574,
    "trigger": "each new dwelling unit",
    "page_or_section": "Page 50, C.1",
-   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. ",
+   "notes": "The city adopted a fiscal 2027 schedule on September 14, 2026 (R26-213) but the file was not found on its site, so these are the fiscal 2026 amounts. The schedule says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. ",
    "agency": "City of Miramar",
    "jurisdiction": "Miramar",
    "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
@@ -17451,7 +17531,7 @@
    "rate": 0.58,
    "trigger": "new non-residential building sq ft",
    "page_or_section": "Page 50, C.1",
-   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. ",
+   "notes": "The city adopted a fiscal 2027 schedule on September 14, 2026 (R26-213) but the file was not found on its site, so these are the fiscal 2026 amounts. The schedule says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. ",
    "agency": "City of Miramar",
    "jurisdiction": "Miramar",
    "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
@@ -17483,7 +17563,7 @@
    "rate": null,
    "trigger": "each new dwelling unit, by bedrooms",
    "page_or_section": "Page 50, C.2",
-   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Different bedroom counts pay different rates: this line prices one size at a time. Over 6 bedrooms add $401 each.",
+   "notes": "The city adopted a fiscal 2027 schedule on September 14, 2026 (R26-213) but the file was not found on its site, so these are the fiscal 2026 amounts. The schedule says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Different bedroom counts pay different rates: this line prices one size at a time. Over 6 bedrooms add $401 each.",
    "agency": "City of Miramar",
    "jurisdiction": "Miramar",
    "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
@@ -17540,7 +17620,7 @@
    "rate": null,
    "trigger": "each new dwelling unit without an approved park agreement, by bedrooms",
    "page_or_section": "Page 50, C.3",
-   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Over 6 bedrooms add $636 each.",
+   "notes": "The city adopted a fiscal 2027 schedule on September 14, 2026 (R26-213) but the file was not found on its site, so these are the fiscal 2026 amounts. The schedule says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Over 6 bedrooms add $636 each.",
    "agency": "City of Miramar",
    "jurisdiction": "Miramar",
    "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
@@ -17632,7 +17712,7 @@
    "rate": 1.75,
    "trigger": "new building; 1.75% of construction cost",
    "page_or_section": "Page 4, I.A.1",
-   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus an application fee per trade: $75 residential, $150 commercial.",
+   "notes": "The city adopted a fiscal 2027 schedule on September 14, 2026 (R26-213) but the file was not found on its site, so these are the fiscal 2026 amounts. The schedule says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus an application fee per trade: $75 residential, $150 commercial.",
    "agency": "City of Miramar",
    "jurisdiction": "Miramar",
    "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
@@ -17661,7 +17741,7 @@
    "rate": 0.75,
    "trigger": "new building; 0.75% of construction cost",
    "page_or_section": "Page 4, I.B.1",
-   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Covers the first review plus two more.",
+   "notes": "The city adopted a fiscal 2027 schedule on September 14, 2026 (R26-213) but the file was not found on its site, so these are the fiscal 2026 amounts. The schedule says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Covers the first review plus two more.",
    "agency": "City of Miramar",
    "jurisdiction": "Miramar",
    "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
