@@ -1840,7 +1840,14 @@
    "name": "Fire hydrant assembly",
    "code": null,
    "unit": "EA",
-   "prices": null
+   "prices": null,
+   "ref": {
+    "price": 8000,
+    "what": "with 6 inch gate valve, tee and 10 ft of pipe",
+    "where": "Palm Beach County Water Utilities, work order 18 (2026), project 26-009",
+    "url": "http://www.pbcgov.com/pubInf/Agenda/20260421/3K5.pdf",
+    "page": 17
+   }
   },
   {
    "id": "O-water-service-and-meter",
@@ -1848,7 +1855,14 @@
    "name": "Water service and meter",
    "code": null,
    "unit": "EA",
-   "prices": null
+   "prices": null,
+   "ref": {
+    "price": 2000,
+    "what": "short 5/8 inch service, up to 20 ft; it does not say the meter itself is included",
+    "where": "Palm Beach County Water Utilities, work order 18 (2026), project 26-009",
+    "url": "http://www.pbcgov.com/pubInf/Agenda/20260421/3K5.pdf",
+    "page": 17
+   }
   },
   {
    "id": "O-backflow-preventer",
@@ -1893,7 +1907,14 @@
    "name": "Sanitary manhole",
    "code": null,
    "unit": "EA",
-   "prices": null
+   "prices": null,
+   "ref": {
+    "price": 12000,
+    "what": "new 4 ft precast, shallow (under 8 ft)",
+    "where": "Palm Beach County Water Utilities, Okeeheelee Park sewer change order (2026)",
+    "url": "http://www.pbcgov.com/pubInf/Agenda/20260602/3K2.pdf",
+    "page": 29
+   }
   },
   {
    "id": "O-sewer-lateral",
@@ -1901,7 +1922,14 @@
    "name": "Sewer lateral",
    "code": null,
    "unit": "EA",
-   "prices": null
+   "prices": null,
+   "ref": {
+    "price": 3000,
+    "what": "6 inch PVC, up to 5 ft deep, replacement",
+    "where": "Palm Beach County Water Utilities, work order 18 (2026), project 26-009",
+    "url": "http://www.pbcgov.com/pubInf/Agenda/20260421/3K5.pdf",
+    "page": 17
+   }
   },
   {
    "id": "O-lift-station",
@@ -1917,7 +1945,14 @@
    "name": "Force main",
    "code": null,
    "unit": "LF",
-   "prices": null
+   "prices": null,
+   "ref": {
+    "price": 62,
+    "what": "8 inch PVC",
+    "where": "Palm Beach County Water Utilities, work order 18 (2026), project 26-009",
+    "url": "http://www.pbcgov.com/pubInf/Agenda/20260421/3K5.pdf",
+    "page": 17
+   }
   },
   {
    "id": "F0711-11121",

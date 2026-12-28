@@ -188,9 +188,9 @@ const E = window.SiteFees;
 let RULES = [], picks = {};
 // Known gaps per county (schedules not in our data yet), from the Stage 1 data pass 2026-12-05.
 const GAPS = {
-  broward: 'Not in our data yet: Broward school impact fees, Broward County WWS capacity fees, building department permit fees, Pompano Beach capacity fees, Coral Springs, Davie, Plantation, Miramar.',
+  broward: 'Not in our data yet: Broward school impact fees, Broward County WWS capacity fees, Coral Springs, Davie, Plantation, Sunrise. Building department permit fees are in for Fort Lauderdale and Miramar only.',
   'miami-dade': 'Not in our data yet: City of Miami and Doral city fees. WASD charges need gallons per day: enter it under More numbers (DERM: 1 ERU = 350 gpd; the County Code 24-43.1(5) use table is not loaded yet).',
-  'palm-beach': 'Not in our data yet: Jupiter water fees; West Palm Beach and Delray Beach are partial. PBCWUD service-area map is not public: pick the provider yourself.',
+  'palm-beach': 'Not in our data yet: Jupiter water fees, West Palm Beach planning and water fees; Delray Beach is partial. PBCWUD service-area map is not public: pick the provider yourself.',
 };
 const MORE = ['disturbed_acres', 'new_impervious_sqft', 'site_work_cost', 'utility_cost', 'construction_cost', 'daily_trips', 'wetland_acres', 'boat_slips', 'gpd', 'ercs', 'linear_ft', 'row_civil_cost', 'row_utility_cost'];
 $('more').innerHTML = MORE.map(k => `<label class="f">${esc(E.INPUTS[k])}<input id="${k}" type="number" min="0" step="any" placeholder="I don't know yet"></label>`).join('');
@@ -230,7 +230,7 @@ function lineHtml(l) {
   if ((r.method === 'tiered' || r.method === 'per_unit_lookup') && (r.tiers || []).length) {
     ctl += `<select data-tier="${esc(r.id)}"><option value="">${r.method === 'tiered' ? 'Row: from your numbers' : 'Pick the row'}</option>${r.tiers.map((t, i) => `<option value="${i}"${String(pk.tier) === String(i) ? ' selected' : ''}>${esc(E.rowLabel(t))}</option>`).join('')}</select>`;
     const ti = pk.tier != null && pk.tier !== '' ? r.tiers[+pk.tier] : pr.tier != null ? r.tiers[pr.tier] : null;
-    if (ti && E.rowColumns(ti).length > 1) ctl += `<select data-col="${esc(r.id)}">${E.rowColumns(ti).map(c => `<option${(pk.col || E.defaultColumn(ti)) === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>`;
+    if (ti && E.rowColumns(ti).length > 1) ctl += `<select data-col="${esc(r.id)}">${r.pick_col ? `<option value="">${esc(r.pick_col)}</option>` : ''}${E.rowColumns(ti).map(c => `<option${(pk.col || (r.pick_col ? '' : E.defaultColumn(ti))) === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>`;
   }
   if (pr.qtyKey && !['flat', 'tiered', 'sum_with_min', 'percent_of_fee', 'table_lookup'].includes(r.method))
     ctl += `<input data-qty="${esc(r.id)}" type="number" step="any" placeholder="${esc(E.INPUTS[pr.qtyKey] || 'qty')}" value="${esc(pk.qty ?? '')}" title="${esc(E.INPUTS[pr.qtyKey] || '')} for this fee only">`;

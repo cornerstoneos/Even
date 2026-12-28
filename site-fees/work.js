@@ -20,7 +20,7 @@ const AREA_NAME = { '12': 'Broward and Palm Beach', '13': 'Miami-Dade' };
 function sourceText(r) {
   const area = UNIT.areas[$('county').value], p = r.item.prices && r.item.prices[area], n = x => x.contracts + (x.contracts === 1 ? ' contract' : ' contracts');
   if (r.from === 'yours') return 'Your price' + (p ? '. FDOT ' + (p.area ? 'local ' + usd(p.area.price) + ', ' : '') + 'statewide ' + usd(p.state.price) : '');
-  if (!p) return 'No FDOT price for this. Type yours.';
+  if (!p) return r.item.ref ? 'No FDOT price for this. Type yours, or use the one contract below.' : 'No FDOT price for this. Type yours.';
   if (r.from === 'pick') return 'Local and statewide are far apart. Pick one or type yours.';
   return r.from === 'area' ? `FDOT, ${AREA_NAME[area]}, ${n(p.area)}` : `FDOT statewide, ${n(p.state)}${p.area ? '. Local: ' + usd(p.area.price) + ', ' + n(p.area) : ''}`;
 }
@@ -36,7 +36,8 @@ function costRow(r) {
   const l = r.line, k = l.key, area = UNIT.areas[$('county').value], p = r.item.prices && r.item.prices[area];
   const name = l.custom ? `<input data-c="${k}" data-f="name" value="${esc(l.name)}" placeholder="Item name" aria-label="Item name">` : `<div class="nm">${esc(r.item.name)}</div>`;
   const sel = p && p.use === 'pick' ? `<select data-c="${k}" data-f="use" aria-label="Which price"><option value="">Pick a price</option><option value="area"${l.use === 'area' ? ' selected' : ''}>Local ${usd(p.area.price)} (${p.area.contracts} contracts)</option><option value="state"${l.use === 'state' ? ' selected' : ''}>Statewide ${usd(p.state.price)} (${p.state.contracts} contracts)</option></select>` : '';
-  return `<div class="cl"><div>${name}<div class="src" data-cs="${k}"></div>${sel}</div>
+  const rf = r.item.ref, ref = rf ? `<div class="src"><button class="b" type="button" data-ref="${k}">Use ${usd(rf.price)}</button> One contract: ${esc(rf.what)}. <a href="${esc(rf.url)}" target="_blank" rel="noopener">${esc(rf.where)}</a>, PDF page ${esc(rf.page)}</div>` : '';
+  return `<div class="cl"><div>${name}<div class="src" data-cs="${k}"></div>${sel}${ref}</div>
     <label>Quantity<span class="u"><input data-c="${k}" data-f="qty" value="${esc(l.qty)}" inputmode="text" autocomplete="off">${l.custom ? `<input data-c="${k}" data-f="unit" value="${esc(l.unit)}" placeholder="unit" aria-label="Unit" style="width:64px">` : `<i>${esc(UNITS[r.item.unit] || r.item.unit)}</i>`}</span></label>
     <label>Unit price<input data-c="${k}" data-f="price" data-cp="${k}" value="${esc(l.price)}" inputmode="decimal" autocomplete="off"></label>
     <div class="amt" data-ca="${k}"></div><button class="b x" type="button" data-cx="${k}" aria-label="Remove ${esc(r.item.name)}">&times;</button></div>`;
@@ -73,6 +74,7 @@ document.addEventListener('input', e => {
   if (d.c) { const l = costLines.find(x => x.key === d.c); if (l) { l[d.f] = e.target.value; updateCost(); } }
   else if (/^c_/.test(e.target.id)) { costSet[e.target.id.slice(2)] = e.target.value; updateCost(); }
 });
+document.addEventListener('click', e => { const b = e.target.closest('[data-ref]'); if (!b) return; const l = costLines.find(x => x.key === b.dataset.ref); if (l) { l.price = String(UNIT.items.find(i => i.id === l.id).ref.price); drawCost(); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-cx]'); if (b) { costLines = costLines.filter(l => l.key !== b.dataset.cx); drawCost(); } });
 new MutationObserver(() => { if (UNIT && drawCost.county !== $('county').value) { drawCost.county = $('county').value; drawCost(); } }).observe($('city'), { childList: true });
 

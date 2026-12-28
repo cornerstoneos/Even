@@ -1,6 +1,6 @@
 {
  "_about": "Agency fee rules for Even OS site fee stacks (Broward, Miami-Dade, Palm Beach). Every number read from its source document; status \"verify\" = reading question open. Built by even-data/engineering/stage1/bundle_site_fees.py. Planning estimates for PE review, not sealed or signed.",
- "built": "2026-12-27",
+ "built": "2026-12-28",
  "rules": [
   {
    "id": "SFWMD-ERP-IND",
@@ -16562,6 +16562,2320 @@
     "county": "broward",
     "kind": "city",
     "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTLB-PERMIT",
+   "fee_name": "Building permit",
+   "method": "percent",
+   "rate": 1.75,
+   "trigger": "new building; 1.75% of construction cost",
+   "page_or_section": "Master permit",
+   "notes": "Minimum $131. Trade permits are charged the same way on their own cost: enter each cost once.",
+   "agency": "City of Fort Lauderdale Building Services",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/Government/Departments/Development-Services/DSD-Fee-Schedules",
+   "doc_title": "Building Permit Fees, Rev 9 (BPF, revised 8/28/2026)",
+   "effective_date": "2026-08-28",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": 131,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding",
+    "construction_cost"
+   ],
+   "input": "construction_cost",
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTLB-PREMIUM",
+   "fee_name": "Engineering, landscaping and zoning premium fee",
+   "method": "percent",
+   "rate": 0.12,
+   "trigger": "only if you ask for premium plan review",
+   "page_or_section": "Premium fee",
+   "notes": "$93 or 0.12% of construction cost.",
+   "agency": "City of Fort Lauderdale Building Services",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/Government/Departments/Development-Services/DSD-Fee-Schedules",
+   "doc_title": "Building Permit Fees, Rev 9 (BPF, revised 8/28/2026)",
+   "effective_date": "2026-08-28",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": 93,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "input": "construction_cost",
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTLB-BORA",
+   "fee_name": "Broward Board of Rules and Appeals surcharge",
+   "method": "base_plus_per_1000",
+   "rate": 0.52,
+   "trigger": "every building permit; $0.52 per $1,000 of construction cost",
+   "page_or_section": "Surcharges",
+   "notes": "",
+   "agency": "City of Fort Lauderdale Building Services",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/Government/Departments/Development-Services/DSD-Fee-Schedules",
+   "doc_title": "Building Permit Fees, Rev 9 (BPF, revised 8/28/2026)",
+   "effective_date": "2026-08-28",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": 2,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding",
+    "construction_cost"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTLB-DBPR",
+   "fee_name": "State DBPR surcharge",
+   "method": "percent_of_fee",
+   "rate": 1,
+   "trigger": "every building permit; 1% of the permit fee",
+   "page_or_section": "Surcharges",
+   "notes": "",
+   "agency": "City of Fort Lauderdale Building Services",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/Government/Departments/Development-Services/DSD-Fee-Schedules",
+   "doc_title": "Building Permit Fees, Rev 9 (BPF, revised 8/28/2026)",
+   "effective_date": "2026-08-28",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": 2,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding",
+    "construction_cost"
+   ],
+   "of": [
+    "FTLB-PERMIT"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTLB-BCAI",
+   "fee_name": "State building code administrators surcharge",
+   "method": "percent_of_fee",
+   "rate": 1.5,
+   "trigger": "every building permit; 1.5% of the permit fee",
+   "page_or_section": "Surcharges",
+   "notes": "",
+   "agency": "City of Fort Lauderdale Building Services",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/Government/Departments/Development-Services/DSD-Fee-Schedules",
+   "doc_title": "Building Permit Fees, Rev 9 (BPF, revised 8/28/2026)",
+   "effective_date": "2026-08-28",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": 2,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding",
+    "construction_cost"
+   ],
+   "of": [
+    "FTLB-PERMIT"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTLB-LIEN",
+   "fee_name": "Construction lien law surcharge",
+   "method": "flat",
+   "rate": 5,
+   "trigger": "every building permit",
+   "page_or_section": "Surcharges",
+   "notes": "",
+   "agency": "City of Fort Lauderdale Building Services",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/Government/Departments/Development-Services/DSD-Fee-Schedules",
+   "doc_title": "Building Permit Fees, Rev 9 (BPF, revised 8/28/2026)",
+   "effective_date": "2026-08-28",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding",
+    "construction_cost"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "FTLB-CO",
+   "fee_name": "Certificate of occupancy",
+   "method": "flat",
+   "rate": 405,
+   "trigger": "new building, at the end",
+   "page_or_section": "Certificates",
+   "notes": "A temporary or partial certificate is another $405 each.",
+   "agency": "City of Fort Lauderdale Building Services",
+   "jurisdiction": "Fort Lauderdale",
+   "source_url": "https://www.fortlauderdale.gov/Government/Departments/Development-Services/DSD-Fee-Schedules",
+   "doc_title": "Building Permit Fees, Rev 9 (BPF, revised 8/28/2026)",
+   "effective_date": "2026-08-28",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding",
+    "construction_cost"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Fort Lauderdale"
+   }
+  },
+  {
+   "id": "POM-WATER-CRF",
+   "fee_name": "Water capital recovery fee, by meter size",
+   "method": "per_unit_lookup",
+   "rate": null,
+   "trigger": "new city water connection; enter how many meters",
+   "page_or_section": "Fee table",
+   "notes": "The form is dated October 2012 and is still the one the city posts. The city code (Sec. 50.13) shows the same $985 base. Confirm with the city before relying on it. Fire sprinkler meters pay no fee.",
+   "agency": "City of Pompano Beach (water and sewer)",
+   "jurisdiction": "Pompano Beach",
+   "source_url": "https://cdn.pompanobeachfl.gov/city/pages/building_inspections/applications-forms/applications/Utility-Connection-and-Capital-Recovery.pdf",
+   "doc_title": "Utility Connection and Capital Recovery Fee Application (City Code Sec. 50.13 and 51.11)",
+   "effective_date": "2012-10-22",
+   "status": "verify",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "3/4\"",
+     "fee": 985
+    },
+    {
+     "label": "1\"",
+     "fee": 1675
+    },
+    {
+     "label": "1 1/2\"",
+     "fee": 3252
+    },
+    {
+     "label": "2\"",
+     "fee": 5224
+    },
+    {
+     "label": "3\"",
+     "fee": 9857
+    },
+    {
+     "label": "4\"",
+     "fee": 16461
+    },
+    {
+     "label": "6\"",
+     "fee": 32823
+    },
+    {
+     "label": "8\"",
+     "fee": 52537
+    },
+    {
+     "label": "10\"",
+     "fee": 75603
+    }
+   ],
+   "when": [
+    "newBuilding",
+    "connects"
+   ],
+   "input": "count",
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Pompano Beach"
+   }
+  },
+  {
+   "id": "POM-SEWER-CRF",
+   "fee_name": "Sewer capital recovery fee, by meter size",
+   "method": "per_unit_lookup",
+   "rate": null,
+   "trigger": "new city sewer connection; enter how many meters",
+   "page_or_section": "Fee table",
+   "notes": "The form is dated October 2012 and is still the one the city posts. The city code (Sec. 50.13) shows the same $985 base. Confirm with the city before relying on it. Fire sprinkler meters pay no fee.",
+   "agency": "City of Pompano Beach (water and sewer)",
+   "jurisdiction": "Pompano Beach",
+   "source_url": "https://cdn.pompanobeachfl.gov/city/pages/building_inspections/applications-forms/applications/Utility-Connection-and-Capital-Recovery.pdf",
+   "doc_title": "Utility Connection and Capital Recovery Fee Application (City Code Sec. 50.13 and 51.11)",
+   "effective_date": "2012-10-22",
+   "status": "verify",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "3/4\"",
+     "fee": 545
+    },
+    {
+     "label": "1\"",
+     "fee": 928
+    },
+    {
+     "label": "1 1/2\"",
+     "fee": 1801
+    },
+    {
+     "label": "2\"",
+     "fee": 2893
+    },
+    {
+     "label": "3\"",
+     "fee": 5458
+    },
+    {
+     "label": "4\"",
+     "fee": 9116
+    },
+    {
+     "label": "6\"",
+     "fee": 18177
+    },
+    {
+     "label": "8\"",
+     "fee": 29095
+    },
+    {
+     "label": "10\"",
+     "fee": 41869
+    }
+   ],
+   "when": [
+    "newBuilding",
+    "connects"
+   ],
+   "input": "count",
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Pompano Beach"
+   }
+  },
+  {
+   "id": "MIR-SP-RES",
+   "fee_name": "Site plan, residential",
+   "method": "base_plus_per_unit",
+   "rate": 100,
+   "trigger": "site plan application",
+   "page_or_section": "Page 6, line 25a",
+   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus deposits: $1,000 legal and $8,000 consultant. Fourth submittal $2,575.",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": 3090,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "sitePlan"
+   ],
+   "types": [
+    "residential"
+   ],
+   "input": "units",
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-SP-NON",
+   "fee_name": "Site plan, non-residential",
+   "method": "base_plus_per_1000_sqft",
+   "rate": 100,
+   "trigger": "site plan application",
+   "page_or_section": "Page 6, line 25b",
+   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus deposits: $1,000 legal and $8,000 consultant. Fourth submittal $3,090.",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": 5150,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "sitePlan"
+   ],
+   "types": [
+    "nonresidential"
+   ],
+   "input": "bldg_sqft",
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-SP-MIX",
+   "fee_name": "Site plan, mixed use",
+   "method": "sum_with_min",
+   "rate": null,
+   "trigger": "site plan application",
+   "page_or_section": "Page 6, line 25c",
+   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. ",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "component": "base",
+     "input": "1",
+     "rate": 5150
+    },
+    {
+     "component": "units",
+     "input": "units",
+     "rate": 100
+    },
+    {
+     "component": "per 1,000 sq ft",
+     "input": "ceil(bldg_sqft/1000)",
+     "rate": 100
+    }
+   ],
+   "when": [
+    "sitePlan"
+   ],
+   "types": [
+    "mixed"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-SPA",
+   "fee_name": "Site plan amendment, base fee",
+   "method": "flat",
+   "rate": 2060,
+   "trigger": "change to an approved site plan",
+   "page_or_section": "Page 6, line 26",
+   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus $100 per dwelling unit and per 1,000 sq ft. Deposits $500 legal, $3,000 consultant.",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-PLAT",
+   "fee_name": "Plat",
+   "method": "tiered",
+   "rate": null,
+   "trigger": "plat application",
+   "page_or_section": "Page 6, line 20",
+   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus deposits: $1,000 legal and $3,500 consultant.",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "Residential",
+     "fee": 5150
+    },
+    {
+     "label": "Non-residential",
+     "fee": 7500
+    }
+   ],
+   "when": [
+    "plat"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-CAB",
+   "fee_name": "Community Appearance Board, new construction",
+   "method": "flat",
+   "rate": 1545,
+   "trigger": "new building goes to the board",
+   "page_or_section": "Page 6, line 10",
+   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus deposits: $500 legal and $1,000 consultant.",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "sitePlan",
+    "newBuilding"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-REZONE",
+   "fee_name": "Rezoning",
+   "method": "flat",
+   "rate": 7500,
+   "trigger": "rezoning application",
+   "page_or_section": "Page 6, line 24",
+   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus deposits: $1,000 legal and $4,000 consultant.",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-CU",
+   "fee_name": "Conditional use",
+   "method": "flat",
+   "rate": 7000,
+   "trigger": "conditional use application",
+   "page_or_section": "Page 6, line 13",
+   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus deposits: $1,000 legal and $1,500 consultant.",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-ENG-SCHEM",
+   "fee_name": "Schematic engineering review",
+   "method": "stepped",
+   "rate": null,
+   "trigger": "site plan or plat; by site acres",
+   "page_or_section": "Page 12, V.A",
+   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Over 10 acres is printed as $1,500 \"plus a per acre charge of $100\": read as $100 for every acre.",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "upto": 2,
+     "base": 600
+    },
+    {
+     "upto": 10,
+     "base": 1500
+    },
+    {
+     "upto": null,
+     "base": 1500,
+     "rate": 100,
+     "per": 1,
+     "over": 0
+    }
+   ],
+   "when": [
+    "sitePlan"
+   ],
+   "input": "site_acres",
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-ENG-FINAL",
+   "fee_name": "Final engineering plan review",
+   "method": "stepped",
+   "rate": null,
+   "trigger": "engineering plans; by the engineer's cost estimate",
+   "page_or_section": "Page 12, V.B",
+   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. More than three submittals: $1,000 each.",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "upto": 100000,
+     "base": 400
+    },
+    {
+     "upto": 300000,
+     "base": 1200
+    },
+    {
+     "upto": null,
+     "base": 1200,
+     "rate": 2,
+     "per": 1000,
+     "over": 300000
+    }
+   ],
+   "when": [
+    "sitePlan"
+   ],
+   "input": "site_work_cost",
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-ENG-PERMIT",
+   "fee_name": "Site work construction permit",
+   "method": "percent",
+   "rate": 7,
+   "trigger": "site work; 7% of the contractor's bid",
+   "page_or_section": "Page 12, V.C",
+   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. ",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "sitePlan"
+   ],
+   "input": "site_work_cost",
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-ENG-SUR",
+   "fee_name": "Engineering surcharge, 8%",
+   "method": "percent_of_fee",
+   "rate": 8,
+   "trigger": "on every engineering review and permit fee",
+   "page_or_section": "Page 12, V.A to V.C",
+   "notes": "",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "sitePlan"
+   ],
+   "of": [
+    "MIR-ENG-SCHEM",
+    "MIR-ENG-FINAL",
+    "MIR-ENG-PERMIT"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-WATER",
+   "fee_name": "Water impact fee",
+   "method": "per_erc",
+   "rate": 4394,
+   "trigger": "new connection to city water; per ERC",
+   "page_or_section": "Page 13, V.H",
+   "notes": "The sheet prints the amount with no unit; the next line speaks of ERCs, so it is read as per ERC. Adjusted every October 1 (City Code 21-197): today's amount can be higher.",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding",
+    "connects"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-SEWER",
+   "fee_name": "Wastewater impact fee",
+   "method": "per_erc",
+   "rate": 4414,
+   "trigger": "new connection to city sewer; per ERC",
+   "page_or_section": "Page 13, V.H",
+   "notes": "Same reading as the water fee: per ERC, adjusted every October 1.",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding",
+    "connects"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-POLICE-RES",
+   "fee_name": "Police impact fee, homes",
+   "method": "per_unit",
+   "rate": 736,
+   "trigger": "each new dwelling unit",
+   "page_or_section": "Page 50, C.1",
+   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. ",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding"
+   ],
+   "types": [
+    "residential",
+    "mixed"
+   ],
+   "input": "units",
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-POLICE-NON",
+   "fee_name": "Police impact fee, non-residential",
+   "method": "per_sqft",
+   "rate": 0.58,
+   "trigger": "new non-residential building sq ft",
+   "page_or_section": "Page 50, C.1",
+   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. ",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding"
+   ],
+   "types": [
+    "nonresidential",
+    "mixed"
+   ],
+   "input": "bldg_sqft",
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-FIRE-RES",
+   "fee_name": "Fire protection impact fee, homes",
+   "method": "per_unit",
+   "rate": 574,
+   "trigger": "each new dwelling unit",
+   "page_or_section": "Page 50, C.1",
+   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. ",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding"
+   ],
+   "types": [
+    "residential",
+    "mixed"
+   ],
+   "input": "units",
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-FIRE-NON",
+   "fee_name": "Fire protection impact fee, non-residential",
+   "method": "per_sqft",
+   "rate": 0.58,
+   "trigger": "new non-residential building sq ft",
+   "page_or_section": "Page 50, C.1",
+   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. ",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding"
+   ],
+   "types": [
+    "nonresidential",
+    "mixed"
+   ],
+   "input": "bldg_sqft",
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-REC",
+   "fee_name": "Recreation impact fee, homes",
+   "method": "per_unit_lookup",
+   "rate": null,
+   "trigger": "each new dwelling unit, by bedrooms",
+   "page_or_section": "Page 50, C.2",
+   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Different bedroom counts pay different rates: this line prices one size at a time. Over 6 bedrooms add $401 each.",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "1 bedroom",
+     "fee": 475
+    },
+    {
+     "label": "2 bedrooms",
+     "fee": 876
+    },
+    {
+     "label": "3 bedrooms",
+     "fee": 1277
+    },
+    {
+     "label": "4 bedrooms",
+     "fee": 1678
+    },
+    {
+     "label": "5 bedrooms",
+     "fee": 2079
+    },
+    {
+     "label": "6 bedrooms",
+     "fee": 2480
+    }
+   ],
+   "when": [
+    "newBuilding"
+   ],
+   "types": [
+    "residential",
+    "mixed"
+   ],
+   "input": "units",
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-PARKLAND",
+   "fee_name": "Community parks land dedication, homes",
+   "method": "per_unit_lookup",
+   "rate": null,
+   "trigger": "each new dwelling unit without an approved park agreement, by bedrooms",
+   "page_or_section": "Page 50, C.3",
+   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Over 6 bedrooms add $636 each.",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "1 bedroom",
+     "fee": 753
+    },
+    {
+     "label": "2 bedrooms",
+     "fee": 1389
+    },
+    {
+     "label": "3 bedrooms",
+     "fee": 2025
+    },
+    {
+     "label": "4 bedrooms",
+     "fee": 2661
+    },
+    {
+     "label": "5 bedrooms",
+     "fee": 3298
+    },
+    {
+     "label": "6 bedrooms",
+     "fee": 3934
+    }
+   ],
+   "when": [
+    "newBuilding"
+   ],
+   "types": [
+    "residential",
+    "mixed"
+   ],
+   "input": "units",
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-IMPACT-ADMIN",
+   "fee_name": "Impact fee administration, 3%",
+   "method": "percent_of_fee",
+   "rate": 3,
+   "trigger": "on every city impact fee",
+   "page_or_section": "Page 50, C",
+   "notes": "Not applied here to the water and wastewater fees, which sit in the engineering section.",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding"
+   ],
+   "of": [
+    "MIR-POLICE-RES",
+    "MIR-POLICE-NON",
+    "MIR-FIRE-RES",
+    "MIR-FIRE-NON",
+    "MIR-REC",
+    "MIR-PARKLAND"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-BLDG",
+   "fee_name": "Building permit",
+   "method": "percent",
+   "rate": 1.75,
+   "trigger": "new building; 1.75% of construction cost",
+   "page_or_section": "Page 4, I.A.1",
+   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Plus an application fee per trade: $75 residential, $150 commercial.",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding",
+    "construction_cost"
+   ],
+   "input": "construction_cost",
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-PLANEXAM",
+   "fee_name": "Building plan examination",
+   "method": "percent",
+   "rate": 0.75,
+   "trigger": "new building; 0.75% of construction cost",
+   "page_or_section": "Page 4, I.B.1",
+   "notes": "Fiscal 2026 is the newest schedule the city posts. It says fees rise each October 1 by up to 3% (Section XVI), so today's amount can be up to 3% higher. Covers the first review plus two more.",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding",
+    "construction_cost"
+   ],
+   "input": "construction_cost",
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-BLDG-SUR",
+   "fee_name": "Building administrative surcharge, 8%",
+   "method": "percent_of_fee",
+   "rate": 8,
+   "trigger": "on every building fee",
+   "page_or_section": "Page 5, I.C.2 and note 1",
+   "notes": "",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding",
+    "construction_cost"
+   ],
+   "of": [
+    "MIR-BLDG",
+    "MIR-PLANEXAM"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MIR-BORA",
+   "fee_name": "Broward Board of Rules and Appeals surcharge",
+   "method": "base_plus_per_1000",
+   "rate": 0.52,
+   "trigger": "every building permit; $0.52 per $1,000 of construction cost",
+   "page_or_section": "Page 5, I.C.6",
+   "notes": "",
+   "agency": "City of Miramar",
+   "jurisdiction": "Miramar",
+   "source_url": "https://www.miramarfl.gov/files/assets/public/v/7/buildingplanningzoning/documents/application-and-forms/fy2026-schedule-of-user-fees-final.pdf",
+   "doc_title": "Schedule of User Fees FY 2026 (Resolution R25-212)",
+   "effective_date": "2025-09-17",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": 2,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding",
+    "construction_cost"
+   ],
+   "scope": {
+    "county": "broward",
+    "kind": "city",
+    "name": "Miramar"
+   }
+  },
+  {
+   "id": "MB-HEARING",
+   "fee_name": "Public hearing application",
+   "method": "flat",
+   "rate": 3486,
+   "trigger": "project goes to a land use board",
+   "page_or_section": "Page 49, Sec. 2.2.3.5",
+   "notes": "Posting, mail notice ($6.80 per address), advertising and recording are extra.",
+   "agency": "City of Miami Beach",
+   "jurisdiction": "Miami Beach",
+   "source_url": "https://www.miamibeachfl.gov/wp-content/uploads/2026/12/FY-2027-Fee-Schedule.pdf",
+   "doc_title": "FY 2027 Fee Schedule",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "sitePlan"
+   ],
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Miami Beach"
+   }
+  },
+  {
+   "id": "MB-DRB",
+   "fee_name": "Design Review Board",
+   "method": "per_sqft",
+   "rate": 0.47,
+   "trigger": "project goes to the Design Review Board; per gross sq ft",
+   "page_or_section": "Page 50, Sec. 2.5.3",
+   "notes": "Capped at $40,000. In a historic district the Certificate of Appropriateness replaces it at the same rate: use one, not both.",
+   "agency": "City of Miami Beach",
+   "jurisdiction": "Miami Beach",
+   "source_url": "https://www.miamibeachfl.gov/wp-content/uploads/2026/12/FY-2027-Fee-Schedule.pdf",
+   "doc_title": "FY 2027 Fee Schedule",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": 40000,
+   "tiers": null,
+   "when": [
+    "sitePlan"
+   ],
+   "input": "bldg_sqft",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Miami Beach"
+   }
+  },
+  {
+   "id": "MB-COA",
+   "fee_name": "Certificate of Appropriateness",
+   "method": "per_sqft",
+   "rate": 0.47,
+   "trigger": "project in a historic district; per gross sq ft",
+   "page_or_section": "Page 50, Sec. 2.13.7",
+   "notes": "Capped at $40,000.",
+   "agency": "City of Miami Beach",
+   "jurisdiction": "Miami Beach",
+   "source_url": "https://www.miamibeachfl.gov/wp-content/uploads/2026/12/FY-2027-Fee-Schedule.pdf",
+   "doc_title": "FY 2027 Fee Schedule",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": 40000,
+   "tiers": null,
+   "when": [],
+   "input": "bldg_sqft",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Miami Beach"
+   }
+  },
+  {
+   "id": "MB-DRYRUN",
+   "fee_name": "Preliminary zoning review (dry run)",
+   "method": "stepped",
+   "rate": null,
+   "trigger": "early zoning check before the application",
+   "page_or_section": "Page 50",
+   "notes": "The sq ft part is printed as \"up to a maximum of $40,000\".",
+   "agency": "City of Miami Beach",
+   "jurisdiction": "Miami Beach",
+   "source_url": "https://www.miamibeachfl.gov/wp-content/uploads/2026/12/FY-2027-Fee-Schedule.pdf",
+   "doc_title": "FY 2027 Fee Schedule",
+   "effective_date": "2026-10-01",
+   "status": "verify",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "upto": 5000,
+     "base": 3486
+    },
+    {
+     "upto": null,
+     "base": 3486,
+     "rate": 0.47,
+     "per": 1,
+     "over": 5000
+    }
+   ],
+   "when": [],
+   "input": "bldg_sqft",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Miami Beach"
+   }
+  },
+  {
+   "id": "MB-VARIANCE",
+   "fee_name": "Variance, each",
+   "method": "per_unit",
+   "rate": 1048,
+   "trigger": "each variance requested",
+   "page_or_section": "Page 50",
+   "notes": "",
+   "agency": "City of Miami Beach",
+   "jurisdiction": "Miami Beach",
+   "source_url": "https://www.miamibeachfl.gov/wp-content/uploads/2026/12/FY-2027-Fee-Schedule.pdf",
+   "doc_title": "FY 2027 Fee Schedule",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "input": "count",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Miami Beach"
+   }
+  },
+  {
+   "id": "MB-PREAPP",
+   "fee_name": "Preliminary evaluation for public hearing",
+   "method": "flat",
+   "rate": 700,
+   "trigger": "before the hearing application",
+   "page_or_section": "Page 49, Sec. 2.2.3.5",
+   "notes": "",
+   "agency": "City of Miami Beach",
+   "jurisdiction": "Miami Beach",
+   "source_url": "https://www.miamibeachfl.gov/wp-content/uploads/2026/12/FY-2027-Fee-Schedule.pdf",
+   "doc_title": "FY 2027 Fee Schedule",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "sitePlan"
+   ],
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Miami Beach"
+   }
+  },
+  {
+   "id": "MB-MOB-HOME",
+   "fee_name": "Mobility fee, homes",
+   "method": "per_unit_lookup",
+   "rate": null,
+   "trigger": "each new dwelling unit",
+   "page_or_section": "Page 51, Sec. 3.3.4",
+   "notes": "",
+   "agency": "City of Miami Beach",
+   "jurisdiction": "Miami Beach",
+   "source_url": "https://www.miamibeachfl.gov/wp-content/uploads/2026/12/FY-2027-Fee-Schedule.pdf",
+   "doc_title": "FY 2027 Fee Schedule",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "Apartment",
+     "fee": 2049.02
+    },
+    {
+     "label": "Co-living or micro apartment",
+     "fee": 1025.19
+    },
+    {
+     "label": "Single family under 3,500 sq ft",
+     "fee": 2498.04
+    },
+    {
+     "label": "Single family 3,500 to 7,000 sq ft",
+     "fee": 3328.45
+    },
+    {
+     "label": "Single family over 7,000 sq ft",
+     "fee": 4160.22
+    },
+    {
+     "label": "Workforce or low and moderate income",
+     "fee": 0
+    }
+   ],
+   "when": [
+    "newBuilding"
+   ],
+   "types": [
+    "residential",
+    "mixed"
+   ],
+   "input": "units",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Miami Beach"
+   }
+  },
+  {
+   "id": "MB-MOB-SF",
+   "fee_name": "Mobility fee, by building sq ft",
+   "method": "per_unit_lookup",
+   "rate": null,
+   "trigger": "new non-residential building sq ft",
+   "page_or_section": "Pages 51-52, Sec. 3.3.4",
+   "notes": "Drive-thru lanes, fuel positions, hotel rooms and restaurant seats are priced on the next line.",
+   "agency": "City of Miami Beach",
+   "jurisdiction": "Miami Beach",
+   "source_url": "https://www.miamibeachfl.gov/wp-content/uploads/2026/12/FY-2027-Fee-Schedule.pdf",
+   "doc_title": "FY 2027 Fee Schedule",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "Office, research, bank",
+     "fee": 4.54
+    },
+    {
+     "label": "Medical, dental, hospital",
+     "fee": 10.31
+    },
+    {
+     "label": "Retail, personal and business services",
+     "fee": 13.69
+    },
+    {
+     "label": "Pharmacy",
+     "fee": 20.85
+    },
+    {
+     "label": "Supermarket",
+     "fee": 22.16
+    },
+    {
+     "label": "Takeout restaurant, no seating",
+     "fee": 15.01
+    },
+    {
+     "label": "Bar or night club",
+     "fee": 35.35
+    },
+    {
+     "label": "Convenience retail",
+     "fee": 26.36
+    },
+    {
+     "label": "Vehicle or boat sales and service",
+     "fee": 8.49
+    },
+    {
+     "label": "Warehouse, manufacturing",
+     "fee": 2.1
+    },
+    {
+     "label": "Mini-warehouse, outdoor storage",
+     "fee": 0.65
+    },
+    {
+     "label": "Distribution, delivery hub",
+     "fee": 2.92
+    },
+    {
+     "label": "Private school",
+     "fee": 2.85
+    },
+    {
+     "label": "Place of worship",
+     "fee": 2.43
+    },
+    {
+     "label": "Day care",
+     "fee": 5.26
+    },
+    {
+     "label": "Community center, museum",
+     "fee": 2.54
+    },
+    {
+     "label": "Indoor recreation, gym",
+     "fee": 6.17
+    }
+   ],
+   "when": [
+    "newBuilding"
+   ],
+   "types": [
+    "nonresidential",
+    "mixed"
+   ],
+   "input": "bldg_sqft",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Miami Beach"
+   }
+  },
+  {
+   "id": "MB-MOB-OTHER",
+   "fee_name": "Mobility fee, by room, seat, lane or position",
+   "method": "per_unit_lookup",
+   "rate": null,
+   "trigger": "hotel rooms, restaurant seats, drive-thrus, fuel positions; enter how many",
+   "page_or_section": "Pages 51-52, Sec. 3.3.4",
+   "notes": "",
+   "agency": "City of Miami Beach",
+   "jurisdiction": "Miami Beach",
+   "source_url": "https://www.miamibeachfl.gov/wp-content/uploads/2026/12/FY-2027-Fee-Schedule.pdf",
+   "doc_title": "FY 2027 Fee Schedule",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "Hotel room",
+     "fee": 2327.62
+    },
+    {
+     "label": "Restaurant seat",
+     "fee": 1186.14
+    },
+    {
+     "label": "Restaurant drive-thru",
+     "fee": 12320.99
+    },
+    {
+     "label": "Fuel position",
+     "fee": 8673.4
+    },
+    {
+     "label": "Bank or ATM drive-thru lane",
+     "fee": 16459.55
+    },
+    {
+     "label": "Assisted living or nursing bed",
+     "fee": 1000.85
+    },
+    {
+     "label": "Marina berth",
+     "fee": 416.57
+    },
+    {
+     "label": "Movie screen",
+     "fee": 30867.36
+    },
+    {
+     "label": "Golf hole",
+     "fee": 5248.95
+    },
+    {
+     "label": "Outdoor recreation, per acre",
+     "fee": 2473.68
+    }
+   ],
+   "when": [],
+   "input": "count",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Miami Beach"
+   }
+  },
+  {
+   "id": "MB-MOB-ADMIN",
+   "fee_name": "Mobility fee administration",
+   "method": "flat",
+   "rate": 544,
+   "trigger": "with any mobility fee",
+   "page_or_section": "Page 51, Sec. 3.3.4",
+   "notes": "",
+   "agency": "City of Miami Beach",
+   "jurisdiction": "Miami Beach",
+   "source_url": "https://www.miamibeachfl.gov/wp-content/uploads/2026/12/FY-2027-Fee-Schedule.pdf",
+   "doc_title": "FY 2027 Fee Schedule",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding"
+   ],
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Miami Beach"
+   }
+  },
+  {
+   "id": "MB-WATER",
+   "fee_name": "Water impact fee, by meter size",
+   "method": "per_unit_lookup",
+   "rate": null,
+   "trigger": "new city water connection; enter how many meters",
+   "page_or_section": "Page 47, Sec. 110-167(a)",
+   "notes": "",
+   "agency": "City of Miami Beach",
+   "jurisdiction": "Miami Beach",
+   "source_url": "https://www.miamibeachfl.gov/wp-content/uploads/2026/12/FY-2027-Fee-Schedule.pdf",
+   "doc_title": "FY 2027 Fee Schedule",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "5/8\"",
+     "fee": 1673
+    },
+    {
+     "label": "1\"",
+     "fee": 4181
+    },
+    {
+     "label": "1 1/2\"",
+     "fee": 8362
+    },
+    {
+     "label": "2\"",
+     "fee": 13380
+    },
+    {
+     "label": "3\"",
+     "fee": 26759
+    },
+    {
+     "label": "4\"",
+     "fee": 41810
+    },
+    {
+     "label": "6\"",
+     "fee": 83619
+    },
+    {
+     "label": "8\"",
+     "fee": 133791
+    },
+    {
+     "label": "10\"",
+     "fee": 192324
+    },
+    {
+     "label": "12\"",
+     "fee": 359562
+    }
+   ],
+   "when": [
+    "newBuilding",
+    "connects"
+   ],
+   "input": "count",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Miami Beach"
+   }
+  },
+  {
+   "id": "MB-SEWER",
+   "fee_name": "Sewer impact fee, by meter size",
+   "method": "per_unit_lookup",
+   "rate": null,
+   "trigger": "new city sewer connection; enter how many meters",
+   "page_or_section": "Page 48, Sec. 110-169(a)",
+   "notes": "",
+   "agency": "City of Miami Beach",
+   "jurisdiction": "Miami Beach",
+   "source_url": "https://www.miamibeachfl.gov/wp-content/uploads/2026/12/FY-2027-Fee-Schedule.pdf",
+   "doc_title": "FY 2027 Fee Schedule",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "5/8\"",
+     "fee": 2083
+    },
+    {
+     "label": "1\"",
+     "fee": 5207
+    },
+    {
+     "label": "1 1/2\"",
+     "fee": 10414
+    },
+    {
+     "label": "2\"",
+     "fee": 16663
+    },
+    {
+     "label": "3\"",
+     "fee": 33325
+    },
+    {
+     "label": "4\"",
+     "fee": 52070
+    },
+    {
+     "label": "6\"",
+     "fee": 104139
+    },
+    {
+     "label": "8\"",
+     "fee": 166623
+    },
+    {
+     "label": "10\"",
+     "fee": 239520
+    },
+    {
+     "label": "12\"",
+     "fee": 447798
+    }
+   ],
+   "when": [
+    "newBuilding",
+    "connects"
+   ],
+   "input": "count",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Miami Beach"
+   }
+  },
+  {
+   "id": "MB-TAP",
+   "fee_name": "Water tap, by size",
+   "method": "per_unit_lookup",
+   "rate": null,
+   "trigger": "the city taps the main; enter how many",
+   "page_or_section": "Page 47, Sec. 110-166(g)",
+   "notes": "",
+   "agency": "City of Miami Beach",
+   "jurisdiction": "Miami Beach",
+   "source_url": "https://www.miamibeachfl.gov/wp-content/uploads/2026/12/FY-2027-Fee-Schedule.pdf",
+   "doc_title": "FY 2027 Fee Schedule",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "3/4\"",
+     "fee": 6501
+    },
+    {
+     "label": "1\"",
+     "fee": 6586
+    },
+    {
+     "label": "1 1/2\"",
+     "fee": 7114
+    },
+    {
+     "label": "2\"",
+     "fee": 7129
+    },
+    {
+     "label": "3\"",
+     "fee": 7840
+    },
+    {
+     "label": "4\"",
+     "fee": 8622
+    },
+    {
+     "label": "6\"",
+     "fee": 9485
+    }
+   ],
+   "when": [],
+   "input": "count",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Miami Beach"
+   }
+  },
+  {
+   "id": "MB-SEWERLETTER",
+   "fee_name": "Sewer capacity certification letter",
+   "method": "flat",
+   "rate": 221,
+   "trigger": "capacity request before service",
+   "page_or_section": "Page 20, Sec. 98-92(c)(20)",
+   "notes": "",
+   "agency": "City of Miami Beach",
+   "jurisdiction": "Miami Beach",
+   "source_url": "https://www.miamibeachfl.gov/wp-content/uploads/2026/12/FY-2027-Fee-Schedule.pdf",
+   "doc_title": "FY 2027 Fee Schedule",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "newBuilding",
+    "connects"
+   ],
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Miami Beach"
+   }
+  },
+  {
+   "id": "MB-DEWATER",
+   "fee_name": "Dewatering permit",
+   "method": "flat",
+   "rate": 511,
+   "trigger": "dewatering",
+   "page_or_section": "Page 20, Sec. 98-92(c)(16)",
+   "notes": "",
+   "agency": "City of Miami Beach",
+   "jurisdiction": "Miami Beach",
+   "source_url": "https://www.miamibeachfl.gov/wp-content/uploads/2026/12/FY-2027-Fee-Schedule.pdf",
+   "doc_title": "FY 2027 Fee Schedule",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Miami Beach"
+   }
+  },
+  {
+   "id": "MB-DRIVEWAY",
+   "fee_name": "Driveway construction permit, each",
+   "method": "per_unit",
+   "rate": 184,
+   "trigger": "each new driveway in the right-of-way",
+   "page_or_section": "Page 19, Sec. 98-92(c)(8)",
+   "notes": "",
+   "agency": "City of Miami Beach",
+   "jurisdiction": "Miami Beach",
+   "source_url": "https://www.miamibeachfl.gov/wp-content/uploads/2026/12/FY-2027-Fee-Schedule.pdf",
+   "doc_title": "FY 2027 Fee Schedule",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "input": "count",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Miami Beach"
+   }
+  },
+  {
+   "id": "MB-UTILCONN",
+   "fee_name": "Right-of-way permit, underground service connection, each",
+   "method": "per_unit",
+   "rate": 421,
+   "trigger": "each water, sewer, electric, gas or telecom connection in the right-of-way",
+   "page_or_section": "Page 19, Sec. 98-92(c)(11)",
+   "notes": "",
+   "agency": "City of Miami Beach",
+   "jurisdiction": "Miami Beach",
+   "source_url": "https://www.miamibeachfl.gov/wp-content/uploads/2026/12/FY-2027-Fee-Schedule.pdf",
+   "doc_title": "FY 2027 Fee Schedule",
+   "effective_date": "2026-10-01",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [],
+   "input": "count",
+   "scope": {
+    "county": "miami-dade",
+    "kind": "city",
+    "name": "Miami Beach"
+   }
+  },
+  {
+   "id": "WPB-MOB-HOME",
+   "fee_name": "Mobility fee, homes, per sq ft",
+   "method": "per_unit_lookup",
+   "rate": null,
+   "trigger": "new residential building sq ft",
+   "page_or_section": "Page VI",
+   "notes": "Pick the zone from the city's Mobility Fee Map A. The city says county impact fees still apply on top; which county road part this replaces was not checked.",
+   "agency": "City of West Palm Beach (mobility fee)",
+   "jurisdiction": "City of West Palm Beach",
+   "source_url": "https://www.wpb.org/files/assets/city/v/1/development-services/documents/planningzoning/new-folder/mobility-fee-schedule.pdf",
+   "doc_title": "Mobility Fee Schedule (Ordinance 5182-26)",
+   "effective_date": "2026-12-04",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "Apartment, condo, duplex",
+     "downtown": 3.79,
+     "north": 4.24,
+     "south": 4.41,
+     "west": 5.13
+    },
+    {
+     "label": "Single family, townhouse",
+     "downtown": 4.66,
+     "north": 5.21,
+     "south": 5.43,
+     "west": 6.31
+    },
+    {
+     "label": "Affordable housing",
+     "downtown": 2.89,
+     "north": 3.23,
+     "south": 3.37,
+     "west": 3.91
+    }
+   ],
+   "when": [
+    "newBuilding"
+   ],
+   "types": [
+    "residential",
+    "mixed"
+   ],
+   "input": "bldg_sqft",
+   "pick_col": "Which zone?",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "West Palm Beach"
+   }
+  },
+  {
+   "id": "WPB-MOB-SF",
+   "fee_name": "Mobility fee, by building sq ft",
+   "method": "per_unit_lookup",
+   "rate": null,
+   "trigger": "new non-residential building sq ft",
+   "page_or_section": "Page VI",
+   "notes": "Pick the zone from the city's Mobility Fee Map A. The city says county impact fees still apply on top; which county road part this replaces was not checked. Drive-thrus, fuel, charging and repair bays are added on the next line.",
+   "agency": "City of West Palm Beach (mobility fee)",
+   "jurisdiction": "City of West Palm Beach",
+   "source_url": "https://www.wpb.org/files/assets/city/v/1/development-services/documents/planningzoning/new-folder/mobility-fee-schedule.pdf",
+   "doc_title": "Mobility Fee Schedule (Ordinance 5182-26)",
+   "effective_date": "2026-12-04",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "Office",
+     "downtown": 5.87,
+     "north": 6.56,
+     "south": 6.83,
+     "west": 8.12
+    },
+    {
+     "label": "Medical or dental office",
+     "downtown": 12.77,
+     "north": 14.27,
+     "south": 14.87,
+     "west": 17.98
+    },
+    {
+     "label": "Industrial, warehouse, storage",
+     "downtown": 2.18,
+     "north": 2.43,
+     "south": 2.53,
+     "west": 3.01
+    },
+    {
+     "label": "Mixed-use retail",
+     "downtown": 7.98,
+     "north": 8.92,
+     "south": 9.29,
+     "west": 11.3
+    },
+    {
+     "label": "Multi-unit retail and personal services",
+     "downtown": 10.41,
+     "north": 11.64,
+     "south": 12.13,
+     "west": 13.59
+    },
+    {
+     "label": "Free-standing retail",
+     "downtown": 13.85,
+     "north": 15.48,
+     "south": 16.13,
+     "west": 18.08
+    },
+    {
+     "label": "Bank, grocery, pharmacy, alcohol sales",
+     "downtown": 16.87,
+     "north": 18.85,
+     "south": 19.64,
+     "west": 22.02
+    },
+    {
+     "label": "Convenience store, gas station, car wash",
+     "downtown": 36.71,
+     "north": 41.03,
+     "south": 42.75,
+     "west": 52.66
+    },
+    {
+     "label": "Restaurant or bar",
+     "downtown": 30.45,
+     "north": 34.04,
+     "south": 35.46,
+     "west": 46.86
+    },
+    {
+     "label": "Quick service restaurant",
+     "downtown": 51.33,
+     "north": 57.38,
+     "south": 59.79,
+     "west": 79.0
+    },
+    {
+     "label": "Gym, indoor recreation",
+     "downtown": 13.25,
+     "north": 14.81,
+     "south": 15.43,
+     "west": 16.69
+    },
+    {
+     "label": "Community, museum, worship",
+     "downtown": 3.09,
+     "north": 3.45,
+     "south": 3.59,
+     "west": 4.58
+    },
+    {
+     "label": "Assisted living, nursing",
+     "downtown": 3.54,
+     "north": 3.96,
+     "south": 4.13,
+     "west": 4.8
+    },
+    {
+     "label": "Private school, day care",
+     "downtown": 3.12,
+     "north": 3.48,
+     "south": 3.63,
+     "west": 6.29
+    },
+    {
+     "label": "College, hospital",
+     "downtown": 5.41,
+     "north": 6.05,
+     "south": 6.31,
+     "west": 8.41
+    }
+   ],
+   "when": [
+    "newBuilding"
+   ],
+   "types": [
+    "nonresidential",
+    "mixed"
+   ],
+   "input": "bldg_sqft",
+   "pick_col": "Which zone?",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "West Palm Beach"
+   }
+  },
+  {
+   "id": "WPB-MOB-OTHER",
+   "fee_name": "Mobility fee, by room, lane, bay or position",
+   "method": "per_unit_lookup",
+   "rate": null,
+   "trigger": "hotel rooms, drive-thrus, fuel or charging positions, repair bays; enter how many",
+   "page_or_section": "Page VI",
+   "notes": "Pick the zone from the city's Mobility Fee Map A. The city says county impact fees still apply on top; which county road part this replaces was not checked.",
+   "agency": "City of West Palm Beach (mobility fee)",
+   "jurisdiction": "City of West Palm Beach",
+   "source_url": "https://www.wpb.org/files/assets/city/v/1/development-services/documents/planningzoning/new-folder/mobility-fee-schedule.pdf",
+   "doc_title": "Mobility Fee Schedule (Ordinance 5182-26)",
+   "effective_date": "2026-12-04",
+   "status": "filed",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "label": "Hotel room",
+     "downtown": 4475,
+     "north": 5002,
+     "south": 5212,
+     "west": 6163
+    },
+    {
+     "label": "Fuel position",
+     "downtown": 18263,
+     "north": 20415,
+     "south": 21270,
+     "west": 26203
+    },
+    {
+     "label": "Charging position",
+     "downtown": 16445,
+     "north": 18382,
+     "south": 19152,
+     "west": 23594
+    },
+    {
+     "label": "Repair bay",
+     "downtown": 14785,
+     "north": 16527,
+     "south": 17219,
+     "west": 21213
+    },
+    {
+     "label": "Restaurant drive-thru lane",
+     "downtown": 44589,
+     "north": 49842,
+     "south": 51930,
+     "west": 68615
+    },
+    {
+     "label": "Retail or bank drive-thru lane",
+     "downtown": 27239,
+     "north": 30447,
+     "south": 31723,
+     "west": 35560
+    },
+    {
+     "label": "Marina berth",
+     "downtown": 2061,
+     "north": 2303,
+     "south": 2400,
+     "west": 2882
+    },
+    {
+     "label": "Mobile home space",
+     "downtown": 4481,
+     "north": 5008,
+     "south": 5218,
+     "west": 6068
+    },
+    {
+     "label": "Outdoor recreation, per acre",
+     "downtown": 18436,
+     "north": 20607,
+     "south": 21471,
+     "west": 23227
+    }
+   ],
+   "when": [],
+   "input": "count",
+   "pick_col": "Which zone?",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "West Palm Beach"
+   }
+  },
+  {
+   "id": "WPB-ENG-PPRC",
+   "fee_name": "Plans and Plat Review Committee, engineering reviews",
+   "method": "flat",
+   "rate": 1712,
+   "trigger": "site plan goes to the committee",
+   "page_or_section": "Development plan review",
+   "notes": "This is the city's 2023-2024 sheet, the newest one found on its site 12/28/2026. The city announced new planning and zoning fees for October 1, 2026, so confirm before relying on it. Adds up: engineering and utilities $500, traffic $500, survey $212, stormwater $500.",
+   "agency": "City of West Palm Beach Engineering",
+   "jurisdiction": "City of West Palm Beach",
+   "source_url": "https://wpb.org/files/assets/city/v/2/engineering/documents/copy-of-2023_2024-fee-schedule-engineering.pdf",
+   "doc_title": "Engineering Fee Schedule 2023-2024",
+   "effective_date": "2023-10-01",
+   "status": "verify",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "sitePlan"
+   ],
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "West Palm Beach"
+   }
+  },
+  {
+   "id": "WPB-ENG-SITE",
+   "fee_name": "Site development improvement review",
+   "method": "percent",
+   "rate": 3,
+   "trigger": "site improvements; 3% of the engineer's cost estimate",
+   "page_or_section": "Development plan review",
+   "notes": "This is the city's 2023-2024 sheet, the newest one found on its site 12/28/2026. The city announced new planning and zoning fees for October 1, 2026, so confirm before relying on it. Minimum $1,000.",
+   "agency": "City of West Palm Beach Engineering",
+   "jurisdiction": "City of West Palm Beach",
+   "source_url": "https://wpb.org/files/assets/city/v/2/engineering/documents/copy-of-2023_2024-fee-schedule-engineering.pdf",
+   "doc_title": "Engineering Fee Schedule 2023-2024",
+   "effective_date": "2023-10-01",
+   "status": "verify",
+   "last_verified": "2026-12-28",
+   "min": 1000,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "sitePlan"
+   ],
+   "input": "site_work_cost",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "West Palm Beach"
+   }
+  },
+  {
+   "id": "WPB-ENG-CA",
+   "fee_name": "Construction administration",
+   "method": "percent",
+   "rate": 2.5,
+   "trigger": "work in the right-of-way or turned over to the city; 2.5% of its cost",
+   "page_or_section": "Construction administration",
+   "notes": "This is the city's 2023-2024 sheet, the newest one found on its site 12/28/2026. The city announced new planning and zoning fees for October 1, 2026, so confirm before relying on it. Minimum $750.",
+   "agency": "City of West Palm Beach Engineering",
+   "jurisdiction": "City of West Palm Beach",
+   "source_url": "https://wpb.org/files/assets/city/v/2/engineering/documents/copy-of-2023_2024-fee-schedule-engineering.pdf",
+   "doc_title": "Engineering Fee Schedule 2023-2024",
+   "effective_date": "2023-10-01",
+   "status": "verify",
+   "last_verified": "2026-12-28",
+   "min": 750,
+   "max": null,
+   "tiers": null,
+   "when": [
+    "row_civil_cost"
+   ],
+   "input": "row_civil_cost",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "West Palm Beach"
+   }
+  },
+  {
+   "id": "WPB-ENG-PLAT",
+   "fee_name": "Development final plat",
+   "method": "stepped",
+   "rate": null,
+   "trigger": "plat; base plus a per-unit processing fee",
+   "page_or_section": "Development and improvement",
+   "notes": "This is the city's 2023-2024 sheet, the newest one found on its site 12/28/2026. The city announced new planning and zoning fees for October 1, 2026, so confirm before relying on it. $1,236 plus $12.35 a unit for the first 100 and $7.20 for each one after: whether the lower rate covers all the units is not spelled out.",
+   "agency": "City of West Palm Beach Engineering",
+   "jurisdiction": "City of West Palm Beach",
+   "source_url": "https://wpb.org/files/assets/city/v/2/engineering/documents/copy-of-2023_2024-fee-schedule-engineering.pdf",
+   "doc_title": "Engineering Fee Schedule 2023-2024",
+   "effective_date": "2023-10-01",
+   "status": "verify",
+   "last_verified": "2026-12-28",
+   "min": null,
+   "max": null,
+   "tiers": [
+    {
+     "upto": 100,
+     "base": 1236,
+     "rate": 12.35,
+     "per": 1,
+     "over": 0
+    },
+    {
+     "upto": null,
+     "base": 2471,
+     "rate": 7.2,
+     "per": 1,
+     "over": 100
+    }
+   ],
+   "when": [
+    "plat"
+   ],
+   "input": "units",
+   "scope": {
+    "county": "palm-beach",
+    "kind": "city",
+    "name": "West Palm Beach"
    }
   }
  ]

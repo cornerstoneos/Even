@@ -39,6 +39,32 @@ check('Coral Gables parks impact, 1,401-2,500 sq ft unit x 10 units = $57,740', 
 check('North Miami 2" turbine water impact, 1 meter = $84,565', amt('NM-WATER-IMPACT', {}, { tier: 5, qty: 1 }) === 84565);
 check('new cities appear in the city picker', ['Hialeah', 'Coral Gables', 'North Miami'].every(c => E.citiesFor(R, 'miami-dade').includes(c)) && ['Palm Beach Gardens', 'Lake Worth Beach', 'Royal Palm Beach'].every(c => E.citiesFor(R, 'palm-beach').includes(c)));
 
+console.log('\n=== Round 4 (read 2026-12-28), worked by hand ===');
+{
+  const run = (county, city, project, picks) => { const s = E.buildStack(R, { site: { county, city, utilities: [] }, project, picks: picks || {} }), f = id => s.lines.find(l => l.rule.id === id);
+    return { on: id => f(id).on, st: id => f(id).price.status, amt: id => f(id).price.amount, sum: re => E.round2(s.lines.filter(l => l.on && re.test(l.rule.id) && l.price.amount != null).reduce((a, l) => a + l.price.amount, 0)) }; };
+  const nb = { newBuilding: true, connects: true, sitePlan: true };
+  let x = run('broward', 'Fort Lauderdale', { ...nb, type: 'mixed', construction_cost: 5000000 });
+  check('Fort Lauderdale permit on $5M: 87,500 + 2,600 + 875 + 1,312.50 + 5 + 405 = $92,697.50', x.sum(/^FTLB-/) === 92697.5, String(x.sum(/^FTLB-/)));
+  x = run('broward', 'Fort Lauderdale', { ...nb, type: 'mixed', construction_cost: 5000 });
+  check('small job: permit minimum $131 and state surcharge minimum $2', x.amt('FTLB-PERMIT') === 131 && x.amt('FTLB-DBPR') === 2);
+  x = run('broward', 'Miramar', { ...nb, type: 'mixed', units: 10, bldg_sqft: 4000 });
+  check('Miramar mixed site plan, 10 units + 4,000 sq ft = 5,150 + 1,000 + 400', x.amt('MIR-SP-MIX') === 6550 && !x.on('MIR-SP-RES') && !x.on('MIR-SP-NON'));
+  x = run('broward', 'Miramar', { ...nb, type: 'residential', units: 40, site_acres: 3, site_work_cost: 500000, ercs: 40 }, { 'MIR-REC': { tier: 1 }, 'MIR-PARKLAND': { tier: 1 } });
+  check('Miramar engineering at 3 ac, $500,000: 1,500 + 1,600 + 35,000, then 8% = 3,048', x.amt('MIR-ENG-SCHEM') === 1500 && x.amt('MIR-ENG-FINAL') === 1600 && x.amt('MIR-ENG-PERMIT') === 35000 && x.amt('MIR-ENG-SUR') === 3048);
+  check('Miramar impact fees, 40 two-bedroom homes: 29,440 + 22,960 + 35,040 + 55,560, then 3% = 4,290', x.sum(/^MIR-(POLICE|FIRE|REC|PARKLAND)/) === 143000 && x.amt('MIR-IMPACT-ADMIN') === 4290 && !x.on('MIR-POLICE-NON'));
+  x = run('broward', 'Miramar', { type: 'nonresidential', sitePlan: true, site_acres: 12, site_work_cost: 100000 });
+  check('Miramar steps: 12 ac = 1,500 + 12 x 100, exactly $100,000 stays at $400', x.amt('MIR-ENG-SCHEM') === 2700 && x.amt('MIR-ENG-FINAL') === 400);
+  x = run('miami-dade', 'Miami Beach', { ...nb, type: 'residential', units: 10, bldg_sqft: 100000 }, { 'MB-MOB-HOME': { tier: 0 }, 'MB-WATER': { tier: 3, qty: 1 } });
+  check('Miami Beach: design review capped at $40,000, 10 apartments mobility $20,490.20, one 2 inch water meter $13,380', x.amt('MB-DRB') === 40000 && x.amt('MB-MOB-HOME') === 20490.2 && x.amt('MB-WATER') === 13380 && !x.on('MB-COA'));
+  const off = c => run('palm-beach', 'West Palm Beach', { ...nb, type: 'nonresidential', bldg_sqft: 10000 }, { 'WPB-MOB-SF': { tier: 0, ...(c ? { col: c } : {}) } });
+  check('West Palm Beach never guesses the zone', off().st('WPB-MOB-SF') === 'pick' && off().amt('WPB-MOB-SF') === null);
+  check('West Palm Beach office, 10,000 sq ft, west zone = $81,200', off('west').amt('WPB-MOB-SF') === 81200);
+  check('West Palm Beach plat, 150 units = 1,236 + 1,235 + 360', run('palm-beach', 'West Palm Beach', { plat: true, units: 150 }).amt('WPB-ENG-PLAT') === 2831);
+  x = run('broward', 'Pompano Beach', { ...nb, type: 'nonresidential' }, { 'POM-WATER-CRF': { tier: 3, qty: 2 } });
+  check('Pompano, two 2 inch water meters = $10,448, tagged to confirm', x.amt('POM-WATER-CRF') === 10448 && R.find(r => r.id === 'POM-WATER-CRF').status === 'verify');
+  check('fees charged on other fees name real rules', R.filter(r => r.of).every(r => r.of.every(id => R.some(y => y.id === id))));
+}
 console.log('\n=== Fort Lauderdale (read 2026-12-27) + real project hand checks ===');
 {
   const ftl = (project, picks) => E.buildStack(R, { site: { county: 'broward', city: 'Fort Lauderdale', utilities: [] }, project, picks: picks || {} });
@@ -87,6 +113,7 @@ console.log('\n=== Construction cost + fee proposal ===');
   check('Broward sidewalk uses the local average ($84.73), Miami-Dade its own ($66.91)', est([{ id: 'F0522-1', qty: '100' }]).total > 0 && est([{ id: 'F0522-1', qty: '100' }]).sub === 8473 && est([{ id: 'F0522-1', qty: '100' }], 'miami-dade').sub === 6691);
   const far = est([{ id: 'F0110-1-1', qty: '2' }], 'miami-dade');
   check('Miami-Dade clearing: local $241,840 and state $52,554 are far apart, so the engineer picks', far.open.length === 1 && far.rows[0].from === 'pick' && est([{ id: 'F0110-1-1', qty: '2', use: 'area' }], 'miami-dade').sub === 483680.48);
+  check('a single contract is only a reference: hydrant stays open until the engineer uses it', U.items.find(i => i.id === 'O-fire-hydrant-assembly').ref.price === 8000 && est([{ id: 'O-fire-hydrant-assembly', qty: '2' }]).rows[0].amount === null && est([{ id: 'O-fire-hydrant-assembly', qty: '2', price: '8000' }]).rows[0].amount === 16000);
   check('no published price = open line, never a number', est([{ id: 'O-lift-station', qty: '1' }]).rows[0].amount === null);
   const job = est([{ id: 'F0522-1', qty: '100' }, { id: 'O-lift-station', qty: '1', price: '350,000' }], 'broward', { stage: 'siteplan', mobilization: '10', bond: '110' });
   // 8,473 + 350,000 = 358,473; mob 35,847.30; contingency 15% of 394,320.30 = 59,148.05 (rounded); total 453,468.35 (59,148.045 rounds up)

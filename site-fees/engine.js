@@ -178,6 +178,12 @@
       }
       return res(clampMinMax(rule, amt, parts), parts.join(' + '));
     }
+    // Flat steps, some with a rate on the part above a line: {upto, base, rate, per, over}.
+    if (m === 'stepped') {
+      if (q == null) return need(key);
+      const t = (rule.tiers || []).find(x => x.upto == null || q <= x.upto), extra = t.rate ? q - (t.over || 0) : 0;
+      return res(t.base + (t.rate ? t.rate * extra / (t.per || 1) : 0), money(t.base) + (t.rate ? ' + ' + money(t.rate) + (t.per > 1 ? ' per ' + fmt(t.per) : '') + ' x ' + fmt(extra) + (t.over ? ' over ' + fmt(t.over) : '') : ''));
+    }
     if (m === 'percent_of_fee') return res(null, fmt(rate) + '% of another fee', { status: 'derived' });
     if (m === 'table_lookup' || ((m === 'tiered' || m === 'per_unit_lookup') && !(rule.tiers || []).length))
       return res(null, 'Rate table in the source document: open it and enter the amount', { status: 'see-source' });
@@ -190,6 +196,7 @@
       const extras = Object.keys(t).filter(k => /^(plus_|per_|each_additional|additive|over$|base$|max_fee|min$|deposit)/.test(k) && typeof t[k] === 'number');
       let amt = null, f = '';
       if (m === 'per_unit_lookup' || (t.fee == null && t.pct == null)) {
+        if (rule.pick_col && !rowColumns(t).includes(c.col)) return res(null, label + ': ' + rule.pick_col, { status: 'pick', tier: idx });
         const col = c.col || defaultColumn(t);
         if (col == null || t[col] == null) return res(null, 'Row "' + label + '" has no amount to use: see source', { status: 'see-source', tier: idx });
         const perQty = m === 'per_unit_lookup' || /^per_/.test(col);
@@ -242,11 +249,12 @@
       return { rule, on, suggested: pk.on == null, price: pr, verify: rule.status === 'verify' };
     });
     for (const l of lines) {
-      const o = OF[l.rule.id]; if (!o || l.price.status !== 'derived') continue;
+      const o = OF[l.rule.id] || (l.rule.of && { re: new RegExp('^(' + l.rule.of.join('|') + ')$'), onlyIncluded: true }); if (!o || l.price.status !== 'derived') continue;
       let src = lines.filter(x => o.re.test(x.rule.id) && x.price.amount != null && (!o.onlyIncluded || x.on));
       if (!o.onlyIncluded && !src.length) { const r = rules.find(x => o.re.test(x.id)); if (r) { const pr = priceRule(r, p, picks[r.id]); if (pr.amount != null) src = [{ rule: r, price: pr }]; } }
       const baseAmt = src.reduce((a, x) => a + x.price.amount, 0);
-      l.price = src.length ? { amount: round2(l.rule.rate / 100 * baseAmt), formula: fmt(l.rule.rate) + '% of ' + money(baseAmt) + ' (' + src.map(x => x.rule.id).join(', ') + ')', status: 'calc' }
+      const parts = [fmt(l.rule.rate) + '% of ' + money(baseAmt) + ' (' + src.map(x => l.rule.of ? x.rule.fee_name : x.rule.id).join(', ') + ')'];
+      l.price = src.length ? { amount: round2(clampMinMax(l.rule, l.rule.rate / 100 * baseAmt, parts)), formula: parts.join(', '), status: 'calc' }
         : { amount: null, formula: fmt(l.rule.rate) + '% of fees not priced yet', status: 'needs-input' };
     }
     const inc = lines.filter(l => l.on);
