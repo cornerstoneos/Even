@@ -49,6 +49,10 @@ for(const frag of [
   'MARGIN PROTECTORS',
   '"projectName":"string"',
   'punch list and touch-up labor',
+  'Count every hour once',
+  'never on top',
+  'gets no supervision, coordination or site-verification line',
+  'Plumbing, person-hours',
 ]) check(`RULES still carries: "${frag.slice(0,44)}…"`, src.includes(frag));
 check('RULES no longer hands the model business numbers (overhead/profit/cushion)', !/\$\{ctx\.(oh|profit|cushion)\}/.test(src));
 for(const frag of ['SCOPE:${scope}','ANSWERS:${ansText}','EXTRACTED:','Trade:${ctx.trade}'])
