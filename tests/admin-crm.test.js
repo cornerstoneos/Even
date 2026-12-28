@@ -105,8 +105,26 @@ check('Home: market map has all 46 markets, 3 South Florida', (()=>{const t=root
 check('Home: role read from crm_members, unknown = rep', /from\('crm_members'\)\.select\('role'\)/.test(adm)&&/\|\| 'rep'/.test(adm));
 // Call card (founder 12/16): one tap = one save, plus a typed note
 check('outcome tap locks the whole row while saving and skips a repeat within 60s', /SAVING\.add\(k\); row\.forEach\(b => b\.disabled = true\)/.test(adm)&&/Date\.now\(\) - last < 60000/.test(adm)&&/finally \{\s*SAVING\.delete\(k\)/.test(adm));
-check('typed note box saves with the outcome (joined with the quick note)', /class="tnote"/.test(adm)&&/note = \[note, typed\]\.filter\(Boolean\)\.join/.test(adm));
+check('typed note box saves with the outcome (joined with the quick note)', /class="tnote/.test(adm)&&/note = \[note, typed\]\.filter\(Boolean\)\.join/.test(adm));
 check('a failed save returns false so it is not marked as saved', /if \(error\) \{ fail\(error\); return false; \}/.test(adm));
 
+console.log('\n=== How far did the call get (2026-12-28) ===');
+{ const o=CRM.callOutcome;
+  check('each step and ending maps to the right result', o(1)==='no answer'&&o(2)==='answered'&&o(4)==='answered'&&o(5)==='yes'&&o(3,'callback')==='call back'&&o(4,'booked')==='appointment'&&o(4,'no')==='not interested'&&o(2,'dnc')==='not interested'&&o(5,'sold')==='sale');
+  check('a note is only asked for on a no, a yes or a promised time', !CRM.noteNeeded(1)&&!CRM.noteNeeded(2)&&!CRM.noteNeeded(2,'dnc')&&CRM.noteNeeded(4,'no')&&CRM.noteNeeded(5)&&CRM.noteNeeded(2,'callback'));
+  const t=(step,n,x={})=>Array.from({length:n},()=>({channel:'call',lead_id:'L1',touch_date:'2026-12-28',step,...x}));
+  const f=CRM.callFunnel([...t(1,78),...t(2,13),...t(3,2),...t(4,6),...t(5,1),...t(5,4,{channel:'ig'}),...t(5,4,{touch_date:'2026-12-20'}),...t(5,3,{lead_id:null})],'2026-12-28','2027-01-03');
+  check('reaching step 4 counts 2 and 3 too: 100 calls, 22 picked up, 9 owners, 7 heard why, 1 will try', f.join()==='100,22,9,7,1', f.join());
+  const w=CRM.weakStep(f); check('names the step that loses the most of them', w.step===4&&w.of===7&&w.lost===6, JSON.stringify(w));
+  check('says nothing on too few pickups', CRM.weakStep([50,19,1,1,0])===null);
+  check('old calls count only what their result proves', CRM.stepOf({outcome:'no answer'})===1&&CRM.stepOf({outcome:'follow up'})===2&&CRM.stepOf({outcome:'appointment'})===5);
+  const B=require('../lib/scoreboard'), now=Date.parse('2026-12-30T15:00:00Z'), e=(event,at,x)=>({event,created_at:at,...x});
+  const wk=B.weeks([e('estimate_run','2026-12-01T15:00:00Z',{device_hash:'old'}),e('estimate_run','2026-12-28T15:00:00Z',{device_hash:'old'}),e('estimate_run','2026-12-28T15:00:00Z',{device_hash:'new'}),e('estimate_run','2026-12-29T15:00:00Z',{device_hash:'new'}),
+    e('estimate_run','2026-12-29T16:00:00Z',{user_id:'u1'}),e('estimate_run','2026-12-29T16:00:00Z',{user_id:'u2'}),e('estimate_run','2026-12-29T16:00:00Z',{user_id:'ours'}),e('limit_hit','2026-12-29T17:00:00Z',{user_id:'u1'}),
+    e('pro_started','2026-12-30T01:00:00Z',{user_id:'u1',plan:'annual'}),e('pro_started','2026-12-28T04:30:00Z',{user_id:'u2',plan:'monthly'}),e('pro_started','2026-12-29T17:00:00Z',{user_id:'ours',plan:'annual'})],{now,internal:new Set(['ours']),counts:{u1:4,u2:1}});
+  check('first jobs: each person once, on their first day; sign-ups already counted as a phone are not counted twice; ours never', wk[0].start==='2026-12-28'&&wk[0].first===2&&wk[0].limit===1&&wk[0].annual===1, JSON.stringify(wk));
+  check('a sale at 11:30 Sunday night in Miami is last week', wk[0].monthly===0&&wk[1].monthly===1);
+  check('Stripe amounts: $300 and $490 a year, $30 and $49 a month, unknown stays unknown', B.planFrom({amount_total:30000})==='annual'&&B.planFrom({amount_total:49000})==='annual'&&B.planFrom({amount_total:3000})==='monthly'&&B.planFrom({amount_total:4900})==='monthly'&&B.planFrom({})===null);
+}
 console.log(`\n──────────────\n${pass} passed, ${fail} failed\n`);
 process.exit(fail?1:0);

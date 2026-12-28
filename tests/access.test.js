@@ -95,6 +95,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   for(let i=1;i<=2;i++){ const r=await run(acct,est('account job '+i)); check(`account estimate ${3+i}: allowed`, r.status===200, JSON.stringify(r)); await sleep(80); }
   const r6=await run(acct,est('account job 3'));
   check('6th: blocked with pro_required (the app shows the Pro modal)', r6.status===402&&r6.code==='pro_required', JSON.stringify(r6));
+  { const h=(db().__events||[]).filter(e=>e.event==='limit_hit'); check('their last free job is marked once, on the account', h.length===1&&!!h[0].user_id, JSON.stringify(h)); }
   const laptop={...client({ip:'192.0.2.50',ua:'Laptop'}),token:'tok-free'};
   check('same account on another device: still blocked', (await run(laptop,est('laptop job'))).status===402);
   check('users.estimate_count was set by the server to 5', db().__users['11111111-1111-1111-1111-111111111111'].estimate_count===5, JSON.stringify(db().__users));

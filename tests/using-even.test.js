@@ -24,10 +24,10 @@ fs.writeFileSync(DB,JSON.stringify({
   __crm_leads:[{id:'L001',business:'Joe Smith Roofing',email:'joe_smith@gmail.com',phone:'(305) 555-0100',app_user_id:null},{id:'L002',business:'JoeXSmith',email:'joexsmith@gmail.com',app_user_id:null},
     {id:'L003',business:'Phone Match AC',email:null,phone:'(954) 775-9060',app_user_id:null},{id:'L004',business:'Twin A',email:'twins@gmail.com',app_user_id:null},{id:'L005',business:'Twin B',email:'twins@gmail.com',app_user_id:null}],
   __crm_touches:[{lead_id:'L003',channel:'call',touch_date:A.ymd(ago(1))},{lead_id:'L003',channel:'ig',touch_date:A.ymd(ago(1))}]}));
-let port=43100+Math.floor(Math.random()*300);
+let port=44100+Math.floor(Math.random()*300);
 (async()=>{
-  const srv=spawn(process.execPath,[path.join(__dirname,'helpers','scope-cache-server.js')],{env:{...process.env,FAKE_DB:DB,FAKE_LOG:LOG,PORT:String(port),USAGE_HASH_SECRET:'x'},stdio:['ignore','pipe','pipe']});
-  await new Promise((r,j)=>{srv.stdout.on('data',d=>/running on port/.test(d)&&r());srv.on('exit',c=>j(new Error('exit '+c)));});srv.removeAllListeners('exit');
+  const srv=spawn(process.execPath,[path.join(__dirname,'helpers','scope-cache-server.js')],{env:{...process.env,FAKE_DB:DB,FAKE_LOG:LOG,PORT:String(port),USAGE_HASH_SECRET:'x',STRIPE_WEBHOOK_SECRET:'whsec_test'},stdio:['ignore','pipe','pipe']});
+  await new Promise((r,j)=>{srv.stdout.on('data',d=>/running on port/.test(d)&&r());srv.on('exit',c=>j(new Error('exit '+c)));});srv.removeAllListeners('exit');srv.stderr.on('data',d=>process.env.DEBUG_SRV&&console.log('SRV',String(d)));
   const get=async tok=>{const r=await fetch(`http://localhost:${port}/api/admin/using-even`,{headers:{origin:'https://even-os.com',...(tok?{authorization:'Bearer '+tok}:{})}});return{s:r.status,b:await r.json().catch(()=>({}))};};
   const db=()=>JSON.parse(fs.readFileSync(DB,'utf8'));
   console.log('\n=== Who can see it ===');
@@ -45,6 +45,16 @@ let port=43100+Math.floor(Math.random()*300);
   check('claimed 3 more: back on free jobs, not at the limit', by('back@gmail.com').atLimit===false&&by('back@gmail.com').claimed===true&&by('back@gmail.com').limit===8);
   check('still on free ones comes after the limit list', by('free@gmail.com').atLimit===false&&P.findIndex(p=>!p.atLimit)>P.findIndex(p=>p.atLimit)&&P[0].plan.due);
   check('the match is saved on the lead', db().__crm_leads.find(l=>l.id==='L001').app_user_id===id(1)&&db().__crm_leads.find(l=>l.id==='L004').app_user_id===null);
+  console.log('\n=== Scoreboard and a sale ===');
+  { const w=async tok=>{const r=await fetch(`http://localhost:${port}/api/admin/scoreboard`,{headers:{origin:'https://even-os.com',authorization:'Bearer '+tok}});return{s:r.status,b:await r.json()};};
+    check('scoreboard is admin only', (await w('tok-free')).s===403);
+    const crypto=require('crypto'), pay=JSON.stringify({type:'checkout.session.completed',data:{object:{client_reference_id:id(1),customer:'c1',amount_total:30000}}}), ts=Math.floor(Date.now()/1000);
+    const sig=crypto.createHmac('sha256','whsec_test').update(`${ts}.${pay}`).digest('hex');
+    const p=await fetch(`http://localhost:${port}/webhook/stripe`,{method:'POST',headers:{'content-type':'application/json','stripe-signature':`t=${ts},v1=${sig}`},body:pay});
+    await new Promise(r=>setTimeout(r,500)); const d=db();
+    check('a $300 sale is saved as annual', p.status===200&&d.__events.some(e=>e.event==='pro_started'&&e.user_id===id(1)&&e.plan==='annual'), JSON.stringify(d.__events.slice(-2)));
+    check('and their lead turns into a Customer', d.__crm_leads.find(l=>l.id==='L001').stage==='Customer');
+    const b=(await w('tok-pro')).b; check('4 weeks come back, newest first', b.weeks?.length===4&&b.weeks[0].start>b.weeks[1].start, JSON.stringify(b)); }
   srv.kill();
   const h=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8'), adm=fs.readFileSync(path.join(__dirname,'..','admin','index.html'),'utf8');
   console.log('\n=== App and admin wiring ===');

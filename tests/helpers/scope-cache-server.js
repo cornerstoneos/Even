@@ -127,7 +127,7 @@ globalThis.fetch = async (url, opts = {}) => {
   }
   if (url.includes('/rest/v1/app_events')) {
     const t = (d.__events = d.__events || []);
-    if (m === 'GET') { const ids = (u.searchParams.get('user_id') || '').replace(/^in\.\(|\)$/g, '').split(','); return json(t.filter(e => e.event === 'estimate_run' && ids.includes(e.user_id))); }
+    if (m === 'GET') { if ((u.searchParams.get('event') || '').startsWith('in.')) return json(+(u.searchParams.get('offset') || 0) ? [] : t); const ids = (u.searchParams.get('user_id') || '').replace(/^in\.\(|\)$/g, '').split(','); return json(t.filter(e => e.event === 'estimate_run' && ids.includes(e.user_id))); }
     t.push(JSON.parse(opts.body)); save(d); return new Response('', { status: 201 });
   }
   // Quote-request link tables (quote-link.test.js). Filters: eq. only, enough for the server's queries.

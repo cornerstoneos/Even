@@ -183,7 +183,36 @@
     return String(text || '').replace(/\[(name|nombre|Name)\]/g, (m) => who || m).replace(/\[city\]/g, m => city || m).replace(/\[trade\]/g, m => trade || m);
   }
 
-  const api = { CHANNELS, CHANNEL_LABEL, OUTCOMES, STAGES, SH_STAGES, COUNTIES, EXPENSE_CATS, NOTE_PRESETS, OBJECTIONS,
+  // ---- how far did the call get? (founder 2026-12-28) ----
+  // One number per call, the furthest point; reaching 4 means 2 and 3 happened too.
+  const STEPS = ['No answer', 'Somebody picked up', 'Got to the person who decides', 'Told them why I called', "They said they'd try it"];
+  const ENDINGS = { callback: 'Call back', booked: 'Booked a time', no: 'Not interested', dnc: "Don't call again", sold: 'They bought' };
+  function callOutcome(step, end) {
+    if (end === 'sold') return 'sale';
+    if (end === 'no' || end === 'dnc') return 'not interested';
+    if (end === 'booked') return 'appointment';
+    if (end === 'callback') return 'call back';
+    return step >= 5 ? 'yes' : step >= 2 ? 'answered' : 'no answer';
+  }
+  // The why is only asked for when it matters: a no, a yes, or a promise to call back.
+  function noteNeeded(step, end) { return step > 1 && (step >= 5 || ['no', 'callback', 'booked'].includes(end)); }
+  // Calls logged before the steps existed: only what their outcome proves.
+  function stepOf(t) { return t.step || (t.outcome === 'no answer' ? 1 : ['yes', 'appointment', 'sale'].includes(t.outcome) ? 5 : 2); }
+  // [calls, picked up, reached the owner, heard why, will try] for touches from a to b.
+  function callFunnel(touches, a, b) {
+    const out = [0, 0, 0, 0, 0];
+    for (const t of touches) if (t.channel === 'call' && t.lead_id && t.touch_date >= a && t.touch_date <= b) for (let i = 0, s = stepOf(t); i < s; i++) out[i]++;
+    return out;
+  }
+  // Where people who pick up are lost most. Quiet until there are enough to mean something.
+  function weakStep(f) {
+    if (f[1] < 20) return null;
+    let worst = null;
+    for (let i = 2; i < 5; i++) { if (!f[i - 1]) break; const kept = f[i] / f[i - 1]; if (!worst || kept < worst.kept) worst = { i, kept }; }
+    return worst && { step: worst.i, lost: f[worst.i - 1] - f[worst.i], of: f[worst.i - 1] };
+  }
+
+  const api = { STEPS, ENDINGS, callOutcome, noteNeeded, stepOf, callFunnel, weakStep, CHANNELS, CHANNEL_LABEL, OUTCOMES, STAGES, SH_STAGES, COUNTIES, EXPENSE_CATS, NOTE_PRESETS, OBJECTIONS,
     etToday, addDays, weekStart, workDaysLeft, rollingTarget, countBy, channelRates, stageAfter, defaultFollowUp,
     followUpsDue, byCity, nextId, csvCell, toCSV, callList, fillScript, isTruck, introLine };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.CRM = api;

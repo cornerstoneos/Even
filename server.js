@@ -316,7 +316,14 @@ app.post('/webhook/stripe', express.raw({ type: 'application/json' }), async (re
       if (userId && userId !== 'guest') {
         await supabaseUpdate('users', { id: userId }, { is_pro: true, stripe_customer_id: customerId });
         console.log(`Pro activated: user=${userId} customer=${customerId}`);
-        usage().event('pro_started', { user: { id: userId } });
+        const plan = require('./lib/scoreboard').planFrom(session);
+        usage().event('pro_started', { user: { id: userId } }, plan ? { plan } : {});
+        // Their lead turns into a Customer on its own. Never for our own test accounts.
+        const who = ((await sbRest('GET', `users?id=eq.${userId}&select=id,email,prefs,is_internal`)).data || [])[0];
+        if (who && !winback.isInternal(who)) {
+          const lead = await leadFor({ ...who, id: userId });
+          if (lead) await sbRest('PATCH', `crm_leads?id=eq.${lead.id}`, { stage: 'Customer' }, 'return=minimal');
+        }
       }
     } else if (event.type === 'customer.subscription.deleted') {
       const sub = event.data.object;
@@ -1742,7 +1749,8 @@ async function leadFor(u) {
   return l[0];
 }
 // Admin Home: who hit the free limit and which call is due, then who is still on free jobs.
-app.get('/api/admin/using-even', async (req, res) => {
+app.get('/api/admin/using-even', (req, res) => guarded(usingEven)(req, res));
+async function usingEven(req, res) {
   const ident = await signedInUser(req, res); if (!ident) return;
   if (!await crmMember(ident)) return res.status(403).json({ error: { code: 'not_admin' } });
   const ur = await sbRest('GET', 'users?is_pro=eq.false&email=not.is.null&select=id,email,estimate_count,bonus_estimates,prefs,created_at,is_internal,is_pro&order=created_at.desc&limit=1000');
@@ -1762,7 +1770,23 @@ app.get('/api/admin/using-even', async (req, res) => {
   }));
   rows.sort((a, b) => (b.atLimit - a.atLimit) || ((b.plan?.due ? 1 : 0) - (a.plan?.due ? 1 : 0)) || (a.lastRun < b.lastRun ? 1 : -1));
   res.json({ people: rows });
-});
+}
+// Admin Home scoreboard, app side: the last 4 weeks (founder 2026-12-28).
+const guarded = fn => (req, res) => fn(req, res).catch(e => { logError('admin', e.message, null); if (!res.headersSent) res.status(500).json({ error: { code: 'unavailable' } }); });
+app.get('/api/admin/scoreboard', guarded(async (req, res) => {
+  const ident = await signedInUser(req, res); if (!ident) return;
+  if (!await crmMember(ident)) return res.status(403).json({ error: { code: 'not_admin' } });
+  const ur = await sbRest('GET', 'users?select=id,email,estimate_count,is_internal&limit=1000');
+  if (!ur.ok) return res.status(502).json({ error: { code: 'db_unavailable' } });
+  const events = [];
+  for (let off = 0; off < 50000; off += 1000) {
+    const r = await sbRest('GET', `app_events?event=in.(estimate_run,limit_hit,pro_started)&select=event,user_id,device_hash,plan,created_at&order=created_at.asc,id.asc&limit=1000&offset=${off}`);
+    if (!r.ok) return res.status(502).json({ error: { code: 'db_unavailable' } });
+    events.push(...(r.data || [])); if ((r.data || []).length < 1000) break;
+  }
+  const users = ur.data || [];
+  res.json({ weeks: require('./lib/scoreboard').weeks(events, { now: Date.now(), internal: new Set(users.filter(winback.isInternal).map(u => u.id)), counts: Object.fromEntries(users.map(u => [u.id, u.estimate_count || 0])) }) });
+}));
 // They tapped "Claim my 3 free": add them now, and tell the founder who to call.
 // The app sends this after the page opens, so an email scanner opening the link claims nothing.
 const giftTold = new Set();
