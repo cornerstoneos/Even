@@ -1839,8 +1839,26 @@ async function refreshUsage(){
   }catch(e){ return null; }
 }
 function trackEvent(event){
-  apiHeaders().then(h=>fetch(`${API_ORIGIN}/api/event`,{method:'POST',headers:h,body:JSON.stringify({event})})).catch(()=>{});
+  apiHeaders().then(h=>fetch(`${API_ORIGIN}/api/event`,{method:'POST',headers:h,body:JSON.stringify({event,from:cameFrom()})})).catch(()=>{});
 }
+// Which channel sent them (founder 2026-12-28): the first one sticks on this browser.
+// even-os.com/fb and the others land here as ?from=fb. No link: Facebook, Instagram,
+// TikTok, YouTube, LinkedIn and Google say so themselves.
+let _from=null;
+function cameFrom(){
+  if(_from!==null) return _from;
+  try{ _from=localStorage.getItem('even_from')||''; }catch(e){ _from=''; }
+  if(!_from){
+    const m=/[?&]from=([a-z]{2,8})\b/.exec(location.search); let host=''; try{ host=new URL(document.referrer).hostname; }catch(e){}
+    const by=[['fb',/(^|\.)(facebook|fb)\.com$/],['ig',/(^|\.)instagram\.com$/],['tt',/(^|\.)tiktok\.com$/],['yt',/(^|\.)youtube\.com$/],['li',/(^|\.)(linkedin\.com|lnkd\.in)$/],['google',/^(www\.)?google\.[a-z.]+$/]].find(x=>x[1].test(host));
+    _from=m?m[1]:by?by[0]:'';
+    try{ if(_from) localStorage.setItem('even_from',_from); }catch(e){}
+  }
+  return _from;
+}
+cameFrom();
+// A job that broke on our side. Running out of free jobs is not a failure.
+function jobFailed(e){ if(!['signup_required','pro_required','limit_reached','daily_cap','rate_limited'].includes(e&&e.code)) trackEvent('job_failed'); }
 // Demand map (founder 2026-11-28): once a day per browser, record the visitor's
 // city and state (from our web host's geo lookup, never the IP) as a 'visit'.
 function trackVisit(){
@@ -1850,7 +1868,7 @@ function trackVisit(){
     try{ if(localStorage.getItem('even_visit_day')===day) return; localStorage.setItem('even_visit_day',day); }catch(e){}
     fetch('/api/geo',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(g=>{
       if(!g||!g.city) return;
-      return apiHeaders().then(h=>fetch(`${API_ORIGIN}/api/event`,{method:'POST',headers:h,body:JSON.stringify({event:'visit',city:g.city,region:g.region,country:g.country,lang:appLang})}));
+      return apiHeaders().then(h=>fetch(`${API_ORIGIN}/api/event`,{method:'POST',headers:h,body:JSON.stringify({event:'visit',city:g.city,region:g.region,country:g.country,lang:appLang,from:cameFrom()})}));
     }).catch(()=>{});
   }catch(e){}
 }
@@ -3426,6 +3444,7 @@ async function startEstimate(){
   window._runBusy++;
   const jobAtStart=window._jobVersion;
   saveDraft();
+  trackEvent('job_start');
 
   const trade=document.getElementById('est-trade').value;
   const location=document.getElementById('est-location').value;
@@ -3473,7 +3492,7 @@ async function startEstimate(){
     document.getElementById('questions-section').style.display='block';
     document.getElementById('gen-btn').disabled=false;
   }catch(e){
-    stopStatus();
+    stopStatus(); jobFailed(e);
     if(e.noRetry&&['signup_required','pro_required','limit_reached','daily_cap','rate_limited','unavailable','ai_down'].includes(e.code)){
       document.getElementById('gen-btn').disabled=false;
       navigate('input');
@@ -4742,7 +4761,7 @@ async function _calculateEstimate(btn,jobAtStart){
     if(window._bgBuildId) markBuildOpened(window._bgBuildId);
     btn.disabled=false;
   }catch(e){
-    hideLoading();
+    hideLoading(); jobFailed(e);
     btn.disabled=false;
     if(e.noRetry&&e.code){ refreshUsage(); showLimitReached(e.code); return; }
     const msg=e.message==='stall_timeout'?
@@ -5350,6 +5369,8 @@ async function sendForApproval(btn){
     const r=await fetch(`${API_ORIGIN}/api/proposals`,{method:'POST',headers:await apiHeaders(),body:JSON.stringify({estimate_id:window._currentEstimateId||null,proposal:{...P,job:proposalJobLine(P),accent:window._accentColor}})});
     const d=await r.json().catch(()=>({})); if(!r.ok||!d.url) throw new Error('http_'+r.status);
     window._apprUrl=d.url;
+    // Him checking his own link is not a customer opening it (a.html reads this).
+    try{ const k='even_my_props', t=(/[a-f0-9]{32}/.exec(d.url)||[])[0]; localStorage.setItem(k,JSON.stringify([t,...JSON.parse(localStorage.getItem(k)||'[]')].slice(0,50))); }catch(e){}
     box.innerHTML=`<div style="overflow-wrap:anywhere;margin-bottom:10px;color:var(--white2)">${escapeHtml(d.url)}</div><button class="bid-btn primary" onclick="shareApproval()">${es?'ENVIAR AL CLIENTE':'SEND TO CLIENT'}</button> <button class="bid-btn" onclick="window.open(window._apprUrl,'_blank','noopener')">${es?'VER':'LOOK AT IT'}</button><div style="margin-top:8px">${es?'Guarda la propuesta como está ahora. Si cambias el precio, envía un enlace nuevo.':'It keeps the proposal as it is now. If you change the price, send a new link.'}</div>`;
   }catch(e){ box.textContent=es?'No se pudo crear el enlace. Intenta de nuevo.':"Couldn't make the link. Try again."; }
   btn.disabled=false;
@@ -7540,6 +7561,7 @@ async function loadQuoteLink(){
 }
 function renderQuoteLinkCard(){
   const es=appLang==='es', p=window._myPage;
+  try{ if(p) localStorage.setItem('even_my_slug',p.slug); }catch(e){}
   const slugEl=document.getElementById('link-slug'); if(!slugEl) return;
   if(document.activeElement!==slugEl) slugEl.value=p?p.slug:(slugEl.value||slugSuggest());
   const picked=new Set(p?p.trades:[document.getElementById('est-trade')?.value||'General Contractor']);
@@ -7631,6 +7653,7 @@ async function syncQuoteLinkBiz(){
 function quoteLinkUrl(){ return window._myPage?`https://even-os.com/q/${window._myPage.slug}`:''; }
 async function copyQuoteLink(){
   const u=quoteLinkUrl(); if(!u) return;
+  trackEvent('link_shared');
   try{ await navigator.clipboard.writeText(u); showToast(appLang==='es'?'Enlace copiado.':'Link copied.'); }
   catch(e){ prompt(appLang==='es'?'Copia tu enlace:':'Copy your link:',u); }
 }
@@ -7638,6 +7661,7 @@ async function copyQuoteLink(){
 // wide border, because colors and tight edges are what make codes fail to scan.
 async function downloadQr(btn){
   const es=appLang==='es', url=quoteLinkUrl(), st=document.getElementById('link-status'); if(!url) return;
+  trackEvent('link_shared');
   btn.disabled=true;
   try{
     await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js');

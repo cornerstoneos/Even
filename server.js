@@ -926,7 +926,9 @@ app.get('/api/usage', async (req, res) => {
   res.json({ signedIn: st.signedIn, isPro: st.isPro, used: st.used, limit: st.limit, remaining: st.remaining, allowed: st.allowed, reason: st.reason,
     limits: { anon: LIMITS.ANON_ESTIMATES, freeAccount: LIMITS.FREE_ACCOUNT_ESTIMATES } });
 });
-const CLIENT_EVENTS = new Set(['signup', 'pdf_download', 'pro_modal_shown', 'visit']);
+const CLIENT_EVENTS = new Set(['signup', 'pdf_download', 'pro_modal_shown', 'visit', 'job_start', 'job_failed', 'link_shared']);
+// Which channel sent them (founder 2026-12-28): one link per channel, never per person.
+const SOURCES = new Set(['call', 'dm', 'fb', 'ig', 'tt', 'yt', 'li', 'email', 'guide', 'webinar', 'quote', 'google']);
 // 'visit' (demand map, founder 2026-11-28): the visitor's city + state as the web
 // host reported it ("Gastonia, NC"; outside the US "City, CC"). Never an IP.
 function visitCity(b) {
@@ -942,11 +944,13 @@ app.post('/api/event', async (req, res) => {
   if (!CLIENT_EVENTS.has(name)) return res.status(400).json({ error: { code: 'unknown_event' } });
   const U = usage(); const ident = await U.identify(req);
   if (!U.rateOk(ident.ipHash, 'event')) return res.status(429).json({ error: { code: 'rate_limited' } });
+  const from = SOURCES.has(req.body.from) ? { source: req.body.from } : {};
+  if (name === 'link_shared' && !ident.user) return res.json({ ok: true });
   if (name === 'visit') {
     const city = visitCity(req.body || {});
     if (!city) return res.status(400).json({ error: { code: 'invalid' } });
-    await U.event('visit', ident, { city, lang: req.body.lang === 'es' ? 'es' : 'en' });
-  } else await U.event(name, ident);
+    await U.event('visit', ident, { city, lang: req.body.lang === 'es' ? 'es' : 'en', ...from });
+  } else await U.event(name, ident, from);
   res.json({ ok: true });
 });
 app.post('/api/data-trade-credit', async (req, res) => {
@@ -1244,6 +1248,8 @@ app.get('/api/q/:slug', async (req, res) => {
   if (!U.rateOk(ident.ipHash, 'page')) return res.status(429).json({ error: { code: 'rate_limited' } });
   const page = await pageBySlug(String(req.params.slug || '').toLowerCase());
   if (!page) return res.status(404).json({ error: { code: 'not_found' } });
+  // A customer opened his quote link. own=1 is the contractor looking at his own page.
+  if (req.query.own !== '1') U.event('page_open', { user: { id: page.user_id } }, { device_hash: ident.fpHash });
   res.json({ slug: page.slug, company: page.company || '', phone: page.phone || '', logo: page.logo_url || '', thanks: page.thanks_msg || '', license: page.license || '', accent: page.accent || '', photos: page.photos || [], trades: (page.trades || []).filter(t => QUOTE_TRADES.includes(t)) });
 });
 
@@ -1486,7 +1492,7 @@ app.get('/api/proposals/:token', async (req, res) => {
   const t = String(req.params.token || '');
   const row = PL_RE.test(t) ? ((await sbRest('GET', `proposal_links?token=eq.${t}&select=*`)).data || [])[0] : null;
   if (!row) return res.status(404).json({ error: { code: 'not_found' } });
-  if (!row.viewed_at) sbRest('PATCH', `proposal_links?token=eq.${t}`, { viewed_at: new Date().toISOString() }, 'return=minimal').catch(() => {});
+  if (!row.viewed_at && req.query.own !== '1') sbRest('PATCH', `proposal_links?token=eq.${t}`, { viewed_at: new Date().toISOString() }, 'return=minimal').catch(() => {});
   res.json({ proposal: row.proposal, state: proposalState(row), approvedName: row.approved_name || '', approvedAt: row.approved_at || null });
 });
 app.post('/api/proposals/:token/approve', async (req, res) => {
@@ -1789,12 +1795,14 @@ app.get('/api/admin/scoreboard', guarded(async (req, res) => {
   if (!ur.ok) return res.status(502).json({ error: { code: 'db_unavailable' } });
   const events = [];
   for (let off = 0; off < 50000; off += 1000) {
-    const r = await sbRest('GET', `app_events?event=in.(estimate_run,limit_hit,pro_started)&select=event,user_id,device_hash,plan,created_at&order=created_at.asc,id.asc&limit=1000&offset=${off}`);
+    const r = await sbRest('GET', `app_events?event=in.(estimate_run,limit_hit,pro_started,visit,job_start,job_failed,link_shared,page_open)&select=event,user_id,device_hash,plan,source,created_at&order=created_at.asc,id.asc&limit=1000&offset=${off}`);
     if (!r.ok) return res.status(502).json({ error: { code: 'db_unavailable' } });
     events.push(...(r.data || [])); if ((r.data || []).length < 1000) break;
   }
-  const users = ur.data || [];
-  res.json({ weeks: require('./lib/scoreboard').weeks(events, { now: Date.now(), internal: new Set(users.filter(winback.isInternal).map(u => u.id)), counts: Object.fromEntries(users.map(u => [u.id, u.estimate_count || 0])) }) });
+  const users = ur.data || [], since = encodeURIComponent(new Date(Date.now() - 60 * 86400000).toISOString());
+  const [pl, qr] = await Promise.all([sbRest('GET', `proposal_links?created_at=gt.${since}&select=user_id,job_id,token,created_at,viewed_at,approved_at&limit=1000`), sbRest('GET', `quote_requests?created_at=gt.${since}&select=user_id,created_at&limit=1000`)]);
+  if (!pl.ok || !qr.ok) return res.status(502).json({ error: { code: 'db_unavailable' } });
+  res.json({ weeks: require('./lib/scoreboard').weeks(events, { proposals: pl.data || [], requests: qr.data || [], now: Date.now(), internal: new Set(users.filter(winback.isInternal).map(u => u.id)), counts: Object.fromEntries(users.map(u => [u.id, u.estimate_count || 0])) }) });
 }));
 // They tapped "Claim my 3 free": add them now, and tell the founder who to call.
 // The app sends this after the page opens, so an email scanner opening the link claims nothing.

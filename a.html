@@ -50,7 +50,8 @@ const ul=a=>{const u=el('ul'); a.forEach(x=>u.appendChild(el('li',x))); return u
 function approved(n,at){ $('f').hidden=true; $('done').hidden=false; $('done-h').textContent=L.ah; $('done-p').textContent=L.ap(n,new Date(at||Date.now()).toLocaleDateString(P.lang==='es'?'es-US':'en-US',{month:'long',day:'numeric',year:'numeric'})); }
 function accent(h){ const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4), l=.2126*c[0]+.7152*c[1]+.0722*c[2]; document.documentElement.style.setProperty('--ac',l>.8?'#17150F':h); document.documentElement.style.setProperty('--on',l>.8||1.05/(l+.05)>=(l+.05)/.0573?'#fff':'#17150F'); }
 async function load(){
-  let d; try{ if(!token) throw 0; const r=await fetch(`${API}/api/proposals/${token}`); if(!r.ok) throw 0; d=await r.json(); }catch(e){ $('msg').textContent=L.miss; return; }
+  let d, own=''; try{ if(JSON.parse(localStorage.getItem('even_my_props')||'[]').includes(token)) own='?own=1'; }catch(e){}
+  try{ if(!token) throw 0; const r=await fetch(`${API}/api/proposals/${token}${own}`); if(!r.ok) throw 0; d=await r.json(); }catch(e){ $('msg').textContent=L.miss; return; }
   P=d.proposal; L=T[P.lang]; document.documentElement.lang=P.lang; document.title=P.company; accent(P.accent);
   $('msg').hidden=true; $('doc').hidden=false; $('co').textContent=P.company; $('co2').textContent=[P.phone,P.license&&L.lic+' '+P.license].filter(Boolean).join(' · ');
   if(P.logo){ $('logo').src=P.logo; $('logo').hidden=false; $('logo').onerror=()=>{$('logo').hidden=true;}; }

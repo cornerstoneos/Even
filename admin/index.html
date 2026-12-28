@@ -520,6 +520,8 @@ function renderHome() {
   paintUsing(); if (!S.using || Date.now() - S.using.t > 300000) loadUsing();
   if (owner) { paintAi(); if (!S.ai || Date.now() - S.ai.t > 300000) checkAi(); }
 }
+const FROM = { fb: 'Facebook', ig: 'Instagram', tt: 'TikTok', yt: 'YouTube', li: 'LinkedIn', dm: 'DMs', call: 'Calls', email: 'Email', webinar: 'Webinar', guide: 'User guide', quote: "A contractor's quote page", google: 'Google', unknown: 'No link, can\'t tell' };
+document.addEventListener('click', async e => { const b = e.target.closest('[data-chan]'); if (!b) return; const u = 'https://even-os.com/' + b.dataset.chan; try { await navigator.clipboard.writeText(u); b.textContent = 'Copied'; setTimeout(() => { b.textContent = u.slice(8); }, 1500); } catch (x) { prompt('Copy this link', u); } });
 // The scoreboard: calls we tapped, then what the app saw (founder 12/28).
 function paintScore() {
   const box = $('score'); if (!box) return;
@@ -528,12 +530,18 @@ function paintScore() {
   const f = CRM.callFunnel(S.touches, a, b), W = (sc.weeks || []).filter(w => all || w.start === a), sum = k => sc.weeks ? W.reduce((x, w) => x + w[k], 0) : null;
   const pct = (n, of) => of ? Math.round(n / of * 100) + '%' : '';
   const row = (t, n, p, c) => `<div class="sr"><span>${t}</span><b style="color:${c || 'var(--white)'}">${n == null ? '-' : n.toLocaleString()}</b><span class="muted">${p || ''}</span></div>`;
+  const tot = {}; W.forEach(w => Object.entries(w.from || {}).forEach(([k, v]) => { const t = tot[k] = tot[k] || { first: 0, paid: 0 }; t.first += v.first; t.paid += v.paid; }));
+  const src = Object.entries(tot).sort((x, y) => (y[1].paid - x[1].paid) || (y[1].first - x[1].first));
   const weak = CRM.weakStep(f), lim = sum('limit'), mo = sum('monthly'), yr = sum('annual');
   box.innerHTML = `<div class="card"><div class="hd"><span class="nm">Scoreboard</span></div>
     <div class="row" style="margin:6px 0 8px">${[[0, 'This week'], [1, 'Last week'], ['all', '4 weeks']].map(([v, t]) => `<button class="b sm${String(wk) === String(v) ? ' sel' : ''}" data-wk="${v}">${t}</button>`).join('')}</div>
     ${row('Calls made', f[0])}${row('Picked up', f[1], pct(f[1], f[0]))}${row('Reached the one who decides', f[2], pct(f[2], f[1]))}${row('Heard why we called', f[3], pct(f[3], f[2]))}${row("Said they'd try it", f[4], pct(f[4], f[3]), 'var(--gold)')}
     <div class="muted" style="margin:10px 0 2px">What the app saw, from every channel</div>
-    ${row('Ran a first job', sum('first'), '', 'var(--gold)')}${row('Used all their free jobs', lim)}${row('Paid monthly', mo, '', '#3ecf8e')}${row('Paid for the year', yr, '', '#3ecf8e')}
+    ${row('Opened Even', sum('opened'))}${row('Started a job', sum('started'))}${sum('failed') ? row('Jobs that failed', sum('failed'), '', 'var(--red)') : ''}${row('Ran a first job', sum('first'), '', 'var(--gold)')}${row('Used all their free jobs', lim)}${row('Paid monthly', mo, '', '#3ecf8e')}${row('Paid for the year', yr, '', '#3ecf8e')}
+    <div class="muted" style="margin:10px 0 2px">With their own customers</div>
+    ${row('Sent to a customer', sum('sent'))}${row('Customer opened it', sum('seen'))}${row('Approved, or asked for a quote', sum('yes'), '', '#3ecf8e')}
+    ${src.length ? `<div class="muted" style="margin:10px 0 2px">Where they came from</div>${src.map(([k, v]) => row(esc(FROM[k] || k), v.first, v.paid ? v.paid + ' paid' : '')).join('')}` : ''}
+    <details style="margin-top:10px"><summary class="muted">Links to post, one per channel</summary>${['fb', 'ig', 'tt', 'yt', 'li', 'dm', 'call', 'email', 'webinar'].map(k => `<div class="row" style="margin-top:6px"><span class="grow">${FROM[k]}</span><button class="b sm" data-chan="${k}">even-os.com/${k}</button></div>`).join('')}</details>
     ${sc.err ? '<div class="muted">App numbers did not load. Refresh to try again.</div>' : ''}${weak ? `<div style="margin-top:10px"><b>Work on this:</b> ${weak.lost} of ${weak.of} ${['', '', "who picked up didn't get you to the one who decides", "who decide never heard why you called", "who heard why didn't say they'd try it"][weak.step]}.</div>` : ''}</div>`;
 }
 async function loadScore() {
@@ -556,7 +564,7 @@ function paintUsing() {
   const act = p => p.lead && p.lead.do_not_contact ? '' : `<div class="row" style="margin-top:8px">${tel(p) ? `<a class="b sm${p.plan && p.plan.due ? ' gold' : ''}" href="tel:${tel(p)}"${p.lead ? ` data-script="${esc(p.lead.id)}"` : ''}>Call ${esc(p.phone)}</a>` : `<a class="b sm" href="mailto:${esc(encodeURIComponent(p.email))}">Email them</a>`}${p.lead ? `<button class="b sm" data-script="${esc(p.lead.id)}">Script and log</button>` : `<button class="b sm" data-uselead="${esc(p.user_id)}">Add to leads</button>`}</div>`;
   const row = p => `<div class="lead"><div class="row"><span class="nm grow">${esc(who(p))}${p.lead ? ` <span class="muted">${esc(p.lead.id)}</span>` : ''}</span>${p.lang === 'es' ? '<span class="pill">ES</span>' : ''}${p.claimed ? '<span class="pill g">Came back</span>' : ''}</div>
     <div>${esc(money(p))}${p.trades.length ? ' · ' + esc(p.trades.join(', ')) : ''}</div><div class="muted">${p.atLimit ? when(p) : `${p.used} of ${p.limit} free used`} · last job ${day(String(p.lastRun).slice(0, 10))}</div>${p.atLimit ? act(p) : ''}</div>`;
-  const did = { visit: 'Opened the app', estimate_run: 'Ran a job', pdf_download: 'Downloaded the PDF', pro_modal_shown: 'Saw the price', limit_hit: 'Used the last free job', signup: 'Signed up', pro_started: 'Paid', plan_upload: 'Uploaded plans' };
+  const did = { job_start: 'Started a job', job_failed: 'A job failed', link_shared: 'Shared the quote link', page_open: 'Someone opened your quote link', visit: 'Opened the app', estimate_run: 'Ran a job', pdf_download: 'Downloaded the PDF', pro_modal_shown: 'Saw the price', limit_hit: 'Used the last free job', signup: 'Signed up', pro_started: 'Paid', plan_upload: 'Uploaded plans' };
   const ourRow = e => `<div class="lead"><div>${esc(did[e.event] || e.event)}${e.trade ? ' · ' + esc(e.trade) : ''}${e.city ? ' · ' + esc(e.city) : ''}</div><div class="muted">${esc(new Date(e.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))} · ${esc(e.email)} · ${e.pro ? 'unlimited' : `${esc(e.used)} of ${esc(e.limit)} free used`}</div></div>`;
   box.innerHTML = `<div class="card"><div class="hd"><span class="nm">Hit the free limit</span><b style="color:${limit.some(p => p.plan.due) ? '#3ecf8e' : 'var(--muted)'}">${limit.length || ''}</b></div>
     ${u.busy ? '<div class="muted">Checking...</div>' : u.err ? '<div class="muted">Could not load this. Refresh to try again.</div>' : limit.length ? limit.map(row).join('') : '<div class="muted">Nobody yet. When a contractor uses all their free jobs, they show up here to call.</div>'}

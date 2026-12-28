@@ -159,7 +159,7 @@ dialog button{position:absolute;border:0;background:rgba(255,255,255,.92);color:
   </div>
 
   <dialog id="pv" onclick="if(event.target.tagName==='IMG')this.close()"><img id="pv-img" alt=""><button id="pv-x" type="button" onclick="$('pv').close()" data-t="close"></button><button id="pv-p" type="button" onclick="showPic(-1)" data-t="prev"></button><button id="pv-n" type="button" onclick="showPic(1)" data-t="next"></button></dialog>
-  <div class="foot"><div id="pv-foot" style="margin-bottom:8px" hidden></div><span data-t="powered"></span> <a href="https://even-os.com" target="_blank" rel="noopener">Even</a></div>
+  <div class="foot"><div id="pv-foot" style="margin-bottom:8px" hidden></div><span data-t="powered"></span> <a href="https://even-os.com/?from=quote" target="_blank" rel="noopener">Even</a></div>
 </div>
 <script>
 // Homeowner side of the quote-request link. Shows the contractor's name, logo
@@ -307,13 +307,14 @@ function renderMine(){
   document.querySelector('.add').hidden=photos.length>=5;
 }
 function initials(n){return String(n||'').split(/\s+/).filter(w=>/^[A-Za-z0-9]/.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'E';}
+function mySlug(){ try{ return localStorage.getItem('even_my_slug'); }catch(e){ return null; } }
 async function load(){
   setLang(lang);
   try{
     if(!pvToken&&slug.toLowerCase()==='sample') page=JSON.parse(JSON.stringify(SAMPLE));
     else{
       if(!pvToken&&!/^[a-z0-9-]{3,40}$/i.test(slug)) throw new Error('missing');
-      const r=await fetch(pvToken?`${API_ORIGIN}/api/preview/${pvToken.toLowerCase()}${/[?&]mine=1/.test(location.search)?'?mine=1':''}`:`${API_ORIGIN}/api/q/${encodeURIComponent(slug.toLowerCase())}`);
+      const r=await fetch(pvToken?`${API_ORIGIN}/api/preview/${pvToken.toLowerCase()}${/[?&]mine=1/.test(location.search)?'?mine=1':''}`:`${API_ORIGIN}/api/q/${encodeURIComponent(slug.toLowerCase())}${mySlug()===slug.toLowerCase()?'?own=1':''}`);
       if(!r.ok) throw new Error('missing');
       page=await r.json();
       if(page.preview&&page.city) $('f-city').value=page.city;

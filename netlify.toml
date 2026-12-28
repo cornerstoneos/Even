@@ -19,6 +19,52 @@
   to = "/q.html"
   status = 200
 
+# One short link per channel, so the scoreboard knows where people came from (founder 12/28).
+[[redirects]]
+  from = "/fb"
+  to = "/?from=fb"
+  status = 302
+
+[[redirects]]
+  from = "/ig"
+  to = "/?from=ig"
+  status = 302
+
+[[redirects]]
+  from = "/tt"
+  to = "/?from=tt"
+  status = 302
+
+[[redirects]]
+  from = "/yt"
+  to = "/?from=yt"
+  status = 302
+
+[[redirects]]
+  from = "/li"
+  to = "/?from=li"
+  status = 302
+
+[[redirects]]
+  from = "/dm"
+  to = "/?from=dm"
+  status = 302
+
+[[redirects]]
+  from = "/call"
+  to = "/?from=call"
+  status = 302
+
+[[redirects]]
+  from = "/email"
+  to = "/?from=email"
+  status = 302
+
+[[redirects]]
+  from = "/webinar"
+  to = "/?from=webinar"
+  status = 302
+
 # A client reads and approves a proposal.
 [[redirects]]
   from = "/a/*"

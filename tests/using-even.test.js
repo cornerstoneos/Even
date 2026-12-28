@@ -46,6 +46,17 @@ let port=44100+Math.floor(Math.random()*300);
   check('claimed 3 more: back on free jobs, not at the limit', by('back@gmail.com').atLimit===false&&by('back@gmail.com').claimed===true&&by('back@gmail.com').limit===8);
   check('still on free ones comes after the limit list', by('free@gmail.com').atLimit===false&&P.findIndex(p=>!p.atLimit)>P.findIndex(p=>p.atLimit)&&P[0].plan.due);
   check('the match is saved on the lead', db().__crm_leads.find(l=>l.id==='L001').app_user_id===id(1)&&db().__crm_leads.find(l=>l.id==='L004').app_user_id===null);
+  console.log('\n=== Steps and channels ===');
+  { const ev=(b,tok)=>fetch(`http://localhost:${port}/api/event`,{method:'POST',headers:{origin:'https://even-os.com','content-type':'application/json','x-even-device':'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',...(tok?{authorization:'Bearer '+tok}:{})},body:JSON.stringify(b)}).then(r=>r.status);
+    const last=()=>db().__events.slice(-1)[0], n0=db().__events.length;
+    check('a job start is saved with its channel', await ev({event:'job_start',from:'fb'})===200&&last().event==='job_start'&&last().source==='fb', JSON.stringify(last()));
+    check('a made-up channel is dropped, the step still counts', await ev({event:'job_failed',from:'<b>x'})===200&&last().event==='job_failed'&&!('source' in last()));
+    check('sharing a link only counts for a signed-in contractor', await ev({event:'link_shared'})===200&&db().__events.length===n0+2&&await ev({event:'link_shared'},'tok-pro')===200&&last().event==='link_shared'&&!!last().user_id);
+    check('the browser cannot claim a customer opened a page or a sale', await ev({event:'page_open'})===400&&await ev({event:'pro_started'})===400);
+    const d=db(); d.__contractor_pages=[{user_id:id(1),slug:'joe-roofing',company:'Joe',active:true,trades:['Roofing']}]; fs.writeFileSync(DB,JSON.stringify(d));
+    const open=q=>fetch(`http://localhost:${port}/api/q/joe-roofing${q}`).then(r=>r.status), c=()=>db().__events.filter(e=>e.event==='page_open'&&e.user_id===id(1)).length;
+    const own=await open('?own=1'); await new Promise(r=>setTimeout(r,150)); const c1=c(), cust=await open(''); await new Promise(r=>setTimeout(r,150));
+    check('a customer opening the quote page counts, the contractor checking it does not', own===200&&cust===200&&c1===0&&c()===1, [own,cust,c1,c()].join()); }
   console.log('\n=== Scoreboard and a sale ===');
   { const w=async tok=>{const r=await fetch(`http://localhost:${port}/api/admin/scoreboard`,{headers:{origin:'https://even-os.com',authorization:'Bearer '+tok}});return{s:r.status,b:await r.json()};};
     check('scoreboard is admin only', (await w('tok-free')).s===403);
