@@ -1769,7 +1769,16 @@ async function usingEven(req, res) {
       claimed: (u.bonus_estimates || 0) > 0, lead: lead ? { id: lead.id, business: lead.business, do_not_contact: !!lead.do_not_contact } : null, plan: used >= limit ? accounts.callPlan({ lastRun, callDates: calls, now }) : null };
   }));
   rows.sort((a, b) => (b.atLimit - a.atLimit) || ((b.plan?.due ? 1 : 0) - (a.plan?.due ? 1 : 0)) || (a.lastRun < b.lastRun ? 1 : -1));
-  res.json({ people: rows });
+  res.json({ people: rows, ours: await ourActivity() });
+}
+// Our own accounts, shown apart so the founder can test the tracking on himself
+// (2026-12-28). Never in the call list or the scoreboard.
+async function ourActivity() {
+  const all = (await sbRest('GET', 'users?select=id,email,estimate_count,bonus_estimates,is_internal,is_pro&limit=1000')).data || [];
+  const own = new Map(all.filter(winback.isInternal).map(u => [u.id, u])); if (!own.size) return [];
+  const ev = (await sbRest('GET', `app_events?user_id=in.(${[...own.keys()].slice(0, 50).join(',')})&select=event,user_id,trade,city,created_at&order=created_at.desc&limit=15`)).data || [];
+  return ev.filter(e => own.has(e.user_id)).map(e => { const u = own.get(e.user_id);
+    return { event: e.event, trade: e.trade || null, city: e.city || null, at: e.created_at, email: u.email, pro: !!u.is_pro, used: u.estimate_count || 0, limit: LIMITS.FREE_ACCOUNT_ESTIMATES + (u.bonus_estimates || 0) }; });
 }
 // Admin Home scoreboard, app side: the last 4 weeks (founder 2026-12-28).
 const guarded = fn => (req, res) => fn(req, res).catch(e => { logError('admin', e.message, null); if (!res.headersSent) res.status(500).json({ error: { code: 'unavailable' } }); });

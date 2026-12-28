@@ -112,6 +112,7 @@ globalThis.fetch = async (url, opts = {}) => {
       const em = u.searchParams.get('email').replace(/^eq\./, '');
       return json(Object.entries(t).filter(([, v]) => v.email === em).map(([k, v]) => ({ id: k, ...v })));
     }
+    if (m === 'GET' && !u.searchParams.get('id')) return json(Object.entries(t).map(([k, v]) => ({ id: k, ...v })));
     if (m === 'GET') return json(t[id] ? [t[id]] : []);
     if (m === 'POST') { const b = JSON.parse(opts.body); if (!t[b.id]) t[b.id] = { estimate_count: 0, is_pro: b.id === USERS['tok-pro'].id }; save(d); return new Response('', { status: 201 }); }
     if (m === 'PATCH' && u.searchParams.get('winback_count')) {

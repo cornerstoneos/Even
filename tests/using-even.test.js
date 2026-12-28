@@ -20,7 +20,7 @@ fs.writeFileSync(DB,JSON.stringify({
   __users:{[id(1)]:user({email:'Joe_Smith@gmail.com',estimate_count:5,prefs:{priced:{n:5,total:84200},lang:'es'}}),[id(2)]:user({email:'nobody@gmail.com',estimate_count:6,prefs:{phone:'954-775-9060'}}),
     [id(3)]:user({email:'free@gmail.com',estimate_count:2}),[id(4)]:user({email:'twins@gmail.com',estimate_count:5}),[id(5)]:user({email:'ours@gmail.com',estimate_count:5,is_internal:true}),[id(6)]:user({email:'paid@gmail.com',estimate_count:9,is_pro:true}),
     [id(7)]:user({email:'back@gmail.com',estimate_count:6,bonus_estimates:3})},
-  __events:[{event:'estimate_run',user_id:id(1),created_at:ago(0.01),trade:'Roofing',city:'Hialeah'},{event:'estimate_run',user_id:id(2),created_at:ago(1)}],
+  __events:[{event:'estimate_run',user_id:id(1),created_at:ago(0.01),trade:'Roofing',city:'Hialeah'},{event:'estimate_run',user_id:id(2),created_at:ago(1)},{event:'estimate_run',user_id:id(5),created_at:ago(0.02),trade:'Plumbing',city:'Davie'}],
   __crm_leads:[{id:'L001',business:'Joe Smith Roofing',email:'joe_smith@gmail.com',phone:'(305) 555-0100',app_user_id:null},{id:'L002',business:'JoeXSmith',email:'joexsmith@gmail.com',app_user_id:null},
     {id:'L003',business:'Phone Match AC',email:null,phone:'(954) 775-9060',app_user_id:null},{id:'L004',business:'Twin A',email:'twins@gmail.com',app_user_id:null},{id:'L005',business:'Twin B',email:'twins@gmail.com',app_user_id:null}],
   __crm_touches:[{lead_id:'L003',channel:'call',touch_date:A.ymd(ago(1))},{lead_id:'L003',channel:'ig',touch_date:A.ymd(ago(1))}]}));
@@ -37,6 +37,7 @@ let port=44100+Math.floor(Math.random()*300);
   console.log('\n=== The list ===');
   const r=await get('tok-pro'), P=r.b.people||[], by=e=>P.find(p=>p.email.toLowerCase()===e);
   check('our own accounts and paying customers are not on it', r.s===200&&!by('ours@gmail.com')&&!by('paid@gmail.com'), JSON.stringify(r.b).slice(0,300));
+  check('our own activity shows apart, and only ours', r.b.ours.length===1&&r.b.ours[0].email==='ours@gmail.com'&&r.b.ours[0].trade==='Plumbing', JSON.stringify(r.b.ours));
   const joe=by('joe_smith@gmail.com');
   check('matched by email, any capitals; an underscore is not a wildcard', joe.lead&&joe.lead.id==='L001', JSON.stringify(joe));
   check('shows what they priced, trade, and call 1 due', joe.priced.total===84200&&joe.trades[0]==='Roofing'&&joe.plan.due===true&&joe.phone==='(305) 555-0100');
@@ -59,7 +60,7 @@ let port=44100+Math.floor(Math.random()*300);
   const h=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8'), adm=fs.readFileSync(path.join(__dirname,'..','admin','index.html'),'utf8');
   console.log('\n=== App and admin wiring ===');
   check('phone at sign-up is optional, says a person calls and no texts (EN/ES)', /Phone \(optional\)/.test(h)&&/No texts\./.test(h)&&/Teléfono \(opcional\)/.test(h)&&/Sin mensajes de texto/.test(h));
-  check('admin escapes what contractors typed', /esc\(who\(p\)\)/.test(adm)&&/esc\(money\(p\)\)/.test(adm)&&/esc\(p\.phone\)/.test(adm));
+  check('admin escapes what contractors typed', /esc\(who\(p\)\)/.test(adm)&&/esc\(money\(p\)\)/.test(adm)&&/esc\(p\.phone\)/.test(adm)&&/esc\(e\.email\)/.test(adm));
   fs.rmSync(dir,{recursive:true,force:true});
   console.log(`\n${pass} passed, ${fail} failed`);process.exit(fail?1:0);
 })().catch(e=>{console.error(e);process.exit(1);});
