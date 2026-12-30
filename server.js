@@ -1882,7 +1882,9 @@ const qxoRoute = fn => async (req, res) => {
   } catch (e) {
     if (!e.code || !e.status) logError('qxo', e.message, null);
     else if (e.status >= 500) logError('qxo', e.code, null);
-    res.status(e.status || 500).json({ error: { code: e.status ? e.code : 'unavailable' } });
+    // QXO support needs the trace ID and the time. No prices or account details in here.
+    if (e.trace !== undefined) logError('qxo', `${e.code} ${e.qxo} trace=${e.trace} at=${e.at} ${e.detail}`, null);
+    res.status(e.status || 500).json({ error: { code: e.status ? e.code : 'unavailable', ...(e.detail ? { detail: e.detail } : {}), ...(e.trace && QXO.env !== 'production' ? { trace: e.trace, at: e.at } : {}) } });
   }
 };
 app.get('/api/suppliers/qxo', async (req, res) => {
@@ -1912,6 +1914,21 @@ app.get('/api/suppliers/qxo/search', qxoRoute(async (id, req) => ({ result: awai
 app.post('/api/suppliers/qxo/match', qxoRoute(async (id, req) => {
   const lines = (Array.isArray((req.body || {}).lines) ? req.body.lines : []).slice(0, 80).map(l => ({ description: clip(l && l.description, 200), qty: Number(l && l.qty) || 0, unit: clip(l && l.unit, 40) }));
   return { lines: await require('./lib/qxo-map').matchLines(lines, items => QXO.prices(id, items)) };
+}));
+// A cart at QXO: the contractor reviews and pays on QXO's page. We keep which cart it is, never a price.
+app.post('/api/suppliers/qxo/cart', qxoRoute(async (id, req) => {
+  const b = req.body || {}, c = await QXO.createCart(id, b), now = new Date().toISOString();
+  const r = await sbRest('POST', 'supplier_carts?on_conflict=id', { id: b.uuid, user_id: id, supplier: 'qxo', env: QXO.env, account_id: c.accountId, cart_id: c.id, job_name: clip(b.name, 120) || null, line_count: c.lines.length, status: c.status, order_number: c.orderNumber || null, updated_at: now }, 'resolution=merge-duplicates,return=minimal');
+  if (!r.ok) logError('qxo', 'cart_store_' + r.status, null);
+  return { cart_id: c.id, pay: c.paymentUrl, check: c.check };
+}));
+app.post('/api/suppliers/qxo/cart/confirm', qxoRoute(async (id, req) => {
+  const cid = clip((req.body || {}).cart_id, 80);
+  const row = /^[\w-]{1,80}$/.test(cid) ? ((await sbRest('GET', `supplier_carts?user_id=eq.${id}&cart_id=eq.${cid}&select=id,account_id,job_name`)).data || [])[0] : null;
+  if (!row) throw Object.assign(new Error('none'), { code: 'not_found', status: 404 });
+  const c = await QXO.cart(id, cid, row.account_id);
+  await sbRest('PATCH', `supplier_carts?id=eq.${row.id}&user_id=eq.${id}`, { status: c.status, order_number: c.orderNumber || null, updated_at: new Date().toISOString() }, 'return=minimal');
+  return { status: c.status, order: c.orderNumber, pay: c.status === 'Draft' ? c.paymentUrl : '', job: row.job_name || '' };
 }));
 // Test mode only: one search per call, saved without prices to the private
 // crm_settings table so the item map comes from real QXO results.

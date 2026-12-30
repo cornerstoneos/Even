@@ -7335,7 +7335,7 @@ function openMaterialList(){
         :`<div class="ml-note">${es?'Sin casa de materiales principal: la lista sale sin destinatario. Agrégala en Ajustes, Dónde compro.':'No primary supply house: the list goes out unaddressed. Add one in Settings, Where I shop.'}</div>`}
       <div class="ml-meta">${escapeHtml([M.company,M.job,M.date,`${L.number} ${M.number}`].filter(Boolean).join(' · '))}</div>
       <div class="ml-rows">${M.rows.map((r,i)=>`<div class="ml-row"><span>${escapeHtml(r.description)}<small class="ml-qxo" id="ml-qxo-${i}"></small></span><b>${escapeHtml(String(r.qty))} ${escapeHtml(r.unit)}</b></div>`).join('')}</div>
-      <div class="ml-note" id="ml-qxo-foot" aria-live="polite"></div>
+      <div class="ml-note" id="ml-qxo-foot" aria-live="polite"></div><div id="ml-qxo-cart"></div>
       <div class="ml-note">${escapeHtml(L.waste)} ${escapeHtml(L.rfq)}</div>
       <div class="ml-actions">
         <button class="bid-btn primary" onclick="sendMaterialList()">${escapeHtml(sendLbl)}</button>
@@ -7366,7 +7366,50 @@ async function qxoOnList(M){
       el.textContent=`QXO: ${q.name}, ${money(q.price)} / ${U[q.uom]||q.uom}`+(q.total?` · ${q.qty} = ${money(q.total)}`:'')+(q.md?(es?' · QXO indica aprobación Miami-Dade':' · QXO lists Miami-Dade approval'):'')+(q.inStock?'':(es?' · no disponible':' · not available'));
     });
     if(foot) foot.textContent=(es?`Precio de QXO en ${n} de ${M.rows.length} materiales. Solo tú los ves; no van en la lista que envías. Revisa color y aprobación del producto (NOA en el sur de Florida) antes de pedir.`:`QXO price on ${n} of ${M.rows.length} items. Only you see these; they aren't on the list you send. Check color and product approval (NOA in South Florida) before you order.`)+(window._qxo.test?(es?' Cuenta de prueba.':' Test account.'):'');
+    if(n) qxoCartButton(d.lines,M);
   }catch(e){ if(foot) foot.textContent=e.code==='reconnect'?(es?'Vuelve a conectar QXO en Dónde compro.':'Reconnect QXO in Where I shop.'):(window._qxo&&window._qxo.connected?(es?'No pudimos traer tus precios de QXO ahora.':"Couldn't get your QXO prices right now."):''); }
+}
+// Start the order at QXO (founder 2026-12-29). QXO holds the cart; the contractor
+// checks it and pays on QXO's page. Nothing is ordered from here.
+const QXO_UNIT=es=>({BDL:es?'paquetes':'bundles',RL:es?'rollos':'rolls',PC:es?'piezas':'pieces',EA:es?'piezas':'each',CTN:es?'cajas':'cartons',KIT:'kits','5GL':es?'cubetas':'pails',SQ:es?'cuadros':'squares'});
+function qxoCartButton(lines,M){
+  const box=document.getElementById('ml-qxo-cart'), es=appLang==='es'; if(!box) return;
+  window._qxoLines=lines.filter(Boolean); window._qxoJob=M.job||'';
+  box.innerHTML=`<button class="bid-btn" onclick="qxoCartForm()">${es?'EMPEZAR EL PEDIDO EN QXO':'START THE ORDER AT QXO'}</button>`;
+}
+function qxoCartForm(){
+  const box=document.getElementById('ml-qxo-cart'), es=appLang==='es', U=QXO_UNIT(es); if(!box) return;
+  window._qxoUuid=crypto.randomUUID();
+  const m=/^\s*([^,]+),\s*([A-Za-z]{2})\b/.exec(window._ctx?.location||'')||[];
+  const f=(id,ph,v,x)=>`<input class="finput" id="qc-${id}" placeholder="${ph}" aria-label="${ph}" value="${escapeHtml(v||'')}" ${x||''} style="width:100%;margin-bottom:8px;box-sizing:border-box">`;
+  box.innerHTML=`<div class="shop-card"><b>${es?'Pedido en QXO':'QXO order'}</b>
+    <div class="ml-note">${es?'Revisa las cantidades. No se pide nada hasta que lo confirmes en la página de QXO.':"Check the counts. Nothing is ordered until you confirm it on QXO's page."}</div>
+    ${window._qxoLines.map((q,i)=>`<div class="ml-row" style="align-items:center"><span>${escapeHtml(q.name)}${q.inStock?'':`<small class="ml-qxo">${es?'No disponible en tu sucursal':'Not available at your branch'}</small>`}</span><b style="display:flex;align-items:center;gap:6px"><input class="finput" id="qc-q${i}" type="number" inputmode="numeric" min="0" step="1" value="${q.inStock&&q.qty?q.qty:''}" placeholder="0" aria-label="${es?'Cantidad':'Quantity'} ${escapeHtml(q.name)}" style="width:76px;padding:8px;text-align:right"> ${escapeHtml(U[q.uom]||q.uom)}</b></div>`).join('')}
+    <select class="finput" id="qc-m" aria-label="${es?'Recoger o entregar':'Pickup or delivery'}" onchange="document.getElementById('qc-addr').hidden=this.value!=='D'" style="width:100%;margin:10px 0 8px"><option value="P">${es?'Recoger en mi sucursal':'Pick up at my branch'}</option><option value="D">${es?'Entregar en la obra':'Deliver to the job'}</option></select>
+    <div id="qc-addr" hidden>${f('a',es?'Calle y número':'Street address','','maxlength="30"')}${f('c',es?'Ciudad':'City',m[1],'maxlength="25"')}${f('s',es?'Estado (FL)':'State (FL)',m[2],'maxlength="2"')}${f('z',es?'Código postal':'ZIP code','','maxlength="5" inputmode="numeric"')}</div>
+    ${f('po',es?'Número de PO (opcional)':'PO number (optional)','','maxlength="22"')}
+    <button class="bid-btn primary" onclick="qxoSendCart(this)">${es?'CONTINUAR A QXO':'CONTINUE TO QXO'}</button><div class="ml-note" id="qc-msg" aria-live="polite"></div></div>`;
+}
+async function qxoSendCart(btn){
+  const es=appLang==='es', v=id=>(document.getElementById('qc-'+id)?.value||'').trim(), say=t=>{ const e=document.getElementById('qc-msg'); if(e) e.textContent=t; }, U=QXO_UNIT(es);
+  const items=window._qxoLines.map((q,i)=>({item:q.item,uom:q.uom,qty:Number(v('q'+i)||0)}));
+  btn.disabled=true; say(es?'Preparando tu pedido en QXO…':'Setting up your order at QXO…');
+  try{
+    const d=await qxoApi('/cart','POST',{uuid:window._qxoUuid,items,name:window._qxoJob,po:v('po'),ship:{method:v('m'),address:v('a'),city:v('c'),state:v('s'),zip:v('z')}});
+    const off=d.check||[], box=document.getElementById('ml-qxo-cart'); if(!box) return;
+    box.innerHTML=`<div class="shop-card"><b>${es?'Tu pedido está listo en QXO':'Your order is ready at QXO'}</b>
+      ${off.length?`<div class="ml-note" style="color:var(--text-accent)">${es?'Revisa esto antes de pagar:':'Check this before you pay:'}${off.map(x=>`<br>${escapeHtml(x.why==='unit'?`${x.name||x.item}: ${es?'QXO tiene':'QXO has'} ${x.qty} ${U[x.uom]||x.uom}, ${es?'tu lista decía':'your list said'} ${x.sent} ${U[x.want]||x.want}`:`${window._qxoLines.find(q=>q.item===x.item)?.name||x.item}: ${es?'no lo vimos en el pedido':"we didn't see it on the order"}`)}`).join('')}</div>`:''}
+      <div class="ml-note">${es?'Revisa y paga en la página de QXO.':"Review and pay on QXO's page."}</div>
+      <a class="bid-btn primary" style="display:inline-block;text-decoration:none" href="${escapeHtml(d.pay)}" target="_blank" rel="noopener">${es?'REVISAR Y PAGAR EN QXO':'REVIEW AND PAY ON QXO'}</a>
+      <button class="bid-btn" onclick="qxoCartForm()">${es?'EMPEZAR OTRO':'START ANOTHER'}</button></div>`;
+  }catch(e){
+    btn.disabled=false;
+    if(e.code==='cart_gone'||e.code==='already_ordered') window._qxoUuid=crypto.randomUUID();
+    const T={bad_cart:{qty:es?'Usa números enteros en las cantidades.':'Use whole numbers for the counts.',empty:es?'Pon la cantidad de al menos un material.':'Put a count on at least one item.',address:es?'Completa la dirección: calle, ciudad, estado y código postal.':'Fill in the address: street, city, state and ZIP.'}[e.detail],
+      cart_off:es?'QXO todavía no activó los pedidos en esta cuenta.':"QXO hasn't turned on ordering for this account yet.",reconnect:es?'Vuelve a conectar QXO en Dónde compro.':'Reconnect QXO in Where I shop.',no_branch:es?'QXO no nos dio tu sucursal. Elige entrega.':"QXO didn't give us your branch. Pick delivery.",
+      already_ordered:es?'Este pedido ya se hizo.':'This order was already placed.',cart_rejected:(es?'QXO no aceptó el pedido: ':"QXO didn't accept the order: ")+(e.detail||'')}[e.code];
+    say((T||(es?'No se pudo crear el pedido. Intenta de nuevo.':"Couldn't set up the order. Try again."))+(e.trace?` (trace ${e.trace}, ${e.at})`:''));
+  }
 }
 function closeMaterialList(){ document.getElementById('matlist-modal').style.display='none'; }
 async function copyMaterialList(){
@@ -7471,7 +7514,7 @@ window._qxo=null;
 async function qxoApi(path,method,body){
   const r=await fetch(`${API_ORIGIN}/api/suppliers/qxo${path||''}`,{method:method||'GET',headers:await apiHeaders(),body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(30000)});
   const d=await r.json().catch(()=>({}));
-  if(!r.ok) throw Object.assign(new Error('qxo'),{code:d.error?.code});
+  if(!r.ok) throw Object.assign(new Error('qxo'),{code:d.error?.code,detail:d.error?.detail,trace:d.error?.trace,at:d.error?.at});
   return d;
 }
 async function loadQxo(){
@@ -7530,12 +7573,17 @@ async function disconnectQxo(){
 // Nothing connects unless this signed-in Even account is the one that started.
 async function qxoReturn(){
   const what=new URLSearchParams(location.search).get('qxo'); if(!what) return;
-  const ticket=(location.hash.match(/qt=([\w-]+)/)||[])[1], es=appLang==='es';
+  const ticket=(location.hash.match(/qt=([\w-]+)/)||[])[1], cart=(new URLSearchParams(location.search).get('c')||'').slice(0,80), es=appLang==='es';
   history.replaceState(null,'',location.pathname);
   if(what==='connect'&&ticket&&currentUser){
     try{ await qxoApi('/finish','POST',{ticket}); showToast(es?'QXO conectado.':'QXO connected.',4500); }
     catch(e){ showToast(e.code==='wrong_account'?(es?'Entraste a Even con otra cuenta. Conecta QXO desde esta.':"You're signed in to a different Even account. Connect QXO from this one."):(es?'No se pudo conectar QXO. Intenta de nuevo.':"QXO didn't connect. Try again."),6000); }
     loadQxo();
+  } else if(what==='cart'&&cart&&currentUser){
+    // Ask QXO what happened. The address bar can't be trusted.
+    try{ const d=await qxoApi('/cart/confirm','POST',{cart_id:cart});
+      showToast(d.status==='Approved'?(es?`Pedido hecho en QXO${d.order?': '+d.order:'. El número llega pronto.'}`:`Order placed at QXO${d.order?': '+d.order:'. The order number is on its way.'}`):d.status==='Pending'?(es?'Pedido enviado. Falta que lo apruebe tu empresa en QXO.':'Order sent. Your company still has to approve it at QXO.'):d.status==='Rejected'?(es?'Tu empresa no aprobó el pedido en QXO.':"Your company didn't approve the order at QXO."):(es?'El pedido no se pagó. Sigue guardado en QXO.':"The order wasn't paid. It's still saved at QXO."),8000);
+    }catch(e){ showToast(es?'No pudimos confirmar el pedido. Revísalo en QXO.':"Couldn't confirm the order. Check it at QXO.",6000); }
   } else if(what==='error') showToast(es?'No se pudo conectar QXO. Intenta de nuevo.':"QXO didn't connect. Try again.",6000);
 }
 

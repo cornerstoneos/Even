@@ -1,7 +1,7 @@
 // QXO account connection (lib/qxo.js + server.js routes), QXO itself faked.
 // Response shapes copied from developers.qxo.com reference, 2026-12-22.
 const crypto=require('crypto'),fs=require('fs'),path=require('path');
-const {createQxo,cleanPrices,dropPrices}=require('../lib/qxo');
+const {createQxo,cleanPrices,dropPrices,cleanCart}=require('../lib/qxo');
 let pass=0,fail=0;
 const check=(n,c,d)=>{c?(pass++,console.log(`  PASS  ${n}`)):(fail++,console.log(`  FAIL  ${n}\n         ${d}`))};
 const code=async p=>{try{await p;return 'ok';}catch(e){return e.code||e.message;}};
@@ -11,14 +11,15 @@ function rig(over={}){
   let t=1e12,n=0; const db={},log=[]; const q={tokenDown:false,refreshDead:false,api:[],pricing:null,accounts:null,...over};
   const store={get:async u=>db[u]?{...db[u]}:null,put:async(u,f)=>{db[u]={...(db[u]||{}),...f};},del:async u=>{delete db[u];}};
   const fetch=async(url,o={})=>{
-    url=String(url); const body=new URLSearchParams(o.body||''); log.push({url,body,auth:(o.headers||{}).Authorization});
+    url=String(url); const body=new URLSearchParams(o.body||''); log.push({url,body,raw:o.body,auth:(o.headers||{}).Authorization});
+    if(url.includes('/submitCart')||url.includes('/cartDetails')){ if(q.cartErr) return J(q.cartErr.body,q.cartErr.s); if(q.api.length) return J({},q.api.shift()); return J(q.cart||{id:'cart-9',status:'Draft',paymentUrl:'https://uat.qxo.com/pay/cart-9',lineItems:[{productId:'859505',name:'Shingles',quantity:66,uom:'BDL'}]}); }
     if(url.endsWith('/token')){
       if(q.tokenDown) return J({error:'server_error'},503);
       if(body.get('grant_type')==='refresh_token'){ await new Promise(r=>setTimeout(r,15)); if(q.refreshDead||body.get('refresh_token')!=='R'+n) return J({error:'invalid_grant'},400); }
       n++; return J({access_token:'A'+n,refresh_token:'R'+n,expires_in:1800});
     }
     if(url.endsWith('/userinfo')) return J({commercetools_id:'prof-1'});
-    if(url.includes('/accounts?')) return J({accounts:q.accounts||[{accountLegacyId:'280381',accountName:'Test Co',accountEnabled:true,isAccountClosed:false,accountViewPrices:true,branch:{branchName:'DENVER HUB BRANCH',address:{state:'CO'}}}]});
+    if(url.includes('/accounts?')) return J({accounts:q.accounts||[{accountLegacyId:'280381',accountName:'Test Co',accountEnabled:true,isAccountClosed:false,accountViewPrices:true,branch:{branchName:'DENVER HUB BRANCH',branchNumber:'300',address:{state:'CO'}}}]});
     if(url.includes('/pricing?')){ if(q.api.length) return J({},q.api.shift()); return J(q.pricing||{success:true,result:{priceInfo:{'39596':{EA:199.21},'250315':{PC:0},'334229':{BAG:83.33}},unavailableSkuList:['334229','250315']},messages:null}); }
     return new Response('',{status:200});
   };
@@ -92,9 +93,29 @@ function rig(over={}){
     calls=0; await matchLines([{description:'Architectural shingles',qty:1,unit:'square'},{description:'Roof underlayment',qty:1,unit:'roll'}],async()=>{calls++;return P;}); check('whole list is one price request', calls===1, calls);
     check('no price on the account = nothing shown', (await matchLines([{description:'Ridge vent',qty:40,unit:'lf'}],async()=>({})))[0]===null, '');
   }
+  console.log('\n=== cart ===');
+  { const U='3f2c8a1e-7b4d-4c9a-9e1f-2a6b8c0d4e5f', it=[{item:'859505',uom:'BDL',qty:66}], sent=r=>JSON.parse(r.log.filter(x=>x.url.includes('/submitCart')).at(-1).raw), full=async p=>{try{return await p;}catch(e){return e;}};
+    let r=rig(); await r.signIn(A); let c=await r.Q.createCart(A,{uuid:U,items:it,name:'Smith roof',ship:{method:'P'}}), b=sent(r);
+    check('pickup cart: account, branch, items, and no apiSiteId anywhere', b.accountId==='280381'&&b.shipping.shippingMethod==='P'&&b.shipping.shippingBranch==='300'&&b.lineItems[0].itemNumber==='859505'&&b.lineItems[0].quantity===66&&!/apiSiteId/i.test(JSON.stringify(b)), JSON.stringify(b));
+    check('comes back to Even with the cart id, order name is unique to this cart', b.paymentFinishedRedirectUrl==='https://even-os.com/?qxo=cart&c={{ cartId }}'&&b.orderName==='Smith roof 3f2c8a1e'&&b.UUID===U, JSON.stringify(b));
+    check('hands back the pay page exactly, nothing to double-check', c.paymentUrl==='https://uat.qxo.com/pay/cart-9'&&c.check.length===0, JSON.stringify(c));
+    c=await r.Q.createCart(A,{uuid:U,items:it,ship:{method:'D',address:'123 Main St',city:'Davie',state:'fl',zip:'33314'}}); b=sent(r);
+    check('delivery uses D and the job address, no branch', b.shipping.shippingMethod==='D'&&b.shipping.address.state==='FL'&&!b.shipping.shippingBranch, JSON.stringify(b.shipping));
+    r.q.cart={id:'cart-9',status:'Draft',paymentUrl:'https://uat.qxo.com/p',lineItems:[{productId:'C-859505',name:'Shingles',quantity:66,uom:'SQ'}]};
+    c=await r.Q.createCart(A,{uuid:U,items:it,ship:{method:'P'}}); check('we counted bundles, QXO has squares: say so before he pays', c.check[0]&&c.check[0].why==='unit'&&c.check[0].uom==='SQ'&&c.check[0].want==='BDL', JSON.stringify(c.check));
+    r.q.cart={id:'x',status:'Draft',paymentUrl:'https://qxo.com.evil.io/p',lineItems:[]}; check("a pay page that isn't QXO's is refused", (await full(r.Q.createCart(A,{uuid:U,items:it,ship:{method:'P'}}))).code==='qxo_unavailable', '');
+    r.q.cart=null; r.q.cartErr={s:400,body:{success:false,messages:[{code:1007,value:'jobNumber is invalid.'}],traceId:'tr-1'}}; let e=await full(r.Q.createCart(A,{uuid:U,items:it,ship:{method:'P'}})); check('a refusal keeps the reason, trace ID and time for QXO', e.code==='cart_rejected'&&e.detail==='jobNumber is invalid.'&&e.trace==='tr-1'&&/^\d{4}-/.test(e.at), JSON.stringify(e));
+    r.q.cartErr={s:403,body:{}}; check('ordering not turned on for the account', (await full(r.Q.createCart(A,{uuid:U,items:it,ship:{method:'P'}}))).code==='cart_off', '');
+    r.q.cartErr=null; r.q.api=[401]; const n=r.log.length; check('expired sign-in renews once and reuses the same cart ID', (await full(r.Q.createCart(A,{uuid:U,items:it,ship:{method:'P'}}))).id==='cart-9'&&r.log.slice(n).filter(x=>x.url.includes('/submitCart')).every(x=>JSON.parse(x.raw).UUID===U), '');
+    r.db[A].accounts.forEach(a=>delete a.branchNo); await r.Q.createCart(A,{uuid:U,items:it,ship:{method:'P'}}); check('connected before branch numbers were kept: looked up again', sent(r).shipping.shippingBranch==='300'&&r.db[A].accounts[0].branchNo==='300', JSON.stringify(r.db[A].accounts));
+    r.q.cart={id:'cart-9',status:'Approved',orderNumber:'ORD7',paymentUrl:null,lineItems:[]}; c=await r.Q.cart(A,'cart-9','280381'); check('after paying, QXO is asked for the real status', c.status==='Approved'&&c.orderNumber==='ORD7'&&!/apiSiteId/i.test(r.log.at(-1).url)&&/cartId=cart-9/.test(r.log.at(-1).url), JSON.stringify(c));
+    const no=(x)=>{try{cleanCart({uuid:U,items:it,ship:{method:'P'},...x});return 'ok';}catch(e){return e.detail;}};
+    check('bad carts never leave: half bundles, empty, no ZIP, bad ID', no({items:[{item:'1',qty:2.5}]})==='qty'&&no({items:[{item:'1',qty:0}]})==='empty'&&no({ship:{method:'D',address:'1 A St',city:'Davie',state:'FL'}})==='address'&&no({uuid:'x'})==='uuid'&&no({items:[{item:'1',qty:-1}]})==='qty', '');
+    check('the same item on two lines is added up', cleanCart({uuid:U,items:[{item:'1',qty:3},{item:'1',qty:4}],ship:{}}).lineItems[0].quantity===7, '');
+    check('no price is kept with the cart', !/"(price|unitPrice|total|lineItems|lines)"/i.test(JSON.stringify(r.db)), JSON.stringify(r.db)); }
   console.log('\n=== wiring ===');
   const srv=fs.readFileSync(path.join(__dirname,'..','server.js'),'utf8'),html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
-  check('internal accounts only until QXO approves us', /u\.is_internal === true/.test(srv)&&(srv.match(/api\/suppliers\/qxo[^\n]*qxoRoute/g)||[]).length===8, (srv.match(/api\/suppliers\/qxo[^\n]*qxoRoute/g)||[]).length);
+  check('internal accounts only until QXO approves us', /u\.is_internal === true/.test(srv)&&(srv.match(/api\/suppliers\/qxo[^\n]*qxoRoute/g)||[]).length===10, (srv.match(/api\/suppliers\/qxo[^\n]*qxoRoute/g)||[]).length);
   check('the app finishes a sign-in on return, card hidden by default', /qxoReturn\(\);/.test(html)&&/id="qxo-card" hidden/.test(html), '');
   check('QXO prices never go in the list that gets sent', !/qxo/i.test(html.slice(html.indexOf('function buildMaterialList('),html.indexOf('function openMaterialList('))), '');
   { const cut=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));
