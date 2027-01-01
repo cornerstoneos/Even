@@ -7290,7 +7290,7 @@ try{ window._myShops=JSON.parse(localStorage.getItem('even_shops')||'[]')||[]; }
 function primaryShop(){ const s=(window._myShops||[]).filter(x=>x&&x.name); return s.find(x=>x.primary)||s[0]||null; }
 // You can't buy 2.2 rolls: things sold whole round up on the list. Measured units
 // (ft, sq ft, gal, cu yd) keep their decimals. The cost sheet is not touched.
-const WHOLE_UNITS=/^(ea|each|pc|pcs|piece|pieces|roll|rolls|rl|bundle|bundles|bdl|box|boxes|bag|bags|sheet|sheets|case|cases|pack|packs|tube|tubes|can|cans|pail|pails|bucket|buckets|set|sets|pair|pairs|kit|kits|unit|units|stick|sticks|board|boards|panel|panels|pallet|pallets)(?=$|\s|\()/i;
+const WHOLE_UNITS=/^(ea|each|pc|pcs|piece|pieces|roll|rolls|rl|bundle|bundles|bdl|box|boxes|bag|bags|sheet|sheets|case|cases|pack|packs|tube|tubes|can|cans|pail|pails|bucket|buckets|set|sets|pair|pairs|kit|kits|unit|units|stick|sticks|board|boards|panel|panels|pallet|pallets|coil|coils|spool|spools|reel|reels|carton|cartons)(?=$|[\s,(])/i;
 function wholeQty(q,unit){ return WHOLE_UNITS.test(String(unit||'ea').trim().replace(/^per\s+/i,''))?Math.ceil(q-1e-6):q; }
 // "66 bundles", "3 rolls": how a counter says it, not "6 per bundle".
 function listUnit(unit,qty,lang){

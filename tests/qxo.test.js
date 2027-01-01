@@ -125,6 +125,6 @@ function rig(over={}){
     check('dumpsters and site costs stay off the supply house list', !im({qty:1,unit:'week (7-day)',category:'Equipment Rental',priced:'catalog'})&&!im({qty:1,unit:'haul',category:'General Conditions - Dumpster',priced:'catalog'})&&im({qty:3,unit:'per roll',category:'Roofing',priced:'catalog'}), ''); }
   // Whole rolls and bundles on the list (founder's 12/22 run showed 2.2 rolls). QXO refuses fractions too.
   const wq=new Function(html.slice(html.indexOf('const WHOLE_UNITS='),html.indexOf('function buildMaterialList('))+';return wholeQty;')();
-  check('counted items round up, measured ones keep their decimals', wq(2.2,'per roll')===3&&wq(5.5,'bundle (33.33 sf)')===6&&wq(66,'ea')===66&&wq(3.0000000001,'ea')===3&&wq(2.5,'cu yd')===2.5&&wq(120.4,'lf')===120.4&&wq(1.5,'gal')===1.5&&wq(2.5,'each/ft')===2.5, [wq(2.2,'per roll'),wq(5.5,'bundle (33.33 sf)'),wq(2.5,'cu yd'),wq(2.5,'each/ft')].join());
+  check('counted items round up, measured ones keep their decimals', wq(2.2,'per roll')===3&&wq(2.2,'coil')===3&&wq(4.4,'coil, 100 ft')===5&&wq(1.2,'spool')===2&&wq(5.5,'bundle (33.33 sf)')===6&&wq(66,'ea')===66&&wq(3.0000000001,'ea')===3&&wq(2.5,'cu yd')===2.5&&wq(120.4,'lf')===120.4&&wq(1.5,'gal')===1.5&&wq(2.5,'each/ft')===2.5, [wq(2.2,'per roll'),wq(5.5,'bundle (33.33 sf)'),wq(2.5,'cu yd'),wq(2.5,'each/ft')].join());
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail?1:0);
 })().catch(e=>{console.error(e);process.exit(1);});
