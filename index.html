@@ -2515,6 +2515,9 @@ function clearJob(){
     const projectLabel=document.getElementById('est-project-label');
     if(projectLabel) projectLabel.value='';
     document.getElementById('est-sqft').value='';
+    // The last customer's address and notes must never land on the next one's proposal
+    // (founder, recording the repipe, 2027-01-01).
+    ['prop-client','prop-job-address','prop-note','prop-supply'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
     const imgStrip=document.getElementById('img-strip');
     if(imgStrip) imgStrip.innerHTML='';
     uploadedImages=[];

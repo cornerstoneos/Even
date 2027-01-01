@@ -928,7 +928,7 @@ app.get('/api/usage', async (req, res) => {
 });
 const CLIENT_EVENTS = new Set(['signup', 'pdf_download', 'pro_modal_shown', 'visit', 'job_start', 'job_failed', 'link_shared']);
 // Which channel sent them (founder 2026-12-28): one link per channel, never per person.
-const SOURCES = new Set(['call', 'dm', 'fb', 'ig', 'tt', 'yt', 'li', 'email', 'guide', 'webinar', 'quote', 'google']);
+const SOURCES = new Set(['call', 'dm', 'fb', 'ig', 'tt', 'yt', 'li', 'email', 'guide', 'webinar', 'counter', 'quote', 'google']);
 // 'visit' (demand map, founder 2026-11-28): the visitor's city + state as the web
 // host reported it ("Gastonia, NC"; outside the US "City, CC"). Never an IP.
 function visitCity(b) {

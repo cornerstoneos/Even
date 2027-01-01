@@ -520,7 +520,7 @@ function renderHome() {
   paintUsing(); if (!S.using || Date.now() - S.using.t > 300000) loadUsing();
   if (owner) { paintAi(); if (!S.ai || Date.now() - S.ai.t > 300000) checkAi(); }
 }
-const FROM = { fb: 'Facebook', ig: 'Instagram', tt: 'TikTok', yt: 'YouTube', li: 'LinkedIn', dm: 'DMs', call: 'Calls', email: 'Email', webinar: 'Webinar', guide: 'User guide', quote: "A contractor's quote page", google: 'Google', unknown: 'No link, can\'t tell' };
+const FROM = { fb: 'Facebook', ig: 'Instagram', tt: 'TikTok', yt: 'YouTube', li: 'LinkedIn', dm: 'DMs', call: 'Calls', email: 'Email', webinar: 'Webinar', counter: 'Supply house counter', guide: 'User guide', quote: "A contractor's quote page", google: 'Google', unknown: 'No link, can\'t tell' };
 document.addEventListener('click', async e => { const b = e.target.closest('[data-chan]'); if (!b) return; const u = 'https://even-os.com/' + b.dataset.chan; try { await navigator.clipboard.writeText(u); b.textContent = 'Copied'; setTimeout(() => { b.textContent = u.slice(8); }, 1500); } catch (x) { prompt('Copy this link', u); } });
 // The scoreboard: calls we tapped, then what the app saw (founder 12/28).
 function paintScore() {
@@ -541,7 +541,7 @@ function paintScore() {
     <div class="muted" style="margin:10px 0 2px">With their own customers</div>
     ${row('Sent to a customer', sum('sent'))}${row('Customer opened it', sum('seen'))}${row('Approved, or asked for a quote', sum('yes'), '', '#3ecf8e')}
     ${src.length ? `<div class="muted" style="margin:10px 0 2px">Where they came from</div>${src.map(([k, v]) => row(esc(FROM[k] || k), v.first, v.paid ? v.paid + ' paid' : '')).join('')}` : ''}
-    <details style="margin-top:10px"><summary class="muted">Links to post, one per channel</summary>${['fb', 'ig', 'tt', 'yt', 'li', 'dm', 'call', 'email', 'webinar'].map(k => `<div class="row" style="margin-top:6px"><span class="grow">${FROM[k]}</span><button class="b sm" data-chan="${k}">even-os.com/${k}</button></div>`).join('')}</details>
+    <details style="margin-top:10px"><summary class="muted">Links to post, one per channel</summary>${['fb', 'ig', 'tt', 'yt', 'li', 'dm', 'call', 'email', 'webinar', 'counter'].map(k => `<div class="row" style="margin-top:6px"><span class="grow">${FROM[k]}</span><button class="b sm" data-chan="${k}">even-os.com/${k}</button></div>`).join('')}</details>
     ${sc.err ? '<div class="muted">App numbers did not load. Refresh to try again.</div>' : ''}${weak ? `<div style="margin-top:10px"><b>Work on this:</b> ${weak.lost} of ${weak.of} ${['', '', "who picked up didn't get you to the one who decides", "who decide never heard why you called", "who heard why didn't say they'd try it"][weak.step]}.</div>` : ''}</div>`;
 }
 async function loadScore() {

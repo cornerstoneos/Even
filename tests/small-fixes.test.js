@@ -15,6 +15,14 @@ let pass=0,fail=0;
 const check=(n,c,d)=>{c?(pass++,console.log(`  PASS  ${n}`)):(fail++,console.log(`  FAIL  ${n}\n         ${d}`))};
 const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
 
+console.log('\n=== a new job starts clean (2027-01-01) ===');
+{ const els={}, el=id=>els[id]||(els[id]={id,value:'left over',innerHTML:'',textContent:'',style:{},classList:{remove(){}},hidden:false});
+  const i=html.indexOf('function clearJob(){'), j=html.indexOf('function startNewEstimate(){'); let saved=0;
+  new Function('window','document','clearTimeout','saveDraft','let currentEstimate,paySchedManual,uploadedImages,uploadedDocs;'+html.slice(i,j)+';clearJob();')({_jobVersion:0},{getElementById:el},()=>{},()=>{saved++;});
+  const left=['scope-text','est-client','est-sqft','prop-client','prop-job-address','prop-note','prop-supply'].filter(k=>el(k).value!=='');
+  check("the last customer's name, address and notes are gone", left.length===0&&saved===1, left.join());
+  check('trade and city stay (usual answers)', !els['est-trade']&&!els['est-location'], ''); }
+
 console.log('\n=== (a) company name on the proposal ===');
 const s=html.indexOf('//  CLIENT PROPOSAL'), e=html.indexOf('function renderProposalPreview(){');
 const store={}, ls={getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=v;}};

@@ -65,6 +65,11 @@
   to = "/?from=webinar"
   status = 302
 
+[[redirects]]
+  from = "/counter"
+  to = "/?from=counter"
+  status = 302
+
 # A client reads and approves a proposal.
 [[redirects]]
   from = "/a/*"
