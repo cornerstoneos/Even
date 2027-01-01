@@ -1232,7 +1232,7 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
       <div class="gc d-job">
         <div class="gc-head"><div class="gc-title" data-en="What's the job?" data-es="¿Cuál es el trabajo?">What's the job?</div></div>
         <div class="gc-body">
-          <textarea id="scope-text" class="ftextarea" rows="5" data-placeholder-en="Paste scope of work, RFP, or describe the job…&#10;&#10;Example: Two full bathroom remodels — replace all fixtures, new ceramic tile, freestanding tub in master bath, new cabinetry, pocket door, all new flooring throughout 2,281 sf, kitchen counter + appliances + hood, full A/C replacement…" data-placeholder-es="Pega el alcance de trabajo o describe el trabajo…&#10;&#10;Ejemplo: Dos baños completos — reemplazar accesorios, cerámica nueva, tina independiente, gabinetes nuevos, puerta de bolsillo, pisos nuevos en 2,281 pies cuadrados…" placeholder="Paste scope of work, RFP, or describe the job…&#10;&#10;Example: Two full bathroom remodels — replace all fixtures, new ceramic tile, freestanding tub in master bath, new cabinetry, pocket door, all new flooring throughout 2,281 sf, kitchen counter + appliances + hood, full A/C replacement…"></textarea>
+          <textarea autocomplete="off" id="scope-text" class="ftextarea" rows="5" data-placeholder-en="Paste scope of work, RFP, or describe the job…&#10;&#10;Example: Two full bathroom remodels — replace all fixtures, new ceramic tile, freestanding tub in master bath, new cabinetry, pocket door, all new flooring throughout 2,281 sf, kitchen counter + appliances + hood, full A/C replacement…" data-placeholder-es="Pega el alcance de trabajo o describe el trabajo…&#10;&#10;Ejemplo: Dos baños completos — reemplazar accesorios, cerámica nueva, tina independiente, gabinetes nuevos, puerta de bolsillo, pisos nuevos en 2,281 pies cuadrados…" placeholder="Paste scope of work, RFP, or describe the job…&#10;&#10;Example: Two full bathroom remodels — replace all fixtures, new ceramic tile, freestanding tub in master bath, new cabinetry, pocket door, all new flooring throughout 2,281 sf, kitchen counter + appliances + hood, full A/C replacement…"></textarea>
           <div class="d-upload2" id="upload-zone">
             <input type="file" id="file-in" multiple accept="image/*,.heic,.heif" style="display:none" onchange="handleFiles(this.files,'img');this.value=''">
             <input type="file" id="doc-in" multiple accept=".pdf,.txt,.doc,.docx" style="display:none" onchange="handleFiles(this.files,'doc');this.value=''">
@@ -1296,16 +1296,16 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
           </div>
           <div class="field">
             <div class="flabel"><i data-lucide="ruler" class="ficon"></i><span data-en="Sq. Footage" data-es="Pies Cuadrados">Sq. Footage</span></div>
-            <input id="est-sqft" type="number" class="finput" placeholder="e.g. 2281" data-placeholder-es="ej. 2281">
+            <input autocomplete="off" id="est-sqft" type="number" class="finput" placeholder="e.g. 2281" data-placeholder-es="ej. 2281">
             <div class="fhint" id="sqft-hint" data-es="Típico: 2,200–2,800 pies cuadrados en Miami">Typical 2,200–2,800 sq ft for Miami residential</div>
           </div>
           <div class="field">
             <div class="flabel"><i data-lucide="folder" class="ficon"></i><span data-en="Project Label" data-es="Nombre del Proyecto">Project Label</span></div>
-            <input id="est-project-label" type="text" class="finput" placeholder="e.g. Smith Kitchen Remodel, Unit 4B Roof…" data-placeholder-es="ej. Remodelación de cocina Smith, techo Unidad 4B…">
+            <input autocomplete="off" id="est-project-label" type="text" class="finput" placeholder="e.g. Smith Kitchen Remodel, Unit 4B Roof…" data-placeholder-es="ej. Remodelación de cocina Smith, techo Unidad 4B…">
           </div>
           <div class="field">
             <div class="flabel"><i data-lucide="user" class="ficon"></i><span data-en="Client Name" data-es="Nombre del Cliente">Client Name</span></div>
-            <input id="est-client" type="text" class="finput" placeholder="Client or company name" data-placeholder-es="Nombre del cliente o empresa">
+            <input autocomplete="off" id="est-client" type="text" class="finput" placeholder="Client or company name" data-placeholder-es="Nombre del cliente o empresa">
           </div>
         </div>
         <button class="d-row-link d-fold" onclick="toggleFold('your-settings',this)"><span><span data-en="Your settings" data-es="Tu configuración">Your settings</span><span class="d-fold-sum" id="settings-summary"></span></span><span class="d-chev">›</span></button>
@@ -1428,7 +1428,7 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
           </div>
           <div class="field" style="margin-bottom:0">
             <div class="flabel" data-en="Your labor cost per hour (optional, before overhead and profit)" data-es="Tu costo de mano de obra por hora (opcional, antes de gastos y ganancia)">Your labor cost per hour (optional, before overhead and profit)</div>
-            <input id="labor-rate" type="number" min="0" step="0.5" class="finput" placeholder="e.g. 45" oninput="setLaborRate(this.value)" onfocus="laborRateGate(this)" data-placeholder-es="ej. 45">
+            <input autocomplete="off" id="labor-rate" type="number" min="0" step="0.5" class="finput" placeholder="e.g. 45" oninput="setLaborRate(this.value)" onfocus="laborRateGate(this)" data-placeholder-es="ej. 45">
             <div style="font-size:10px;color:var(--muted);margin-top:4px;padding-left:4px;font-family:'DM Mono',monospace;line-height:1.5" id="labor-hint"></div>
           </div>
         </div>
@@ -1559,7 +1559,7 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
         <div class="d-lbl" style="margin-top:12px"><span data-es="Pon tu propio precio">Set your own price</span> <span style="font-weight:400;color:var(--muted)" data-es="(opcional)">(optional)</span></div>
         <div style="position:relative">
               <span style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px;pointer-events:none">$</span>
-              <input id="final-bid-input" type="number" min="0" step="100" placeholder="Override the bid — client sees this on PDF" oninput="onFinalBidChange(this.value)" style="width:100%;background:var(--bg);border:1px solid var(--rim);border-radius:8px;color:var(--white);font-size:13px;padding:9px 10px 9px 22px;font-family:'DM Sans',sans-serif;outline:none;box-sizing:border-box;-moz-appearance:textfield" data-placeholder-es="Cambia el precio. Tu cliente ve este número en el PDF"/>
+              <input autocomplete="off" id="final-bid-input" type="number" min="0" step="100" placeholder="Override the bid — client sees this on PDF" oninput="onFinalBidChange(this.value)" style="width:100%;background:var(--bg);border:1px solid var(--rim);border-radius:8px;color:var(--white);font-size:13px;padding:9px 10px 9px 22px;font-family:'DM Sans',sans-serif;outline:none;box-sizing:border-box;-moz-appearance:textfield" data-placeholder-es="Cambia el precio. Tu cliente ve este número en el PDF"/>
             </div>
         <div id="final-bid-confirm" style="display:none;margin-top:8px;font-family:'DM Mono',monospace;font-size:15px;font-weight:800;color:var(--text-accent)"></div>
         <div class="d-info-wrap"><button class="d-info-link" onclick="toggleInfo('info-price',this)" data-es="ⓘ Qué significa">ⓘ What this means</button>
@@ -1659,16 +1659,16 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
           <div><div class="d-lbl" data-es="Tu negocio">Your business</div>
             <div id="biz-missing" class="biz-missing" hidden><span data-es="Tu propuesta dice &quot;Tu empresa&quot; hasta que agregues el nombre de tu negocio.">Your proposal says "Your company" until you add your business name.</span> <button onclick="focusBizCompany()" data-es="Agregar nombre">Add name</button></div>
             <div class="biz-grid">
-              <input id="biz-company" data-en="1" data-es="1" class="finput" placeholder="Company name" data-placeholder-en="Company name" data-placeholder-es="Nombre de la empresa" oninput="setBiz('company',this.value)">
-              <input id="biz-license" data-en="1" data-es="1" class="finput" placeholder="License #" data-placeholder-en="License #" data-placeholder-es="Licencia n.º" oninput="setBiz('license',this.value)">
-              <input id="biz-phone" data-en="1" data-es="1" class="finput" type="tel" placeholder="Phone" data-placeholder-en="Phone" data-placeholder-es="Teléfono" oninput="setBiz('phone',this.value)">
-              <input id="biz-email" data-en="1" data-es="1" class="finput" type="email" placeholder="Email" data-placeholder-en="Email" data-placeholder-es="Correo" oninput="setBiz('email',this.value)">
+              <input autocomplete="off" id="biz-company" data-en="1" data-es="1" class="finput" placeholder="Company name" data-placeholder-en="Company name" data-placeholder-es="Nombre de la empresa" oninput="setBiz('company',this.value)">
+              <input autocomplete="off" id="biz-license" data-en="1" data-es="1" class="finput" placeholder="License #" data-placeholder-en="License #" data-placeholder-es="Licencia n.º" oninput="setBiz('license',this.value)">
+              <input autocomplete="off" id="biz-phone" data-en="1" data-es="1" class="finput" type="tel" placeholder="Phone" data-placeholder-en="Phone" data-placeholder-es="Teléfono" oninput="setBiz('phone',this.value)">
+              <input autocomplete="off" id="biz-email" data-en="1" data-es="1" class="finput" type="email" placeholder="Email" data-placeholder-en="Email" data-placeholder-es="Correo" oninput="setBiz('email',this.value)">
             </div>
           </div>
           <div><div class="d-lbl" data-es="Cliente">Client</div>
             <div class="biz-grid">
-              <input id="prop-client" class="finput" placeholder="Client name" data-placeholder-es="Nombre del cliente" oninput="setProposalClient(this.value)">
-              <input id="prop-job-address" data-en="1" data-es="1" class="finput" placeholder="Street, city" data-placeholder-en="Street, city" data-placeholder-es="Calle, ciudad" oninput="liveProposalUpdate()">
+              <input autocomplete="off" id="prop-client" class="finput" placeholder="Client name" data-placeholder-es="Nombre del cliente" oninput="setProposalClient(this.value)">
+              <input autocomplete="off" id="prop-job-address" data-en="1" data-es="1" class="finput" placeholder="Street, city" data-placeholder-en="Street, city" data-placeholder-es="Calle, ciudad" oninput="liveProposalUpdate()">
             </div>
           </div>
           <div id="pay-sched-section" class="d-pay" style="display:none">
@@ -1689,7 +1689,7 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
         </div>
       </div>
           <div><div class="d-lbl"><span data-es="Nota para el cliente">Note to client</span> <span style="font-weight:400;color:var(--muted)" data-es="(opcional)">(optional)</span></div>
-            <textarea id="prop-note" placeholder="e.g. Thank you for the opportunity. We look forward to working together." style="width:100%;background:var(--bg);border:1px solid var(--rim);border-radius:8px;color:var(--white2);font-size:12px;padding:9px 10px;font-family:'DM Sans',sans-serif;resize:none;outline:none;min-height:54px;box-sizing:border-box;line-height:1.5" oninput="liveProposalUpdate()" data-placeholder-es="ej. Gracias por la oportunidad. Esperamos trabajar contigo."></textarea>
+            <textarea autocomplete="off" id="prop-note" placeholder="e.g. Thank you for the opportunity. We look forward to working together." style="width:100%;background:var(--bg);border:1px solid var(--rim);border-radius:8px;color:var(--white2);font-size:12px;padding:9px 10px;font-family:'DM Sans',sans-serif;resize:none;outline:none;min-height:54px;box-sizing:border-box;line-height:1.5" oninput="liveProposalUpdate()" data-placeholder-es="ej. Gracias por la oportunidad. Esperamos trabajar contigo."></textarea>
           </div>
           <button class="d-row-link" onclick="toggleMoreOptions(this)" style="border-top:1px solid var(--rim)"><span data-es="Más opciones: condiciones, lo que proporciona el cliente, nivel de detalle">More options: conditions, what the client supplies, detail level</span><span class="d-chev">›</span></button>
           <div id="more-options" hidden style="flex-direction:column;gap:12px">
@@ -1703,7 +1703,7 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
           </div>
             <div>
             <div style="font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:.5px;margin-bottom:5px" data-es="EL CLIENTE PROPORCIONA">CLIENT WILL SUPPLY</div>
-            <textarea id="prop-supply" placeholder="e.g. Appliances, light fixtures, tile selection, cabinet hardware…" style="width:100%;background:var(--bg);border:1px solid var(--rim);border-radius:8px;color:var(--white2);font-size:12px;padding:9px 10px;font-family:'DM Sans',sans-serif;resize:none;outline:none;min-height:54px;box-sizing:border-box;line-height:1.5" oninput="liveProposalUpdate()" data-placeholder-es="ej. Electrodomésticos, lámparas, selección de azulejos, herrajes…"></textarea>
+            <textarea autocomplete="off" id="prop-supply" placeholder="e.g. Appliances, light fixtures, tile selection, cabinet hardware…" style="width:100%;background:var(--bg);border:1px solid var(--rim);border-radius:8px;color:var(--white2);font-size:12px;padding:9px 10px;font-family:'DM Sans',sans-serif;resize:none;outline:none;min-height:54px;box-sizing:border-box;line-height:1.5" oninput="liveProposalUpdate()" data-placeholder-es="ej. Electrodomésticos, lámparas, selección de azulejos, herrajes…"></textarea>
           </div>
             <div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">
@@ -2257,6 +2257,7 @@ function restoreAfterOAuth(){
 // Back button from Google can restore this page from the browser's memory with
 // the sign-in button still showing "...". Put the controls back and re-check.
 window.addEventListener('pageshow',e=>{
+  fillBizFields(); // the saved business info wins over anything the browser put back
   if(!e.persisted) return;
   resetAuthButton();
   try{ sessionStorage.removeItem('even_oauth_return'); }catch(_){}
@@ -3280,7 +3281,10 @@ function computeConfidenceTier(marketData,categories,trades){
   const cityLevelPermits=marketData.permitScope==='municipality'||(marketData.permitScope==='county-issued'&&(marketData.permits||[]).length>0&&!(marketData.permitMissing||[]).length);
   return (proTierMaterials&&cityLevelPermits)?'high':'medium';
 }
-function savePDF(doc,filename){if(/iPad|iPhone|iPod/.test(navigator.userAgent)){const url=URL.createObjectURL(doc.output('blob'));const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},1000);}else{doc.save(filename);}}
+// An iPad calls itself a Mac. Without this its PDF replaced the page, and Back lost the
+// estimate (founder, 2027-01-01).
+function opensPdfInTab(){ const n=navigator; return /iPad|iPhone|iPod/.test(n.userAgent)||(/Macintosh/.test(n.userAgent)&&n.maxTouchPoints>1); }
+function savePDF(doc,filename){if(opensPdfInTab()){const url=URL.createObjectURL(doc.output('blob'));const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>{document.body.removeChild(a);},1000);setTimeout(()=>URL.revokeObjectURL(url),60000);}else{doc.save(filename);}}
 
 
 // ══════════════════════════
@@ -3554,7 +3558,7 @@ function renderQuestions(questions){
       <div class="q-chips" id="qchips-${i}">
         ${opts.map(o=>`<button class="q-chip" onclick="selectChip(${i},'${encodeURIComponent(o).replace(/'/g,'%27')}',this)">${escapeHtml(o)}</button>`).join('')}<button class="q-chip q-other-chip" onclick="showOther(${i},this)">${appLang==='en'?'Other…':'Otro…'}</button>
       </div>
-      <input class="q-other" id="qother-${i}" style="display:none" placeholder="${appLang==='en'?'Type your answer…':'Escribe tu respuesta…'}" oninput="setQAnswer(${i},this.value)">
+      <input autocomplete="off" class="q-other" id="qother-${i}" style="display:none" placeholder="${appLang==='en'?'Type your answer…':'Escribe tu respuesta…'}" oninput="setQAnswer(${i},this.value)">
     </div>`;
   }).join('');
   container.innerHTML=`<div class="q-sheet">${blocks}</div>`;
@@ -6505,7 +6509,7 @@ async function submitDataTrade(){
             <label class="link-label" data-es="Tipos de trabajo que el cliente puede elegir">Work types the client can pick</label>
             <div id="link-trades" class="link-trades"></div>
             <label class="link-label" for="link-thanks" data-es="Tu mensaje de gracias (opcional)">Your thank-you message (optional)</label>
-            <textarea id="link-thanks" class="finput" maxlength="300" rows="2" style="width:100%;resize:vertical" placeholder="We'll call you within 24 hours."></textarea>
+            <textarea autocomplete="off" id="link-thanks" class="finput" maxlength="300" rows="2" style="width:100%;resize:vertical" placeholder="We'll call you within 24 hours."></textarea>
             <div class="link-label" data-es="Fotos de tus trabajos (hasta 6)">Photos of your work (up to 6)</div>
             <div id="link-photos" class="link-photos"></div>
             <div class="link-note" data-es="Tu cliente también ve tu logo, tu licencia y tu color de Tu negocio.">Your client also sees your logo, license and color from Your business.</div>
@@ -6528,10 +6532,10 @@ async function submitDataTrade(){
         </div>
         <div class="gc-body" style="padding:14px 12px">
           <div class="biz-grid">
-            <input id="sbiz-company" data-en="1" data-es="1" class="finput" placeholder="Company name" data-placeholder-en="Company name" data-placeholder-es="Nombre de la empresa" oninput="setBiz('company',this.value)">
-            <input id="sbiz-license" data-en="1" data-es="1" class="finput" placeholder="License #" data-placeholder-en="License #" data-placeholder-es="Licencia n.º" oninput="setBiz('license',this.value)">
-            <input id="sbiz-phone" data-en="1" data-es="1" class="finput" type="tel" placeholder="Phone" data-placeholder-en="Phone" data-placeholder-es="Teléfono" oninput="setBiz('phone',this.value)">
-            <input id="sbiz-email" data-en="1" data-es="1" class="finput" type="email" placeholder="Email" data-placeholder-en="Email" data-placeholder-es="Correo" oninput="setBiz('email',this.value)">
+            <input autocomplete="off" id="sbiz-company" data-en="1" data-es="1" class="finput" placeholder="Company name" data-placeholder-en="Company name" data-placeholder-es="Nombre de la empresa" oninput="setBiz('company',this.value)">
+            <input autocomplete="off" id="sbiz-license" data-en="1" data-es="1" class="finput" placeholder="License #" data-placeholder-en="License #" data-placeholder-es="Licencia n.º" oninput="setBiz('license',this.value)">
+            <input autocomplete="off" id="sbiz-phone" data-en="1" data-es="1" class="finput" type="tel" placeholder="Phone" data-placeholder-en="Phone" data-placeholder-es="Teléfono" oninput="setBiz('phone',this.value)">
+            <input autocomplete="off" id="sbiz-email" data-en="1" data-es="1" class="finput" type="email" placeholder="Email" data-placeholder-en="Email" data-placeholder-es="Correo" oninput="setBiz('email',this.value)">
           </div>
           <div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5" data-es="Sale en tus propuestas y en tu enlace de estimados. Se guarda solo.">Shows on your proposals and your estimate link. Saves on its own.</div>
         </div>
@@ -6575,7 +6579,7 @@ async function submitDataTrade(){
           <div class="gc-head"><div class="gc-title"><i data-lucide="store" style="width:13px;height:13px;stroke:currentColor;vertical-align:middle;margin-right:5px"></i><span data-es="Mis casas de materiales">My supply houses</span></div></div>
           <div class="gc-body" style="padding:14px 12px">
             <div style="font-size:12px;color:var(--white2);line-height:1.5;margin-bottom:10px" data-es="Tu lista de materiales va dirigida a tu casa principal, con un botón para mandársela a tu vendedor. Su contacto queda solo en tu cuenta.">Your material list is addressed to your primary supply house, with a button to send it to your rep. Their contact stays in your account only.</div>
-            <div class="shop-add"><input id="shop-input" class="finput" list="shop-options" maxlength="120" placeholder="84 Lumber" onkeydown="if(event.key==='Enter')addShop()"><datalist id="shop-options"></datalist><button class="bid-btn primary" onclick="addShop()" data-es="AGREGAR">ADD</button></div>
+            <div class="shop-add"><input autocomplete="off" id="shop-input" class="finput" list="shop-options" maxlength="120" placeholder="84 Lumber" onkeydown="if(event.key==='Enter')addShop()"><datalist id="shop-options"></datalist><button class="bid-btn primary" onclick="addShop()" data-es="AGREGAR">ADD</button></div>
             <div class="ml-note" data-es="Elige de la lista o escribe la tuya.">Pick from the list or type your own.</div>
             <div id="shop-list"></div>
             <div id="qxo-card" hidden></div>
@@ -7384,10 +7388,10 @@ function qxoCartForm(){
   const box=document.getElementById('ml-qxo-cart'), es=appLang==='es', U=QXO_UNIT(es); if(!box) return;
   window._qxoUuid=crypto.randomUUID();
   const m=/^\s*([^,]+),\s*([A-Za-z]{2})\b/.exec(window._ctx?.location||'')||[];
-  const f=(id,ph,v,x)=>`<input class="finput" id="qc-${id}" placeholder="${ph}" aria-label="${ph}" value="${escapeHtml(v||'')}" ${x||''} style="width:100%;margin-bottom:8px;box-sizing:border-box">`;
+  const f=(id,ph,v,x)=>`<input autocomplete="off" class="finput" id="qc-${id}" placeholder="${ph}" aria-label="${ph}" value="${escapeHtml(v||'')}" ${x||''} style="width:100%;margin-bottom:8px;box-sizing:border-box">`;
   box.innerHTML=`<div class="shop-card"><b>${es?'Pedido en QXO':'QXO order'}</b>
     <div class="ml-note">${es?'Revisa las cantidades. No se pide nada hasta que lo confirmes en la página de QXO.':"Check the counts. Nothing is ordered until you confirm it on QXO's page."}</div>
-    ${window._qxoLines.map((q,i)=>`<div class="ml-row" style="align-items:center"><span>${escapeHtml(q.name)}${q.inStock?'':`<small class="ml-qxo">${es?'No disponible en tu sucursal':'Not available at your branch'}</small>`}</span><b style="display:flex;align-items:center;gap:6px"><input class="finput" id="qc-q${i}" type="number" inputmode="numeric" min="0" step="1" value="${q.inStock&&q.qty?q.qty:''}" placeholder="0" aria-label="${es?'Cantidad':'Quantity'} ${escapeHtml(q.name)}" style="width:76px;padding:8px;text-align:right"> ${escapeHtml(U[q.uom]||q.uom)}</b></div>`).join('')}
+    ${window._qxoLines.map((q,i)=>`<div class="ml-row" style="align-items:center"><span>${escapeHtml(q.name)}${q.inStock?'':`<small class="ml-qxo">${es?'No disponible en tu sucursal':'Not available at your branch'}</small>`}</span><b style="display:flex;align-items:center;gap:6px"><input autocomplete="off" class="finput" id="qc-q${i}" type="number" inputmode="numeric" min="0" step="1" value="${q.inStock&&q.qty?q.qty:''}" placeholder="0" aria-label="${es?'Cantidad':'Quantity'} ${escapeHtml(q.name)}" style="width:76px;padding:8px;text-align:right"> ${escapeHtml(U[q.uom]||q.uom)}</b></div>`).join('')}
     <select class="finput" id="qc-m" aria-label="${es?'Recoger o entregar':'Pickup or delivery'}" onchange="document.getElementById('qc-addr').hidden=this.value!=='D'" style="width:100%;margin:10px 0 8px"><option value="P">${es?'Recoger en mi sucursal':'Pick up at my branch'}</option><option value="D">${es?'Entregar en la obra':'Deliver to the job'}</option></select>
     <div id="qc-addr" hidden>${f('a',es?'Calle y número':'Street address','','maxlength="30"')}${f('c',es?'Ciudad':'City',m[1],'maxlength="25"')}${f('s',es?'Estado (FL)':'State (FL)',m[2],'maxlength="2"')}${f('z',es?'Código postal':'ZIP code','','maxlength="5" inputmode="numeric"')}</div>
     ${f('po',es?'Número de PO (opcional)':'PO number (optional)','','maxlength="22"')}
@@ -7503,9 +7507,9 @@ function renderShops(){
       <div class="shop-top"><label class="shop-primary"><input type="radio" name="shop-primary" ${s.primary?'checked':''} onchange="setPrimaryShop(${i})"> <b>${escapeHtml(s.name)}</b></label>
         <span class="shop-tag">${s.primary?(es?'Principal':'Primary'):''}</span><button class="li-del" onclick="removeShop(${i})" aria-label="Remove">×</button></div>
       <div class="shop-rep">
-        <input class="finput" placeholder="${es?'Tu vendedor (nombre)':'Your rep (name)'}" value="${escapeHtml(s.rep_name||'')}" onchange="updateShop(${i},'rep_name',this.value)">
+        <input autocomplete="off" class="finput" placeholder="${es?'Tu vendedor (nombre)':'Your rep (name)'}" value="${escapeHtml(s.rep_name||'')}" onchange="updateShop(${i},'rep_name',this.value)">
         <input class="finput" type="email" placeholder="${es?'Correo del vendedor':'Rep email'}" value="${escapeHtml(s.rep_email||'')}" onchange="updateShop(${i},'rep_email',this.value)">
-        <input class="finput" inputmode="tel" placeholder="${es?'Teléfono del vendedor':'Rep phone'}" value="${escapeHtml(s.rep_phone||'')}" onchange="updateShop(${i},'rep_phone',this.value)">
+        <input autocomplete="off" class="finput" inputmode="tel" placeholder="${es?'Teléfono del vendedor':'Rep phone'}" value="${escapeHtml(s.rep_phone||'')}" onchange="updateShop(${i},'rep_phone',this.value)">
       </div></div>`).join('')
     :`<div class="ml-note">${es?'Todavía no agregaste ninguna. Tu lista de materiales sale sin destinatario hasta que agregues una.':'None yet. Your material list goes out unaddressed until you add one.'}</div>`;
 }

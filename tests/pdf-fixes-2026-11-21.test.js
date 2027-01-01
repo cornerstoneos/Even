@@ -13,5 +13,13 @@ check('the address is measured in the font it is printed in', /doc\.setFont\('he
 check('no client: the job uses the whole box (PDF and preview)', /jw=P\.client\?half-24:W-M\*2-24/.test(html)&&/grid-template-columns:\$\{P\.client\?'1fr 1fr':'1fr'\}/.test(html));
 console.log('\n=== Spanish cost sheet header ===');
 check('"UNIDAD" and the unit-cost header no longer overlap (short label)', /\['DESCRIPCIÓN','CANT\.','UNIDAD','C\. UNIT\.','TOTAL',''\]/.test(html));
+console.log('\n=== every script on the page parses ===');
+{ const vm=require('vm'), bad=[]; for(const m of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)){ if(/type="(?!text\/javascript)/.test(m[1])) continue; try{ new vm.Script(m[2]); }catch(e){ bad.push(e.message); } }
+  check('index.html has no script errors', bad.length===0, bad.join()); }
+console.log('\n=== iPad PDF and the back button (2027-01-01) ===');
+{ const tab=n=>new Function('navigator',fnSrc('opensPdfInTab').split('\n')[0]+';return opensPdfInTab();')(n), mac='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15';
+  check('an iPad opens the PDF in its own tab, a real Mac downloads it', tab({userAgent:mac,maxTouchPoints:5})&&!tab({userAgent:mac,maxTouchPoints:0})&&tab({userAgent:'iPhone',maxTouchPoints:5}), '');
+  const tags=html.match(/<(input|textarea)\b[^>]*>/g)||[], open=tags.filter(x=>/id="(biz|sbiz|prop)-|class="q-other"/.test(x)&&!/type="(file|checkbox|radio|hidden|range|color)"/.test(x)&&!/autocomplete="off"/.test(x));
+  check("the browser can't put an answer back in a business or client box", open.length===0, open.join('\n')); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail?1:0);
