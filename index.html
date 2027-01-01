@@ -5376,7 +5376,7 @@ async function sendForApproval(btn){
   const box=document.getElementById('appr-box'); btn.disabled=true; box.hidden=false; box.textContent=es?'Creando el enlace…':'Making the link…';
   try{
     if(isPro&&window._currentEstimateId) await persistCurrentBid();
-    const r=await fetch(`${API_ORIGIN}/api/proposals`,{method:'POST',headers:await apiHeaders(),body:JSON.stringify({estimate_id:window._currentEstimateId||null,proposal:{...P,job:proposalJobLine(P),accent:window._accentColor}})});
+    const r=await fetch(`${API_ORIGIN}/api/proposals`,{method:'POST',headers:await apiHeaders(),body:JSON.stringify({estimate_id:window._currentEstimateId||null,proposal:{...P,job:proposalJobLine(P),place:P.jobAddress,accent:window._accentColor}})});
     const d=await r.json().catch(()=>({})); if(!r.ok||!d.url) throw new Error('http_'+r.status);
     window._apprUrl=d.url;
     // Him checking his own link is not a customer opening it (a.html reads this).

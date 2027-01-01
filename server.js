@@ -1408,6 +1408,7 @@ app.post('/api/quote-requests/:id/draft', async (req, res) => {
 
 // ─── Preview quote pages (/p/<token>) and proposal approval (/a/<token>) ─────
 const links = require('./lib/links');
+const plain = require('./lib/plainproposal');
 const PV_RE = /^[a-z0-9-]{8,60}$/, PL_RE = /^[a-f0-9]{32}$/;
 async function crmMember(ident) { return ((await sbRest('GET', `crm_members?user_id=eq.${ident.user.id}&select=role`)).data || [])[0] || null; }
 // Admin only: makes (or finds) the page for one lead. Nobody else can put a company's name on one.
@@ -1467,6 +1468,20 @@ app.post('/api/preview/:token/claim', async (req, res) => {
 // The contractor sends one link; the client reads the proposal and approves it. What the
 // client saw is saved as it was, so later edits never change an approved proposal. A new
 // link for the same job retires the older unanswered ones.
+// The customer's version in plain words. Any trouble (slow, unreadable, failed a check):
+// null, and the page shows the contractor's own wording.
+async function plainProposal(p) {
+  if (p.lumpText || !p.scopeRows.length) return null;
+  try {
+    const light = guardModels.LIGHT();
+    const call = anthropicCall({ model: light, max_tokens: 2500, ...(/haiku-5/.test(light) ? { thinking: { type: 'disabled' } } : {}), messages: [{ role: 'user', content: plain.prompt(p) }] });
+    call.catch(() => {});
+    const out = await Promise.race([call, new Promise((_, no) => setTimeout(() => no(new Error('slow')), 20000))]);
+    const got = plain.parse(out.text, p);
+    if (!got) logError('proposal_plain', 'failed_check', null);
+    return got;
+  } catch (e) { logError('proposal_plain', e.message || String(e), null); return null; }
+}
 app.post('/api/proposals', async (req, res) => {
   const ident = await signedInUser(req, res); if (!ident) return;
   if (!usage().rateOk(ident.ipHash, 'event')) return res.status(429).json({ error: { code: 'rate_limited' } });
@@ -1478,6 +1493,7 @@ app.post('/api/proposals', async (req, res) => {
     if (row) job = row.job_id || row.id;
   }
   const u = ((await sbRest('GET', `users?id=eq.${ident.user.id}&select=logo_url`)).data || [])[0] || {};
+  proposal.plain = await plainProposal(proposal);
   proposal.logo = /^https:\/\//.test(u.logo_url || '') ? u.logo_url : '';
   if (job) await sbRest('PATCH', `proposal_links?user_id=eq.${ident.user.id}&job_id=eq.${job}&status=eq.open`, { status: 'replaced' }, 'return=minimal');
   const token = crypto.randomBytes(16).toString('hex');

@@ -23,6 +23,11 @@ globalThis.fetch = async (url, opts = {}) => {
     log('files-upload ' + JSON.stringify({ beta: (opts.headers || {})['anthropic-beta'], size: f ? f.size : 0, type: f ? f.type : null }));
     return json({ id: 'file_test' + Math.random().toString(36).slice(2, 12), type: 'file' });
   }
+  // The customer's page in plain words (links.test.js).
+  if (url.includes('api.anthropic.com') && String(opts.body).includes('does not know the trade')) {
+    log('anthropic-plain ' + opts.body);
+    return json({ content: [{ type: 'text', text: JSON.stringify({ title: 'New water heater', summary: 'We install a new 50 gallon water heater.', parts: [{ title: 'Water heater', text: 'A new 50 gallon heater, installed.', w: [1] }], out: [{ x: 1, what: 'Wall repair', note: '' }], know: [] }) }], stop_reason: 'end_turn' });
+  }
   // Lead from a photo (lead-photo.test.js): the model "reads" a truck.
   if (url.includes('api.anthropic.com') && String(opts.body).includes("contractor's truck, van, business card")) {
     log('anthropic-leadphoto ' + JSON.parse(opts.body).messages[0].content.filter(c => c.type === 'image').length);

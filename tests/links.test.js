@@ -36,6 +36,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     r=await api('POST','/api/proposals',{proposal:{...P,priceText:'$2,400.00',price:2400},estimate_id:J2},'tok-free');const a2=r.b.url.split('/a/')[1];
     r=await api('GET','/api/proposals/'+a1);check('a new link retires the old one',r.b.state==='replaced',r.b.state);
     r=await api('GET','/api/proposals/'+a2);check('client sees the proposal and nothing internal',r.b.state==='open'&&r.b.proposal.priceText==='$2,400.00'&&!/secret|overhead|user_id|1500/.test(JSON.stringify(r.b)),JSON.stringify(r.b));
+    check('the customer gets it in plain words, with the exact line kept',r.b.proposal.plain&&r.b.proposal.plain.title==='New water heater'&&r.b.proposal.plain.parts[0].items[0]==='50 gallon heater'&&r.b.proposal.plain.out[0].what==='Wall repair',JSON.stringify(r.b.proposal.plain));
+    { const sent=fs.readFileSync(LOG,'utf8').split('\n').filter(x=>x.startsWith('anthropic-plain ')).join(); check('no name, address or price goes to the model',sent.length>50&&!/Ana|Moody|Davie|2,400|2,266|1500/.test(sent),sent.slice(0,300)); }
     check('retired link cannot be approved',(await api('POST',`/api/proposals/${a1}/approve`,{name:'Ana'},null,'203.0.113.20')).s===409);
     check('a name is required',(await api('POST',`/api/proposals/${a2}/approve`,{name:' '},null,'203.0.113.21')).s===400);
     check('another website cannot approve',(await api('POST',`/api/proposals/${a2}/approve`,{name:'Ana'},null,'203.0.113.22','https://evil.example')).s===403);
@@ -47,10 +49,22 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     d=db();d.__proposal_links.slice(-1)[0].expires_at='2026-01-01T00:00:00Z';fs.writeFileSync(DB,JSON.stringify(d));check('expired price cannot be approved',(await api('POST',`/api/proposals/${r.b.url.split('/a/')[1]}/approve`,{name:'Ana'},null,'203.0.113.25')).b.error.code==='expired');
   }finally{p.kill();}
   check('trades read from the CRM wording',L.tradesFrom('HVAC, Refrigeration, Building Controls').join()==='HVAC'&&L.tradesFrom('').join()==='General Contractor');
+  { const W=require('../lib/plainproposal'), p={lang:'en',scopeRows:[{category:'Electrical',items:['200A panel','10 breakers']},{category:'Labor',items:['Run conduit, electrician share','Run conduit, helper share','Haul off']}],exclusions:['Fire alarm panel beyond the 20A circuit.'],assumptions:['Trench up to 20 ft.']};
+    const J=(x={})=>JSON.stringify({title:'New panel',summary:'We replace your panel.',parts:[{title:'New panel',text:'With 10 breakers.',w:[1,2,3,4,5]}],out:[{x:1,what:'Fire alarm system',note:''}],know:[{a:1,text:'The trench is up to 20 ft.'}],...x}), g=W.parse(J(),p);
+    check('plain words: same lines, shares merged',g.parts[0].items.join('|')==='200A panel|10 breakers|Run conduit|Haul off'&&g.know[0]==='The trench is up to 20 ft.',JSON.stringify(g));
+    check('a number that is not in the work is refused',W.parse(J({parts:[{title:'New panel',text:'With 12 breakers.',w:[1,2,3,4,5]}]}),p)===null);
+    check('no warranties or prices get added',W.parse(J({summary:'Includes a 1 year warranty.'}),p)===null&&W.parse(J({title:'Only $5'}),p)===null);
+    check('a dropped line still shows; too many dropped is refused',W.parse(J({parts:[{title:'New panel',text:'',w:[1,2,3,4]}].map(x=>({...x,text:'New and tested.'}))}),p).parts.slice(-1)[0].items[0]==='Haul off'&&W.parse(J({parts:[{title:'A',text:'B',w:[1]}]}),p)===null);
+    check('a left-out item can never disappear',W.parse(J({out:[]}),p).out[0].what==='Fire alarm panel beyond the 20A circuit.'&&W.parse(J({know:[{a:1,text:'Up to 99 ft.'}]}),p).know[0]==='Trench up to 20 ft.');
+    check('unreadable answer: the contractor wording shows',W.parse('sorry',p)===null); }
   const root=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8'),q=root('q.html'),a=root('a.html'),h=root('index.html'),t=root('netlify.toml');
   check('pages are not searchable, routes exist',/noindex/.test(q)&&/noindex/.test(a)&&/from = "\/p\/\*"/.test(t)&&/from = "\/a\/\*"/.test(t));
   check('preview and sample never send a request',q.indexOf('if(page.preview||page.sample){')>0&&q.indexOf('if(page.preview||page.sample){')<q.indexOf('/api/quote-request`'));
   check('EN and ES, no em dashes',/Make this mine/.test(q)&&/Quiero esta página/.test(q)&&/Approve this proposal/.test(a)&&/Aprobar esta propuesta/.test(a)&&!a.includes('—')&&!q.includes('—'));
+  { const src=a.slice(a.indexOf('const T={'),a.indexOf('let P=null'))+a.slice(a.indexOf('function schedule('),a.indexOf('function approved(')), sch=(lang,t,v)=>new Function(src+`const L=T['${lang}'];return schedule(${JSON.stringify(t)},${v});`)();
+    const e=sch('en','30% deposit to schedule, 40% at rough-in completion, 30% upon final walkthrough.',5925), s2=sch('es','30% de depósito para agendar, 40% al terminar la instalación inicial, 30% al terminar.',5925);
+    check('payment steps add up to the price and read right',e.map(x=>x.join(' ')).join('|')==='To get on the schedule 1778|After the rough-in 2370|When the job is done 1777'&&s2.map(x=>x[1]).join()==='1778,2370,1777'&&s2[2][0]==='Al terminar el trabajo',JSON.stringify([e,s2]));
+    check('odd payment words stay as written',sch('en','Net 15 after completion',100)===null&&sch('en','50% now, 20% later',100)===null); }
   check('approval page never says Even',!/\bEven\b/.test(a.replace(/<script>[\s\S]*<\/script>/,'')));
   check('app: approval, claim and QR are wired',/sendForApproval\(this\)/.test(h)&&/startClaim\(\);/.test(h)&&/if\(!d\.existing\) showTwoPaths\(\)/.test(h)&&/downloadQr\(this\)/.test(h));
   console.log(`\n${pass} passed, ${fail} failed`);process.exit(fail?1:0);

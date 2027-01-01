@@ -8,64 +8,112 @@
 <link rel="icon" type="image/png" href="/assets/favicon-64.png">
 <meta name="theme-color" content="#FAF7F2">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&display=swap');
-:root{--ac:#FFB300;--on:#17150F;--ink:#17150F;--soft:#4A463D;--rim:rgba(0,0,0,.1)}
-*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
-body{background:#FAF7F2;color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;-webkit-text-size-adjust:100%}
-.strip{height:6px;background:var(--ac)}.w{max-width:640px;margin:0 auto;padding:22px 16px 60px}
-.top{display:flex;gap:14px;align-items:center;margin-bottom:22px}.top img{width:60px;height:60px;object-fit:contain;background:#fff;border:1px solid var(--rim);border-radius:14px;padding:4px}.top b{font-size:21px;line-height:1.2;display:block;overflow-wrap:anywhere}.top span{font-size:14px;color:var(--soft);display:block}
-.price{background:#17150F;color:#fff;border-radius:18px;padding:20px;margin-bottom:12px}.price small{display:block;font-size:15px;color:#d9d3c4}.price strong{font-size:clamp(34px,11vw,46px);line-height:1.1;letter-spacing:-.02em}.price p{font-size:15px;color:#d9d3c4;margin-top:6px}
-.card{background:#fff;border:1px solid var(--rim);border-radius:18px;padding:18px 16px;margin-bottom:12px}.card h2{font-size:19px;margin-bottom:8px}.card h3{font-size:15px;margin:14px 0 4px}.card li{margin:5px 0 5px 1.1em;color:var(--soft);overflow-wrap:anywhere}.card p{color:var(--soft)}
-.ok{border:2px solid #1E8E4E}.ok h2{color:#1E8E4E}
-label{display:block;font-weight:600;margin:14px 0 6px}input{width:100%;font:17px 'DM Sans',system-ui,sans-serif;padding:13px;border:1px solid var(--rim);border-radius:12px;background:#FBFAF7}
-button{width:100%;margin-top:14px;border:0;border-radius:14px;padding:17px;min-height:56px;background:var(--ac);color:var(--on);font:800 18px 'DM Sans',system-ui,sans-serif;cursor:pointer}button:disabled{opacity:.55}
-.fine{font-size:14px;color:var(--soft);margin-top:10px}.err{color:#C0392B;font-weight:600;margin-top:10px}.msg{text-align:center;padding:60px 10px;color:var(--soft)}
-:focus-visible{outline:3px solid #17150F;outline-offset:2px}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700;9..40,800&display=swap');
+[hidden]{display:none!important}
+:root{--ac:#FFB300;--on:#17150F;--ink:#17150F;--soft:#575246;--line:#E4DED2;--bg:#FAF7F2;--card:#fff;--ok:#1E7A45}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:24px}body{background:var(--bg);color:var(--ink);font:500 16px/1.5 'DM Sans',system-ui,sans-serif}
+.g{display:grid;grid-template-columns:230px minmax(0,1fr) 330px;gap:44px;max-width:1360px;margin:0 auto;padding:36px 36px 70px;align-items:start}
+aside{position:sticky;top:36px}.logo{width:60px;height:60px;border-radius:14px;background:var(--ac);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:22px;object-fit:contain}img.logo{background:#fff;border:1px solid var(--line);padding:4px}
+.co{font-weight:700;font-size:19px;line-height:1.25;margin-top:14px}.lic{color:var(--soft);font-size:15px;margin-top:3px}
+nav{margin:28px 0;display:grid;gap:2px}nav a{color:var(--ink);text-decoration:none;padding:9px 12px;margin-left:-12px;border-radius:9px}nav a:hover{background:#F0EADD}
+.ask{display:grid;gap:8px}.ask b{font-size:15px}.ask a{border:1px solid var(--line);background:var(--card);border-radius:11px;padding:11px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+h1{font-size:40px;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}.sub{color:var(--soft);font-size:17px;margin:8px 0 34px}.lead{font-size:19px;margin:-14px 0 38px;max-width:60ch}
+h2{font-size:24px;letter-spacing:-.01em;margin:0 0 14px}section{margin-bottom:44px}
+.item{border-top:1px solid var(--line);padding:18px 0}.item:last-child{border-bottom:1px solid var(--line)}.item h3{font-size:18px}.item p{color:var(--soft);margin-top:3px;max-width:62ch}
+summary{cursor:pointer;color:var(--soft);font-size:15px;margin-top:9px;text-decoration:underline;text-underline-offset:3px;width:max-content;list-style:none}summary::-webkit-details-marker{display:none}
+details ul{margin:10px 0 2px;padding-left:18px;color:var(--soft);font-size:15px}details li{margin:4px 0}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:13px 16px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--soft);font-weight:600}td:first-child{font-weight:600;width:42%}td:last-child{color:var(--soft);padding-right:0}
+ol{padding:0;list-style:none;counter-reset:n}ol li{counter-increment:n;padding:0 0 18px 46px;position:relative}ol li:before{content:counter(n);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:#F0EADD;display:grid;place-items:center;font-weight:700;font-size:15px}ol b{display:block}ol span{color:var(--soft)}
+.pay{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}.pay small{font-size:15px;color:var(--soft)}.tot{font-size:46px;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.sch{margin:18px 0;border-top:1px solid var(--line)}.sch div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.sch b{font-variant-numeric:tabular-nums}
+label{font-weight:600;display:block;margin-bottom:6px}input{width:100%;font:500 17px 'DM Sans',system-ui;padding:13px;border:1px solid #CFC7B6;border-radius:12px;background:#fff}
+button{width:100%;margin-top:12px;border:0;border-radius:13px;min-height:54px;background:var(--ac);color:var(--on);font:700 18px 'DM Sans',system-ui;cursor:pointer}.fine{font-size:14px;color:var(--soft);margin-top:12px}.err{color:#B3261E;font-weight:600;margin-top:8px}
+.done h3{color:var(--ok);font-size:20px;margin-bottom:6px}.bar{display:none}.done{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}.done h2{color:var(--ok);margin:0 0 4px}.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:-14px 0 36px;white-space:pre-line}.msg{text-align:center;padding:90px 20px;color:var(--soft)}#know ul{padding-left:18px;color:var(--soft)}#know li{margin:6px 0}h1,h3,.co,td,li{overflow-wrap:anywhere}button:disabled{opacity:.55}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:1080px) and (min-width:761px){.g{grid-template-columns:minmax(0,1fr) 310px}.l{grid-column:1/-1;position:static;display:flex;gap:16px;align-items:center}.l nav{display:none}.l .ask{margin-left:auto;grid-auto-flow:column}.l .ask b{display:none}}
+@media(max-width:760px){.g{display:block;padding:20px 18px 110px}aside{position:static}.l{display:grid;grid-template-columns:52px 1fr;column-gap:13px;margin-bottom:26px}.logo{width:52px;height:52px;grid-row:1/3}.co{margin:0;align-self:end}.l nav{display:none}.ask{grid-column:1/-1;grid-template-columns:repeat(var(--n,2),1fr);margin-top:16px}.ask b{display:none}.ask a{text-align:center}h1{font-size:31px}.lead{font-size:17px;margin:-20px 0 30px}section{margin-bottom:36px}td,th{padding-right:10px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:11px 18px calc(11px + env(safe-area-inset-bottom))}.bar b{font-size:23px;letter-spacing:-.02em;line-height:1.1;display:block}.bar small{color:var(--soft)}.bar a{background:var(--ac);color:var(--on);font-weight:700;text-decoration:none;border-radius:12px;padding:13px 22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="strip"></div>
-<main class="w"><div id="msg" class="msg">...</div><div id="doc" hidden>
-<div class="top"><img id="logo" alt="" hidden><div><b id="co"></b><span id="co2"></span></div></div>
-<div class="card ok" id="done" role="status" hidden><h2 id="done-h"></h2><p id="done-p"></p></div>
-<div class="price"><small id="job"></small><strong id="price"></strong><p id="valid"></p></div>
-<div class="card" id="note" hidden></div>
-<div class="card" id="scope"></div>
-<div class="card" id="not" hidden></div>
-<div class="card" id="cond" hidden></div>
-<div class="card" id="pay" hidden></div>
-<form class="card" id="f" novalidate><h2 id="f-h"></h2><p id="f-p"></p><label for="name" id="f-l"></label><input id="name" maxlength="100" autocomplete="name"><div class="err" id="err" role="alert" hidden></div><button id="go" type="submit"></button><p class="fine" id="fine"></p></form>
-</div></main>
+<div id="msg" class="msg">...</div>
+<div class="g" id="doc" hidden>
+<aside class="l"><img class="logo" id="logo" alt="" hidden><div class="logo" id="ini" aria-hidden="true"></div><div class="co" id="co"></div><div class="lic" id="lic"></div>
+<nav id="nav"></nav><div class="ask" id="ask" hidden><b id="ask-h"></b></div></aside>
+<main><h1 id="title"></h1><p class="sub" id="sub"></p><p class="lead" id="lead"></p><p class="note" id="note" hidden></p>
+<section id="get"></section><section id="not" hidden></section><section id="know" hidden></section><section id="next"></section></main>
+<aside class="r" id="ok"><div class="pay"><div class="done" id="done" role="status" hidden><h2 id="done-h"></h2><p id="done-p"></p></div>
+<small id="tot-l"></small><div class="tot" id="price"></div><small id="valid"></small><div class="sch" id="pay"></div>
+<form id="f" novalidate><label for="name" id="f-l"></label><input id="name" maxlength="100" autocomplete="name"><div class="err" id="err" role="alert" hidden></div><button id="go" type="submit"></button><p class="fine" id="fine"></p></form></div></aside>
+</div>
+<div class="bar" id="bar" hidden><div><b id="bar-p"></b><small id="bar-l"></small></div><a href="#ok" id="bar-a"></a></div>
 <script>
-// A contractor's client reads the proposal here and approves it (founder 12/26). The
-// proposal is the copy saved when the link was made. Only the contractor's name shows.
+// A contractor's customer reads the proposal here and approves it (founder 12/26, redesigned
+// 1/1/27: plain words first, wide on a computer, price always in view). The proposal is the
+// copy saved when the link was made. Only the contractor's name shows.
 const API='https://even-production.up.railway.app', $=i=>document.getElementById(i);
 const token=(location.pathname.match(/\/a\/([a-f0-9]{32})/)||[])[1]||'';
-const T={en:{pre:'Proposal for',scope:"What's included",not:'Not included',cond:'Good to know',pay:'How you pay',lic:'License',h:'Ready to go?',p:c=>`Type your name and tap Approve. We'll let ${c} know right away.`,l:'Your name',go:'Approve this proposal',fine:(c,p)=>`By tapping Approve you accept this proposal and its price of ${p}. Nothing is charged here. ${c} will contact you about the next step.`,busy:'Sending...',ah:'Approved',ap:(n,d)=>`${n} approved this proposal on ${d}.`,rep:c=>`This proposal was updated. Ask ${c} for the new link.`,exp:c=>`This price has expired. Ask ${c} for a new one.`,miss:'This link is not active. Check it with your contractor.',name:'Type your name first.',bad:"That didn't go through. Try again in a minute."},
-es:{pre:'Propuesta para',scope:'Qué incluye',not:'No incluye',cond:'Bueno saber',pay:'Cómo se paga',lic:'Licencia',h:'¿Todo listo?',p:c=>`Escribe tu nombre y toca Aprobar. Le avisamos a ${c} enseguida.`,l:'Tu nombre',go:'Aprobar esta propuesta',fine:(c,p)=>`Al tocar Aprobar aceptas esta propuesta y su precio de ${p}. Aquí no se te cobra nada. ${c} te contactará para el siguiente paso.`,busy:'Enviando...',ah:'Aprobada',ap:(n,d)=>`${n} aprobó esta propuesta el ${d}.`,rep:c=>`Esta propuesta se actualizó. Pídele a ${c} el enlace nuevo.`,exp:c=>`Este precio ya venció. Pídele a ${c} uno nuevo.`,miss:'Este enlace no está activo. Confírmalo con tu contratista.',name:'Escribe tu nombre primero.',bad:'No se pudo enviar. Intenta de nuevo en un minuto.'}};
+const T={en:{pre:'Prepared for',lic:'License',get:'What you get',not:'Not included',know:'Good to know',next:'What happens next',det:'See the details',exact:'See the exact wording',what:'What',who:'Good to know',none:'Not in this price.',q:'Have a question?',call:'Call',text:'Text',mail:'Email',subj:'Question about my proposal',tot:'Total price',l:'Your full name',go:'Approve this proposal',short:'Approve',
+ fine:c=>`You're saying yes to this work at this price. Nothing is charged here. ${c} will follow up with the contract and schedule.`,
+ steps:(c,permit)=>[['You approve',`${c} hears about it right away.`],['Contract and schedule',`${c} follows up with both.`],...(permit?[['Permit','The permit is part of this price.']]:[]),['The work gets done','Ask anything along the way.']],
+ pays:[[/deposit/i,'To get on the schedule'],[/\brough/i,'After the rough-in'],[/final|completion|walkthrough/i,'When the job is done'],[/start/i,'When work starts']],
+ busy:'Sending...',ah:'Approved',ap:(n,d)=>`${n} approved this proposal on ${d}.`,rep:c=>`This proposal was updated. Ask ${c} for the new link.`,exp:c=>`This price has expired. Ask ${c} for a new one.`,miss:'This link is not active. Check it with your contractor.',name:'Type your name first.',bad:"That didn't go through. Try again in a minute."},
+es:{pre:'Preparado para',lic:'Licencia',get:'Lo que recibes',not:'No incluido',know:'Bueno saber',next:'Qué sigue',det:'Ver los detalles',exact:'Ver el texto exacto',what:'Qué',who:'Bueno saber',none:'No está en este precio.',q:'¿Tienes una pregunta?',call:'Llamar',text:'Texto',mail:'Correo',subj:'Pregunta sobre mi propuesta',tot:'Precio total',l:'Tu nombre completo',go:'Aprobar esta propuesta',short:'Aprobar',
+ fine:c=>`Estás diciendo que sí a este trabajo por este precio. Aquí no se te cobra nada. ${c} te contactará con el contrato y las fechas.`,
+ steps:(c,permit)=>[['Tú apruebas',`${c} se entera enseguida.`],['Contrato y fechas',`${c} te envía los dos.`],...(permit?[['Permiso','El permiso es parte de este precio.']]:[]),['Se hace el trabajo','Pregunta lo que necesites en el camino.']],
+ pays:[[/dep[oó]sito/i,'Para agendar'],[/instalaci[oó]n inicial/i,'Después de la instalación inicial'],[/terminar|final|completar/i,'Al terminar el trabajo'],[/empezar|inicio|comenzar/i,'Al empezar el trabajo']],
+ busy:'Enviando...',ah:'Aprobada',ap:(n,d)=>`${n} aprobó esta propuesta el ${d}.`,rep:c=>`Esta propuesta se actualizó. Pídele a ${c} el enlace nuevo.`,exp:c=>`Este precio ya venció. Pídele a ${c} uno nuevo.`,miss:'Este enlace no está activo. Confírmalo con tu contratista.',name:'Escribe tu nombre primero.',bad:'No se pudo enviar. Intenta de nuevo en un minuto.'}};
 let P=null, L=T[/^es/i.test(navigator.language||'')?'es':'en'];
-const el=(t,x)=>{const e=document.createElement(t); if(x!=null) e.textContent=x; return e;};
-const box=(id,title,items)=>{ $(id).hidden=!items.length; $(id).replaceChildren(el('h2',title),...items); };
-const ul=a=>{const u=el('ul'); a.forEach(x=>u.appendChild(el('li',x))); return u;};
-function approved(n,at){ $('f').hidden=true; $('done').hidden=false; $('done-h').textContent=L.ah; $('done-p').textContent=L.ap(n,new Date(at||Date.now()).toLocaleDateString(P.lang==='es'?'es-US':'en-US',{month:'long',day:'numeric',year:'numeric'})); }
+const el=(t,x,...kids)=>{const e=document.createElement(t); if(x!=null) e.textContent=x; e.append(...kids); return e;};
+const ul=a=>el('ul',null,...a.map(x=>el('li',x)));
+const drop=(label,items)=>el('details',null,el('summary',label),ul(items));
+function item(title,text,items,open){ const d=el('div',null,el('h3',title)); d.className='item'; if(text) d.append(el('p',text)); if(items.length){ const x=drop(L.det,items); x.open=!!open; d.append(x); } return d; }
+function section(id,title,...kids){ const s=$(id); s.hidden=false; s.replaceChildren(el('h2',title),...kids); const a=el('a',title); a.href='#'+id; $('nav').append(a); }
+// "30% deposit to schedule, 40% at rough-in, 30% at the end" -> dollars per step, like the PDF.
+function schedule(text,price){
+  const parts=String(text||'').replace(/\.\s*$/,'').split(/,\s*(?=\d+%)/).map(x=>/^(\d+)%\s*(.+)$/.exec(x.trim()));
+  if(!parts.length||parts.some(x=>!x)||parts.reduce((s,x)=>s+ +x[1],0)!==100) return null;
+  let left=price; return parts.map((x,i)=>{ const v=i===parts.length-1?left:Math.round(price*x[1]/100); left-=v; const hit=L.pays.find(([rx])=>rx.test(x[2])); return [hit?hit[1]:x[2].charAt(0).toUpperCase()+x[2].slice(1),v]; });
+}
+function approved(n,at){ $('f').hidden=true; $('bar').hidden=true; $('done').hidden=false; $('done-h').textContent=L.ah; $('done-p').textContent=L.ap(n,new Date(at||Date.now()).toLocaleDateString(P.lang==='es'?'es-US':'en-US',{month:'long',day:'numeric',year:'numeric'})); }
 function accent(h){ const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4), l=.2126*c[0]+.7152*c[1]+.0722*c[2]; document.documentElement.style.setProperty('--ac',l>.8?'#17150F':h); document.documentElement.style.setProperty('--on',l>.8||1.05/(l+.05)>=(l+.05)/.0573?'#fff':'#17150F'); }
+function contact(){
+  const tel=P.phone.replace(/[^\d+]/g,''), links=[];
+  if(tel.replace(/\D/g,'').length>=10) links.push([L.call,'tel:'+tel],[L.text,'sms:'+tel]);
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(P.email||'')) links.push([L.mail,`mailto:${encodeURIComponent(P.email).replace('%40','@')}?subject=${encodeURIComponent(L.subj)}`]);
+  links.forEach(([t,h])=>{ const a=el('a',t); a.href=h; $('ask').append(a); }); $('ask').hidden=!links.length; $('ask-h').textContent=L.q; $('ask').style.setProperty('--n',links.length);
+}
 async function load(){
   let d, own=''; try{ if(JSON.parse(localStorage.getItem('even_my_props')||'[]').includes(token)) own='?own=1'; }catch(e){}
   try{ if(!token) throw 0; const r=await fetch(`${API}/api/proposals/${token}${own}`); if(!r.ok) throw 0; d=await r.json(); }catch(e){ $('msg').textContent=L.miss; return; }
+  show(d);
+}
+function show(d){
   P=d.proposal; L=T[P.lang]; document.documentElement.lang=P.lang; document.title=P.company; accent(P.accent);
-  $('msg').hidden=true; $('doc').hidden=false; $('co').textContent=P.company; $('co2').textContent=[P.phone,P.license&&L.lic+' '+P.license].filter(Boolean).join(' · ');
-  if(P.logo){ $('logo').src=P.logo; $('logo').hidden=false; $('logo').onerror=()=>{$('logo').hidden=true;}; }
-  $('job').textContent=[P.client&&L.pre+' '+P.client,P.job].filter(Boolean).join(' · '); $('price').textContent=P.priceText.replace(/\.00$/,''); $('valid').textContent=P.validity;
-  $('note').hidden=!P.note; $('note').replaceChildren(el('p',P.note));
-  box('scope',L.scope,P.lumpText?[el('p',P.lumpText)]:P.scopeRows.flatMap(r=>[el('h3',r.category),ul(r.items)]));
-  box('not',L.not,P.exclusions.length?[ul(P.exclusions)]:[]); box('cond',L.cond,P.assumptions.length?[ul(P.assumptions)]:[]); box('pay',L.pay,P.payment?[el('p',P.payment)]:[]);
-  $('f-h').textContent=L.h; $('f-p').textContent=L.p(P.company); $('f-l').textContent=L.l; $('go').textContent=L.go; $('fine').textContent=L.fine(P.company,$('price').textContent); $('name').value=P.client||'';
+  const W=P.plain, price=P.priceText.replace(/\.00$/,''), amount=+P.priceText.replace(/[$,]/g,'');
+  $('msg').hidden=true; $('doc').hidden=false; $('co').textContent=P.company; $('lic').textContent=P.license?L.lic+' '+P.license:'';
+  $('ini').textContent=P.company.split(/\s+/).map(w=>(/[\p{L}\d]/u.exec(w)||[''])[0]).join('').slice(0,2).toUpperCase();
+  if(P.logo){ $('logo').src=P.logo; $('logo').hidden=false; $('ini').hidden=true; $('logo').onerror=()=>{ $('logo').hidden=true; $('ini').hidden=false; }; }
+  contact();
+  $('title').textContent=W?W.title:(P.job||P.company); $('lead').textContent=W?W.summary:''; $('lead').hidden=!W;
+  $('sub').textContent=[P.client&&`${L.pre} ${P.client}`,W&&(P.place||P.job)].filter(Boolean).join(' · ');
+  $('note').hidden=!P.note; $('note').textContent=P.note;
+  section('get',L.get,...(W?W.parts.map(x=>item(x.title,x.text,x.items)):P.lumpText?[el('p',P.lumpText)]:P.scopeRows.map(r=>item(r.category,'',r.items,true))));
+  if(P.exclusions.length) section('not',L.not,...(W?[el('table',null,el('tbody',null,el('tr',null,el('th',L.what),el('th',L.who)),...W.out.map(x=>el('tr',null,el('td',x.what),el('td',x.note||L.none))))),drop(L.exact,P.exclusions)]:[ul(P.exclusions)]));
+  if(P.assumptions.length) section('know',L.know,ul(W?W.know:P.assumptions),...(W?[drop(L.exact,P.assumptions)]:[]));
+  const permit=P.scopeRows.some(r=>/^(permits?|permisos?)\b/i.test(r.category));
+  section('next',L.next,el('ol',null,...L.steps(P.company,permit).map(([a,b])=>el('li',null,el('b',a),el('span',b)))));
+  $('tot-l').textContent=$('bar-l').textContent=L.tot; $('price').textContent=$('bar-p').textContent=price; $('valid').textContent=P.validity;
+  const sch=schedule(P.payment,amount), money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+  $('pay').replaceChildren(...(sch&&sch.length>1?sch.map(([a,v])=>el('div',null,el('span',a),el('b',money(v)))):P.payment?[el('div',null,el('span',P.payment))]:[])); $('pay').hidden=!P.payment;
+  $('f-l').textContent=L.l; $('go').textContent=L.go; $('bar-a').textContent=L.short; $('fine').textContent=L.fine(P.company); $('name').value=P.client||'';
   if(d.state==='approved') approved(d.approvedName,d.approvedAt);
   else if(d.state!=='open') $('f').replaceChildren(el('p',(d.state==='expired'?L.exp:L.rep)(P.company)));
+  else if('IntersectionObserver' in window) new IntersectionObserver(e=>{ $('bar').hidden=e[0].isIntersecting||$('f').hidden; }).observe($('ok'));
 }
 $('f').onsubmit=async e=>{ e.preventDefault(); const n=$('name').value.trim(), er=m=>{ $('err').textContent=m; $('err').hidden=!m; }; er(''); if(n.length<2){ er(L.name); $('name').focus(); return; }
   $('go').disabled=true; $('go').textContent=L.busy;
-  try{ const r=await fetch(`${API}/api/proposals/${token}/approve`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n})}); const d=await r.json().catch(()=>({})); if(r.status===409){ location.reload(); return; } if(!r.ok) throw 0; approved(d.approvedName,d.approvedAt); scrollTo({top:0}); }
+  try{ const r=await fetch(`${API}/api/proposals/${token}/approve`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n})}); const d=await r.json().catch(()=>({})); if(r.status===409){ location.reload(); return; } if(!r.ok) throw 0; approved(d.approvedName,d.approvedAt); $('done').scrollIntoView({block:'center'}); }
   catch(x){ er(L.bad); $('go').disabled=false; $('go').textContent=L.go; } };
 load();
 </script>
