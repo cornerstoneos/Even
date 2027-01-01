@@ -42,7 +42,7 @@ check('any email address in Company name is not used as the company', api.buildC
 api.setBiz('company','Acme Plumbing LLC');
 P=api.buildClientProposal(est,{},'en');
 check('a real name prints as is', P.company==='Acme Plumbing LLC'&&!P.companyMissing);
-check('PDF header: no initials badge made from "Your company"', /\}else if\(!P\.companyMissing&&initialsOf\(P\.company\)\)\{/.test(html));
+check('PDF header: no initials badge made from "Your company"', /else if\(!P\.companyMissing&&initialsOf\(P\.company\)\)\{/.test(html));
 check('the screen asks for the name (EN/ES) and the PDF download reminds', /Your proposal says "Your company" until you add your business name\./.test(html)&&/Tu propuesta dice &quot;Tu empresa&quot; hasta que agregues el nombre de tu negocio\./.test(html)&&/if\(P\.companyMissing\) showToast\(/.test(html));
 
 console.log('\n=== (b) tracker tag ===');

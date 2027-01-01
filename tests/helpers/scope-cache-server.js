@@ -23,6 +23,12 @@ globalThis.fetch = async (url, opts = {}) => {
     log('files-upload ' + JSON.stringify({ beta: (opts.headers || {})['anthropic-beta'], size: f ? f.size : 0, type: f ? f.type : null }));
     return json({ id: 'file_test' + Math.random().toString(36).slice(2, 12), type: 'file' });
   }
+  // The left-out check (left-out.test.js).
+  if (url.includes('api.anthropic.com') && String(opts.body).includes('You help a contractor check a price he already built')) {
+    log('anthropic-leftout ' + opts.body);
+    const t = JSON.stringify({ items: [{ x: 1, needs: '', lineItems: [{ type: 'other', category: 'Drywall', description: 'Patch drywall', qty: 1, unit: 'job', unitCost: 200 }], drops: [] }], open: [] });
+    return new Response('data: ' + JSON.stringify({ type: 'content_block_delta', delta: { type: 'text_delta', text: t } }) + '\n\ndata: ' + JSON.stringify({ type: 'message_delta', delta: { stop_reason: 'end_turn' } }) + '\n\n', { status: 200, headers: { 'content-type': 'text/event-stream' } });
+  }
   // The customer's page in plain words (links.test.js).
   if (url.includes('api.anthropic.com') && String(opts.body).includes('does not know the trade')) {
     log('anthropic-plain ' + opts.body);

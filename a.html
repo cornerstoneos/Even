@@ -53,25 +53,26 @@ button{width:100%;margin-top:12px;border:0;border-radius:13px;min-height:54px;ba
 // copy saved when the link was made. Only the contractor's name shows.
 const API='https://even-production.up.railway.app', $=i=>document.getElementById(i);
 const token=(location.pathname.match(/\/a\/([a-f0-9]{32})/)||[])[1]||'';
-const T={en:{pre:'Prepared for',lic:'License',get:'What you get',not:'Not included',know:'Good to know',next:'What happens next',det:'See the details',exact:'See the exact wording',what:'What',who:'Good to know',none:'Not in this price.',q:'Have a question?',call:'Call',text:'Text',mail:'Email',subj:'Question about my proposal',tot:'Total price',l:'Your full name',go:'Approve this proposal',short:'Approve',
+const T={en:{pre:'Prepared for',lic:'License',get:'What you get',not:'Not included',know:'Good to know',next:'What happens next',det:'See the details',exact:'See the exact wording',what:'What',who:'Good to know',none:'Not in this price.',can:p=>`Can be added for ${p}.`,q:'Have a question?',call:'Call',text:'Text',mail:'Email',subj:'Question about my proposal',tot:'Total price',l:'Your full name',go:'Approve this proposal',short:'Approve',
  fine:c=>`You're saying yes to this work at this price. Nothing is charged here. ${c} will follow up with the contract and schedule.`,
  steps:(c,permit)=>[['You approve',`${c} hears about it right away.`],['Contract and schedule',`${c} follows up with both.`],...(permit?[['Permit','The permit is part of this price.']]:[]),['The work gets done','Ask anything along the way.']],
- pays:[[/deposit/i,'To get on the schedule'],[/\brough/i,'After the rough-in'],[/final|completion|walkthrough/i,'When the job is done'],[/start/i,'When work starts']],
+ pays:[[/deposit/i,'To get on the schedule'],[/\brough/i,'After the rough-in'],[/material/i,'When materials arrive'],[/final|completion|walkthrough/i,'When the job is done'],[/start/i,'When work starts']],
  busy:'Sending...',ah:'Approved',ap:(n,d)=>`${n} approved this proposal on ${d}.`,rep:c=>`This proposal was updated. Ask ${c} for the new link.`,exp:c=>`This price has expired. Ask ${c} for a new one.`,miss:'This link is not active. Check it with your contractor.',name:'Type your name first.',bad:"That didn't go through. Try again in a minute."},
-es:{pre:'Preparado para',lic:'Licencia',get:'Lo que recibes',not:'No incluido',know:'Bueno saber',next:'Qué sigue',det:'Ver los detalles',exact:'Ver el texto exacto',what:'Qué',who:'Bueno saber',none:'No está en este precio.',q:'¿Tienes una pregunta?',call:'Llamar',text:'Texto',mail:'Correo',subj:'Pregunta sobre mi propuesta',tot:'Precio total',l:'Tu nombre completo',go:'Aprobar esta propuesta',short:'Aprobar',
+es:{pre:'Preparado para',lic:'Licencia',get:'Lo que recibes',not:'No incluido',know:'Bueno saber',next:'Qué sigue',det:'Ver los detalles',exact:'Ver el texto exacto',what:'Qué',who:'Bueno saber',none:'No está en este precio.',can:p=>`Se puede agregar por ${p}.`,q:'¿Tienes una pregunta?',call:'Llamar',text:'Texto',mail:'Correo',subj:'Pregunta sobre mi propuesta',tot:'Precio total',l:'Tu nombre completo',go:'Aprobar esta propuesta',short:'Aprobar',
  fine:c=>`Estás diciendo que sí a este trabajo por este precio. Aquí no se te cobra nada. ${c} te contactará con el contrato y las fechas.`,
  steps:(c,permit)=>[['Tú apruebas',`${c} se entera enseguida.`],['Contrato y fechas',`${c} te envía los dos.`],...(permit?[['Permiso','El permiso es parte de este precio.']]:[]),['Se hace el trabajo','Pregunta lo que necesites en el camino.']],
- pays:[[/dep[oó]sito/i,'Para agendar'],[/instalaci[oó]n inicial/i,'Después de la instalación inicial'],[/terminar|final|completar/i,'Al terminar el trabajo'],[/empezar|inicio|comenzar/i,'Al empezar el trabajo']],
+ pays:[[/dep[oó]sito/i,'Para agendar'],[/instalaci[oó]n inicial/i,'Después de la instalación inicial'],[/material/i,'Cuando lleguen los materiales'],[/terminar|final|completar/i,'Al terminar el trabajo'],[/empezar|inicio|comenzar/i,'Al empezar el trabajo']],
  busy:'Enviando...',ah:'Aprobada',ap:(n,d)=>`${n} aprobó esta propuesta el ${d}.`,rep:c=>`Esta propuesta se actualizó. Pídele a ${c} el enlace nuevo.`,exp:c=>`Este precio ya venció. Pídele a ${c} uno nuevo.`,miss:'Este enlace no está activo. Confírmalo con tu contratista.',name:'Escribe tu nombre primero.',bad:'No se pudo enviar. Intenta de nuevo en un minuto.'}};
 let P=null, L=T[/^es/i.test(navigator.language||'')?'es':'en'];
 const el=(t,x,...kids)=>{const e=document.createElement(t); if(x!=null) e.textContent=x; e.append(...kids); return e;};
+const canAdd=t=>{ const a=(P.adds||[]).find(x=>x.t===t); return a?L.can(a.price):''; };
 const ul=a=>el('ul',null,...a.map(x=>el('li',x)));
 const drop=(label,items)=>el('details',null,el('summary',label),ul(items));
 function item(title,text,items,open){ const d=el('div',null,el('h3',title)); d.className='item'; if(text) d.append(el('p',text)); if(items.length){ const x=drop(L.det,items); x.open=!!open; d.append(x); } return d; }
 function section(id,title,...kids){ const s=$(id); s.hidden=false; s.replaceChildren(el('h2',title),...kids); const a=el('a',title); a.href='#'+id; $('nav').append(a); }
 // "30% deposit to schedule, 40% at rough-in, 30% at the end" -> dollars per step, like the PDF.
 function schedule(text,price){
-  const parts=String(text||'').replace(/\.\s*$/,'').split(/,\s*(?=\d+%)/).map(x=>/^(\d+)%\s*(.+)$/.exec(x.trim()));
+  const parts=String(text||'').replace(/\.\s*$/,'').split(/\s*·\s*|,\s*(?=\d+%)/).map(x=>/^(\d+)%\s*(.+)$/.exec(x.trim()));
   if(!parts.length||parts.some(x=>!x)||parts.reduce((s,x)=>s+ +x[1],0)!==100) return null;
   let left=price; return parts.map((x,i)=>{ const v=i===parts.length-1?left:Math.round(price*x[1]/100); left-=v; const hit=L.pays.find(([rx])=>rx.test(x[2])); return [hit?hit[1]:x[2].charAt(0).toUpperCase()+x[2].slice(1),v]; });
 }
@@ -99,7 +100,7 @@ function show(d){
   $('sub').textContent=[P.client&&`${L.pre} ${P.client}`,W&&(P.place||P.job)].filter(Boolean).join(' · ');
   $('note').hidden=!P.note; $('note').textContent=P.note;
   section('get',L.get,...(W?W.parts.map(x=>item(x.title,x.text,x.items)):P.lumpText?[el('p',P.lumpText)]:P.scopeRows.map(r=>item(r.category,'',r.items,true))));
-  if(P.exclusions.length) section('not',L.not,...(W?[el('table',null,el('tbody',null,el('tr',null,el('th',L.what),el('th',L.who)),...W.out.map(x=>el('tr',null,el('td',x.what),el('td',x.note||L.none))))),drop(L.exact,P.exclusions)]:[ul(P.exclusions)]));
+  if(P.exclusions.length) section('not',L.not,...(W?[el('table',null,el('tbody',null,el('tr',null,el('th',L.what),el('th',L.who)),...W.out.map((x,i)=>el('tr',null,el('td',x.what),el('td',[x.note,canAdd(P.exclusions[i])].filter(Boolean).join(' ')||L.none))))),drop(L.exact,P.exclusions)]:[ul(P.exclusions.map(t=>[t,canAdd(t)].filter(Boolean).join(' ')))]));
   if(P.assumptions.length) section('know',L.know,ul(W?W.know:P.assumptions),...(W?[drop(L.exact,P.assumptions)]:[]));
   const permit=P.scopeRows.some(r=>/^(permits?|permisos?)\b/i.test(r.category));
   section('next',L.next,el('ol',null,...L.steps(P.company,permit).map(([a,b])=>el('li',null,el('b',a),el('span',b)))));

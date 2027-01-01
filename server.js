@@ -22,7 +22,7 @@ app.use(cors({
   exposedHeaders: ['X-Even-Cache', 'X-Even-Cache-Key', 'X-Even-Build-Id'],
   allowedHeaders: ['Content-Type', 'Authorization', 'X-Even-Cache', 'X-Even-Device', 'X-Even-Lang']
 }));
-const { buildRequest, planFileIds, MAIN: mainModel, LIGHT: lightModel, SCOPE_FIX_TEXT } = require('./lib/guard');
+const { buildRequest, FALLBACK_OK, planFileIds, MAIN: mainModel, LIGHT: lightModel, SCOPE_FIX_TEXT } = require('./lib/guard');
 const guardModels = { MAIN: mainModel, LIGHT: lightModel };
 const { makeUsage, LIMITS } = require('./lib/usage');
 const STARTED_AT = new Date().toISOString();
@@ -1409,6 +1409,7 @@ app.post('/api/quote-requests/:id/draft', async (req, res) => {
 // ─── Preview quote pages (/p/<token>) and proposal approval (/a/<token>) ─────
 const links = require('./lib/links');
 const plain = require('./lib/plainproposal');
+const leftout = require('./lib/leftout');
 const PV_RE = /^[a-z0-9-]{8,60}$/, PL_RE = /^[a-f0-9]{32}$/;
 async function crmMember(ident) { return ((await sbRest('GET', `crm_members?user_id=eq.${ident.user.id}&select=role`)).data || [])[0] || null; }
 // Admin only: makes (or finds) the page for one lead. Nobody else can put a company's name on one.
@@ -1470,11 +1471,21 @@ app.post('/api/preview/:token/claim', async (req, res) => {
 // link for the same job retires the older unanswered ones.
 // The customer's version in plain words. Any trouble (slow, unreadable, failed a check):
 // null, and the page shows the contractor's own wording.
+const plainSaved = new Map();
 async function plainProposal(p) {
   if (p.lumpText || !p.scopeRows.length) return null;
+  // Same proposal, same words: the PDF and the link a customer opens have to match.
+  const ask = plain.prompt(p), key = crypto.createHash('sha256').update(ask).digest('hex');
+  if (plainSaved.has(key)) return plainSaved.get(key);
+  const work = writePlain(p, ask);
+  plainSaved.set(key, work); if (plainSaved.size > 500) plainSaved.delete(plainSaved.keys().next().value);
+  const got = await work; if (!got) plainSaved.delete(key);
+  return got;
+}
+async function writePlain(p, ask) {
   try {
     const light = guardModels.LIGHT();
-    const call = anthropicCall({ model: light, max_tokens: 2500, ...(/haiku-5/.test(light) ? { thinking: { type: 'disabled' } } : {}), messages: [{ role: 'user', content: plain.prompt(p) }] });
+    const call = anthropicCall({ model: light, max_tokens: 2500, ...(/haiku-5/.test(light) ? { thinking: { type: 'disabled' } } : {}), messages: [{ role: 'user', content: ask }] });
     call.catch(() => {});
     const out = await Promise.race([call, new Promise((_, no) => setTimeout(() => no(new Error('slow')), 20000))]);
     const got = plain.parse(out.text, p);
@@ -1482,6 +1493,44 @@ async function plainProposal(p) {
     return got;
   } catch (e) { logError('proposal_plain', e.message || String(e), null); return null; }
 }
+// The plain words for the PDF (the link gets the same ones).
+app.post('/api/proposals/plain', async (req, res) => {
+  const ident = await signedInUser(req, res); if (!ident) return;
+  if (!usage().rateOk(ident.ipHash, 'event')) return res.status(429).json({ error: { code: 'rate_limited' } });
+  const proposal = links.cleanProposal((req.body || {}).proposal);
+  if (!proposal) return res.status(400).json({ error: { code: 'invalid' } });
+  res.json({ plain: await plainProposal(proposal) });
+});
+
+// What the price leaves out, what each item would add, and the questions still open.
+// Changing a price is Pro, like editing lines; seeing what's left out is free (no call here).
+app.post('/api/left-out', async (req, res) => {
+  const ident = await signedInUser(req, res); if (!ident) return;
+  const U = usage(), st = await U.status(ident);
+  if (!st.isPro) return res.status(402).json({ error: { code: 'pro_required' } });
+  if (!U.rateOk(ident.ipHash, 'left_out')) return res.status(429).json({ error: { code: 'rate_limited' } });
+  const r = leftout.cleanRequest(req.body);
+  if (!r) return res.status(400).json({ error: { code: 'invalid' } });
+  if (!PIPE) return res.status(503).json({ error: { code: 'unavailable' } });
+  try {
+    const prefs = (((await sbRest('GET', `users?id=eq.${ident.user.id}&select=prefs`)).data || [])[0] || {}).prefs || {};
+    let md = await marketPayload(r.location);
+    const hvhz = !!(md && md.market && md.hvhz === true);
+    if (!md || !md.market || (!md.materials?.length && !md.labor?.length && !md.permits?.length)) md = null;
+    if (md && Array.isArray(md.materials)) md.materials = md.materials.filter(x => x?.tier !== 'invalid_cross_market_copy');
+    // What's left out is usually another trade's work, so every material is on the table.
+    const partner = md ? (await partnerRowsFor(ident.user.id, md.market)).rows : [];
+    const catalog = PIPE.buildCatalog(md, null, { suppliers: prefs.suppliers, subs: prefs.subs, partner, commercial: PIPE.isCommercialProject(r.projtype) });
+    const s = { marketAdj: PIPE.marketAdjFor(r.marketAdj).mult, laborMult: r.laborMult || +prefs.laborMult || PIPE.LABOR_MULT_DEFAULT, laborRate: r.laborRate, oh: +prefs.oh || 0, profit: +prefs.profit || 0, cushion: +prefs.cushion || 0,
+      sqft: parseFloat(r.sqft.replace(/,/g, '')) || 0, hvhz, lang: r.lang, calibration: await costCalibrationFor(ident.user.id, r.trade).catch(() => null) };
+    const main = guardModels.MAIN();
+    const { text, stop } = await anthropicCall({ model: main, max_tokens: 16000, stream: true, thinking: { type: 'adaptive' }, output_config: { effort: 'medium' }, ...(FALLBACK_OK.test(main) ? { fallbacks: 'default' } : {}),
+      messages: [{ role: 'user', content: [{ type: 'text', text: leftout.RULES }, { type: 'text', text: PIPE.catalogPromptText(catalog) || 'No catalog for this city.', cache_control: { type: 'ephemeral' } }, { type: 'text', text: leftout.prompt(r) }] }] });
+    const out = stop === 'end_turn' ? leftout.build(parseScopeText(text), r, PIPE, catalog, s) : null;
+    if (!out) { logError('left_out', 'unreadable_' + stop, null); return res.status(502).json({ error: { code: 'unreadable' } }); }
+    res.json(out);
+  } catch (e) { logError('left_out', e.message || String(e), null); res.status(502).json({ error: { code: 'failed' } }); }
+});
 app.post('/api/proposals', async (req, res) => {
   const ident = await signedInUser(req, res); if (!ident) return;
   if (!usage().rateOk(ident.ipHash, 'event')) return res.status(429).json({ error: { code: 'rate_limited' } });

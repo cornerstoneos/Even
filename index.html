@@ -959,6 +959,27 @@ body:has(#s-dashboard.active) .app{min-height:0}
 .bid-chip.on{border-color:var(--gold);color:var(--text-accent)}
 .bid-btn{background:var(--bg);border:1px solid var(--rim2);color:var(--white2);border-radius:8px;padding:7px 11px;font:700 10px 'DM Mono',monospace;letter-spacing:.3px;cursor:pointer;white-space:nowrap}
 .bid-btn.primary{background:var(--gold);border-color:var(--gold);color:#000}
+/* Proposal preview: same words as the PDF and the approval page */
+.pv{background:#fff;color:#17150f;padding:22px;font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.5}
+.pv-top{display:flex;gap:12px;align-items:center;border-bottom:1px solid #e6dfd1;padding-bottom:14px}.pv-top img{max-height:44px;max-width:140px}.pv-top b{display:block;font-size:17px}.pv-top span,.pv-meta{font-size:12px;color:#5b554a}.pv-meta{margin-left:auto;text-align:right}
+.pv-g{display:grid;gap:22px;padding-top:18px}.pv-g>div{min-width:0}@media(min-width:900px){.pv-g{grid-template-columns:1fr 250px}}
+.pv h1{font-size:25px;line-height:1.15;margin:0;color:#17150f}.pv-s{color:#5b554a;margin:6px 0 0}.pv-l{font-size:16px;margin:12px 0 0}.pv-n{margin:12px 0 0;white-space:pre-line}
+.pv-h{font-size:18px;font-weight:700;margin:24px 0 6px}.pv-i{border-top:1px solid #e6dfd1;padding:10px 0;overflow-wrap:anywhere}.pv-i p{margin:2px 0 0;color:#5b554a}.pv ul{margin:6px 0 0;padding-left:18px;color:#5b554a;font-size:14px}
+.pv-p{border:1px solid #e6dfd1;border-radius:14px;padding:16px;align-self:start}.pv-p>span{display:block;font-size:13px;color:#5b554a}.pv-p strong{display:block;font-size:31px;line-height:1.2}.pv-r{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #e6dfd1;padding:9px 0;margin-top:9px;font-size:14px}.pv-r+.pv-r{margin-top:0}
+/* Left-out check */
+#leftout-card{padding:18px;scroll-margin-top:70px}
+.lo-sub{font-size:13px;color:var(--white2);line-height:1.5;margin:4px 0 12px}
+.lo-row{border-top:1px solid var(--rim);padding:14px 0;font-size:14px;line-height:1.5;color:var(--white)}
+.lo-row b{font-weight:700}.lo-row .lo-t{overflow-wrap:anywhere}
+.lo-m{font-size:13px;color:var(--white2);margin-top:3px}.lo-m b{color:var(--white)}
+.lo-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.lo-act button,.lo-go{min-height:44px;border-radius:10px;border:1px solid var(--rim2);background:var(--bg);color:var(--white);font:600 14px 'DM Sans',sans-serif;padding:8px 14px;cursor:pointer}
+.lo-act button.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.lo-act button.p,.lo-go{background:var(--gold);border-color:var(--gold);color:#000}
+.lo-act button:disabled,.lo-go:disabled{opacity:.55}
+.lo-act input[type=text]{flex:1 1 160px;min-height:44px;box-sizing:border-box;background:var(--bg);border:1px solid var(--rim2);border-radius:10px;color:var(--white);font:16px 'DM Sans',sans-serif;padding:8px 12px}
+.lo-share{display:flex;gap:9px;align-items:center;min-height:44px;font-size:13px;color:var(--white2);cursor:pointer}.lo-share input{width:20px;height:20px;accent-color:var(--gold)}
+.lo-go{width:100%;min-height:52px;font-size:16px;font-weight:700;margin-top:8px}
 .bid-btn:disabled{opacity:.5}
 .bid-note{font-size:11px;color:var(--muted);line-height:1.45;margin:6px 0}
 .bid-changes{margin-top:10px;padding-top:10px;border-top:1px solid var(--rim)}
@@ -1720,6 +1741,7 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
         </div>
       </div>
 
+      <div class="gc" id="leftout-card" hidden></div>
       <div id="dl-home"></div>
       <div class="pdf-grid d-dl" id="est-pdf-grid">
             <button class="d-btn gold" onclick="showEmailGate('proposal')"><span class="d-dl-ic">⤓</span><b data-es="Propuesta<br>al Cliente">Client<br>Proposal</b><small data-es="Para tu cliente">For your client</small></button>
@@ -1764,7 +1786,7 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
         </div>
         <div class="proposal-wrap" id="proposal-content"></div>
         <div style="display:flex;gap:8px;margin-top:12px">
-          <button class="cta" onclick="downloadProposalPDF()" data-en="⬇ Download PDF" data-es="⬇ Descargar PDF">⬇ Download PDF</button>
+          <button class="cta" id="prop-dl" onclick="downloadProposalPDF()" data-en="⬇ Download PDF" data-es="⬇ Descargar PDF">⬇ Download PDF</button>
           <button class="cta cta-ghost" onclick="startNewEstimate()" data-en="New Estimate" data-es="Nuevo Estimado">New Estimate</button>
         </div>
       </div>
@@ -3538,6 +3560,18 @@ function renderScopeExtracted(data){
   if(window.lucide) lucide.createIcons();
 }
 
+// "Not sure yet" (founder 2027-01-01): nobody has every answer on the spot. The price is
+// built on the most common choice and the question waits under "Still to decide".
+const UNSURE_RE=/^(not sure( yet)?|tbd|i don'?t know|possibly|to be (decided|confirmed)|no estoy seguro|a[uú]n no s[eé]|por (confirmar|decidir|definir)|posiblemente)\.?$/i;
+const UNSURE_SENT='Not decided yet. Price the most common choice.';
+function unsureLabel(){ return appLang==='es'?'Aún no sé':'Not sure yet'; }
+function openQuestions(qs,a){
+  return (qs||[]).filter(q=>q&&q.question).map(q=>{
+    const v=String((a||{})[q.question]??'').trim(); if(v&&!UNSURE_RE.test(v)) return null;
+    const opts=(q.options&&q.options.length)?q.options:buildChipOptions(q);
+    return {question:q.question,options:opts.filter(o=>!UNSURE_RE.test(String(o).trim()))};
+  }).filter(q=>q&&q.options.length);
+}
 function renderQuestions(questions){
   // Only real questions: the model once put a stray "" in the list (live ES run
   // 2026-10-07), which drew a blank question with made-up chips.
@@ -3556,7 +3590,7 @@ function renderQuestions(questions){
     return `<div class="q-block" id="qblock-${i}">
       <div class="q-label">${i+1}. ${escapeHtml(q.question)}</div>
       <div class="q-chips" id="qchips-${i}">
-        ${opts.map(o=>`<button class="q-chip" onclick="selectChip(${i},'${encodeURIComponent(o).replace(/'/g,'%27')}',this)">${escapeHtml(o)}</button>`).join('')}<button class="q-chip q-other-chip" onclick="showOther(${i},this)">${appLang==='en'?'Other…':'Otro…'}</button>
+        ${opts.map(o=>`<button class="q-chip" onclick="selectChip(${i},'${encodeURIComponent(o).replace(/'/g,'%27')}',this)">${escapeHtml(o)}</button>`).join('')}${opts.some(o=>UNSURE_RE.test(String(o).trim()))?'':`<button class="q-chip" onclick="selectChip(${i},'${encodeURIComponent(unsureLabel())}',this)">${unsureLabel()}</button>`}<button class="q-chip q-other-chip" onclick="showOther(${i},this)">${appLang==='en'?'Other…':'Otro…'}</button>
       </div>
       <input autocomplete="off" class="q-other" id="qother-${i}" style="display:none" placeholder="${appLang==='en'?'Type your answer…':'Escribe tu respuesta…'}" oninput="setQAnswer(${i},this.value)">
     </div>`;
@@ -4477,7 +4511,7 @@ async function _calculateEstimate(btn,jobAtStart){
     .map(q=>{const a=answers[q.question], en=q._en||{question:q.question,options:q.options||[]};
       const shown=(q.options&&q.options.length)?q.options:buildChipOptions(q);
       const enOpts=(q.options&&q.options.length)?en.options:buildChipOptions(q,'en');
-      const i=shown.indexOf(a); const aEn=i>=0&&enOpts[i]!=null?enOpts[i]:a;
+      const i=shown.indexOf(a); const aEn=i>=0&&enOpts[i]!=null?enOpts[i]:/^(not sure yet|aún no sé)$/i.test(String(a).trim())?UNSURE_SENT:a;
       return `Q: ${en.question}\nA: ${aEn}`;}).join('\n\n');
 
   // HVHZ detection. Florida Building Code R202 defines the High Velocity Hurricane
@@ -4748,6 +4782,7 @@ async function _calculateEstimate(btn,jobAtStart){
     data.scopeKey=window._lastScopeKey||null;
     data.confidenceTier=confidenceTier;
     if(limitedTrade(ctx.trade)) data.limitedTrade=ctx.trade;
+    data.review={items:[],open:openQuestions(window._allQuestions,answers)};
     currentEstimate=data; notePriced(data);
 
     // Animate to real total
@@ -5373,12 +5408,15 @@ async function sendForApproval(btn){
   currentEstimate.paymentTerms=selectedPaySched;
   const P=buildClientProposal(currentEstimate,window._ctx,appLang);
   if(P.companyMissing){ showToast(es?'Agrega el nombre de tu negocio primero.':'Add your business name first.',4000); document.getElementById('proposal-edit-card')?.scrollIntoView({behavior:'smooth'}); return; }
+  if(!loSeen()){ loShow(); return; }
   const box=document.getElementById('appr-box'); btn.disabled=true; box.hidden=false; box.textContent=es?'Creando el enlace…':'Making the link…';
   try{
     if(isPro&&window._currentEstimateId) await persistCurrentBid();
-    const r=await fetch(`${API_ORIGIN}/api/proposals`,{method:'POST',headers:await apiHeaders(),body:JSON.stringify({estimate_id:window._currentEstimateId||null,proposal:{...P,job:proposalJobLine(P),place:P.jobAddress,accent:window._accentColor}})});
+    const r=await fetch(`${API_ORIGIN}/api/proposals`,{method:'POST',headers:await apiHeaders(),body:JSON.stringify({estimate_id:window._currentEstimateId||null,proposal:proposalBody(P)})});
     const d=await r.json().catch(()=>({})); if(!r.ok||!d.url) throw new Error('http_'+r.status);
     window._apprUrl=d.url;
+    // Sent: a later change becomes the next bid instead of touching this one.
+    currentEstimate.apprSent=Date.now(); queueBidSave();
     // Him checking his own link is not a customer opening it (a.html reads this).
     try{ const k='even_my_props', t=(/[a-f0-9]{32}/.exec(d.url)||[])[0]; localStorage.setItem(k,JSON.stringify([t,...JSON.parse(localStorage.getItem(k)||'[]')].slice(0,50))); }catch(e){}
     box.innerHTML=`<div style="overflow-wrap:anywhere;margin-bottom:10px;color:var(--white2)">${escapeHtml(d.url)}</div><button class="bid-btn primary" onclick="shareApproval()">${es?'ENVIAR AL CLIENTE':'SEND TO CLIENT'}</button> <button class="bid-btn" onclick="window.open(window._apprUrl,'_blank','noopener')">${es?'VER':'LOOK AT IT'}</button><div style="margin-top:8px">${es?'Guarda la propuesta como está ahora. Si cambias el precio, envía un enlace nuevo.':'It keeps the proposal as it is now. If you change the price, send a new link.'}</div>`;
@@ -5390,6 +5428,150 @@ async function shareApproval(){
   const text=es?`Aquí está tu propuesta${c?' de '+c:''}. Léela y apruébala aquí:`:`Here's your proposal${c?' from '+c:''}. You can read it and approve it here:`;
   if(navigator.share){ try{ await navigator.share({text,url:u}); return; }catch(e){ if(e.name==='AbortError') return; } }
   try{ await navigator.clipboard.writeText(text+' '+u); showToast(es?'Copiado. Pégalo en un mensaje para tu cliente.':'Copied. Paste it in a message to your client.',4000); }catch(e){ prompt(es?'Copia el enlace:':'Copy the link:',u); }
+}
+// ══ LEFT-OUT CHECK (founder 2027-01-01) ══
+// Everything the price leaves out, what each item would add, and the questions nobody had
+// an answer to yet. Only the contractor sees it; he picks what the customer sees.
+function loReview(){
+  const d=currentEstimate; if(!d) return {items:[],open:[]};
+  const r=d.review=d.review||{items:[],open:[]}; r.items=r.items||[]; r.open=r.open||[];
+  (d.exclusions||[]).filter(clientSafeText).forEach(t=>{ if(!r.items.some(x=>x.text===t)) r.items.push({text:t}); });
+  return r;
+}
+function loSeen(){ const r=loReview(); return !!r.seen||!(r.items.length||r.open.length); }
+function loLines(skip){
+  return (currentEstimate.lineItems||[]).map((l,n)=>{
+    const back=skip&&skip.patch&&skip.patch.was&&skip.patch.was[n]!=null;
+    if((l.removed&&!back)||(skip&&skip.patch&&l.from===skip.patch.id)) return null;
+    return {n,category:l.category,description:l.description,qty:l.qty,unit:l.unit,total:back?skip.patch.was[n]:l.total};
+  }).filter(Boolean);
+}
+async function loAsk(body,skip){
+  const v=id=>(document.getElementById(id)?.value||'').trim(), c=window._ctx||{}, P=buildClientProposal(currentEstimate,window._ctx,appLang);
+  const r=await fetch(`${API_ORIGIN}/api/left-out`,{method:'POST',headers:await apiHeaders(),body:JSON.stringify({lang:appLang,trade:c.trade||v('est-trade'),location:c.location||v('est-location'),
+    projtype:c.projtype||v('est-projtype'),sqft:c.sqft||v('est-sqft'),scope:v('scope-text')||currentEstimate.scopeText||'',marketAdj:/-8%/.test(currentEstimate.labelAdj||'')?'aggressive':/\+12%/.test(currentEstimate.labelAdj||'')?'premium':'standard',
+    labor:currentEstimate.laborBasis||null,lines:loLines(skip),conditions:P.assumptions,...body})});
+  const d=await r.json().catch(()=>({})); if(!r.ok) throw new Error((d.error&&d.error.code)||'http_'+r.status); return d;
+}
+function loPro(){
+  if(isPro&&currentUser) return true;
+  const es=appLang==='es';
+  openProModal(es?'Agrégalo a tu precio':'Add it to your price',es?'Con Pro, Even le pone precio a lo que quedó fuera y lo suma a tu oferta.':'With Pro, Even prices what got left out and adds it to your bid.');
+  return false;
+}
+// Prices every left-out item once. He can keep working, or send, while it runs.
+async function loCheck(){
+  if(!loPro()) return;
+  const est=currentEstimate, r=loReview(), es=appLang==='es'; if(r.checked||window._loBusy) return;
+  window._loBusy=true; window._loErr=''; renderLeftOut();
+  try{
+    const d=await loAsk({mode:'review',items:r.items.map(x=>({text:x.text})),open:r.open.map(q=>({question:q.question,options:q.options}))});
+    (d.items||[]).forEach(a=>{ const x=r.items.find(i=>i.text===a.text); if(x&&!x.in) Object.assign(x,{lines:a.lines,direct:a.direct,guess:a.guess,needs:a.needs,drops:a.drops}); });
+    (d.open||[]).forEach(a=>{ const q=r.open.find(o=>o.question===a.question); if(q&&q.now==null&&a.assumes>=0) q.now=q.first=a.assumes; });
+    r.checked=true;
+  }catch(e){ window._loErr=es?'No se pudieron revisar los precios. Intenta de nuevo.':"Couldn't check the prices. Try again."; }
+  window._loBusy=false;
+  if(currentEstimate===est){ renderLeftOut(); queueBidSave(); }
+}
+async function loPriceOne(i){
+  const est=currentEstimate, r=loReview(), x=r.items[i], es=appLang==='es', detail=(document.getElementById('lo-in-'+i)?.value||'').trim();
+  if(!x||!detail||!loPro()||window._loBusy) return;
+  window._loBusy=true; x.detail=detail; renderLeftOut();
+  try{ const a=(await loAsk({mode:'price',items:[{text:x.text,detail}]})).items[0]; Object.assign(x,{lines:a.lines,direct:a.direct,guess:a.guess,needs:a.needs,drops:a.drops}); }
+  catch(e){ showToast(es?'No se pudo poner el precio. Intenta de nuevo.':"Couldn't price it. Try again.",4000); }
+  window._loBusy=false; if(currentEstimate===est){ renderLeftOut(); queueBidSave(); }
+}
+// A bid his customer already has is never changed: the change goes on the next one.
+async function loFreshBid(){
+  if(!currentEstimate.apprSent) return true;
+  if(!window._job||!window._currentEstimateId){ delete currentEstimate.apprSent; return true; }
+  const before=window._currentEstimateId; await reviseBid();
+  return window._currentEstimateId!==before;
+}
+function loPatchOn(p){
+  const L=currentEstimate.lineItems; p.was={};
+  (p.remove||[]).forEach(n=>{ const l=L[n]; if(!l||l.removed) return; p.was[n]=+l.total||0; l.total=0; l.removed=true; });
+  (p.lines||[]).forEach(l=>L.push({...l,from:p.id}));
+}
+function loPatchOff(p){
+  const L=currentEstimate.lineItems;
+  L.forEach(l=>{ if(l.from===p.id&&!l.removed){ l.total=0; l.removed=true; delete l.from; } });
+  Object.entries(p.was||{}).forEach(([n,t])=>{ const l=L[+n]; if(l){ l.removed=false; l.total=t; } });
+}
+function loCommit(change){
+  const before=+currentEstimate.totalBid||0; change();
+  recompute();
+  // He typed his own price: it moves by what the change is worth.
+  if(window._finalBid){ window._finalBid=Math.max(1,Math.round(window._finalBid+(+currentEstimate.totalBid||0)-before)); const f=document.getElementById('final-bid-input'); if(f) f.value=window._finalBid; }
+  renderEstimate(currentEstimate); updateBidHeadline(); liveProposalUpdate(); queueBidSave(); renderBidBar(); renderLeftOut();
+  const es=appLang==='es'; showToast((es?'Tu precio ahora es ':'Your price is now ')+'$'+Math.round(window._finalBid||currentEstimate.totalBid).toLocaleString('en-US'),3500);
+}
+const loId=()=>'lo'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+async function loItem(i,on){
+  const t=loReview().items[i]?.text; if(!t||!loPro()||window._loBusy) return;
+  if(!await loFreshBid()) return;
+  const x=loReview().items.find(y=>y.text===t); if(!x||!!x.in===on) return;
+  loCommit(()=>{ if(on){ const p={id:loId(),lines:x.lines}; loPatchOn(p); x.in=p; }else{ loPatchOff(x.in); x.in=null; } });
+}
+function loShare(i,on){ const x=loReview().items[i]; if(!x) return; x.share=!!on; liveProposalUpdate(); queueBidSave(); }
+async function loPick(i,k){
+  const est=currentEstimate, q=loReview().open[i], es=appLang==='es'; if(!q||window._loBusy) return;
+  if(k===q.now){ q.pick=null; q.done=true; renderLeftOut(); queueBidSave(); return; }
+  if(!loPro()) return;
+  // Back to what the price was built on: no new pricing, the same lines come back.
+  if(k===q.first&&q.patch){ q.pick={k,back:true,direct:0}; renderLeftOut(); return; }
+  window._loBusy=true; q.pick={k,wait:true}; renderLeftOut();
+  try{ const d=await loAsk({mode:'decide',question:q.question,answer:q.options[k],items:loReview().items.filter(x=>!x.in).map(x=>({text:x.text}))},q); q.pick={k,...d}; }
+  catch(e){ q.pick=null; showToast(es?'No se pudo revisar. Intenta de nuevo.':"Couldn't check that. Try again.",4000); }
+  window._loBusy=false; if(currentEstimate===est) renderLeftOut();
+}
+async function loUse(i){
+  const q0=loReview().open[i], pick=q0&&q0.pick; if(!pick||pick.wait||window._loBusy) return;
+  if(!await loFreshBid()) return;
+  const q=loReview().open.find(o=>o.question===q0.question); if(!q) return;
+  loCommit(()=>{
+    if(q.patch) loPatchOff(q.patch);
+    if(pick.back) q.patch=null;
+    else{ q.patch={id:loId(),lines:pick.lines,remove:pick.remove,direct:pick.direct,drops:pick.drops,covers:pick.covers,leftOut:pick.leftOut}; loPatchOn(q.patch); }
+    q.now=pick.k; q.pick=null; q.done=true;
+  });
+}
+function loShow(){
+  const c=document.getElementById('leftout-card'); window._loSend=true; renderLeftOut();
+  c.scrollIntoView({behavior:'smooth',block:'start'});
+  if(isPro&&currentUser) loCheck();
+}
+function loSend(){ loReview().seen=true; window._loSend=false; queueBidSave(); renderLeftOut(); const b=document.getElementById('appr-btn'); b.scrollIntoView({behavior:'smooth',block:'center'}); sendForApproval(b); }
+function renderLeftOut(){
+  const c=document.getElementById('leftout-card'); if(!c) return;
+  if(!currentEstimate){ c.hidden=true; return; }
+  const r=loReview(), es=appLang==='es', e=escapeHtml, busy=window._loBusy?' disabled':'', m=n=>'$'+Math.abs(loBid(currentEstimate,n)).toLocaleString('en-US');
+  const covered=new Set(r.open.flatMap(q=>q.patch?q.patch.covers||[]:[]));
+  c.hidden=!(r.items.length||r.open.length); if(c.hidden) return;
+  const qs=r.open.map((q,i)=>{
+    const p=q.pick, diff=p&&!p.wait?(p.back?-(q.patch?q.patch.direct:0):p.direct-(q.patch?q.patch.direct:0)):0;
+    const say=p?(p.wait?(es?'Revisando el precio…':'Checking the price…'):Math.abs(diff)<1?(es?'No cambia tu precio.':"Doesn't change your price."):`${diff>0?(es?'Sube tu precio':'Raises your price'):(es?'Baja tu precio':'Lowers your price')} <b>${m(diff)}</b>`)
+      :q.done?(es?'Decidido.':'Decided.'):q.now>=0?(es?'Tu precio usa la opción marcada.':'Your price uses the marked one.'):'';
+    return `<div class="lo-row"><div class="lo-t"><b>${e(q.question)}</b></div><div class="lo-act" role="group">${q.options.map((o,k)=>`<button${busy} aria-pressed="${(p?p.k:q.now)===k}" class="${(p?p.k:q.now)===k?'on':''}" onclick="loPick(${i},${k})">${e(o)}</button>`).join('')}</div>
+      <div class="lo-m">${say}</div>${p&&!p.wait?`<div class="lo-act"><button class="p" onclick="loUse(${i})">${es?'Usar esta':'Use this one'}</button><button onclick="loReview().open[${i}].pick=null;renderLeftOut()">${es?'Dejarlo igual':'Keep it as is'}</button></div>`:''}</div>`;
+  }).join('');
+  const items=r.items.map((x,i)=>{
+    if(covered.has(x.text)) return '';
+    const has=x.direct>0;
+    return `<div class="lo-row"><div class="lo-t">${e(x.text)}</div>
+      ${x.in?`<div class="lo-m">${es?'Ya está en tu precio':'In your price now'} · <b>${m(x.direct)}</b></div><div class="lo-act"><button${busy} onclick="loItem(${i},false)">${es?'Sacarlo':'Take it out'}</button></div>`
+      :has?`<div class="lo-m">${es?'Sumaría':'Would add'} <b>${m(x.direct)}</b>${x.guess?(es?'. Es un cálculo de Even, revísalo.':". That's Even's estimate, so check it."):''}</div>
+        <div class="lo-act"><button class="p"${busy} onclick="loItem(${i},true)">${es?'Sumar a mi precio':'Add to my price'}</button><label class="lo-share"><input type="checkbox"${x.share?' checked':''} onchange="loShare(${i},this.checked)">${es?'Mostrar a mi cliente este precio':'Show my customer this price'}</label></div>`
+      :x.needs?`<div class="lo-m">${e(x.needs)}</div><div class="lo-act"><input type="text" id="lo-in-${i}" maxlength="200" aria-label="${e(x.needs)}" value="${e(x.detail||'')}"><button${busy} onclick="loPriceOne(${i})">${es?'Poner precio':'Price it'}</button></div>`
+      :r.checked?`<div class="lo-m">${es?'Sin precio para sumar.':'Nothing to price here.'}</div>`:''}</div>`;
+  }).join('');
+  const h=t=>`<div class="d-lbl" style="margin:16px 0 8px">${t}</div>`;
+  c.innerHTML=`<div class="gc-title">${es?'Lo que tu precio deja fuera':'What your price leaves out'}</div>
+    <div class="lo-sub">${es?'Solo tú ves esto. Revísalo antes de enviar, y cámbialo cuando quieras.':'Only you see this. Look it over before you send, and change it any time.'}</div>
+    ${!r.checked?`<div class="lo-act" style="margin:0 0 12px"><button${busy} onclick="loCheck()">${window._loBusy?(es?'Revisando precios…':'Checking prices…'):(es?'Ver cuánto sumaría cada cosa':'See what each one would add')}</button></div>`:''}
+    ${window._loErr?`<div class="lo-m" role="alert" style="margin-bottom:10px">${window._loErr}</div>`:''}
+    ${qs?h(es?'Por decidir':'Still to decide')+qs:''}${items?h(es?'No incluido':'Not included')+items:''}
+    ${window._loSend?`<button class="lo-go" onclick="loSend()"${r.open.some(q=>q.pick&&q.pick.wait)?' disabled':''}>${es?'Todo bien, enviar para aprobar':'Looks good, send for approval'}</button>`:''}`;
 }
 // A contractor tapped "Make this mine" on the preview page we sent him.
 // "Claim my 3 free" from the win-back email (founder 2026-12-27).
@@ -5562,6 +5744,8 @@ function proposalNumber(data){
   }
   return data.proposalNo;
 }
+// What a cost adds to the bid: his own overhead, cushion and profit on top, like every line.
+function loBid(d,direct){ const p=k=>(+(d[k]&&d[k].pct)||0)/100; return Math.round((+direct||0)*(1+p('overhead')+p('contingency'))*(1+p('profit'))); }
 // Everything the client proposal says, in one place. Preview and PDF both draw this.
 function buildClientProposal(data,ctx,lang){
   const es=lang==='es';
@@ -5574,8 +5758,13 @@ function buildClientProposal(data,ctx,lang){
   (data.lineItems||[]).filter(i=>!i.removed&&((+i.total||0)>0||i.category)).forEach(i=>{const c=i.category||(es?'Trabajo':'Work'); const cn=es?(CAT_ES[c]||c):c; (cats[cn]=cats[cn]||[]).push(clientLineText(i.description));});
   const detail=window._proposalDetail||'full';
   const scopeRows=detail==='lump'?[]:Object.entries(cats).map(([cat,items])=>({category:cat,items:detail==='category'?[items.join(', ')]:items}));
-  const assumptions=(Array.isArray(data.clientAssumptions)?data.clientAssumptions:(data.assumptions||[]).filter(clientSafeText)).slice(0,6);
-  const exclusions=[...(data.exclusions||[]).filter(clientSafeText),...(data.clientSupply?[(es?'El cliente suministra: ':'Client to supply: ')+data.clientSupply]:[])];
+  // What the left-out check changed: added items stop being "not included", and a
+  // condition that is no longer true goes with them.
+  const rv=data.review||{}, inNow=(rv.items||[]).filter(x=>x.in), dec=(rv.open||[]).map(o=>o.patch).filter(Boolean);
+  const gone=new Set([...inNow.map(x=>x.text),...dec.flatMap(d=>d.covers||[])]), untrue=new Set([...inNow,...dec].flatMap(x=>x.drops||[]));
+  const assumptions=(Array.isArray(data.clientAssumptions)?data.clientAssumptions:(data.assumptions||[]).filter(clientSafeText)).filter(t=>!untrue.has(t)).slice(0,6);
+  const adds=(rv.items||[]).filter(x=>x.share&&!x.in&&x.direct>0&&!gone.has(x.text)).map(x=>({t:x.text,price:'$'+loBid(data,x.direct).toLocaleString('en-US')}));
+  const exclusions=[...(data.exclusions||[]).filter(t=>clientSafeText(t)&&!gone.has(t)),...dec.map(d=>d.leftOut).filter(clientSafeText),...(data.clientSupply?[(es?'El cliente suministra: ':'Client to supply: ')+data.clientSupply]:[])];
   let pay=String(data.paymentTerms||'').replace(/\s*Price valid 30 days\.?/i,'').replace(/\s*Precio válido 30 días\.?/i,'').trim();
   if(es&&PAY_ES[pay]) pay=PAY_ES[pay];
   pay=pay
@@ -5593,7 +5782,7 @@ function buildClientProposal(data,ctx,lang){
     scopeIntro:es?'Esta propuesta cubre el trabajo descrito a continuación.':'This proposal covers the work described below.',
     scopeRows, lump:detail==='lump',
     lumpText:es?'Todo el trabajo descrito en esta propuesta.':'All work as described in this proposal.',
-    exclusions, assumptions,
+    exclusions, assumptions, adds,
     priceLabel:es?'Precio total':'Total price', price, priceText:fmt(price),
     payment:pay,
     validity:es?`Precio válido por 30 días, hasta el ${fmtDate(validUntil)}.`:`Price valid for 30 days, until ${fmtDate(validUntil)}.`,
@@ -5617,48 +5806,60 @@ function clientProposalText(P){
     ...P.scopeRows.flatMap(r=>[r.category,...r.items]),P.lump?P.lumpText:'',...P.exclusions,...P.assumptions,P.priceLabel,P.priceText,P.payment,P.validity,...Object.values(P.labels)].filter(Boolean).join('\n');
 }
 
+// The customer's copy in plain words (the approval page says exactly the same).
+const PROP_WORDS={
+  en:{get:'What you get',not:'Not included',know:'Good to know',next:'What happens next',details:'The details',detailsSub:'The full list behind this price.',none:'Not in this price.',can:p=>`Can be added for ${p}.`,
+    steps:(c,permit)=>[['You approve',`Sign this and send it back to ${c}, or approve it online.`],['Contract and schedule',`${c} follows up with both.`],...(permit?[['Permit','The permit is part of this price.']]:[]),['The work gets done','Ask anything along the way.']]},
+  es:{get:'Lo que recibes',not:'No incluido',know:'Bueno saber',next:'Qué sigue',details:'Los detalles',detailsSub:'La lista completa detrás de este precio.',none:'No está en este precio.',can:p=>`Se puede agregar por ${p}.`,
+    steps:(c,permit)=>[['Tú apruebas',`Firma esto y envíaselo a ${c}, o apruébalo en línea.`],['Contrato y fechas',`${c} te envía los dos.`],...(permit?[['Permiso','El permiso es parte de este precio.']]:[]),['Se hace el trabajo','Pregunta lo que necesites en el camino.']]}};
+const PAY_WORDS={en:[[/deposit/i,'To get on the schedule'],[/\brough/i,'After the rough-in'],[/material/i,'When materials arrive'],[/final|completion|walkthrough/i,'When the job is done'],[/start/i,'When work starts']],
+  es:[[/dep[oó]sito/i,'Para agendar'],[/instalaci[oó]n inicial/i,'Después de la instalación inicial'],[/material/i,'Cuando lleguen los materiales'],[/terminar|final|completar/i,'Al terminar el trabajo'],[/empezar|inicio|comenzar/i,'Al empezar el trabajo']]};
+function payWord(label,lang){ const h=PAY_WORDS[lang==='es'?'es':'en'].find(([rx])=>rx.test(label)); return h?h[1]:label.charAt(0).toUpperCase()+label.slice(1); }
+function proposalBody(P){ return {...P,job:proposalJobLine(P),place:P.jobAddress,accent:window._accentColor}; }
+const plainKey=P=>JSON.stringify([P.lang,P.scopeRows,P.exclusions,P.assumptions]);
+function plainFor(P){ const w=window._plainWords; return w&&w.key===plainKey(P)?w.data:null; }
+// undefined while it has not been asked for; null = the contractor's own wording.
+async function loadPlain(P){
+  const key=plainKey(P), w=window._plainWords; if(w&&w.key===key) return w.wait||w.data;
+  if(!currentUser||P.lump||P.companyMissing) return null;
+  const me=window._plainWords={key,data:null};
+  me.wait=(async()=>{ try{
+    const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),25000);
+    const r=await fetch(`${API_ORIGIN}/api/proposals/plain`,{method:'POST',headers:await apiHeaders(),body:JSON.stringify({proposal:proposalBody(P)}),signal:ctl.signal}); clearTimeout(t);
+    if(r.ok) me.data=(await r.json()).plain||null;
+  }catch(e){} me.wait=null; return me.data; })();
+  return me.wait;
+}
+// What the page and the PDF print, whichever wording is ready.
+function proposalView(P){
+  const W=plainFor(P), L=PROP_WORDS[P.lang==='es'?'es':'en'], price=t=>{ const a=(P.adds||[]).find(x=>x.t===t); return a?L.can(a.price):''; };
+  return {W,L,title:W?W.title:(proposalJobLine(P)||P.title),sub:[P.client&&`${P.labels.prepared} ${P.client}`,W&&(P.jobAddress||proposalJobLine(P))].filter(Boolean).join('  ·  '),lead:W?W.summary:'',
+    parts:W?W.parts:P.lump?[{title:'',text:P.lumpText,items:[]}]:P.scopeRows.map(r=>({title:r.category,text:'',items:r.items})),
+    out:P.exclusions.map((t,i)=>{ const w=W&&W.out[i], p=price(t); return {what:w?w.what:t,note:[w&&w.note,p].filter(Boolean).join(' ')||(W?L.none:'')}; }),
+    know:W?W.know:P.assumptions, steps:L.steps(P.company,P.scopeRows.some(r=>/^(permits?|permisos?)\b/i.test(r.category)))};
+}
+
 function renderProposalPreview(){
   if(!currentEstimate) return;
-  const P=buildClientProposal(currentEstimate,window._ctx,appLang);
-  const e=escapeHtml, Lb=P.labels;
-  const contact=[P.phone,P.email].filter(Boolean).map(e).join(' · ');
-  const scopeHtml=P.lump?`<p style="font-size:12px;color:#555">${e(P.lumpText)}</p>`
-    :`<table class="prop-tbl"><tbody>${P.scopeRows.map(r=>`<tr><td colspan="2" style="padding:8px 8px 4px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8a7a5a">${e(r.category)}</td></tr>`+r.items.map(it=>`<tr><td colspan="2">${e(it)}</td></tr>`).join('')).join('')}</tbody></table>`;
-  const box=items=>`<div style="background:#fdf9f6;border-left:3px solid #e2ddd6;padding:9px 13px;border-radius:0 6px 6px 0;font-size:11px;color:#777">${items.map(x=>`• ${e(x)}`).join('<br>')}</div>`;
-  document.getElementById('proposal-content').innerHTML=`
-    <div class="prop-inner">
-      <div class="prop-hdr">
-        <div>
-          ${P.logo?`<img src="${e(window._userLogoUrl)}" alt="" style="max-height:42px;max-width:160px;display:block;margin-bottom:6px">`:''}
-          <h1>${e(P.company||P.title)}</h1>
-          ${contact?`<p>${contact}</p>`:''}
-          ${P.license?`<p>${e(Lb.license)}: ${e(P.license)}</p>`:''}
-        </div>
-        <div class="prop-meta"><strong>${e(P.title)}</strong>${e(Lb.number)} ${e(P.number)}<br>${e(Lb.date)}: ${e(P.date)}</div>
-      </div>
-      ${(P.client||P.jobAddress)?`<div style="display:grid;grid-template-columns:${P.client?'1fr 1fr':'1fr'};gap:10px;background:#f6f3ec;border-radius:6px;padding:9px 12px;margin-bottom:12px;font-size:12px;color:#333">
-        ${P.client?`<div><div style="font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:#888">${e(Lb.prepared)}</div><b>${e(P.client)}</b></div>`:''}
-        <div>${P.jobAddress?`<div style="font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:#888">${e(Lb.job)}</div>${e(proposalJobLine(P))}`:''}</div>
-      </div>`:''}
-      ${P.note?`<p style="font-size:12px;color:#555;line-height:1.6;margin-bottom:10px;font-style:italic">${e(P.note)}</p>`:''}
-      <div class="prop-sec">${e(Lb.scope)}</div>
-      <p style="font-size:12px;color:#666;line-height:1.6;margin-bottom:8px">${e(P.scopeIntro)}</p>
-      <div class="prop-sec">${e(Lb.included)}</div>
-      ${scopeHtml}
-      ${P.exclusions.length?`<div class="prop-sec">${e(Lb.excluded)}</div>${box(P.exclusions)}`:''}
-      ${P.assumptions.length?`<div class="prop-sec">${e(Lb.assumptions)}</div>${box(P.assumptions)}`:''}
-      <div class="prop-total-bar"><span class="pl">${e(P.priceLabel)}</span><span class="pv">${e(P.priceText)}</span></div>
-      <div class="prop-sec">${e(Lb.payment)}</div>
-      ${(()=>{const sp=paymentSplits(P.payment,P.price); return sp?`<div style="display:grid;grid-template-columns:repeat(${sp.length},minmax(0,1fr));gap:6px;margin-top:4px">${sp.map(r=>`<div style="border:1px solid #e3ddd0;border-radius:6px;padding:7px;text-align:center"><b style="display:block;font-size:13px;color:#222">${fmt(r.amount)}</b><span style="font-size:10px;color:#888">${r.pct}% ${e(r.label)}</span></div>`).join('')}</div>`:`<p style="font-size:11px;color:#666;margin-top:2px">${e(P.payment)}</p>`;})()}
-      <p style="font-size:11px;color:#666;margin-top:4px">${e(P.validity)}</p>
-      <p style="font-size:10px;color:#999;margin-top:10px">${e(Lb.accept)}</p>
-      <div class="prop-sig">
-        <div><div class="prop-sig-line" style="padding-top:32px">${e(Lb.clientSig)}</div></div>
-        <div><div class="prop-sig-line" style="padding-top:32px">${e(Lb.contractorSig)}</div></div>
-      </div>
-    </div>`;
-  document.getElementById('proposal-section').style.display='block';
-  document.getElementById('proposal-section').scrollIntoView({behavior:'smooth',block:'start'});
+  const P=buildClientProposal(currentEstimate,window._ctx,appLang), sec=document.getElementById('proposal-section'), opening=sec.style.display==='none', es=appLang==='es';
+  const dl=document.getElementById('prop-dl'), key=plainKey(P);
+  if(!(window._plainWords&&window._plainWords.key===key&&!window._plainWords.wait)){
+    // The button waits for the words: an iPad only opens a PDF right after a tap.
+    clearTimeout(window._plainT); window._plainT=setTimeout(()=>{ const w=loadPlain(P); if(dl&&currentUser&&!P.lump&&!P.companyMissing){ dl.disabled=true; dl.textContent=es?'Preparando…':'Getting it ready…'; }
+      w.finally(()=>{ if(dl){ dl.disabled=false; dl.textContent=es?'⬇ Descargar PDF':'⬇ Download PDF'; } if(window._plainWords?.key===key&&window._plainWords.data&&sec.style.display!=='none') renderProposalPreview(); }); },opening?0:1500);
+  }
+  const V=proposalView(P), e=escapeHtml, Lb=P.labels, sp=paymentSplits(P.payment,P.price), h=t=>`<div class="pv-h">${e(t)}</div>`;
+  document.getElementById('proposal-content').innerHTML=`<div class="pv">
+    <div class="pv-top">${P.logo?`<img src="${e(window._userLogoUrl)}" alt="">`:''}<div><b>${e(P.company||P.title)}</b><span>${[P.phone,P.email,P.license&&`${Lb.license} ${P.license}`].filter(Boolean).map(e).join(' · ')}</span></div><div class="pv-meta">${e(P.title)} ${e(P.number)}<br>${e(P.date)}</div></div>
+    <div class="pv-g"><div>
+      <h1>${e(V.title)}</h1>${V.sub?`<p class="pv-s">${e(V.sub)}</p>`:''}${V.lead?`<p class="pv-l">${e(V.lead)}</p>`:''}${P.note?`<p class="pv-n">${e(P.note)}</p>`:''}
+      ${h(V.L.get)}${V.parts.map(x=>`<div class="pv-i">${x.title?`<b>${e(x.title)}</b>`:''}${x.text?`<p>${e(x.text)}</p>`:''}${!V.W&&x.items.length?`<ul>${x.items.map(t=>`<li>${e(t)}</li>`).join('')}</ul>`:''}</div>`).join('')}
+      ${V.out.length?h(V.L.not)+V.out.map(x=>`<div class="pv-i"><b>${e(x.what)}</b>${x.note?`<p>${e(x.note)}</p>`:''}</div>`).join(''):''}
+      ${V.know.length?h(V.L.know)+`<ul>${V.know.map(t=>`<li>${e(t)}</li>`).join('')}</ul>`:''}
+    </div><div class="pv-p"><span>${e(P.priceLabel)}</span><strong>${e(P.priceText.replace(/\.00$/,''))}</strong><span>${e(P.validity)}</span>
+      ${sp?sp.map(r=>`<div class="pv-r"><span>${e(payWord(r.label,P.lang))}</span><b>${e(fmt(r.amount).replace(/\.00$/,''))}</b></div>`).join(''):`<div class="pv-r"><span>${e(P.payment)}</span></div>`}</div></div></div>`;
+  sec.style.display='block';
+  if(opening) sec.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 // PDF branding helpers — let a Pro contractor's own logo/color appear on
@@ -5719,6 +5920,9 @@ async function downloadProposalPDF(){
   const jsPDFLib=window.jspdf||window.jsPDF||{};
   const jsPDF=jsPDFLib.jsPDF||window.jsPDF;
   if(!jsPDF){alert(appLang==='es'?'El PDF no cargó. Actualiza la página.':'PDF engine not loaded. Please refresh and try again.');return;}
+  // From the job list there was no preview to load the plain words. Safari blocks a PDF that
+  // opens long after the tap, so an iPad skips the wait.
+  if(!opensPdfInTab()) await loadPlain(buildClientProposal(currentEstimate,window._ctx,appLang));
   const doc=await buildClientProposalPDF(jsPDF);
   const P=window._lastProposal;
   if(P.companyMissing) showToast(appLang==='es'?'Tu propuesta dice "Tu empresa". Agrega el nombre de tu negocio en Tu negocio.':'Your proposal says "Your company". Add your business name under Your business.',5000);
@@ -5733,7 +5937,7 @@ async function downloadProposalPDF(){
 // Payment schedule in dollars (polish round 5): "30% ... · 40% ... · 30% ..."
 // becomes [{pct,label,amount}], amounts adding up exactly to the price.
 function paymentSplits(text,price){
-  const parts=String(text||'').split('·').map(x=>x.trim().replace(/\.$/,'')).filter(Boolean);
+  const parts=String(text||'').split(/·|,\s*(?=\d+%)/).map(x=>x.trim().replace(/\.$/,'')).filter(Boolean);
   const rows=parts.map(x=>{const m=x.match(/^(\d+(?:\.\d+)?)%\s*(.*)$/);return m?{pct:+m[1],label:m[2].trim()}:null;});
   if(!rows.length||rows.some(r=>!r)||Math.abs(rows.reduce((t,r)=>t+r.pct,0)-100)>0.01) return null;
   let left=Math.round(+price||0);
@@ -5741,116 +5945,72 @@ function paymentSplits(text,price){
   return rows;
 }
 function initialsOf(name){ return String(name||'').split(/\s+/).filter(w=>/^[A-Za-z0-9]/.test(w)&&!/^(llc|inc|corp|co|ltd)\.?$/i.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join(''); }
+// Landscape, in the customer's words, with the price beside the work. The contractor's
+// full list prints on its own page at the end.
 async function buildClientProposalPDF(jsPDF){
   const P=buildClientProposal(currentEstimate,window._ctx,appLang);
   window._lastProposal=P;
   const accent=hexToRgb(window._accentColor);
   const logo=P.logo?await loadLogoForPDF(window._userLogoUrl):null;
-  const doc=new jsPDF({unit:'pt',format:'letter'});
-  const W=612,M=52,Lb=P.labels;
-  let y=0;
-  const need=h=>{ if(y+h>748){ doc.addPage(); y=48; } };
+  const doc=new jsPDF({unit:'pt',format:'letter',orientation:'landscape'});
+  const W=792,M=46,BOT=560,CW=210,CX=W-M-CW,Lb=P.labels,V=proposalView(P),INK=[23,21,15],SOFT=[91,85,74],LINE=[226,219,205];
+  let y=0,nextDone=false;
+  const width=()=>(doc.getNumberOfPages()===1?CX-34:W-M)-M;
+  const need=h=>{ if(y+h>BOT){ doc.addPage(); y=50; } };
+  const font=(size,bold,c)=>{ doc.setFont('helvetica',bold?'bold':'normal'); doc.setFontSize(size); doc.setTextColor(...(c||INK)); };
+  // Each paragraph is measured where it prints: the first page is narrower than the rest.
+  const para=(t,size,o={})=>{
+    const lh=size*1.32, x=M+(o.in||0); font(size,o.bold,o.c);
+    let lines=doc.splitTextToSize(String(t),width()-(o.in||0)); need(Math.min(lines.length,3)*lh); font(size,o.bold,o.c); lines=doc.splitTextToSize(String(t),width()-(o.in||0));
+    lines.forEach((l,n)=>{ need(lh); font(size,o.bold,o.c); y+=lh; if(o.dot&&!n) doc.text('•',x-10,y-size*0.3); doc.text(l,x,y-size*0.3); });
+    y+=o.gap||0;
+  };
+  const rule=()=>{ doc.setDrawColor(...LINE); doc.setLineWidth(.7); doc.line(M,y,M+width(),y); };
+  const head=t=>{ need(64); y+=16; para(t,14,{bold:true,gap:5}); };
   // Header: the contractor's business, never Even's.
-  doc.setFillColor(255,255,255);doc.rect(0,0,W,78,'F');
-  doc.setFillColor(...accent);doc.rect(0,78,W,3,'F');
   let hx=M;
-  if(logo){
-    let w=logo.w,h=logo.h; const sc=Math.min(48/h,150/w,1); w*=sc; h*=sc;
-    doc.addImage(logo.dataUri,'PNG',M,(78-h)/2,w,h); hx=M+w+14;
-  }else if(!P.companyMissing&&initialsOf(P.company)){
-    // No logo yet: the company's initials in its accent color.
-    doc.setFillColor(...accent);doc.roundedRect(M,17,44,44,7,7,'F');
-    doc.setFont('helvetica','bold');doc.setFontSize(16);doc.setTextColor(255,255,255);
-    doc.text(initialsOf(P.company),M+22,45,{align:'center'}); hx=M+58;
+  if(logo){ const sc=Math.min(42/logo.h,140/logo.w,1); doc.addImage(logo.dataUri,'PNG',M,28+(42-logo.h*sc)/2,logo.w*sc,logo.h*sc); hx=M+logo.w*sc+14; }
+  else if(!P.companyMissing&&initialsOf(P.company)){
+    const dark=(accent[0]*.299+accent[1]*.587+accent[2]*.114)<150;
+    doc.setFillColor(...accent); doc.roundedRect(M,28,42,42,8,8,'F'); font(16,true,dark?[255,255,255]:INK); doc.text(initialsOf(P.company),M+21,55,{align:'center'}); hx=M+56;
   }
-  doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(26,26,24);
-  doc.text(P.company||P.title,hx,32);
-  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(110,110,110);
-  const contact=[P.phone,P.email].filter(Boolean).join('   ');
-  if(contact) doc.text(contact,hx,46);
-  if(P.license) doc.text(`${Lb.license}: ${P.license}`,hx,58);
-  doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(26,26,24);
-  doc.text(P.title.toUpperCase(),W-M,30,{align:'right'});
-  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(110,110,110);
-  doc.text(`${Lb.number} ${P.number}`,W-M,44,{align:'right'});
-  doc.text(`${Lb.date}: ${P.date}`,W-M,56,{align:'right'});
+  font(15,true); doc.text(P.company||P.title,hx,46);
+  font(9.5,false,SOFT); doc.text([P.phone,P.email,P.license&&`${Lb.license} ${P.license}`].filter(Boolean).join('   ·   '),hx,62);
+  font(9.5,false,SOFT); doc.text(`${Lb.number} ${P.number}`,W-M,46,{align:'right'}); doc.text(P.date,W-M,62,{align:'right'});
+  doc.setDrawColor(...accent); doc.setLineWidth(2); doc.line(M,82,W-M,82);
+  // Price card, right side of the first page.
+  {
+    const splits=paymentSplits(P.payment,P.price), px=CX+16, pw=CW-32; font(9.5);
+    const rows=splits?splits.map(r=>({l:doc.splitTextToSize(payWord(r.label,P.lang),pw-70),v:fmt(r.amount).replace(/\.00$/,'')})):[{l:doc.splitTextToSize(P.payment,pw),v:''}];
+    const valid=doc.splitTextToSize(P.validity,pw), h=72+valid.length*12.5+rows.reduce((t,r)=>t+r.l.length*12.5+8.5,0);
+    doc.setFillColor(250,247,242); doc.setDrawColor(...LINE); doc.setLineWidth(.8); doc.roundedRect(CX,104,CW,h,10,10,'FD');
+    font(9.5,false,SOFT); doc.text(P.priceLabel,px,128);
+    font(27,true); doc.text(P.priceText.replace(/\.00$/,''),px,157,{maxWidth:pw});
+    font(9.5,false,SOFT); let cy=175; valid.forEach(l=>{ doc.text(l,px,cy); cy+=12.5; }); cy+=2;
+    rows.forEach(r=>{ doc.setDrawColor(...LINE); doc.line(px,cy-6,px+pw,cy-6); cy+=9; font(9.5); r.l.forEach((l,n)=>doc.text(l,px,cy+n*12.5)); if(r.v){ font(9.5,true); doc.text(r.v,px+pw,cy,{align:'right'}); } cy+=(r.l.length-1)*12.5+12; });
+    // What happens next sits under the price when it fits.
+    font(9.5); const st=V.steps.map(([a,b])=>({a,b:doc.splitTextToSize(b,CW-16)})), sh=26+st.reduce((t,x)=>t+18+x.b.length*12.5,0);
+    let sy=104+h+30; if(sy+sh-26<=BOT){ nextDone=true; font(13,true); doc.text(V.L.next,CX,sy); sy+=19; st.forEach((x,n)=>{ font(10,true); doc.text(`${n+1}.  ${x.a}`,CX,sy); sy+=12.5; font(9.5,false,SOFT); x.b.forEach(l=>{ doc.text(l,CX+15,sy); sy+=12.5; }); sy+=5.5; }); }
+  }
   y=98;
-  // "Prepared for" and the job address side by side in a tinted box.
-  if(P.client||P.jobAddress){
-    // Measure with the font the address is printed in (it was measured in a
-    // smaller font and ran past the box), and use the whole box when there is
-    // no client name to share it with.
-    const half=(W-M*2)/2, jx=P.client?M+half+12:M+12, jw=P.client?half-24:W-M*2-24;
-    doc.setFont('helvetica','normal');doc.setFontSize(9.5);
-    const addr=doc.splitTextToSize(proposalJobLine(P),jw);
-    const h=Math.max(40,28+addr.length*11);
-    doc.setFillColor(246,243,236);doc.roundedRect(M,y,W-M*2,h,5,5,'F');
-    doc.setFont('helvetica','bold');doc.setFontSize(7);doc.setTextColor(140,140,140);
-    if(P.client) doc.text(Lb.prepared.toUpperCase(),M+12,y+14);
-    if(P.jobAddress) doc.text(Lb.job.toUpperCase(),jx,y+14);
-    doc.setFontSize(10.5);doc.setTextColor(30,30,30);
-    if(P.client) doc.text(P.client,M+12,y+28);
-    doc.setFont('helvetica','normal');doc.setFontSize(9.5);
-    if(P.jobAddress) addr.forEach((l,n)=>doc.text(l,jx,y+28+n*11));
-    y+=h+16;
-  }else y+=8;
-  if(P.note){ doc.setFont('helvetica','italic');doc.setFontSize(9);doc.setTextColor(90,90,90);doc.splitTextToSize(P.note,W-M*2).forEach(l=>{need(12);doc.text(l,M,y);y+=12;});y+=6; }
-  const section=t=>{ need(26); doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...accent.map(c=>Math.round(c*0.7)));doc.text(t.toUpperCase(),M,y);y+=4;doc.setDrawColor(226,221,214);doc.line(M,y,W-M,y);y+=12; };
-  section(Lb.scope);
-  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(90,90,90);doc.text(P.scopeIntro,M,y);y+=16;
-  section(Lb.included);
-  if(P.lump){ doc.setFontSize(9.5);doc.setTextColor(60,60,60);doc.text(P.lumpText,M,y);y+=16; }
-  else P.scopeRows.forEach(r=>{
-    need(28);
-    doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(120,110,90);doc.text(String(r.category).toUpperCase(),M,y);y+=12;
-    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(60,60,60);
-    r.items.forEach(it=>doc.splitTextToSize('• '+it,W-M*2-10).forEach((l,n)=>{need(12);doc.text(l,M+(n?14:6),y);y+=11.5;}));
-    y+=4;
-  });
-  const bullets=(title,arr)=>{ if(!arr.length) return; section(title); doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(100,100,100);
-    arr.forEach(x=>doc.splitTextToSize('• '+x,W-M*2-10).forEach((l,n)=>{need(11);doc.text(l,M+(n?14:6),y);y+=10.5;})); y+=6; };
-  bullets(Lb.excluded,P.exclusions);
-  bullets(Lb.assumptions,P.assumptions);
-  need(70);
-  // The price stands out: dark band, the number large in the accent color.
-  doc.setFillColor(26,26,24);doc.roundedRect(M,y,W-M*2,52,6,6,'F');
-  doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(190,190,190);
-  doc.text(P.priceLabel.toUpperCase(),M+14,y+22);
-  doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(160,160,160);
-  doc.text(P.validity,M+14,y+36,{maxWidth:(W-M*2)/2});
-  doc.setFont('helvetica','bold');doc.setFontSize(24);doc.setTextColor(...accent);doc.text(P.priceText,W-M-14,y+34,{align:'right'});
-  y+=68;
-  section(Lb.payment);
-  const splits=paymentSplits(P.payment,P.price);
-  if(splits){
-    // One box per payment, in dollars.
-    const gap=8, bw=(W-M*2-gap*(splits.length-1))/splits.length;
-    const lines=splits.map(r=>doc.splitTextToSize(`${r.pct}% ${r.label}`,bw-14));
-    const bh=26+Math.max(...lines.map(l=>l.length))*10;
-    need(bh+8);
-    splits.forEach((r,i)=>{
-      const x=M+i*(bw+gap);
-      doc.setDrawColor(227,221,208);doc.roundedRect(x,y,bw,bh,5,5,'S');
-      doc.setFont('helvetica','bold');doc.setFontSize(11.5);doc.setTextColor(30,30,30);doc.text(fmt(r.amount),x+bw/2,y+17,{align:'center'});
-      doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(120,120,120);
-      lines[i].forEach((l,n)=>doc.text(l,x+bw/2,y+29+n*10,{align:'center'}));
-    });
-    y+=bh+12;
-  }else{
-    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(70,70,70);
-    doc.splitTextToSize(P.payment,W-M*2).forEach(l=>{need(12);doc.text(l,M,y);y+=12;});
-    doc.splitTextToSize(P.validity,W-M*2).forEach(l=>{need(12);doc.text(l,M,y);y+=12;});
+  para(V.title,23,{bold:true}); if(V.sub) para(V.sub,10.5,{c:SOFT,gap:6}); if(V.lead) para(V.lead,12,{gap:2}); if(P.note) para(P.note,10.5,{c:SOFT,gap:2});
+  head(V.L.get);
+  V.parts.forEach(x=>{ need(44); rule(); y+=6; if(x.title) para(x.title,11.5,{bold:true}); if(x.text) para(x.text,10.5,{c:SOFT}); if(!V.W) x.items.forEach(t=>para(t,9.5,{c:SOFT,in:12,dot:true})); y+=7; });
+  if(V.out.length){ head(V.L.not); V.out.forEach(x=>{ need(34); rule(); y+=5; para(x.what,10.5,{bold:true}); if(x.note) para(x.note,10,{c:SOFT}); y+=5; }); }
+  if(V.know.length){ head(V.L.know); V.know.forEach(t=>para(t,10.5,{c:SOFT,in:12,dot:true,gap:2})); }
+  if(!nextDone){ head(V.L.next); V.steps.forEach(([a,b],n)=>{ need(30); para(`${n+1}.  ${a}`,10.5,{bold:true}); para(b,10,{c:SOFT,in:15,gap:4}); }); }
+  need(88); y+=14; para(Lb.accept,9.5,{c:SOFT}); y+=34;
+  { const mid=M+width()/2, r=mid+12, end=M+width(); doc.setDrawColor(150,142,128); doc.setLineWidth(.8); doc.line(M,y,mid-12,y); doc.line(r,y,end,y); font(9,false,SOFT); doc.text(Lb.clientSig,M,y+13); doc.text(Lb.contractorSig,r,y+13); }
+  if(V.W){
+    doc.addPage(); y=50; para(V.L.details,18,{bold:true}); para(V.L.detailsSub,10.5,{c:SOFT,gap:4});
+    V.W.parts.forEach(x=>{ need(40); y+=8; para(x.title,11,{bold:true}); x.items.forEach(t=>para(t,9.5,{c:SOFT,in:12,dot:true})); });
+    [[V.L.not,P.exclusions],[V.L.know,P.assumptions]].forEach(([t,a])=>{ if(a.length){ need(40); y+=8; para(t,11,{bold:true}); a.forEach(x=>para(x,9.5,{c:SOFT,in:12,dot:true})); } });
   }
-  y+=6; doc.setFontSize(8);doc.setTextColor(140,140,140); need(12); doc.text(Lb.accept,M,y); y+=34;
-  need(40);
-  doc.setDrawColor(190,180,170);doc.line(M,y,M+200,y);doc.line(W-M-200,y,W-M,y);
-  doc.setFontSize(8);doc.setTextColor(140,140,140);
-  doc.text(Lb.clientSig,M,y+11);doc.text(Lb.contractorSig,W-M-200,y+11);
   const pages=doc.getNumberOfPages();
   for(let p=1;p<=pages;p++){
-    doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(150,150,150);
-    doc.text([P.company,`${Lb.number} ${P.number}`].filter(Boolean).join('  ·  '),M,776);
-    doc.text(appLang==='es'?`Página ${p} de ${pages}`:`Page ${p} of ${pages}`,W-M,776,{align:'right'});
+    doc.setPage(p); font(8.5,false,[120,113,100]);
+    doc.text([P.company,`${Lb.number} ${P.number}`].filter(Boolean).join('  ·  '),M,588);
+    doc.text(appLang==='es'?`Página ${p} de ${pages}`:`Page ${p} of ${pages}`,W-M,588,{align:'right'});
   }
   return doc;
 }
@@ -6772,6 +6932,7 @@ function liveProposalUpdate(){
 
 function populateProposalAssumptions(){
   renderBizPrompt();
+  window._loSend=false; window._loErr=''; renderLeftOut();
   const list = document.getElementById('prop-assumptions');
   if(!list) return;
   list.innerHTML='';
@@ -8057,6 +8218,7 @@ async function openBuild(id){
   window._ctx=m.ctx||null; window._scopeData=m.scopeData||null; window._marketMeta=m.marketMeta||null;
   window._allQuestions=m.questions||[]; window._qAnswers=m.answers||{};
   const data=JSON.parse(JSON.stringify(b.result));
+  if(!data.review) data.review={items:[],open:openQuestions((m.questions||[]),m.answers||{})};
   currentEstimate=data; notePriced(data);
   navigate('estimate');
   renderEstimate(data);
@@ -8531,7 +8693,7 @@ async function reviseBid(){
     clearTimeout(window._bidSaveT); await persistCurrentBid();
     const fresh=await loadJobBids(job.rootId);
     const latest=fresh[fresh.length-1], root=fresh[0];
-    const copy=JSON.parse(JSON.stringify(latest.estimate_json||{}));
+    const copy=JSON.parse(JSON.stringify(latest.estimate_json||{})); delete copy.apprSent;
     const payload={user_id:currentUser.id,client_name:root.estimate_json?.clientName||document.getElementById('est-client')?.value||'',
       project_label:document.getElementById('est-project-label')?.value||'',location:document.getElementById('est-location')?.value||'',
       trade:document.getElementById('est-trade')?.value||'',total_bid:latest.total_bid,margin_pct:copy.profit?.pct||0,
@@ -8574,7 +8736,7 @@ function sqTotals(json){
 }
 // Applies a quote to a copy of a bid. quotes: {[lineIndex]:{price}|{notInStock:true}}.
 function sqApply(baseJson,quotes,supplier,date){
-  const json=JSON.parse(JSON.stringify(baseJson||{}));
+  const json=JSON.parse(JSON.stringify(baseJson||{})); delete json.apprSent;
   Object.entries(quotes).forEach(([i,q])=>{
     const li=(json.lineItems||[])[+i]; if(!li||li.removed) return;
     delete li.quoted; delete li.notInStock;
