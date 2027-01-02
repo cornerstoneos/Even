@@ -1918,7 +1918,8 @@ const qxoStore = {
   },
   async put(userId, f) {
     const row = { ...f, updated_at: new Date().toISOString() };
-    const r = f.accounts
+    // Only a new sign-in brings tokens, and a row can't be made without them: anything else updates.
+    const r = f.tokens && f.accounts
       ? await sbRest('POST', 'supplier_connections?on_conflict=user_id,supplier', { user_id: userId, supplier: 'qxo', ...row }, 'resolution=merge-duplicates,return=minimal')
       : await sbRest('PATCH', `supplier_connections?user_id=eq.${userId}&supplier=eq.qxo`, row, 'return=minimal');
     if (!r.ok) throw Object.assign(new Error('store'), { code: 'unavailable', status: 503 });
