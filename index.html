@@ -716,6 +716,7 @@ body:has(#s-dashboard.active) .app{min-height:0}
 .d-auth-sub{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.45}
 .d-gbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:50px;background:#fff;border:none;border-radius:12px;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:'DM Sans',sans-serif}
 .d-auth-or{text-align:center;font-size:11px;color:var(--muted);margin:2px 0}
+#auth-newpw{display:none}#topbar-auth-panel.newpw>*{display:none!important}#topbar-auth-panel.newpw>#auth-newpw{display:block!important}#auth-forgot{font-size:13px}#auth-forgot[hidden]{display:none}
 #auth-email,#auth-password,#auth-phone{padding:13px 14px!important;font-size:15px!important;border-radius:10px!important}
 .d-auth-submit{height:50px;border:none;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;background:linear-gradient(#ffcd45,#ffb300);color:#000;box-shadow:0 5px 0 #b37d00;font-family:'DM Sans',sans-serif}
 .d-auth-submit:active{transform:translateY(3px);box-shadow:0 2px 0 #b37d00}
@@ -1197,8 +1198,17 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
         <div style="font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4" data-es="Para que una persona te llame si te trabas. Sin mensajes de texto.">So a person can call you if you get stuck. No texts.</div>
       </div>
       <button id="auth-submit-btn" class="d-auth-submit" onclick="handleAuth()">Sign In</button>
-      <div id="auth-error" style="color:#ff6b6b;font-size:11px;text-align:center;min-height:14px"></div>
+      <div class="d-auth-switch" id="auth-forgot"><a href="#" onclick="openForgot();return false" data-es="¿Olvidaste tu contraseña?">Forgot password?</a></div>
+      <div id="auth-error" role="status" style="color:#ff6b6b;font-size:11px;text-align:center;min-height:14px"></div>
       <div class="d-auth-switch" id="auth-switch"></div>
+    </div>
+  </div>
+  <div id="auth-newpw">
+    <div class="d-auth-title" data-es="Elige una contraseña nueva">Choose a new password</div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+      <input id="auth-newpw-in" class="finput" type="password" autocomplete="new-password" placeholder="New password" data-placeholder-es="Contraseña nueva" style="width:100%;box-sizing:border-box" onkeydown="if(event.key==='Enter')saveNewPassword()"/>
+      <button class="d-auth-submit" id="auth-newpw-btn" onclick="saveNewPassword()" data-es="Guardar contraseña">Save password</button>
+      <div id="auth-newpw-msg" role="status" style="color:#ff6b6b;font-size:13px;text-align:center;min-height:14px"></div>
     </div>
   </div>
   <div id="auth-signed-in" style="display:none;text-align:center">
@@ -1966,8 +1976,12 @@ function initSupabase(){
     return;
   }
   try {
+    const back=location.hash;
     sbClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    // The link in the "forgot password" email signs them in and lands here.
+    sbClient.auth.onAuthStateChange(ev=>{ if(ev==='PASSWORD_RECOVERY') setTimeout(openNewPassword,0); });
     checkSession();
+    if(/error_code=otp_expired/.test(back)){ history.replaceState(null,'',location.pathname); openForgot(true); }
   } catch(e) {
     console.error('Supabase init failed:', e.message);
     showApp();
@@ -2136,7 +2150,7 @@ function toggleAuthPanel(){
 function closeAuthPanel(){
   const panel=document.getElementById('topbar-auth-panel');
   const overlay=document.getElementById('auth-overlay');
-  if(panel) panel.style.display='none';
+  if(panel){ panel.style.display='none'; panel.classList.remove('newpw'); }
   if(overlay) overlay.style.display='none';
 }
 
@@ -2169,7 +2183,13 @@ function renderAuthCopy(mode,title){
   const lim=window._usage?.limits||{anon:3,freeAccount:5};
   const more=Math.max(0,(lim.freeAccount||5)-(lim.anon||3));
   const t=document.getElementById('auth-title'), sb=document.getElementById('auth-sub'), sw=document.getElementById('auth-switch');
-  { const r=document.getElementById('auth-phone-row'); if(r) r.hidden=mode!=='signup'; }
+  { const r=document.getElementById('auth-phone-row'), f=document.getElementById('auth-forgot'), p=document.getElementById('auth-password'); if(r) r.hidden=mode!=='signup'; if(f) f.hidden=mode!=='login'; if(p) p.style.display=mode==='forgot'?'none':''; }
+  if(mode==='forgot'){
+    if(t) t.textContent=es?'Recupera tu contraseña':'Reset your password';
+    if(sb) sb.textContent=es?'Escribe tu correo y te mandamos un enlace para elegir una nueva.':"Enter your email and we'll send you a link to choose a new one.";
+    if(sw) sw.innerHTML=`<a href="#" onclick="switchAuthTab('login');return false">${es?'Volver a iniciar sesión':'Back to sign in'}</a>`;
+    return;
+  }
   if(t) t.textContent=title||(mode==='signup'?(es?'Crea tu cuenta gratis':'Create your free account'):(es?'Inicia sesión':'Sign in'));
   if(sb) sb.textContent=mode==='signup'?(es?`Cuenta gratis: ${more} estimados más y descargas en PDF.`:`Free account: ${more} more estimates and PDF downloads.`):(es?'Tus estimados y configuración, en todos tus dispositivos.':'Your estimates and settings, on every device.');
   if(sw) sw.innerHTML=mode==='signup'
@@ -2178,13 +2198,50 @@ function renderAuthCopy(mode,title){
 }
 function authSubmitLabel(mode){
   const es=appLang==='es';
+  if(mode==='forgot') return es?'Enviar enlace':'Send the link';
   return mode==='login'?(es?'Iniciar sesión':'Sign in'):(es?'Crear cuenta gratis':'Create free account');
 }
 function resetAuthButton(){
   const btn=document.getElementById('auth-submit-btn');
   if(btn){ btn.textContent=authSubmitLabel(authMode); btn.disabled=false; }
 }
+function openForgot(expired){
+  switchAuthTab('forgot');
+  const panel=document.getElementById('topbar-auth-panel'), err=document.getElementById('auth-error');
+  if(panel.style.display==='none') toggleAuthPanel();
+  if(expired){ err.style.color='#ff6b6b'; err.textContent=appLang==='es'?'Ese enlace ya venció. Pide uno nuevo.':'That link expired. Send a new one.'; }
+}
+async function sendPasswordLink(){
+  const es=appLang==='es', email=document.getElementById('auth-email').value.trim(), err=document.getElementById('auth-error'), btn=document.getElementById('auth-submit-btn');
+  err.style.color='#ff6b6b';
+  if(!/^\S+@\S+\.\S+$/.test(email)){ err.textContent=es?'Escribe tu correo.':'Enter your email.'; return; }
+  if(!sbClient){ err.textContent=es?'El inicio de sesión no cargó. Actualiza la página.':"Sign-in didn't load. Refresh the page and try again."; return; }
+  btn.textContent='...'; btn.disabled=true; err.textContent='';
+  try{
+    const {error}=await withTimeout(sbClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin}),AUTH_TIMEOUT_MS);
+    if(error) throw error;
+    // Same words whether or not the account exists.
+    err.style.color='var(--text-accent)'; err.textContent=es?'Si hay una cuenta con ese correo, el enlace va en camino. Revisa también el spam.':"If there's an account with that email, the link is on its way. Check spam too.";
+  }catch(e){ err.textContent=e.status===429?(es?'Demasiados intentos. Espera unos minutos.':'Too many tries. Wait a few minutes.'):(es?'No se pudo enviar. Intenta de nuevo.':"Couldn't send it. Try again."); }
+  finally{ resetAuthButton(); }
+}
+function openNewPassword(){
+  const panel=document.getElementById('topbar-auth-panel'); panel.classList.add('newpw');
+  panel.style.display='block'; document.getElementById('auth-overlay').style.display='block';
+  document.getElementById('auth-newpw-in').focus();
+}
+async function saveNewPassword(){
+  const es=appLang==='es', inp=document.getElementById('auth-newpw-in'), msg=document.getElementById('auth-newpw-msg'), btn=document.getElementById('auth-newpw-btn');
+  if(inp.value.length<6){ msg.textContent=es?'La contraseña debe tener al menos 6 caracteres.':'Password must be at least 6 characters.'; return; }
+  btn.disabled=true; msg.textContent='';
+  try{
+    const {error}=await withTimeout(sbClient.auth.updateUser({password:inp.value}),AUTH_TIMEOUT_MS); if(error) throw error;
+    inp.value=''; closeAuthPanel(); showToast(es?'Contraseña nueva guardada. Ya iniciaste sesión.':"New password saved. You're signed in.",4000);
+  }catch(e){ msg.textContent=e.code==='same_password'?(es?'Esa es tu contraseña actual. Elige otra.':"That's your current password. Pick a different one."):(es?'No se pudo guardar. Pide otro enlace e intenta de nuevo.':"Couldn't save it. Send a new link and try again."); }
+  finally{ btn.disabled=false; }
+}
 async function handleAuth(){
+  if(authMode==='forgot') return sendPasswordLink();
   const email = document.getElementById('auth-email').value.trim();
   const password = document.getElementById('auth-password').value;
   const errEl = document.getElementById('auth-error');
