@@ -126,5 +126,13 @@ function rig(over={}){
   // Whole rolls and bundles on the list (founder's 12/22 run showed 2.2 rolls). QXO refuses fractions too.
   const wq=new Function(html.slice(html.indexOf('const WHOLE_UNITS='),html.indexOf('function buildMaterialList('))+';return wholeQty;')();
   check('counted items round up, measured ones keep their decimals', wq(2.2,'per roll')===3&&wq(2.2,'coil')===3&&wq(4.4,'coil, 100 ft')===5&&wq(1.2,'spool')===2&&wq(5.5,'bundle (33.33 sf)')===6&&wq(66,'ea')===66&&wq(3.0000000001,'ea')===3&&wq(2.5,'cu yd')===2.5&&wq(120.4,'lf')===120.4&&wq(1.5,'gal')===1.5&&wq(2.5,'each/ft')===2.5, [wq(2.2,'per roll'),wq(5.5,'bundle (33.33 sf)'),wq(2.5,'cu yd'),wq(2.5,'each/ft')].join());
+  // 2027-01-01: the first real order stopped here. Saving the branch number tried to make a new row without tokens.
+  { const sv=require('fs').readFileSync(require('path').join(__dirname,'..','server.js'),'utf8');
+    const src=sv.slice(sv.indexOf('const qxoStore = {'),sv.indexOf('const QXO = require')), calls=[];
+    const st=new Function('sbRest',src+';return qxoStore;')(async(m,p,b)=>{calls.push(m);return {ok:m!=='POST'||!!b.tokens};});
+    await st.put('u',{accounts:[{id:'1',branchNo:'555'}]}); await st.put('u',{tokens:'t',accounts:[]}); await st.put('u',{tokens:'t'});
+    check('saving the branch updates the row; only a new sign-in makes one',calls.join()==='PATCH,POST,PATCH',calls.join()); }
+  { const r=await require('../lib/qxo-map').matchLines([{description:'19/32 inch CDX plywood sheets for full re-deck',qty:66,unit:'ea'}],async()=>({10940:{PC:{price:38.4,inStock:true}}}));
+    check('a plywood sheet is one piece',r[0].qty===66,JSON.stringify(r)); }
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail?1:0);
 })().catch(e=>{console.error(e);process.exit(1);});
