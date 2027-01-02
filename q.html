@@ -148,6 +148,7 @@ dialog button{position:absolute;border:0;background:rgba(255,255,255,.92);color:
       <div class="err" id="err" role="alert"></div>
       <button class="send" id="send-btn" type="submit" data-t="send"></button>
       <div class="note" data-t="note"></div>
+      <div class="note"><a href="/privacy" target="_blank" rel="noopener" data-t="privacy" style="color:inherit"></a></div>
     </form>
     <div class="card done" id="done" role="status" hidden>
       <div class="tick">&#10003;</div>
@@ -173,7 +174,7 @@ const TEXT={
     parts:{mat:'Roof now',size:'Home size',sqft:'sq ft',when:'When'},
     sec1:'The job',sec2:'Where it is',sec3:'How to reach you',trade:'Type of work',address:'Street address',optional:'(optional)',city:'City',zip:'ZIP',
     name:'Your name',phone:'Phone',email:'Email',contactHint:'A phone or an email, so we can reach you.',
-    send:'Send request',sending:'Sending…',note:'You will not be charged anything. This is a request, not an order.',
+    send:'Send request',sending:'Sending…',note:'You will not be charged anything. This is a request, not an order.',privacy:'Privacy',
     doneTitle:'Got it',doneText:c=>`${c||'Your contractor'} has your request and will be in touch soon.`,
     pvSay:c=>`This is a preview for ${c}. It isn't live yet.`,pvGo:'Make this mine',pvDone:'This is what your customer sees. On your real page it goes straight to you, with a draft estimate already started.',pvClaimed:'This page is already turned on.',pvFoot:'Even made this preview. Not your business, or want it taken down? Write to hello@even-os.com.',saSay:'Sample page. The company and pictures are made up.',saGo:'Get your own',saDone:'On your page this goes straight to you, with a draft estimate already started.',
     powered:'Powered by',
@@ -185,7 +186,7 @@ const TEXT={
     parts:{mat:'Techo actual',size:'Tamaño de la casa',sqft:'pies²',when:'Para cuándo'},
     sec1:'El trabajo',sec2:'Dónde es',sec3:'Cómo contactarte',trade:'Tipo de trabajo',address:'Dirección',optional:'(opcional)',city:'Ciudad',zip:'Código postal',
     name:'Tu nombre',phone:'Teléfono',email:'Correo',contactHint:'Un teléfono o un correo para poder contactarte.',
-    send:'Enviar solicitud',sending:'Enviando…',note:'No se te cobra nada. Esto es una solicitud, no una orden.',
+    send:'Enviar solicitud',sending:'Enviando…',note:'No se te cobra nada. Esto es una solicitud, no una orden.',privacy:'Privacidad (en inglés)',
     doneTitle:'Recibido',doneText:c=>`${c||'Tu contratista'} recibió tu solicitud y te contactará pronto.`,
     pvSay:c=>`Esta es una vista previa para ${c}. Todavía no está activa.`,pvGo:'Quiero esta página',pvDone:'Esto es lo que ve tu cliente. En tu página real te llega directo, con un borrador del estimado ya empezado.',pvClaimed:'Esta página ya está activa.',pvFoot:'Even hizo esta vista previa. ¿No es tu negocio o quieres quitarla? Escribe a hello@even-os.com.',saSay:'Página de ejemplo. La empresa y las imágenes son inventadas.',saGo:'Quiero la mía',saDone:'En tu página te llega directo, con un borrador del estimado ya empezado.',
     powered:'Funciona con',

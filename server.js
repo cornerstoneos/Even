@@ -1960,7 +1960,15 @@ app.get('/api/suppliers/qxo', async (req, res) => {
     res.json({ available: true, test: QXO.env !== 'production', ...(await QXO.status(ident.user.id)) });
   } catch (e) { res.status(503).json({ error: { code: 'unavailable' } }); }
 });
-app.post('/api/suppliers/qxo/start', qxoRoute(async id => ({ url: QXO.start(id) })));
+app.post('/api/suppliers/qxo/start', qxoRoute(async (id, req) => {
+  // They checked the box: which supplier, when, and which version of our terms.
+  const v = clip((req.body || {}).agree, 10);
+  if (/^\d{4}-\d\d-\d\d$/.test(v)) {
+    const r = await sbRest('POST', 'supplier_agreements', { user_id: id, supplier: 'qxo', terms_version: v }, 'return=minimal');
+    if (!r.ok) throw Object.assign(new Error('store'), { code: 'unavailable', status: 503 });
+  }
+  return { url: QXO.start(id) };
+}));
 app.get('/api/suppliers/qxo/callback', async (req, res) => {
   res.set('Cache-Control', 'no-store').set('Referrer-Policy', 'no-referrer');
   try {

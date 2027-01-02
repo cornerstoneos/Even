@@ -76,6 +76,18 @@
   to = "/a.html"
   status = 200
 
+# Terms and privacy, one page.
+[[redirects]]
+  from = "/terms"
+  to = "/legal.html"
+  status = 200
+
+# Terms and privacy, one page.
+[[redirects]]
+  from = "/privacy"
+  to = "/legal.html"
+  status = 200
+
 # Supplier signup: even-os.com/suppliers (permanent: the leave-behind QR points here).
 [[redirects]]
   from = "/suppliers"

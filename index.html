@@ -716,6 +716,7 @@ body:has(#s-dashboard.active) .app{min-height:0}
 .d-auth-sub{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.45}
 .d-gbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:50px;background:#fff;border:none;border-radius:12px;color:#111;font-weight:700;font-size:15px;cursor:pointer;font-family:'DM Sans',sans-serif}
 .d-auth-or{text-align:center;font-size:11px;color:var(--muted);margin:2px 0}
+.agree{display:flex;gap:10px;align-items:flex-start;min-height:44px;font-size:14px;line-height:1.45;cursor:pointer;color:var(--white)}.agree[hidden]{display:none}.agree input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--gold)}.agree a{color:var(--text-accent)}#auth-terms{font-size:12px;line-height:1.45;color:var(--muted);text-align:center}#auth-terms a{color:inherit}
 #auth-newpw{display:none}#topbar-auth-panel.newpw>*{display:none!important}#topbar-auth-panel.newpw>#auth-newpw{display:block!important}#auth-forgot{font-size:13px}#auth-forgot[hidden]{display:none}
 #auth-email,#auth-password,#auth-phone{padding:13px 14px!important;font-size:15px!important;border-radius:10px!important}
 .d-auth-submit{height:50px;border:none;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;background:linear-gradient(#ffcd45,#ffb300);color:#000;box-shadow:0 5px 0 #b37d00;font-family:'DM Sans',sans-serif}
@@ -1163,6 +1164,7 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
       <button class="sb-signed-in" onclick="sbGo('settings')"><i data-lucide="settings" style="width:16px;height:16px"></i><span data-es="Configuración">Settings</span></button>
       <button id="menu-guide" onclick="location.href='/guide'"><i data-lucide="book-open" style="width:16px;height:16px"></i><span>User guide</span></button>
       <button onclick="toggleTheme()"><i data-lucide="moon" style="width:16px;height:16px"></i><span data-es="Modo claro / oscuro">Light / dark mode</span></button>
+      <button onclick="location.href='/terms'"><i data-lucide="file-text" style="width:16px;height:16px"></i><span data-es="Términos y privacidad">Terms and privacy</span></button>
     </nav>
     <div class="sb-signed-out">
       <button class="sb-signin" onclick="closeSidebar();toggleAuthPanel()" data-es="Inicia sesión para guardar y buscar tus trabajos">Sign in to save and search your jobs</button>
@@ -1197,10 +1199,12 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
         <input id="auth-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Phone (optional)" data-placeholder-es="Teléfono (opcional)" style="padding:10px 12px;background:var(--bg);border:1px solid var(--rim);border-radius:8px;color:var(--white);font-size:13px;outline:none;width:100%;box-sizing:border-box"/>
         <div style="font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4" data-es="Para que una persona te llame si te trabas. Sin mensajes de texto.">So a person can call you if you get stuck. No texts.</div>
       </div>
+      <label id="auth-agree-row" class="agree" hidden><input type="checkbox" id="auth-agree"><span id="auth-agree-t"></span></label>
       <button id="auth-submit-btn" class="d-auth-submit" onclick="handleAuth()">Sign In</button>
       <div class="d-auth-switch" id="auth-forgot"><a href="#" onclick="openForgot();return false" data-es="¿Olvidaste tu contraseña?">Forgot password?</a></div>
       <div id="auth-error" role="status" style="color:#ff6b6b;font-size:11px;text-align:center;min-height:14px"></div>
       <div class="d-auth-switch" id="auth-switch"></div>
+      <div id="auth-terms"></div>
     </div>
   </div>
   <div id="auth-newpw">
@@ -2010,6 +2014,7 @@ async function checkSession(){
 }
 
 async function loadUserData(){
+  saveTermsAgreed();
   try {
     // The server creates the account's row on first sight and owns the count and
     // Pro status; the browser only reads them (and may write prefs/logo).
@@ -2177,6 +2182,18 @@ function updateAuthPanel(){
 // background.
 const AUTH_TIMEOUT_MS=20000;
 const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('auth_timeout')),ms))]);
+// The words live in legal.html (/terms, /privacy), English only for now. What they
+// agreed to and when is kept with their account.
+const TERMS_VERSION='2027-01-02';
+const termsLinks=es=>`<a href="/terms" target="_blank" rel="noopener">${es?'términos':'Terms'}</a> ${es?'y la':'and'} <a href="/privacy" target="_blank" rel="noopener">${es?'privacidad':'Privacy'}</a>${es?' (en inglés)':''}`;
+function agreedTerms(){
+  if(authMode!=='signup'||document.getElementById('auth-agree').checked) return true;
+  const e=document.getElementById('auth-error'); e.style.color='#ff6b6b'; e.textContent=appLang==='es'?'Marca la casilla para aceptar los términos.':'Check the box to agree to the Terms.'; document.getElementById('auth-agree').focus(); return false;
+}
+async function saveTermsAgreed(){
+  if(!currentUser||currentUser.user_metadata?.terms) return;
+  try{ const {data}=await sbClient.auth.updateUser({data:{terms:TERMS_VERSION,terms_at:new Date().toISOString()}}); if(data?.user) currentUser=data.user; }catch(e){}
+}
 // Title, one plain line about what the free account gives, and the switch link.
 function renderAuthCopy(mode,title){
   const es=appLang==='es';
@@ -2184,6 +2201,7 @@ function renderAuthCopy(mode,title){
   const more=Math.max(0,(lim.freeAccount||5)-(lim.anon||3));
   const t=document.getElementById('auth-title'), sb=document.getElementById('auth-sub'), sw=document.getElementById('auth-switch');
   { const r=document.getElementById('auth-phone-row'), f=document.getElementById('auth-forgot'), p=document.getElementById('auth-password'); if(r) r.hidden=mode!=='signup'; if(f) f.hidden=mode!=='login'; if(p) p.style.display=mode==='forgot'?'none':''; }
+  { const row=document.getElementById('auth-agree-row'), tx=document.getElementById('auth-agree-t'), foot=document.getElementById('auth-terms'); if(row) row.hidden=mode!=='signup'; if(tx) tx.innerHTML=(es?'Acepto los ':'I agree to the ')+termsLinks(es)+'.'; if(foot) foot.innerHTML=mode==='login'?(es?'Al entrar aceptas los ':'By signing in you agree to the ')+termsLinks(es)+'.':''; }
   if(mode==='forgot'){
     if(t) t.textContent=es?'Recupera tu contraseña':'Reset your password';
     if(sb) sb.textContent=es?'Escribe tu correo y te mandamos un enlace para elegir una nueva.':"Enter your email and we'll send you a link to choose a new one.";
@@ -2251,6 +2269,7 @@ async function handleAuth(){
   if(!email || !password){ errEl.textContent=es?'Escribe tu correo y contraseña.':'Please enter email and password.'; return; }
   if(password.length < 6){ errEl.textContent=es?'La contraseña debe tener al menos 6 caracteres.':'Password must be at least 6 characters.'; return; }
   if(!sbClient){ errEl.textContent=es?'El inicio de sesión no cargó. Actualiza la página.':"Sign-in didn't load. Refresh the page and try again."; return; }
+  if(!agreedTerms()) return;
   const mode=authMode, phone=mode==='signup'?(document.getElementById('auth-phone')?.value||'').trim():'';
   if(phone&&![10,11].includes(phone.replace(/\D/g,'').length)){ errEl.textContent=es?'Revisa el teléfono, o déjalo vacío.':'Check the phone number, or leave it blank.'; return; }
   btn.textContent='...'; btn.disabled=true;
@@ -2260,7 +2279,7 @@ async function handleAuth(){
       ? await withTimeout(sbClient.auth.signInWithPassword({ email, password }),AUTH_TIMEOUT_MS)
       // Without emailRedirectTo, the confirmation link falls back to Supabase's
       // Site URL. Send people back to the site they actually signed up on.
-      : await withTimeout(sbClient.auth.signUp({ email, password, options:{ emailRedirectTo: window.location.origin } }),AUTH_TIMEOUT_MS);
+      : await withTimeout(sbClient.auth.signUp({ email, password, options:{ emailRedirectTo: window.location.origin, data:{terms:TERMS_VERSION,terms_at:new Date().toISOString()} } }),AUTH_TIMEOUT_MS);
     if(!result.error&&phone) try{ localStorage.setItem('even_phone',JSON.stringify({e:email.toLowerCase(),p:phone})); }catch(e){}
     if(result.error){
       errEl.textContent = result.error.message;
@@ -2294,6 +2313,7 @@ async function handleAuth(){
 // so coming back (signed in, or after backing out of Google) lands on the same
 // estimate instead of an empty form.
 async function signInWithGoogle(){
+  if(!agreedTerms()) return;
   const es=appLang==='es';
   try{
     sessionStorage.setItem('even_oauth_return',JSON.stringify({
@@ -7760,11 +7780,14 @@ function renderQxo(){
       ${q.test&&q.account_id?`<button class="link-btn primary" onclick="checkQxo(this)">${es?'PROBAR ARTÍCULOS':'RUN ITEM CHECK'}</button><div class="ml-note" id="qxo-check" style="margin:8px 0" aria-live="polite"></div>`:''}
       <button class="link-btn" onclick="disconnectQxo()">${es?'DESCONECTAR':'DISCONNECT'}</button>`
     :`<div class="ml-note" style="margin-bottom:8px">${es?'Entra con tu cuenta de QXO para usar tus propios precios. Tu contraseña se queda en QXO.':'Sign in with your QXO account to use your own prices. Your password stays with QXO.'}</div>
+      <label class="agree" style="margin-bottom:8px"><input type="checkbox" id="qxo-agree"><span>${es?`Puedo usar esta cuenta. Seguiré los términos de QXO y los <a href="/terms" target="_blank" rel="noopener">términos de Even</a> (en inglés), y solo pediré para mis propios trabajos.`:`I'm allowed to use this account. I'll follow QXO's terms and <a href="/terms" target="_blank" rel="noopener">Even's Terms</a>, and only order for my own jobs.`}</span></label>
+      <div class="ml-note" id="qxo-agree-msg" role="status"></div>
       <button class="link-btn primary" onclick="connectQxo(this)">${es?'CONECTAR QXO':'CONNECT QXO'}</button>`)+'</div>';
 }
 async function connectQxo(btn){
+  if(!document.getElementById('qxo-agree').checked){ document.getElementById('qxo-agree-msg').textContent=appLang==='es'?'Marca la casilla primero.':'Check the box first.'; document.getElementById('qxo-agree').focus(); return; }
   btn.disabled=true;
-  try{ location.href=(await qxoApi('/start','POST',{})).url; }
+  try{ location.href=(await qxoApi('/start','POST',{agree:TERMS_VERSION})).url; }
   catch(e){ btn.disabled=false; showToast(appLang==='es'?'No se pudo abrir QXO. Intenta de nuevo.':"Couldn't open QXO. Try again.",4500); }
 }
 async function pickQxo(id){
