@@ -349,6 +349,8 @@ app.post('/webhook/stripe', express.raw({ type: 'application/json' }), async (re
   res.json({ received: true });
 });
 
+// A supply house answered a material list (Resend inbound). Raw body: the signature covers it.
+app.post('/webhook/supply-reply', express.raw({ type: () => true, limit: '1mb' }), (req, res) => supplyReply(req, res));
 app.use(express.json({ limit: '25mb' }));
 
 // ─── Health check ───────────────────────────────────────────────────────────
@@ -1580,6 +1582,130 @@ app.post('/api/proposals/:token/approve', async (req, res) => {
   const es = (u.prefs || {}).lang === 'es', p = row.proposal, job = [p.job, p.priceText].filter(Boolean).join(', ');
   sendEmail(u.email, es ? `Aprobado: ${name}` : `Approved: ${name}`, es ? `${name} aprobó tu propuesta.\n${job}\n\n${row.job_id ? 'El trabajo ya está marcado como Ganado en Even.\n' : ''}Verla: ${APP_URL}/a/${t}\n` : `${name} approved your proposal.\n${job}\n\n${row.job_id ? 'The job is marked Won in Even.\n' : ''}See it: ${APP_URL}/a/${t}\n`);
 });
+
+// ─── Supply house loop (founder 2027-01-01) ──────────────────────────────────
+// Off until Railway has SUPPLY_REPLY_DOMAIN (where Resend receives mail) and
+// RESEND_WEBHOOK_SECRET; until then the app opens the contractor's own email as before.
+const supply = require('./lib/supplyloop');
+const supplyOn = () => quoteEmailOn() && !!process.env.SUPPLY_REPLY_DOMAIN && !!process.env.RESEND_WEBHOOK_SECRET;
+const SUPPLY_PER_DAY = 25;
+const resendGet = async u => { const r = await fetch('https://api.resend.com/' + u, { headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}` } }); if (!r.ok) throw new Error('resend_get_' + r.status); return r.json(); };
+const supplyView = r => ({ id: r.id, supplier: r.supplier, supplier_id: r.supplier_id, to: r.to_email, status: r.status, sent_at: r.sent_at, replied_at: r.replied_at, from: r.reply_from, text: r.reply_text, lines: r.lines,
+  files: (r.files || []).map(f => f.name), read: r.read, read_state: r.read_state === 'reading' && Date.now() - Date.parse(r.replied_at) > 10 * 60000 ? 'failed' : r.read_state });
+app.get('/api/supply', async (req, res) => {
+  const ident = await signedInUser(req, res); if (!ident) return;
+  const job = String(req.query.job || ''); if (!supply.UUID.test(job)) return res.status(400).json({ error: { code: 'invalid' } });
+  const r = await sbRest('GET', `supply_requests?user_id=eq.${ident.user.id}&job_id=eq.${job}&select=*&order=sent_at.desc&limit=20`);
+  res.json({ on: supplyOn(), requests: (r.data || []).map(supplyView) });
+});
+app.post('/api/supply/send', async (req, res) => {
+  const ident = await signedInUser(req, res); if (!ident) return;
+  if (!supplyOn()) return res.status(503).json({ error: { code: 'off' } });
+  if (!usage().rateOk(ident.ipHash, 'quote')) return res.status(429).json({ error: { code: 'rate_limited' } });
+  const r = supply.cleanRequest(req.body), uid = ident.user.id;
+  if (!r) return res.status(400).json({ error: { code: 'invalid' } });
+  const u = ((await sbRest('GET', `users?id=eq.${uid}&select=is_pro,email,prefs`)).data || [])[0] || {};
+  if (!u.is_pro) return res.status(402).json({ error: { code: 'pro_required' } });
+  const b = (u.prefs || {}).biz || {}, biz = { company: clip(b.company, 100), phone: clip(b.phone, 40), license: clip(b.license, 60) };
+  if (!biz.company) return res.status(400).json({ error: { code: 'business' } });
+  const est = ((await sbRest('GET', `estimates?id=eq.${r.estimate}&user_id=eq.${uid}&select=id,job_id`)).data || [])[0];
+  if (!est) return res.status(404).json({ error: { code: 'not_found' } });
+  const today = await sbRest('GET', `supply_requests?user_id=eq.${uid}&sent_at=gt.${new Date(Date.now() - 86400000).toISOString()}&select=id`);
+  if (!today.ok) return res.status(503).json({ error: { code: 'unavailable' } });
+  if ((today.data || []).length >= SUPPLY_PER_DAY) return res.status(429).json({ error: { code: 'daily_limit' } });
+  const token = crypto.randomBytes(12).toString('hex'), m = supply.emailFor(r, biz);
+  const ins = await sbRest('POST', 'supply_requests', { token, user_id: uid, job_id: est.job_id || est.id, supplier: r.shop.name, supplier_id: r.shop.id, to_email: r.shop.email, job_name: r.job, lang: r.lang, lines: r.lines, status: 'sent', sent_at: new Date().toISOString(), files: [] }, 'return=representation');
+  const row = (ins.data || [])[0];
+  if (!ins.ok || !row) { logError('supply', 'insert_' + ins.status, null); return res.status(503).json({ error: { code: 'unavailable' } }); }
+  const from = `"${m.fromName} (Even)" <${supply.addr(process.env.NOTIFY_FROM_EMAIL)}>`;
+  let ok = false;
+  try {
+    const x = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.RESEND_API_KEY}` },
+      body: JSON.stringify({ from, to: [r.shop.email], ...(u.email && u.email.toLowerCase() !== r.shop.email ? { cc: [u.email] } : {}), reply_to: `quote-${token}@${process.env.SUPPLY_REPLY_DOMAIN}`, subject: m.subject, text: m.text }) });
+    ok = x.ok; if (!ok) logError('supply', 'send_' + x.status, null);
+  } catch (e) { logError('supply', 'send_' + e.message, null); }
+  // Nothing went out: the job must not say it did.
+  if (!ok) { await sbRest('DELETE', `supply_requests?id=eq.${row.id}`, null, 'return=minimal').catch(() => {}); return res.status(502).json({ error: { code: 'not_sent' } }); }
+  res.json({ request: supplyView(row) });
+});
+app.get('/api/supply/file/:id/:n', async (req, res) => {
+  const ident = await signedInUser(req, res); if (!ident) return;
+  const id = String(req.params.id), n = +req.params.n, sk = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const row = supply.UUID.test(id) ? ((await sbRest('GET', `supply_requests?id=eq.${id}&user_id=eq.${ident.user.id}&select=files`)).data || [])[0] : null, f = row && Number.isInteger(n) && (row.files || [])[n];
+  if (!f) return res.status(404).json({ error: { code: 'not_found' } });
+  const r = await fetch(`${SUPABASE_URL}/storage/v1/object/sign/supplier-sheets/${encodeURI(f.path)}`, { method: 'POST', headers: { apikey: sk, Authorization: `Bearer ${sk}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ expiresIn: 3600 }) });
+  const j = r.ok ? await r.json() : {}, u = j.signedURL || j.signedUrl;
+  if (!u) return res.status(502).json({ error: { code: 'unavailable' } });
+  res.json({ url: `${SUPABASE_URL}/storage/v1${u}` });
+});
+async function supplyReply(req, res) {
+  if (!supplyOn()) return res.status(503).end();
+  if (!Buffer.isBuffer(req.body) || !supply.verify(req.body, req.headers, process.env.RESEND_WEBHOOK_SECRET)) return res.status(401).end();
+  let ev; try { ev = JSON.parse(req.body.toString('utf8')); } catch (e) { return res.status(400).end(); }
+  const d = ev.data || {}, id = String(d.email_id || '');
+  if (ev.type !== 'email.received' || !/^[0-9a-zA-Z-]{8,64}$/.test(id)) return res.json({ ok: true });
+  const token = supply.tokenFrom([].concat(d.to || [], d.cc || [], d.received_for || []));
+  let row, mail;
+  try {
+    if (!token) return res.json({ ok: true });
+    const g = await sbRest('GET', `supply_requests?token=eq.${token}&select=*`);
+    if (!g.ok) throw new Error('db_' + g.status);
+    row = (g.data || [])[0];
+    if (!row || row.reply_email_id === id) return res.json({ ok: true });
+    mail = await resendGet('emails/receiving/' + id);
+    const auto = supply.isAuto(mail.headers, mail.from || d.from), full = supply.plain(mail);
+    if (!auto) {
+      const up = await sbRest('PATCH', `supply_requests?id=eq.${row.id}`, { status: 'replied', replied_at: new Date().toISOString(), reply_from: supply.addr(mail.from || d.from), reply_text: supply.newPart(full), reply_email_id: id, read_state: 'reading' }, 'return=minimal');
+      if (!up.ok) throw new Error('save_' + up.status);
+    }
+    res.json({ ok: true });                         // saved; the slow part comes after
+    await supplyFinish(row, id, mail, full, auto);
+  } catch (e) { logError('supply', 'reply_' + e.message, null); if (!res.headersSent) res.status(500).end(); }   // 500 = Resend tries again
+}
+async function supplyFinish(row, id, mail, full, auto) {
+  const files = [], skipped = [], sk = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  try {
+    const list = (mail.attachments || []).length ? ((await resendGet(`emails/receiving/${id}/attachments`)).data || []) : [];
+    for (const a of list.slice(0, 8)) {
+      const type = String(a.content_type || '').split(';')[0].trim().toLowerCase(), name = clip(a.filename, 120) || 'file', ext = supply.FILES[type];
+      if (/^image\//.test(type) && +a.size < 15000) continue;      // a logo in their signature
+      if (!ext || +a.size > supply.MAX_FILE || files.length >= 4) { skipped.push(name); continue; }
+      const f = await fetch(a.download_url), buf = f.ok ? Buffer.from(await f.arrayBuffer()) : null;
+      if (!buf || buf.length > supply.MAX_FILE) { skipped.push(name); continue; }
+      files.push({ name, type, buf, path: `replies/${row.user_id}/${crypto.randomUUID()}.${ext}` });
+    }
+  } catch (e) { logError('supply', 'files_' + e.message, null); skipped.push('?'); }
+  let read = null, state = 'none';
+  if (!auto) {
+    const saved = [];
+    for (const f of files) {
+      const up = await fetch(`${SUPABASE_URL}/storage/v1/object/supplier-sheets/${encodeURI(f.path)}`, { method: 'POST', headers: { apikey: sk, Authorization: `Bearer ${sk}`, 'Content-Type': f.type, 'x-upsert': 'false' }, body: f.buf }).catch(() => ({ ok: false }));
+      if (up.ok) saved.push({ name: f.name, type: f.type, path: f.path }); else logError('supply', 'store_' + up.status, null);
+    }
+    try {
+      const light = guardModels.LIGHT(), att = files.filter(f => supply.READABLE.test(f.type)).slice(0, 3)
+        .map(f => ({ type: f.type === 'application/pdf' ? 'document' : 'image', source: { type: 'base64', media_type: f.type, data: f.buf.toString('base64') } }));
+      const { text, stop } = await anthropicCall({ model: light, max_tokens: 12000, ...(/haiku-5/.test(light) ? { thinking: { type: 'disabled' } } : {}), messages: [{ role: 'user', content: [...att, { type: 'text', text: supply.prompt(row.lines, full) }] }] });
+      read = stop === 'end_turn' ? supply.readItems(text, row.lines) : null;
+      state = !read ? 'failed' : read.items.length ? 'done' : 'none';
+    } catch (e) { logError('supply', 'read_' + (e.message || e), null); state = 'failed'; }
+    // "Got it, thanks" after the quote must not wipe the prices already read.
+    const keep = state !== 'done' && (row.read && (row.read.items || []).length);
+    await sbRest('PATCH', `supply_requests?id=eq.${row.id}`, { files: [...saved, ...(row.files || [])].slice(0, 12), read: keep ? row.read : read, read_state: keep ? 'done' : state }, 'return=minimal');
+  }
+  const u = ((await sbRest('GET', `users?id=eq.${row.user_id}&select=email,prefs`)).data || [])[0]; if (!u || !u.email) return;
+  const es = (u.prefs || {}).lang === 'es', n = read ? read.items.filter(x => x.price).length : 0, who = row.supplier;
+  const text = [auto ? (es ? `Respuesta automática de ${who}. Seguimos esperando sus precios.` : `Automatic reply from ${who}. Still waiting on their prices.`)
+    : es ? `${who} contestó tu lista de materiales${row.job_name ? ` para ${row.job_name}` : ''}.` : `${who} answered your material list${row.job_name ? ` for ${row.job_name}` : ''}.`,
+    ...(auto ? [] : [n ? (es ? `Leímos ${n} de ${row.lines.length} precios. Ábrelo en Even, en Trabajos, y confirma cada uno.` : `We read ${n} of ${row.lines.length} prices. Open the job in Even to confirm each one.`) : (es ? 'Abre el trabajo en Even para verlo.' : 'Open the job in Even to see it.'), APP_URL]),
+    ...(skipped.length ? [es ? `Hay archivos que no pudimos pasar: ${skipped.join(', ')}. Pídeselos directo.` : `Some files didn't come through: ${skipped.join(', ')}. Ask them to send those to you directly.`] : []),
+    '', es ? 'Lo que escribieron:' : 'What they wrote:', supply.newPart(full) || '-'].join('\n');
+  const size = files.reduce((t, f) => t + f.buf.length, 0);
+  const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.RESEND_API_KEY}` },
+    body: JSON.stringify({ from: process.env.NOTIFY_FROM_EMAIL, to: [u.email], reply_to: supply.addr(mail.from) || undefined, subject: auto ? (es ? `Respuesta automática: ${who}` : `Automatic reply: ${who}`) : es ? `Llegó tu cotización: ${who}` : `Your quote is in: ${who}`, text,
+      ...(files.length && size < 20 * 1024 * 1024 ? { attachments: files.map(f => ({ filename: f.name, content: f.buf.toString('base64') })) } : {}) }) });
+  if (!r.ok) logError('supply', 'forward_' + r.status, null);
+}
 
 // ─── Admin: lead from a photo (founder 2026-12-06) ───────────────────────────
 // Only a crm_members login (the admin) may use it, so nobody else spends AI money here.

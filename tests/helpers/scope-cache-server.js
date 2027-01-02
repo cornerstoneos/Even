@@ -34,6 +34,12 @@ globalThis.fetch = async (url, opts = {}) => {
     log('anthropic-plain ' + opts.body);
     return json({ content: [{ type: 'text', text: JSON.stringify({ title: 'New water heater', summary: 'We install a new 50 gallon water heater.', parts: [{ title: 'Water heater', text: 'A new 50 gallon heater, installed.', w: [1] }], out: [{ x: 1, what: 'Wall repair', note: '' }], know: [] }) }], stop_reason: 'end_turn' });
   }
+  // The supply house's prices (supply-loop.test.js).
+  if (url.includes('api.anthropic.com') && String(opts.body).includes('asked a supply house to quote')) {
+    log('anthropic-supply ' + opts.body);
+    const thanks = String(opts.body).includes('Got it, thanks');
+    return json({ content: [{ type: 'text', text: JSON.stringify({ items: thanks ? [] : [{ n: 1, price: 12.5, unit: 'each', same_unit: true, in_stock: true, name: 'PVC elbow' }, { n: 2, price: null, in_stock: false }, { n: 9, price: 5, in_stock: true }], extra: 'Good for 30 days' }) }], stop_reason: 'end_turn' });
+  }
   // Lead from a photo (lead-photo.test.js): the model "reads" a truck.
   if (url.includes('api.anthropic.com') && String(opts.body).includes("contractor's truck, van, business card")) {
     log('anthropic-leadphoto ' + JSON.parse(opts.body).messages[0].content.filter(c => c.type === 'image').length);
@@ -75,8 +81,15 @@ globalThis.fetch = async (url, opts = {}) => {
     }
     return json({ content: [{ type: 'text', text: `{"projectName":"run${n}","tradeBreakdown":[{"trade":"Plumbing","icon":"x","items":[]}],"questions":[],"lineItems":[{"type":"other","category":"Labor","description":"Mock line","qty":1,"unit":"ea","unitCost":100},{"type":"material","ref":"M1","qty":2},{"type":"labor","ref":"L1","hours":3},{"type":"permit","ref":"P1","qty":0}]}` }], stop_reason: 'end_turn' });
   }
+  // A supply house's reply (supply-loop.test.js). The mail itself is whatever the test put in the db.
+  if (url.includes('api.resend.com/emails/receiving/')) {
+    const [id, sub] = url.split('/receiving/')[1].split('/'), mail = (load().__inbox || {})[id];
+    return !mail ? json({ message: 'not found' }, 404) : sub ? json({ data: (mail.attachments || []).map(a => ({ ...a, download_url: 'https://cdn.resend.app/x/' + a.filename })) }) : json(mail);
+  }
+  if (url.startsWith('https://cdn.resend.app/')) return new Response(Buffer.from('%PDF-1.4 quote'));
+  if (url.includes('api.resend.com') && fs.existsSync(LOG + '.no-email')) return json({ message: 'down' }, 500);
   if (url.includes('api.resend.com')) {
-    const b = JSON.parse(opts.body); log('email ' + JSON.stringify({ from: b.from, to: b.to, reply_to: b.reply_to || null, headers: b.headers || null, subject: b.subject, hasAttachment: !!(b.attachments && b.attachments.length), text: b.text }));
+    const b = JSON.parse(opts.body); log('email ' + JSON.stringify({ from: b.from, to: b.to, reply_to: b.reply_to || null, headers: b.headers || null, subject: b.subject, cc: b.cc || null, hasAttachment: !!(b.attachments && b.attachments.length), text: b.text }));
     return json({ id: 'email_test' });
   }
   if (url.includes('/storage/v1/object/sign/')) return json({ signedURL: '/object/sign/supplier-sheets/x?token=t' });
@@ -184,7 +197,7 @@ globalThis.fetch = async (url, opts = {}) => {
     if (m === 'PATCH') { const b = JSON.parse(opts.body); t.filter(matches).forEach(r => Object.assign(r, b)); save(d); return new Response(null, { status: 204 }); }
     if (m === 'DELETE') { d['__' + name] = t.filter(r => !matches(r)); save(d); return new Response(null, { status: 204 }); }
   }
-  for (const name of ['contractor_pages', 'quote_requests', 'suppliers', 'partner_prices', 'supplier_signups', 'crm_members', 'crm_leads', 'crm_touches', 'quote_previews', 'proposal_links', 'estimates']) {
+  for (const name of ['contractor_pages', 'quote_requests', 'suppliers', 'partner_prices', 'supplier_signups', 'crm_members', 'crm_leads', 'crm_touches', 'quote_previews', 'proposal_links', 'estimates', 'supply_requests']) {
     if (!url.includes('/rest/v1/' + name)) continue;
     const t = rows(name);
     log(`db ${name} ${m} ${svc}`);
@@ -203,6 +216,7 @@ globalThis.fetch = async (url, opts = {}) => {
       t.push(row); save(d); return json([row], 201);
     }
     if (m === 'PATCH') { const b = JSON.parse(opts.body); t.filter(matches).forEach(r => Object.assign(r, b)); save(d); return new Response(null, { status: 204 }); }
+    if (m === 'DELETE' && name === 'supply_requests') { d['__' + name] = t.filter(r => !matches(r)); save(d); return new Response(null, { status: 204 }); }
   }
   if (url.includes('/rest/v1/')) return json([]);
   return real(url, opts);

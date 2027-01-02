@@ -1394,7 +1394,7 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
 
           <div class="slider-wrap">
             <div class="slider-meta">
-              <div class="slider-name" data-en="Profit Target %" data-es="Margen de Ganancia %">Profit Target %</div>
+              <div class="slider-name" data-en="Profit Target %" data-es="Ganancia sobre costo %">Profit Target %</div>
               <div class="slider-badge" id="lv-profit">22%</div>
             </div>
             <div class="slider-track" id="st-profit" onmousedown="startSlide(event,'st-profit','lv-profit',8,45,'%',updateCombined)" ontouchstart="startSlide(event,'st-profit','lv-profit',8,45,'%',updateCombined)">
@@ -1604,7 +1604,7 @@ body.signed-in .sidebar nav .sb-signed-in{display:flex}
           <div id="totals-body"></div>
           <div class="meter">
             <div class="meter-top">
-              <span class="meter-lbl" data-en="Net Margin" data-es="Margen Neto">Net Margin</span>
+              <span class="meter-lbl" data-en="Markup" data-es="Ganancia sobre costo">Markup</span>
               <span class="meter-pct" id="meter-pct">—</span>
             </div>
             <div class="meter-bar"><div class="meter-fill" id="meter-fill" style="width:0%"></div></div>
@@ -5225,7 +5225,7 @@ function renderMarginAlerts(data){
   const isRemodel=/(remodel|renovation|reno|replace|gut|redo|update|remodela|renova|reemplaz|cambi)/i.test(data.projectName||'');
   if(isRemodel&&!hasDemo) alerts.push({t:'warn',m:es?'No hay partida de demolición. Confirma si el retiro está en el alcance o lo hace el cliente.':'No demo line item detected — confirm if removal is in scope or client-supplied.'});
   if((data.contingency?.pct||0)<5) alerts.push({t:'warn',m:es?`Colchón de ${data.contingency?.pct||0}%. Considera 8 a 10% en trabajos con condiciones desconocidas.`:`Contingency at ${data.contingency?.pct||0}% — consider 8–10% for jobs with unknown conditions.`});
-  if((data.profit?.pct||0)<12) alerts.push({t:'danger',m:es?`Margen de ganancia de ${data.profit?.pct||0}%, por debajo de un nivel sostenible. Ajusta tus controles antes de ofertar.`:`Profit margin at ${data.profit?.pct||0}% — below sustainable threshold. Adjust your sliders before bidding.`});
+  if((data.profit?.pct||0)<12) alerts.push({t:'danger',m:es?`Ganancia de ${data.profit?.pct||0}% sobre costo, por debajo de un nivel sostenible. Ajusta tus controles antes de ofertar.`:`Markup at ${data.profit?.pct||0}%, below sustainable threshold. Adjust your sliders before bidding.`});
   const hasPermit=items.some(i=>/(permit|inspection|permiso|inspecci)/i.test(i.description)||i.category==='Permits');
   const isLarge=data.totalBid>25000;
   if(isLarge&&!hasPermit) alerts.push({t:'info',m:es?'No hay partida de permiso. Confirma si este trabajo necesita permisos en esta ciudad.':'No permit line item — confirm if permits are required for this scope and jurisdiction.'});
@@ -5434,19 +5434,22 @@ function profitAt(d,finalBid){
   if(!(+finalBid>0)||cost<=0) return {pct:(d&&d.profit&&d.profit.pct)??22,amount};
   return {pct:Math.round((+finalBid-cost)/cost*100),amount:+finalBid-cost};
 }
+// Markup = profit over cost. Margin = the same profit as a share of the price. Both are
+// shown so neither gets mistaken for the other (founder 2027-01-01).
+function marginOf(d,finalBid){ const {amount}=profitAt(d,finalBid), price=+finalBid>0?+finalBid:+(d&&d.totalBid)||0; return price>0?Math.round(amount/price*100):0; }
 function renderMargin(){
   const d=currentEstimate, pctEl=document.getElementById('meter-pct'); if(!d||!pctEl) return;
   const L=appLang, {pct,amount}=profitAt(d,window._finalBid);
   const fill=document.getElementById('meter-fill'), verdict=document.getElementById('meter-verdict');
   const row=document.getElementById('tot-profit');
-  if(row) row.innerHTML=`<span class="tot-lbl">${L==='en'?'Profit':'Ganancia'} (${pct}%)</span><span class="tot-val">${fmt(amount)}</span>`;
+  if(row) row.innerHTML=`<span class="tot-lbl">${L==='en'?'Profit':'Ganancia'} (${pct}%${L==='en'?' markup':' sobre costo'})</span><span class="tot-val">${fmt(amount)}</span>`;
   const color=pct>=22?'var(--green)':pct>=15?'var(--gold)':'var(--red)';
   fill.style.width=Math.max(0,Math.min(pct*2.2,100))+'%'; fill.style.background=color;
-  pctEl.textContent=pct+'%'; pctEl.style.color=color; verdict.style.color=color;
+  pctEl.innerHTML=`${pct}%<small style="display:block;font-size:12px;font-weight:400;color:var(--muted)">${marginOf(d,window._finalBid)}% ${L==='en'?'margin':'margen'}</small>`; pctEl.style.color=color; verdict.style.color=color;
   verdict.textContent=pct<0?(L==='en'?'Below your cost':'Por debajo de tu costo')
     :pct>=22?(L==='en'?'Strong — bid with confidence':'Fuerte — presenta con confianza')
     :pct>=15?(L==='en'?'Acceptable — watch costs closely':'Aceptable — vigila los costos')
-    :(L==='en'?'Thin — consider adjusting margin':'Bajo — considera ajustar el margen');
+    :(L==='en'?'Thin, consider raising your markup':'Bajo, considera subir tu ganancia');
 }
 function renderTotals(data){
   renderLaborCard(data);
@@ -6691,7 +6694,7 @@ async function submitDataTrade(){
         <div class="dash-metric-sub" id="dm-won-sub">—</div>
       </div>
       <div class="dash-metric">
-        <div class="dash-metric-label" data-es="Margen promedio">Avg margin</div>
+        <div class="dash-metric-label" data-es="Ganancia promedio sobre costo">Avg markup</div>
         <div class="dash-metric-val" id="dm-margin">—</div>
         <div class="dash-metric-sub" data-es="en todos los trabajos">across all jobs</div>
       </div>
@@ -7069,7 +7072,7 @@ function savePrefs(){
     priced: pricedTally(),
     biz: getBiz()
   };
-  sbClient.from('users').update({prefs}).eq('id',currentUser.id)
+  return sbClient.from('users').update({prefs}).eq('id',currentUser.id)
     .then(({error})=>{ if(error) console.error('Save prefs error:',error); });
 }
 
@@ -7582,14 +7585,15 @@ function openMaterialList(){
       <div class="ml-rows">${M.rows.map((r,i)=>`<div class="ml-row"><span>${escapeHtml(r.description)}<small class="ml-qxo" id="ml-qxo-${i}"></small></span><b>${escapeHtml(String(r.qty))} ${escapeHtml(r.unit)}</b></div>`).join('')}</div>
       <div class="ml-note" id="ml-qxo-foot" aria-live="polite"></div><div id="ml-qxo-cart"></div>
       <div class="ml-note">${escapeHtml(L.waste)} ${escapeHtml(L.rfq)}</div>
+      <div id="ml-supply" aria-live="polite"></div>
       <div class="ml-actions">
-        <button class="bid-btn primary" onclick="sendMaterialList()">${escapeHtml(sendLbl)}</button>
+        <button class="bid-btn primary" id="ml-send" onclick="sendMaterialList()">${escapeHtml(sendLbl)}</button>
         <button class="bid-btn" onclick="downloadMaterialListPDF()">PDF</button>
         <button class="bid-btn" onclick="copyMaterialList()">${es?'COPIAR TEXTO':'COPY TEXT'}</button>
       </div>`;
   }
   document.getElementById('matlist-modal').style.display='flex';
-  if(M.rows.length) qxoOnList(M);
+  if(M.rows.length){ qxoOnList(M); supplyOnList(M); }
 }
 // The contractor's own live QXO prices under matching lines. On screen only: they
 // are never saved, never added to the bid, and never in the text, email or PDF.
@@ -7656,6 +7660,55 @@ async function qxoSendCart(btn){
     say((T||(es?'No se pudo crear el pedido. Intenta de nuevo.':"Couldn't set up the order. Try again."))+(e.trace?` (trace ${e.trace}, ${e.at})`:''));
   }
 }
+// The supply house loop (founder 2027-01-01): Even sends the list, the counter hits Reply,
+// the quote lands on this job. Pro with a saved job; everyone else keeps their own email.
+async function supplyApi(path,body){
+  const r=await fetch(`${API_ORIGIN}/api/supply${path}`,{method:body?'POST':'GET',headers:await apiHeaders(),body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(30000)});
+  const d=await r.json().catch(()=>({})); if(!r.ok) throw Object.assign(new Error('supply'),{code:d.error?.code||'network'}); return d;
+}
+async function supplyLoad(){
+  if(!isPro||!currentUser||!window._job) return null;
+  try{ return await supplyApi('?job='+window._job.rootId); }catch(e){ return null; }
+}
+const supplyDay=t=>new Date(t).toLocaleDateString(appLang==='es'?'es-US':'en-US',{month:'short',day:'numeric'});
+function supplyStatus(list){
+  const es=appLang==='es';
+  return list.map(r=>`<div class="ml-note"><b>${escapeHtml(r.supplier)}</b>: ${r.status==='replied'?(es?`cotizó el ${supplyDay(r.replied_at)}.`:`answered ${supplyDay(r.replied_at)}.`)+` <button class="bid-btn" onclick="closeMaterialList();openSupplierQuote()">${es?'VER COTIZACIÓN':'SEE THE QUOTE'}</button>`:(es?`lista enviada el ${supplyDay(r.sent_at)}, esperando respuesta.`:`list sent ${supplyDay(r.sent_at)}, waiting on their reply.`)}</div>`).join('');
+}
+async function supplyOnList(M){
+  const d=await supplyLoad(), box=document.getElementById('ml-supply');
+  if(!d||window._lastMatList!==M||!box) return;
+  M.supplyOn=d.on; box.innerHTML=supplyStatus(d.requests); document.getElementById('ml-send').hidden=false;
+}
+function supplyForm(M){
+  const es=appLang==='es', box=document.getElementById('ml-supply'), s=M.shop||{}; if(!box) return;
+  const f=(id,l,v,x)=>`<input class="finput" id="ms-${id}" placeholder="${l}" aria-label="${l}" value="${escapeHtml(v||'')}" ${x||''} style="width:100%;margin-top:8px;box-sizing:border-box">`;
+  box.innerHTML=`<div class="shop-card"><b>${es?'Pedir cotización':'Ask for a quote'}</b>
+    <div class="ml-note">${es?'Even manda esta lista con el nombre de tu empresa y copia a tu correo. Ellos solo contestan, y su cotización llega a este trabajo.':'Even emails this list under your company name and copies you. They just reply, and the quote lands on this job.'}</div>
+    ${f('name',es?'Casa de materiales':'Supply house',s.name,'maxlength="120" autocomplete="off"')}${f('email',es?'Correo de ellos':'Their email',s.rep_email,'type="email" inputmode="email" autocomplete="off"')}${f('note',es?'Nota (opcional)':'Note (optional)','','maxlength="400" autocomplete="off"')}
+    <button class="bid-btn primary" style="margin-top:10px" onclick="supplySend(this)">${es?'ENVIAR LISTA':'SEND THE LIST'}</button>
+    <button class="bid-btn" style="margin-top:10px" onclick="window._lastMatList.supplyOn=false;sendMaterialList()">${es?'USAR MI CORREO':'USE MY OWN EMAIL'}</button>
+    <div class="ml-note" id="ms-msg" role="status"></div></div>`;
+  document.getElementById('ml-send').hidden=true;   // one send button at a time
+  document.getElementById(s.name?(s.rep_email?'ms-note':'ms-email'):'ms-name').focus();
+}
+async function supplySend(btn){
+  const M=window._lastMatList, es=appLang==='es', v=i=>document.getElementById('ms-'+i).value.trim(), say=t=>{ const e=document.getElementById('ms-msg'); if(e) e.textContent=t; };
+  const name=v('name'), email=v('email');
+  if(!name||!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)){ say(es?'Pon el nombre y un correo válido.':'Add their name and a working email.'); return; }
+  btn.disabled=true; say(es?'Enviando…':'Sending…');
+  const src=(currentEstimate.lineItems||[]).filter(isMaterialLine), same=M.shop&&M.shop.name===name;
+  try{
+    if(window._prefsLoaded) await savePrefs();   // the email uses the business details on the account
+    await supplyApi('/send',{estimate_id:window._currentEstimateId,lang:M.lang,job:M.job,number:M.number,note:v('note'),shop:{id:same?M.shop.id:null,name,rep_name:same?M.shop.rep_name:'',email},
+      lines:M.rows.map((r,i)=>({d:r.description,qty:r.qty,unit:r.unit,u:src[i]?.unit||'ea'}))});
+    // Keep their email for next time.
+    const shops=window._myShops=window._myShops||[], hit=shops.find(x=>x.name.toLowerCase()===name.toLowerCase());
+    if(hit){ if(!hit.rep_email){ hit.rep_email=email; saveShops(); } } else { shops.push({id:null,name,primary:!shops.length,rep_name:'',rep_email:email,rep_phone:''}); saveShops(); }
+    await supplyOnList(M); showToast(es?`Lista enviada a ${name}.`:`List sent to ${name}.`);
+  }catch(e){ btn.disabled=false;
+    say({business:es?'Primero pon el nombre de tu empresa en Ajustes, Tu negocio.':'First add your company name in Settings, Your business.',daily_limit:es?'Llegaste al límite de listas por hoy.':"That's the limit for lists today.",rate_limited:es?'Espera un minuto e intenta de nuevo.':'Wait a minute and try again.',pro_required:es?'Esto viene con Pro.':'This comes with Pro.'}[e.code]||(es?'No se envió. Intenta de nuevo.':"It didn't send. Try again.")); }
+}
 function closeMaterialList(){ document.getElementById('matlist-modal').style.display='none'; }
 async function copyMaterialList(){
   const t=materialListText(window._lastMatList);
@@ -7673,6 +7726,7 @@ function materialListSendUrl(M){
 }
 async function sendMaterialList(){
   const M=window._lastMatList; if(!M) return;
+  if(M.supplyOn){ supplyForm(M); return; }
   const t=materialListText(M), es=M.lang==='es', shop=M.shop, subject=materialListSubject(M);
   const url=materialListSendUrl(M);
   if(url){ location.href=url; return; }
@@ -8593,7 +8647,7 @@ async function generateInsights(estimates){
   const el=document.getElementById('dash-insights');
   if(!wrap||!el) return;
   const summary=estimates.slice(0,15).map(e=>
-    `Trade:${e.trade||'?'} Total:$${e.total_bid} Status:${e.status||'draft'} Margin:${e.margin_pct||0}% Location:${e.location||'?'}`
+    `Trade:${e.trade||'?'} Total:$${e.total_bid} Status:${e.status||'draft'} Markup:${e.margin_pct||0}% Location:${e.location||'?'}`
   ).join('\n');
   try{
     const r=await fetch(`${API_ORIGIN}/api/estimate`,{
@@ -8891,6 +8945,44 @@ async function openSupplierQuote(){
     <div class="ml-actions"><button class="bid-btn primary" id="sq-apply" onclick="applySupplierQuote()">${es?'APLICAR COMO OFERTA NUEVA':'APPLY AS A NEW BID'}</button></div>`;
   sqUpdateSum();
   document.getElementById('sq-modal').style.display='flex';
+  if(rows.length) supplyReplies();
+}
+// Quotes that came back by email. Prices are only suggested: each one waits for a tap.
+async function supplyReplies(){
+  const d=await supplyLoad(), scan=document.querySelector('#sq-body .sq-scan'), es=appLang==='es'; if(!d||!scan) return;
+  const got=window._supplyGot=d.requests.filter(r=>r.status==='replied'); if(!got.length) return;
+  scan.insertAdjacentHTML('beforebegin',got.map((r,k)=>{ const n=(r.read?.items||[]).length;
+    return `<div class="shop-card"><b>${escapeHtml(r.supplier)}</b><div class="ml-note">${es?'Contestó el':'Answered'} ${supplyDay(r.replied_at)} · ${escapeHtml(r.from||'')}</div>
+      <div class="ml-note" style="white-space:pre-wrap;max-height:130px;overflow:auto;color:var(--white)" tabindex="0">${escapeHtml(r.text||'')}</div>
+      ${r.read?.extra?`<div class="ml-note" style="color:var(--text-accent)">${escapeHtml(r.read.extra)}</div>`:''}
+      ${r.files.map((f,i)=>`<button class="bid-btn" onclick="supplyFile('${r.id}',${i})">${escapeHtml(f)}</button>`).join(' ')}
+      ${n?`<button class="bid-btn primary" onclick="supplyUse(${k})">${es?`VER SUS ${n} PRECIOS ABAJO`:`SHOW THEIR ${n} PRICES BELOW`}</button>`:`<div class="ml-note">${r.read_state==='reading'?(es?'Leyendo la cotización. Vuelve en un minuto.':'Reading the quote. Check back in a minute.'):(es?'No pudimos sacar precios. Escríbelos abajo.':"We couldn't pull prices from this one. Type them in below.")}</div>`}
+      <div class="ml-note" id="sup-msg-${k}" role="status"></div></div>`; }).join(''));
+}
+async function supplyFile(id,i){
+  const w=window.open('','_blank');
+  try{ const {url}=await supplyApi(`/file/${id}/${i}`); if(w) w.location=url; else location.href=url; }
+  catch(e){ if(w) w.close(); showToast(appLang==='es'?'No se pudo abrir el archivo.':"Couldn't open that file."); }
+}
+// The list they answered may be from an earlier bid: match on the material itself.
+function supplyMatch(r,lines,clean){
+  const out={}, used=new Set();
+  (r.read?.items||[]).forEach(x=>{ const want=r.lines[x.n-1]?.d, hit=lines.find(({l,i})=>!used.has(i)&&clean(l.description)===want); if(hit){ used.add(hit.i); out[hit.i]=x; } });
+  return out;
+}
+function supplyUse(k){
+  const r=window._supplyGot[k], es=appLang==='es', sel=document.getElementById('sq-shop');
+  const clean=t=>String(t||'').replace(/\s*\(incl\. \d+% (waste|de desperdicio)\)/i,'').trim(), m=supplyMatch(r,sqLines(),clean);
+  const shop=(window._myShops||[]).find(x=>x.name===r.supplier);
+  sel.value=shop?(shop.id||shop.name):'__new'; const nw=document.getElementById('sq-new'); nw.hidden=!!shop; if(!shop) nw.value=r.supplier;
+  document.getElementById('sq-date').value=new Date(r.replied_at).toLocaleDateString('en-CA');
+  sqLines().forEach(({i})=>{ const el=document.getElementById('sq-s-'+i), x=m[i]; if(!el) return;
+    el.hidden=!x; if(!x) return;
+    el.innerHTML=!x.stock?`${escapeHtml(r.supplier)}: ${es?'no lo tienen':"they don't have it"}<button onclick="document.getElementById('sq-o-${i}').checked=true;this.parentNode.hidden=true;sqUpdateSum()">${es?'MARCAR':'MARK IT'}</button>`
+      :`${x.name?escapeHtml(x.name)+': ':''}${fmt(x.price)}${x.unit?' / '+escapeHtml(x.unit):''}${x.same?'':`<br>${es?'Ojo: la unidad es distinta a la tuya. Ajusta el precio antes de aplicarlo.':'Careful: their unit is different from yours. Adjust the price before you apply it.'}`}<button onclick="sqUseMatch(${i},${x.price})">${es?'USAR':'USE'}</button>`; });
+  const n=Object.keys(m).length, msg=document.getElementById('sup-msg-'+k);
+  msg.textContent=n?(es?`${n} precios abajo. Toca USAR en cada uno que esté bien.`:`${n} prices below. Tap USE on each one that's right.`):(es?'Los materiales de esta oferta cambiaron y ninguno coincide.':'The materials on this bid changed and none match.');
+  document.getElementById('sq-rows').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function closeSupplierQuote(){ document.getElementById('sq-modal').style.display='none'; }
 function sqCollect(){

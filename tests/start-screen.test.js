@@ -69,7 +69,7 @@ check('canceling is in the app: Your plan opens Stripe, or writes to us until th
 check("GO PRO buttons open the Pro window (Founder's Club first), not the $49 link", /function goPro\(\)\{[\s\S]{0,200}openProModal\(/.test(html)&&/id="gopro-topbar-btn" onclick="goPro\(\)"/.test(html)&&(html.match(/onclick="goPro\(\)"/g)||[]).length>=5);
 console.log('\n=== Dashboard (polish round 7) ===');
 const dash=html.slice(html.indexOf('<div class="screen" id="s-dashboard">'),html.indexOf('<div class="screen" id="s-dashboard">')+40000);
-check('"Your jobs" with 3 stats: won this month, avg margin, open bids', /Your jobs/.test(dash)&&/Won this month/.test(dash)&&/Avg margin/.test(dash)&&/Open bids/.test(dash));
+check('"Your jobs" with 3 stats: won this month, avg markup, open bids', /Your jobs/.test(dash)&&/Won this month/.test(dash)&&/Avg markup/.test(dash)&&/Open bids/.test(dash));
 check('Open / Won / All filter', /filterJobs\('open'/.test(dash)&&/filterJobs\('won'/.test(dash)&&/filterJobs\('all'/.test(dash)&&/data-st="\$\{sk\}"/.test(html));
 check('settings as four rows, nothing removed', ['set-biz','set-sup','set-subs','dash-settings-sum','supplier-list','sub-list','logo-preview-img','accent-swatches'].every(id=>dash.includes(`id="${id}"`)));
 // Founder 2026-10-31: the sidebar replaces the dashboard's bottom tab bar (Jobs / + / Settings live in it now).
